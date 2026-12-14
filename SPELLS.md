@@ -194,7 +194,7 @@ Barrage is the answer to several elites at once; Lance to a line of foes stacked
 
 ## Passives
 
-Passives have no rank cap except Regeneration.
+Passives have no rank cap except Regeneration. The skill bar flyout reports the **running total** a passive has reached, not what one more rank would add — two ranks of Swift Boots read as +16.6%, not +8%.
 
 | Passive | Rarity | Effect per rank | Stacking |
 |---|---|---|---|

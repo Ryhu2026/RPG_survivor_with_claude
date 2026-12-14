@@ -13,7 +13,7 @@ Everything on this page describes **Baseline v2**, the current configuration, pi
 Pinned at commit `62d75ba`. Changes from v1:
 
 - Every enemy tier after the Slime arrives **15 seconds later**, giving each new foe more room before the next lands.
-- Dire Wolf base speed **135 → 130**. It was marginally too fast to escape even before the time scaling.
+- Dire Wolf base speed **135 → 127**, in two passes. It was marginally too fast to escape even before the time scaling.
 
 ### Baseline v1 — superseded
 
@@ -33,7 +33,7 @@ These are the values at the start of a run, before any time scaling.
 | Slime | 0:00 | 14 | 55 | 8 | 13 | 1 | 5 |
 | Goblin | 0:30 | 12 | 92 | 7 | 11 | 1 | 4 |
 | Hobgoblin | 1:15 | 40 | 68 | 11 | 15 | 2 | 3 |
-| Dire Wolf | 1:45 | 24 | 130 | 9 | 12 | 2 | 2 |
+| Dire Wolf | 1:45 | 24 | 127 | 9 | 12 | 2 | 2 |
 | Orc | 2:45 | 95 | 58 | 16 | 19 | 4 | 3 |
 | Ogre | 4:15 | 230 | 44 | 24 | 28 | 10 | 2 |
 | Troll | 6:15 | 520 | 42 | 30 | 34 | 20 | 2 |
