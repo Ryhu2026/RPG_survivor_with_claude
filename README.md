@@ -22,7 +22,7 @@ Spells cast automatically on their own cooldowns. Your job is positioning and ai
 
 ## Spells
 
-You pick one of three damage spells to open with. Frost Cone is aimed by walking rather than by the cursor. Eight spells in all, each ranking up to 5, plus six passives. Fireball and Chain Lightning fork at rank 5 into a choice of two permanent paths; the rest still evolve automatically for now. Upgrades come from level-ups and treasure chests found in the world.
+You pick one of three damage spells to open with. Frost Cone is a permanent aura rather than a cast. Eight spells in all, each ranking up to 5, plus six passives. Fireball and Chain Lightning fork at rank 5 into a choice of two permanent paths; the rest still evolve automatically for now. Upgrades come from level-ups and treasure chests found in the world.
 
 Every 5 minutes an **artifact** surfaces instead: a separate, stronger tier that never appears anywhere else — a full heal with extra health, richer gems, a charge that saves you from one fatal blow, or a single-use pull of every gem on the map.
 

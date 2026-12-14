@@ -94,15 +94,9 @@ A gold glow and a health bar mark them. At 10 minutes an elite Troll carries rou
 
 ## Difficulty multipliers
 
-Easy softens enemy health and contact damage to 80% of baseline, leaving spawn rate and XP untouched. Hard raises every multiplier 10% above baseline and Impossible 25%.
+Easy softens enemy health and contact damage to 80% of baseline, leaving spawn rate and XP untouched. Hard and Impossible run Baseline v1 unmodified for now.
 
-Raising `xp` alongside the rest means the harder tiers also level you faster, which partly offsets the tougher enemies rather than compounding them. Raising `spd` is the sharpest of the five: on Impossible a late Dire Wolf moves at roughly 270 against the player's 170, so outrunning anything stops being an option.
-
-| Tier | HP | Speed | Damage | Spawn | XP |
-|---|---|---|---|---|---|
-| Easy | 0.8 | 1.0 | 0.8 | 1.0 | 1.0 |
-| Hard | 1.1 | 1.1 | 1.1 | 1.1 | 1.1 |
-| Impossible | 1.25 | 1.25 | 1.25 | 1.25 | 1.25 |
+A first attempt set Hard to 1.1 and Impossible to 1.25 across all five multipliers and was reverted: scaling everything at once, speed especially, made those tiers punishing without being interesting. When they are tuned again it should be a few multipliers chosen for effect rather than a flat rise.
 
 The hooks are wired into spawning already, so tuning is a single-table edit in `DIFFS`. None of these tiers has been playtested yet.
 

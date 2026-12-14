@@ -19,8 +19,8 @@ let pname='',runs=[],newBest=0,prevBest=0,curRun=0,diff=0,dbox=[];
 // multipliers here and nothing else; the baseline numbers themselves live in
 // ET, TIERS and the spawn curve and should not be edited to change difficulty.
 const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1}},
-{k:'hard',n:'Hard',c:'#ffb347',d:'Everything 10% above baseline',m:{hp:1.1,spd:1.1,dmg:1.1,spawn:1.1,xp:1.1}},
-{k:'imp',n:'Impossible',c:'#ff5f7a',d:'Everything 25% above baseline',m:{hp:1.25,spd:1.25,dmg:1.25,spawn:1.25,xp:1.25}}];
+{k:'hard',n:'Hard',c:'#ffb347',d:'Baseline v1 — not yet tuned',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}},
+{k:'imp',n:'Impossible',c:'#ff5f7a',d:'Baseline v1 — not yet tuned',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
 const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠']];
@@ -90,7 +90,7 @@ const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Fro
 // Keep every line short enough for two lines on an upgrade card, or it
 // collides with the hotkey badge. Full detail lives in SPELLS.md.
 const DESC={fire:['Explodes on impact','+1 fireball, bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain down on your foes'],
-ice:['A cone of frost that follows your steps','Wider reach, more damage','Wider reach, more damage','Wider reach, more damage','Opens a path at rank 5'],
+ice:['A cone of frost held toward your cursor','Wider reach, more damage','Wider reach, more damage','Wider reach, more damage','Opens a path at rank 5'],
 bolt:['Leaps between nearby enemies','+1 chain jump','+1 jump, more damage','+1 jump, more damage','Three chains strike at once'],
 leaf:['Orbits you and shreds foes','+1 leaf, wider orbit','+1 leaf, more damage','+1 leaf, more damage','A second ring, spinning back'],
 shield:['Blocks one hit, then recharges','Blocks one hit, then recharges','Blocks one hit, then recharges','Blocks one hit, then recharges','The break now blasts nearby foes'],
@@ -256,7 +256,7 @@ G.gw=G.gw.filter(g=>g.t>0);
 for(const k of['fire','bolt','grav']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;if(G.ct[k]<=0){cast(k,L);G.ct[k]=BASE[k]*Math.max(.3,Math.pow(.9,p.cdr))*(L>=5?.85:1)}}
 const IL=p.sp.ice;
 if(IL){const ev5=IL>=5,full=ev5&&p.br.ice==='ring',chill=ev5&&p.br.ice==='slow',
-half=full?Math.PI:.52,r=115+12*IL,a=p.mv,dmg=(4+1.2*IL)*p.dmg,iv=.45*Math.max(.3,Math.pow(.9,p.cdr));
+half=full?Math.PI:.58,r=125+14*IL,a=aim(),dmg=(7+2.2*IL)*p.dmg,iv=.45*Math.max(.3,Math.pow(.9,p.cdr));
 G.cone={x:p.x,y:p.y,a,half,r};
 for(const e of G.en){if(e.ct>0)continue;
 const dx=e.x-p.x,dy=e.y-p.y,dd=Math.hypot(dx,dy);

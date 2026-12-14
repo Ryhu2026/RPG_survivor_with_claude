@@ -59,17 +59,19 @@ Both paths dropped the old three-chains-at-once evolution, which is the delibera
 ### Frost Cone — Common
 Forks at rank 5. Colour `#1668D8`.
 
-A permanent cone of frost that travels with you, pointing **in the direction you are walking** rather than toward the cursor. It is the one spell aimed with your feet, so it rewards charging through a crowd instead of kiting away from one. There is no cast and nothing to time: anything standing in it takes damage every 0.45s.
+A permanent cone of frost held out toward your cursor, travelling with you. There is no cast and nothing to time: anything standing in it takes damage every 0.45s, and it cannot miss.
 
-| Rank | Damage per tick | Reach | Effective DPS |
+| Rank | Damage per tick | Reach | DPS per enemy |
 |---|---|---|---|
-| 1 | 5.2 | 127 | ~11.6 |
-| 2 | 6.4 | 139 | ~14.2 |
-| 3 | 7.6 | 151 | ~16.9 |
-| 4 | 8.8 | 163 | ~19.6 |
-| 5 | 10.0 | 175 | ~22.2 |
+| 1 | 9.2 | 139 | ~20 |
+| 2 | 11.4 | 153 | ~25 |
+| 3 | 13.6 | 167 | ~30 |
+| 4 | 15.8 | 181 | ~35 |
+| 5 | 18.0 | 195 | ~40 |
 
-The arc is 60°. Damage and reach climb only slightly per rank; the spell's value is that it never misses and never needs aiming. Quick Cast shortens the tick interval, so it still helps here. Standing still, the cone holds the last direction you moved.
+The arc is 66°. With five enemies inside at rank 5 that is roughly 200 DPS in total, which puts it alongside Chain Lightning's ~247 — the trade being that the cone needs no clustering and never whiffs, while lightning hits harder when the crowd cooperates.
+
+Quick Cast shortens the tick interval, so it helps here as much as anywhere.
 
 Rank 5 forks:
 
@@ -78,7 +80,7 @@ Rank 5 forks:
 | **Permafrost** | Foes caught in the cone are chilled to half speed for 1.2s |
 | **Blizzard** | The cone opens into a full ring around you, hitting in every direction |
 
-The base cone no longer chills on its own — that moved into Permafrost so the fork is a real decision. Blizzard trades the chill for all-round coverage and stops caring which way you face.
+The base cone does not chill on its own — that lives in Permafrost so the fork is a real decision. Blizzard trades the chill for all-round coverage.
 
 ### Thorn Wreath — Common
 Evolves into **Verdant Storm**. Colour `#7dff8a`.
