@@ -24,12 +24,14 @@ These are the values at the start of a run, before any time scaling.
 | Enemy | First seen | HP | Speed | Contact damage | Radius | XP | Weight |
 |---|---|---|---|---|---|---|---|
 | Slime | 0:00 | 14 | 55 | 8 | 13 | 1 | 5 |
-| Goblin | 0:15 | 12 | 92 | 7 | 11 | 1 | 4 |
-| Hobgoblin | 1:00 | 40 | 68 | 11 | 15 | 2 | 3 |
-| Dire Wolf | 1:30 | 24 | 135 | 9 | 12 | 2 | 2 |
-| Orc | 2:30 | 95 | 58 | 16 | 19 | 4 | 3 |
-| Ogre | 4:00 | 230 | 44 | 24 | 28 | 10 | 2 |
-| Troll | 6:00 | 520 | 42 | 30 | 34 | 20 | 2 |
+| Goblin | 0:30 | 12 | 92 | 7 | 11 | 1 | 4 |
+| Hobgoblin | 1:15 | 40 | 68 | 11 | 15 | 2 | 3 |
+| Dire Wolf | 1:45 | 24 | 135 | 9 | 12 | 2 | 2 |
+| Orc | 2:45 | 95 | 58 | 16 | 19 | 4 | 3 |
+| Ogre | 4:15 | 230 | 44 | 24 | 28 | 10 | 2 |
+| Troll | 6:15 | 520 | 42 | 30 | 34 | 20 | 2 |
+
+Every tier after the Slime arrives 15 seconds later than it used to, giving each new foe more room before the next one lands.
 
 Speed is pixels per second; the player moves at 170 before Swift Boots. Weight is the relative chance of being picked once the type is available, before the ramp and fade below.
 
@@ -94,11 +96,11 @@ A gold glow and a health bar mark them. At 10 minutes an elite Troll carries rou
 
 ## Difficulty multipliers
 
-Easy softens enemy health and contact damage to 80% of baseline, leaving spawn rate and XP untouched. Hard and Impossible run Baseline v1 unmodified for now.
+Easy softens enemy health and contact damage. Hard and Impossible raise health, damage and spawn rate, leave XP alone, and barely touch speed.
 
-A first attempt set Hard to 1.1 and Impossible to 1.25 across all five multipliers and was reverted: scaling everything at once, speed especially, made those tiers punishing without being interesting. When they are tuned again it should be a few multipliers chosen for effect rather than a flat rise.
+The shape matters more than the size. A first attempt raised all five multipliers by a flat 10% and 25% and was reverted: speed is the sharpest of the five, and raising XP alongside the rest partly cancelled the extra difficulty. The tiers now lean on health and crowd density, which make a run harder without making it unfair — enemies you can still outrun, but not out-damage. Impossible nudges speed only 8%.
 
-The hooks are wired into spawning already, so tuning is a single-table edit in `DIFFS`. None of these tiers has been playtested yet.
+The hooks are wired into spawning already, so tuning is a single-table edit in `DIFFS`. Hard and Impossible have not been playtested.
 
 ## Where the difficulty currently sits
 

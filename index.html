@@ -19,8 +19,8 @@ let pname='',runs=[],newBest=0,prevBest=0,curRun=0,diff=0,dbox=[];
 // multipliers here and nothing else; the baseline numbers themselves live in
 // ET, TIERS and the spawn curve and should not be edited to change difficulty.
 const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1}},
-{k:'hard',n:'Hard',c:'#ffb347',d:'Baseline v1 — not yet tuned',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}},
-{k:'imp',n:'Impossible',c:'#ff5f7a',d:'Baseline v1 — not yet tuned',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}}];
+{k:'hard',n:'Hard',c:'#ffb347',d:'Sturdier foes, arriving thicker',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1}},
+{k:'imp',n:'Impossible',c:'#ff5f7a',d:'Far sturdier, far thicker, a little faster',m:{hp:1.6,spd:1.08,dmg:1.35,spawn:1.35,xp:1}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
 const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠']];
@@ -120,7 +120,7 @@ let s=0;for(const g of G.gm){s+=Math.max(1,Math.round(g.v*p.xpm));g.got=1}p.xp+=
 G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};burst(p.x,p.y,'#59f0ff',34,340);
 G.fx.push({k:'ring',x:p.x,y:p.y,r:260,l:.45,m:.45,c:'#59f0ff'})}
 const ET={slime:{n:'Slime',hp:14,spd:55,r:13,dmg:8,xp:1,c:'#7fd4ff'},goblin:{n:'Goblin',hp:12,spd:92,r:11,dmg:7,xp:1,c:'#b6e34f'},hobgoblin:{n:'Hobgoblin',hp:40,spd:68,r:15,dmg:11,xp:2,c:'#e8913f'},wolf:{n:'Dire Wolf',hp:24,spd:135,r:12,dmg:9,xp:2,c:'#aab0c8'},orc:{n:'Orc',hp:95,spd:58,r:19,dmg:16,xp:4,c:'#4f9a7a'},ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:24,xp:10,c:'#d9a066'},troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:20,c:'#7b8fae'}};
-const TIERS=[[0,'slime',5],[15,'goblin',4],[60,'hobgoblin',3],[90,'wolf',2],[150,'orc',3],[240,'ogre',2],[360,'troll',2]];
+const TIERS=[[0,'slime',5],[30,'goblin',4],[75,'hobgoblin',3],[105,'wolf',2],[165,'orc',3],[255,'ogre',2],[375,'troll',2]];
 function pickType(){const w=TIERS.map(x=>G.t<x[0]?0:x[2]*Math.min(1,(G.t-x[0])/150+.15)*Math.max(.25,1-(G.t-x[0])/420));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0&&w[i])return TIERS[i][1]}return 'slime'}
 const CH=480,OC=new Map(),HC=new Map();
 const hr=(i,j,k)=>{const x=Math.sin(i*127.1+j*311.7+k*74.7)*43758.5453;return x-Math.floor(x)};
