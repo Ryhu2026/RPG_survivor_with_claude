@@ -55,6 +55,10 @@ const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{});
 // fade in, so it does not slam in at full level on the first frame
 clearInterval(m._f);m._f=setInterval(()=>{if(muted||m.volume>=.34){clearInterval(m._f);return}
 m.volume=Math.min(.34,m.volume+.02)},90)}
+const SFX={harvest:'assets/bell.mp3',evisc:'assets/pull_in.mp3'},SB={};
+function sfx(k){if(muted)return;let a=SB[k];
+if(!a){try{a=SB[k]=new Audio(SFX[k]);a.preload='auto'}catch(e){return}}
+try{a.currentTime=0;a.volume=.38;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
 function toggleMute(){muted=muted?0:1;try{localStorage.setItem('arcaneMute',muted?'1':'0')}catch(e){}
 if(muted){const m=music();if(m){clearInterval(m._f);m.pause()}}else musicPlay()}
 const hit=b=>b&&mx>=b.x&&mx<=b.x+b.w&&my>=b.y&&my<=b.y+b.h;
@@ -102,7 +106,7 @@ const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Fro
 const DESC={fire:['Explodes on impact','+1 fireball, bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain down on your foes'],
 ice:['A cone of frost held toward your cursor','Wider reach, more damage','Wider reach, more damage','Wider reach, more damage','Opens a path at rank 5'],
 bolt:['Leaps between nearby enemies','+1 chain jump','+1 jump, more damage','+1 jump, more damage','Three chains strike at once'],
-leaf:['Orbits you and shreds foes','+1 leaf, wider orbit','+1 leaf, more damage','+1 leaf, more damage','A second ring, spinning back'],
+leaf:['Orbits you and shreds foes','+1 leaf, wider orbit','+1 leaf, more damage','+1 leaf, more damage','Opens a path at rank 5'],
 shield:['Blocks one hit, then recharges','Blocks one hit, then recharges','Blocks one hit, then recharges','Blocks one hit, then recharges','The break now blasts nearby foes'],
 blink:['Short teleport toward the cursor','Blink farther','Blink farther','Blink farther','Blink farther, striking at both ends'],
 mirror:['Summons a decoy that draws enemies','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Summons two decoys at once'],
@@ -126,7 +130,7 @@ function applyArt(k){const p=G.p;({
 harvest:()=>p.hv++, evisc:()=>p.ev++, heart:()=>{p.mhp+=60;p.hp=p.mhp},
 avarice:()=>p.xpm*=1.5, heart2:()=>p.rev++})[k]()}
 // Spending a Soul Harvest charge. Disabled at zero until another is picked up.
-function harvest(){const p=G.p;if(p.hv<1||!G.gm.length)return;p.hv--;
+function harvest(){const p=G.p;if(p.hv<1||!G.gm.length)return;p.hv--;sfx('harvest');
 let s=0;for(const g of G.gm){const v=Math.max(1,Math.round(g.v*p.xpm));s+=v;g.got=1;
 G.fx.push({k:'soul',x:g.x,y:g.y,v,big:g.v>=4,l:.52+Math.random()*.2,m:.72})}
 G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};
@@ -134,7 +138,7 @@ burst(p.x,p.y,'#59f0ff',26,300);
 for(let i=0;i<3;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:140+i*120,l:.42+i*.1,m:.42+i*.1,c:'#59f0ff'})}
 function eviscerate(){const p=G.p;if(p.ev<1)return;
 const bx=W/2+70,by=H/2+70,hit=G.en.filter(e=>!e.dead&&Math.abs(e.x-p.x)<bx&&Math.abs(e.y-p.y)<by);
-if(!hit.length)return;p.ev--;
+if(!hit.length)return;p.ev--;sfx('evisc');
 for(const e of hit){G.fx.push({k:'cut',x:e.x,y:e.y,a:rnd(0,TAU),r:e.r*2.6,l:.3,m:.3});hurt(e,e.hp+1,'#ff3b5c')}
 G.msg={s:'Eviscerate — '+hit.length+' slain',t:3};
 burst(p.x,p.y,'#ff3b5c',30,420);
@@ -234,7 +238,9 @@ ctx.lineCap='butt'}
 const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1};
 // Rank 5 is a fork, not an automatic evolution. A spell listed here stops
 // evolving on its own and asks the player which path to take.
-const BR={grav:[['pull','Event Horizon','🕳️','The well hauls everything caught into its centre'],
+const BR={leaf:[['flare','Thornburst','🌪️','Every tenth hit flings the ring outwards'],
+['tithe','Bramble Tithe','🌱','Foes the thorns touch yield 20% more XP']],
+grav:[['pull','Event Horizon','🕳️','The well hauls everything caught into its centre'],
 ['crush','Crush','💥','The well grinds down whatever it holds']],
 missile:[['multi','Barrage','🎇','Looses three missiles at a time'],
 ['pierce','Lance','🏹','One missile that drives through four foes']],
@@ -244,12 +250,12 @@ fire:[['meteor','Meteor Strike','🌠','Calls meteors down around your cursor'],
 ['burn','Immolation','🔥','Fireballs set foes alight, burning away their health']],
 bolt:[['para','Overload','⛓️','Strikes have a chance to root a foe in place'],
 ['storm','Thunderhead','🌩️','A cloud gathers over the thickest crowd and strikes it']]};
-function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
 function nearest(x,y,max,ex){let b=null,bd=max*max;for(const e of G.en){if(e.dead||(ex&&ex.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;b=e}}return b}
-function hurt(e,d,c){if(e.dead)return;e.hp-=d;e.fl=.08;if(e.hp<=0){e.dead=1;G.kills++;G.gm.push({x:e.x,y:e.y,v:e.xp});burst(e.x,e.y,c||e.col,8)}}
+function hurt(e,d,c){if(e.dead)return;e.hp-=d;e.fl=.08;if(e.hp<=0){e.dead=1;G.kills++;G.gm.push({x:e.x,y:e.y,v:e.lb?Math.max(1,Math.round(e.xp*1.2)):e.xp});burst(e.x,e.y,c||e.col,8)}}
 function burst(x,y,c,n,sp=140){for(let i=0;i<n&&G.pt.length<700;i++){const a=rnd(0,TAU),s=rnd(.3,1)*sp;G.pt.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:rnd(.3,.6),m:.6,c,s:rnd(6,12)})}}
 function boom(x,y,r,d,c,bn){for(const e of G.en)if((e.x-x)**2+(e.y-y)**2<(r+e.r)**2){hurt(e,d,c);if(bn){e.bn=4;e.bt=0}}G.fx.push({k:'ring',x,y,r,l:.35,m:.35,c});burst(x,y,c,14,r*2.2)}
 function jag(pts){const o=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];for(let s=1;s<=7;s++){const t=s/7,j=s<7?24:0;o.push({x:a.x+(b.x-a.x)*t+rnd(-j,j),y:a.y+(b.y-a.y)*t+rnd(-j,j)})}}return o}
@@ -308,9 +314,18 @@ if(!full&&dd>1){const da=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI)
 hurt(e,dmg,'#1668D8');e.ct=iv;if(chill)e.sl=1.2}}
 else G.cone=null;
 const LL=p.sp.leaf;G.lp=[];
-if(LL){const ev=LL>=5,rings=[[ev?8:2+LL,ev?105:70+4*LL,1]];if(ev)rings.push([5,60,-1]);G.leaf+=dt*3/Math.max(.3,Math.pow(.9,p.cdr));
-for(const[n,R,dir]of rings)for(let i=0;i<n;i++){const a=dir*G.leaf+i*TAU/n,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R;G.lp.push({x,y,a});
-for(const e of G.en)if(!e.dead&&e.lt<=0&&(e.x-x)**2+(e.y-y)**2<(e.r+11)**2){hurt(e,(6+3*LL)*p.dmg,'#7dff8a');e.lt=.4*Math.max(.3,Math.pow(.9,p.cdr))}}}
+if(LL){const n=2+LL,fk=LL>=5?p.br.leaf:0;
+// Thornburst: the ring is flung outwards and hauled back in, sweeping a wider
+// arc than it ever reaches at rest. lfc counts hits toward the next one.
+if(G.lfl>0)G.lfl=Math.max(0,G.lfl-dt);
+const fl=G.lfl>0,fr=fl?1+1.3*Math.sin((1-G.lfl/.55)*Math.PI):1,R=(70+4*LL)*fr,hr=fl?17:11;
+G.leaf+=dt*3/Math.max(.3,Math.pow(.9,p.cdr));
+for(let i=0;i<n;i++){const a=G.leaf+i*TAU/n,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R;G.lp.push({x,y,a,f:fr>1.06});
+for(const e of G.en)if(!e.dead&&e.lt<=0&&(e.x-x)**2+(e.y-y)**2<(e.r+hr)**2){
+if(fk==='tithe')e.lb=1;
+hurt(e,(6+3*LL)*p.dmg,'#7dff8a');e.lt=(fl?.16:.4)*Math.max(.3,Math.pow(.9,p.cdr));
+if(fk==='flare'&&!fl&&++G.lfc>=10){G.lfc=0;G.lfl=.55;
+G.fx.push({k:'ring',x:p.x,y:p.y,r:R*2.3,l:.42,m:.42,c:'#7dff8a'})}}}}
 for(const b of G.pr){
 if(b.k==='msl'){let t=b.tgt;
 if(!t||t.dead)
@@ -516,13 +531,6 @@ ctx.globalCompositeOperation='lighter';gl(g.x,g.y,g.r*.75,'#4a1f8f',.22*k);ctx.g
 ctx.strokeStyle='#7c53c4';ctx.globalAlpha=.6*k;ctx.lineWidth=2;ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,TAU);ctx.stroke();
 for(let i=0;i<3;i++){ctx.beginPath();for(let a=0;a<4.4;a+=.25){const rr=g.r*(1-a/5.2);ctx.lineTo(g.x+Math.cos(a+sp+i*2.1)*rr,g.y+Math.sin(a+sp+i*2.1)*rr)}ctx.stroke()}ctx.globalAlpha=1}
 if(G.cone){const c=G.cone,pu=.8+.2*Math.sin(tm*3.5);
-const rg=ctx.createRadialGradient(c.x,c.y,0,c.x,c.y,c.r);
-rg.addColorStop(0,'rgba(165,222,255,.34)');rg.addColorStop(.62,'rgba(34,120,224,.2)');rg.addColorStop(1,'rgba(22,104,216,0)');
-ctx.globalAlpha=pu;ctx.fillStyle=rg;ctx.beginPath();
-if(c.half>=Math.PI)ctx.arc(c.x,c.y,c.r,0,TAU);
-else{ctx.moveTo(c.x,c.y);ctx.arc(c.x,c.y,c.r,c.a-c.half,c.a+c.half);ctx.closePath()}
-ctx.fill();
-ctx.strokeStyle='rgba(175,228,255,.3)';ctx.lineWidth=2;ctx.stroke();
 for(const f of G.snow){const an=c.a+f.o*c.half*.94,rr=(.08+f.p*.92)*c.r,
 sx=c.x+Math.cos(an)*rr+Math.cos(f.w)*6,sy=c.y+Math.sin(an)*rr+Math.sin(f.w)*6,
 fd=Math.sin(f.p*Math.PI)*pu;
@@ -546,7 +554,7 @@ ctx.fillStyle='#d98ac4';ctx.beginPath();ctx.arc(c.x,c.y+4,14,0,TAU);ctx.fill();c
 ctx.fillStyle='#ffb3f0';ctx.beginPath();ctx.ellipse(c.x,c.y-9,15,5,0,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(c.x-10,c.y-10);ctx.lineTo(c.x+3,c.y-34);ctx.lineTo(c.x+10,c.y-10);ctx.fill();ctx.globalAlpha=1}
 ctx.globalCompositeOperation='lighter';
 for(const d of G.dl){ctx.strokeStyle='#E8384F';ctx.globalAlpha=.45+.35*Math.sin(d.t*30);ctx.lineWidth=3;ctx.beginPath();ctx.arc(d.x,d.y,d.r,0,TAU);ctx.stroke();ctx.globalAlpha=1;gl(d.x,d.y-d.t*700,32,'#C4162A')}
-for(const l of G.lp){gl(l.x,l.y,20,'#7dff8a');ctx.fillStyle='#d6ffd9';ctx.beginPath();ctx.ellipse(l.x,l.y,9,4,l.a+1.2,0,TAU);ctx.fill()}
+for(const l of G.lp){gl(l.x,l.y,l.f?30:20,'#7dff8a');ctx.fillStyle=l.f?'#f0fff0':'#d6ffd9';ctx.beginPath();ctx.ellipse(l.x,l.y,l.f?12:9,l.f?6:4,l.a+1.2,0,TAU);ctx.fill()}
 // Additive glow alone washes any hue out to white, so the body is a solid
 // disc in source-over and only the halo is additive.
 for(const b of G.pr)gl(b.x,b.y,b.r*3.2,b.c);
@@ -692,7 +700,8 @@ const bw=Math.min(340,W-60),bx=W/2-bw/2,by=H/2-96;
 ctx.fillStyle='#bfb2e8';ctx.font='13px '+F;ctx.fillText('Your name',W/2,by-12);
 ctx.fillStyle='rgba(20,10,60,.85)';ctx.strokeStyle='#8fe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by,bw,44,10);ctx.fill();ctx.stroke();
 ctx.font='700 20px '+F;const nm=pname||'Wanderer';ctx.fillStyle='#fff';ctx.globalAlpha=pname?1:.4;ctx.fillText(nm,W/2,by+29);ctx.globalAlpha=1;
-if(((tt*2)|0)%2){ctx.fillStyle='#8fe8ff';ctx.fillRect(W/2-ctx.measureText(nm).width/2-7,by+11,2,22)}
+if(((tt*2)|0)%2){const hw=ctx.measureText(nm).width/2;
+ctx.fillStyle='#8fe8ff';ctx.fillRect(pname?W/2+hw+5:W/2-hw-7,by+11,2,22)}
 ctx.fillStyle='#bfb2e8';ctx.font='13px '+F;ctx.fillText('Difficulty',W/2,by+76);
 const pw=Math.min(150,(bw+60)/3-8),py=by+88;dbox=[];
 DIFFS.forEach((o,i)=>{const px=W/2-(3*(pw+8)-8)/2+i*(pw+8),on=i===diff;dbox.push({x:px,y:py,w:pw,h:38,i});

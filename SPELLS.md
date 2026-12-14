@@ -83,9 +83,9 @@ Rank 5 forks:
 The base cone does not chill on its own — that lives in Permafrost so the fork is a real decision. Blizzard trades the chill for all-round coverage.
 
 ### Thorn Wreath — Common
-Evolves into **Verdant Storm**. Colour `#7dff8a`.
+Forks at rank 5. Colour `#7dff8a`.
 
-Leaves orbit you and shred anything they touch. No aiming required; each enemy can be hit once every 0.4s.
+Leaves orbit you and shred anything they touch. No aiming required; each enemy can be hit once every 0.4s. It is the one spell that only pays out at close range, so both of its paths reward standing in the crowd.
 
 | Rank | Damage | Leaves | Orbit radius |
 |---|---|---|---|
@@ -93,9 +93,11 @@ Leaves orbit you and shred anything they touch. No aiming required; each enemy c
 | 2 | 12 | 4 | 78 |
 | 3 | 15 | 5 | 82 |
 | 4 | 18 | 6 | 86 |
-| 5 | 21 | 8 + 5 | 105 and 60 |
+| 5 | 21 | 7 | 90 |
 
-The evolution adds a second inner ring spinning the opposite way.
+**Thornburst** — every tenth hit flings the whole ring outwards and hauls it back, a 0.55s sweep out to roughly 2.3× the resting radius. During the sweep the leaves are larger, their hit radius grows from 11 to 17, and the re-hit timer drops from 0.4s to 0.16s, so the pass connects with everything it crosses. Reaches foes the wreath normally never touches.
+
+**Bramble Tithe** — anything the thorns touch is marked, and its gem is worth 20% more XP when it dies. The mark is set on the hit, not on the kill, so a foe that brushes the wreath and dies to a fireball still pays. Multiplies with Avarice.
 
 ## Active abilities
 
@@ -216,7 +218,7 @@ Passives have no rank cap except Regeneration. The skill bar flyout reports the 
 
 ## Paths still to design
 
-Thorn Wreath, Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
+Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
 
 ## Artifacts
 
@@ -233,6 +235,8 @@ Three of the five are offered each time, and repeats stack.
 | Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills |
 
 Soul Harvest and Eviscerate are the two artifacts you trigger rather than simply gain. Eviscerate reaches only what is on screen, so anything beyond the viewport walks in untouched — the timing matters as much as the charge.
+
+Both carry a short sound: a bell for Soul Harvest, a low pull for Eviscerate. They are the only sound effects in the game, and the mute button silences them along with the music.
 
 Each It sits pinned on the skill bar showing its charge count, greys out when spent, and its key is rebindable like any other active. Holding it until the field is thick with gems can chain several level-ups at once.
 
