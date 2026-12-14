@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arcane Survivors</title>
-<meta name="claude:search" content="Arcane Survivors is a Vampire Survivors-style bullet-heaven arena game. Move a wizard with WASD or arrow keys while fire, ice, lightning and thorn-leaf spells (plus a shield, a blink, treasure chests and a minimap) fire automatically toward the mouse cursor, which you aim, collect gems, level up and evolve each spell. Set in a grassy forest where trees, rocks and fallen logs block movement; foes grow from slimes and goblins to hobgoblins, orcs, ogres and trolls. Also known as a roguelite survival or horde-survival game.">
+<title>Thornfall</title>
+<meta name="claude:search" content="Thornfall is a Vampire Survivors-style bullet-heaven arena game. Move a hero with WASD or arrow keys while fire, ice, lightning and thorn-leaf spells (plus a shield, a blink, treasure chests and a minimap) fire automatically toward the mouse cursor, which you aim, collect gems, level up and evolve each spell. Set in a grassy forest where trees, rocks and fallen logs block movement; foes grow from slimes and goblins to hobgoblins, orcs, ogres and trolls. Also known as a roguelite survival or horde-survival game.">
 <style>
 :root{--bg:#0f0a26;--fg:#f4eeff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);overflow:hidden}
@@ -14,11 +14,13 @@ const cv=document.getElementById('c'),ctx=cv.getContext('2d'),TAU=Math.PI*2,F='s
 const rnd=(a,b)=>a+Math.random()*(b-a),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 let W,H,S='title',G,best=0,mx=-1,my=-1,choices=[],K={},last=performance.now();
 let pname='',runs=[],newBest=0,prevBest=0,curRun=0,diff=0,dbox=[];
-// Difficulty scaffold: every multiplier is 1 on all three tiers, so Hard and
-// Impossible currently play exactly like Easy. Tuning later means editing m only.
-const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',d:'The balance we have tuned so far',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}},
-{k:'hard',n:'Hard',c:'#ffb347',d:'Not tuned yet — plays like Easy for now',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}},
-{k:'imp',n:'Impossible',c:'#ff5f7a',d:'Not tuned yet — plays like Easy for now',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}}];
+// BASELINE v1 — the tuned reference configuration. All three tiers sit at 1.0,
+// so every tier currently plays the baseline. Tuning a tier means editing its
+// multipliers here and nothing else; the baseline numbers themselves live in
+// ET, TIERS and the spawn curve and should not be edited to change difficulty.
+const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',d:'Baseline balance — not yet eased',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}},
+{k:'hard',n:'Hard',c:'#ffb347',d:'Not tuned yet — plays at baseline',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}},
+{k:'imp',n:'Impossible',c:'#ff5f7a',d:'Not tuned yet — plays at baseline',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
 const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠']];
@@ -36,41 +38,37 @@ let AC=null,MG=null,NB=null,muted=0,lastCrack=-9,muteBtn=null;
 try{muted=localStorage.getItem('arcaneMute')==='1'?1:0}catch(e){}
 function audio(){if(AC!==null)return AC;
 try{const C=window.AudioContext||window.webkitAudioContext;if(!C){AC=0;return 0}
-AC=new C();MG=AC.createGain();MG.gain.value=.42;const cp=AC.createDynamicsCompressor();MG.connect(cp);cp.connect(AC.destination)}
+AC=new C();MG=AC.createGain();MG.gain.value=.5;const cp=AC.createDynamicsCompressor();MG.connect(cp);cp.connect(AC.destination)}
 catch(e){AC=0}return AC}
-// Shaped against a reference recording: fast attack, a bumpy crackle plateau,
-// and a filter sweeping down so the strike darkens as it decays. The tail is
-// shorter than the reference on purpose, or casts a second apart pile up.
+// An electric arc, matched to a reference recording: bright (energy peaking
+// above 8kHz), a hard transient, then a bumpy sizzling plateau. The tail is
+// cut shorter than the reference or casts a second apart pile up.
 function noise(c){if(!NB){const n=c.sampleRate|0;NB=c.createBuffer(1,n,c.sampleRate);
 const d=NB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}return NB}
 function sfxStrike(){const c=audio();if(!c||muted)return;const t=c.currentTime;
 if(t-lastCrack<.12)return;lastCrack=t;
-const B=noise(c),v=.92+Math.random()*.18;
+const B=noise(c),v=.94+Math.random()*.14;
 const src=(off,dur)=>{const s=c.createBufferSource();s.buffer=B;s.start(t+off,Math.random()*.9,dur);return s};
-const bed=src(0,.9),hp=c.createBiquadFilter(),lp=c.createBiquadFilter(),bg=c.createGain();
-hp.type='highpass';hp.Q.value=.7;hp.frequency.setValueAtTime(620*v,t);
-hp.frequency.exponentialRampToValueAtTime(400*v,t+.35);hp.frequency.exponentialRampToValueAtTime(230*v,t+.8);
-lp.type='lowpass';lp.Q.value=.6;lp.frequency.setValueAtTime(5400*v,t);
-lp.frequency.exponentialRampToValueAtTime(3100*v,t+.35);lp.frequency.exponentialRampToValueAtTime(1600*v,t+.8);
-bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(.44,t+.022);
-bg.gain.linearRampToValueAtTime(.3,t+.1);bg.gain.linearRampToValueAtTime(.19,t+.26);
-bg.gain.linearRampToValueAtTime(.1,t+.46);bg.gain.exponentialRampToValueAtTime(.0001,t+.88);
+const bed=src(0,1),hp=c.createBiquadFilter(),lp=c.createBiquadFilter(),bg=c.createGain();
+hp.type='highpass';hp.Q.value=.7;hp.frequency.setValueAtTime(1900*v,t);
+hp.frequency.exponentialRampToValueAtTime(1400*v,t+.45);hp.frequency.exponentialRampToValueAtTime(950*v,t+.9);
+lp.type='lowpass';lp.Q.value=.6;lp.frequency.value=12000;
+bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(.9,t+.01);
+bg.gain.linearRampToValueAtTime(.26,t+.075);bg.gain.linearRampToValueAtTime(.34,t+.24);
+bg.gain.linearRampToValueAtTime(.27,t+.52);bg.gain.linearRampToValueAtTime(.2,t+.74);
+bg.gain.exponentialRampToValueAtTime(.0001,t+1.05);
 bed.connect(hp);hp.connect(lp);lp.connect(bg);bg.connect(MG);
-for(let i=0;i<11;i++){const gt=.004+Math.pow(Math.random(),1.8)*.46,gd=.02+Math.random()*.05;
+for(let i=0;i<20;i++){const gt=.006+Math.random()*.86,gd=.015+Math.random()*.05;
 const gs=src(gt,gd),bp=c.createBiquadFilter(),gg=c.createGain();
-bp.type='bandpass';bp.frequency.value=(1300+Math.random()*3700)*v;bp.Q.value=3+Math.random()*7;
-gg.gain.setValueAtTime(0,t+gt);gg.gain.linearRampToValueAtTime(.05+Math.random()*.07,t+gt+.002);
+bp.type='bandpass';bp.frequency.value=(2300+Math.random()*6200)*v;bp.Q.value=2+Math.random()*6;
+gg.gain.setValueAtTime(0,t+gt);gg.gain.linearRampToValueAtTime(.08+Math.random()*.13,t+gt+.002);
 gg.gain.exponentialRampToValueAtTime(.0001,t+gt+gd);
 gs.connect(bp);bp.connect(gg);gg.connect(MG)}
-const body=src(0,.8),blp=c.createBiquadFilter(),blg=c.createGain();
-blp.type='lowpass';blp.Q.value=.9;blp.frequency.setValueAtTime(420,t);blp.frequency.exponentialRampToValueAtTime(140,t+.7);
-blg.gain.setValueAtTime(0,t);blg.gain.linearRampToValueAtTime(1.1,t+.02);blg.gain.exponentialRampToValueAtTime(.0001,t+.78);
-body.connect(blp);blp.connect(blg);blg.connect(MG);
-const o=c.createOscillator(),og=c.createGain();o.type='sine';
-o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(52,t+.3);
-og.gain.setValueAtTime(.001,t);og.gain.linearRampToValueAtTime(.26,t+.014);
-og.gain.exponentialRampToValueAtTime(.0001,t+.38);
-o.connect(og);og.connect(MG);o.start(t);o.stop(t+.4)}
+const body=src(0,.62),bbp=c.createBiquadFilter(),blg=c.createGain();
+bbp.type='bandpass';bbp.frequency.value=850;bbp.Q.value=.55;
+blg.gain.setValueAtTime(0,t);blg.gain.linearRampToValueAtTime(.62,t+.012);
+blg.gain.exponentialRampToValueAtTime(.0001,t+.6);
+body.connect(bbp);bbp.connect(blg);blg.connect(MG)}
 function toggleMute(){muted=muted?0:1;try{localStorage.setItem('arcaneMute',muted?'1':'0')}catch(e){}}
 const hit=b=>b&&mx>=b.x&&mx<=b.x+b.w&&my>=b.y&&my<=b.y+b.h;
 const hitKey=()=>kbox.find(hit);
@@ -302,7 +300,7 @@ choices=a.map(k=>({t:'ar',k}));G.art=1;S='level';return}
 const first=mode==='first';
 for(const k in SP)if((p.sp[k]||0)<5&&!(first&&!DMGSP[k]))pool.push({t:'sp',k});
 if(!first)for(const k in PS)if(k!=='regen'||(p.ps.regen||0)<5)pool.push({t:'ps',k});
-if(first)choices=pool;else{choices=[];const bt={c:[],u:[],r:[]},fb={r:['r','u','c'],u:['u','c','r'],c:['c','u','r']};
+if(first)choices=pool.sort(()=>Math.random()-.5).slice(0,3);else{choices=[];const bt={c:[],u:[],r:[]},fb={r:['r','u','c'],u:['u','c','r'],c:['c','u','r']};
 for(const o of pool)bt[RAR[o.k]].push(o);
 while(choices.length<3){const t=Math.random()<RCH.r?'r':Math.random()<RCH.u?'u':'c';let got=null;
 for(const f of fb[t]){const a=bt[f];if(a.length){got=a.splice(Math.floor(Math.random()*a.length),1)[0];break}}
@@ -514,8 +512,8 @@ ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 17px '+F;ctx.fillText(String(
 function dim(a=.7){ctx.fillStyle='rgba(10,5,30,'+a+')';ctx.fillRect(0,0,W,H);ctx.textAlign='center'}
 function title(t,y,sz=44){ctx.font='800 '+sz+'px '+F;const g=ctx.createLinearGradient(W/2-200,0,W/2+200,0);g.addColorStop(0,'#ff9de2');g.addColorStop(.5,'#ffe9a0');g.addColorStop(1,'#8fe8ff');ctx.fillStyle=g;ctx.shadowColor='#9a6bff';ctx.shadowBlur=24;ctx.fillText(t,W/2,y);ctx.shadowBlur=0}
 function render(){const tt=performance.now()/1000;
-if(S==='title'){bg(tt*30,tt*18);ctx.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const c=['#C4162A','#1668D8','#6FA8FF','#7dff8a'][i],a=tt*.8+i*TAU/4;gl(W/2+Math.cos(a)*150,H/2-20+Math.sin(a)*60,36,c)}ctx.globalCompositeOperation='source-over';
-dim(.35);title('Arcane Survivors',H/2-194,Math.min(56,W/9));ctx.fillStyle='#e8defc';ctx.font='18px '+F;ctx.fillText('Survive the swarm. Master the elements.',W/2,H/2-146);
+if(S==='title'){bg(tt*30,tt*18);
+dim(.35);title('Thornfall',H/2-194,Math.min(72,W/7));ctx.fillStyle='#e8defc';ctx.font='18px '+F;ctx.fillText('Hold your ground. Outlast the horde.',W/2,H/2-146);
 const bw=Math.min(340,W-60),bx=W/2-bw/2,by=H/2-96;
 ctx.fillStyle='#bfb2e8';ctx.font='13px '+F;ctx.fillText('Your name',W/2,by-12);
 ctx.fillStyle='rgba(20,10,60,.85)';ctx.strokeStyle='#8fe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by,bw,44,10);ctx.fill();ctx.stroke();

@@ -1,6 +1,6 @@
-# Arcane Survivors
+# Thornfall
 
-A bright arcane-fantasy survival game in the spirit of *Vampire Survivors*, built as a single self-contained HTML file. Open `index.html` in a browser and play — no build step, no dependencies.
+A fantasy survival game in the spirit of *Vampire Survivors*, built as a single self-contained HTML file. Open `index.html` in a browser and play — no build step, no dependencies.
 
 ## Controls
 
@@ -22,7 +22,7 @@ Spells cast automatically on their own cooldowns. Your job is positioning and ai
 
 ## Spells
 
-Eight spells, each ranking up to 5 where it evolves into a stronger form, plus six passives. Upgrades come from level-ups and treasure chests found in the world.
+You pick one of three damage spells to open with. Eight spells in all, each ranking up to 5 where it evolves into a stronger form, plus six passives. Upgrades come from level-ups and treasure chests found in the world.
 
 Every 5 minutes an **artifact** surfaces instead: a separate, stronger tier that never appears anywhere else — a full heal with extra health, richer gems, a charge that saves you from one fatal blow, or a single-use pull of every gem on the map.
 

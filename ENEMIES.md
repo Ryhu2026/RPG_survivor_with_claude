@@ -2,6 +2,14 @@
 
 Reference for balancing. Everything here is read from `index.html`; if you change a number in one place, change it in the other.
 
+## Baseline v1
+
+Everything on this page is **Baseline v1**: the tuned reference configuration, tagged in git as `baseline-v1`. All three difficulty tiers currently run it unmodified.
+
+Difficulty is expressed as multipliers on top of this baseline, never by editing the baseline itself. To make a tier easier or harder, change its row in `DIFFS`; leave `ET`, `TIERS` and the spawn curve alone. That way the reference stays recoverable and every tier is described relative to one known-good point.
+
+To see exactly what Baseline v1 was: `git show baseline-v1`.
+
 ## Base stats
 
 These are the values at the start of a run, before any time scaling.
@@ -79,7 +87,7 @@ A gold glow and a health bar mark them. At 10 minutes an elite Troll carries rou
 
 ## Difficulty multipliers
 
-Three tiers exist, but only Easy is tuned. Hard and Impossible are scaffolding: every multiplier is 1.0, so they play identically to Easy for now.
+Three tiers exist. None has been tuned away from Baseline v1 yet, so all three play identically.
 
 | Tier | HP | Speed | Damage | Spawn | XP |
 |---|---|---|---|---|---|
@@ -87,7 +95,7 @@ Three tiers exist, but only Easy is tuned. Hard and Impossible are scaffolding: 
 | Hard | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
 | Impossible | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
 
-The hooks are wired into spawning already, so tuning is a single-table edit in `DIFFS`.
+The hooks are wired into spawning already, so tuning is a single-table edit in `DIFFS`. Easy is the next one to move: lower `hp`, `dmg` and `spawn`, and raise `xp`.
 
 ## Where the difficulty currently sits
 
