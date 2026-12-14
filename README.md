@@ -12,11 +12,17 @@ A fantasy survival game in the spirit of *Vampire Survivors*. Open `index.html` 
 | `Space` | Summon a mirror image (once unlocked, rebindable) |
 | `E` | Spend a Soul Harvest charge (once held, rebindable) |
 | `M` | Mute or unmute the music |
-| `P` / `Esc` | Pause — rebind keys, hover a skill to see what you have |
+| `P` / `Esc` | Pause — rebind keys, restart or retire the run, hover a skill to see what you have |
 
 Active abilities can be rebound from the **Key bindings** menu, reachable from the title screen and the pause screen. Click a binding, press the key you want. Binding a key another ability already uses swaps the two; keys the game reserves for movement, upgrade picks and pause are refused. A new active ability only needs an entry in `BINDS` to appear in the menu.
 
 The skill bar keeps the active abilities as individual icons so their cooldowns stay visible, and collapses damage spells and passives into two groups. Hover a group to list what it holds.
+
+The pause screen can **restart** the run — same difficulty, three fresh opening spells — or **retire** it, which scores it and ends it. A run that ends either way returns to the title screen rather than dropping straight into another one.
+
+## Scoring
+
+Runs are ranked by score, not by time survived: on Easy you simply live longer. `(kills × 10 + seconds × 4 + level × 25)` times the tier multiplier — ×1 on Easy, ×1.8 on Hard, ×3 on Impossible. See **[ENEMIES.md](ENEMIES.md)** for the reasoning.
 
 Spells cast automatically on their own cooldowns. Your job is positioning and aim.
 
