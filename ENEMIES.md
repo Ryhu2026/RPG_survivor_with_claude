@@ -101,6 +101,24 @@ One every 60 seconds, always the strongest tier unlocked so far, announced with 
 
 A gold glow and a health bar mark them. At 10 minutes an elite Troll carries roughly 7,800 HP.
 
+## Scoring
+
+A run is ranked by score, not by time survived. Time alone always put Easy on top, because softer enemies simply let you live longer.
+
+```
+score = (kills × 10 + seconds × 4 + level × 25) × tier multiplier
+```
+
+| Tier | Score multiplier |
+|---|---|
+| Easy | ×1 |
+| Hard | ×1.8 |
+| Impossible | ×3 |
+
+Kills carry most of the weight, since they reflect what the run actually did rather than how long it lasted. The tier multiplier is **stored on each run** rather than looked up at display time, so retuning a tier later never revalues a board that is already set.
+
+Worked example: a 10:50 Easy run with 1,500 kills at level 18 scores 18,050. A 4:20 Impossible run with 480 kills at level 11 scores 18,345 — less than half the time, and it still wins.
+
 ## Difficulty multipliers
 
 Easy softens enemy health and contact damage. Hard and Impossible raise health, damage and spawn rate, leave XP alone, and barely touch speed.

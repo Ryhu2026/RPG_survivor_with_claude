@@ -11,16 +11,22 @@ canvas{display:block;width:100%;height:100%;cursor:crosshair}
 <script>
 (()=>{
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),TAU=Math.PI*2,F='system-ui,-apple-system,Segoe UI,sans-serif';
+// A run is ranked by score, not by time: on Easy you simply live longer, so
+// time alone always put Easy at the top. Kills carry most of the weight, and
+// the tier multiplier is stored per run so retuning never revalues the board.
+const DSC={easy:1,hard:1.8,imp:3};
+const runScore=r=>r.s!=null?r.s:Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*(DSC[r.g]||1));
+const grp=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const rnd=(a,b)=>a+Math.random()*(b-a),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 let W,H,S='title',G,best=0,mx=-1,my=-1,choices=[],K={},last=performance.now();
-let pname='',runs=[],newBest=0,prevBest=0,curRun=0,diff=0,dbox=[];
+let pname='',runs=[],newBest=0,prevBest=0,curRun=0,runScore_last=0,diff=0,dbox=[];
 // BASELINE v1 — the tuned reference configuration. All three tiers sit at 1.0,
 // so every tier currently plays the baseline. Tuning a tier means editing its
 // multipliers here and nothing else; the baseline numbers themselves live in
 // ET, TIERS and the spawn curve and should not be edited to change difficulty.
-const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1}},
-{k:'hard',n:'Hard',c:'#ffb347',d:'Sturdier foes, arriving thicker',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1}},
-{k:'imp',n:'Impossible',c:'#ff5f7a',d:'Far sturdier, far thicker, a little faster',m:{hp:1.6,spd:1.08,dmg:1.35,spawn:1.35,xp:1}}];
+const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1}},
+{k:'hard',n:'Hard',c:'#ffb347',sc:1.8,d:'Sturdier foes, arriving thicker',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1}},
+{k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Far sturdier, far thicker, a little faster',m:{hp:1.6,spd:1.08,dmg:1.35,spawn:1.35,xp:1}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
 const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠']];
@@ -82,7 +88,8 @@ ctx.fillStyle=ch?'rgba(255,255,255,.18)':'rgba(255,255,255,.08)';ctx.strokeStyle
 ctx.beginPath();ctx.roundRect(closeBtn.x,closeBtn.y,cw,32,8);ctx.fill();ctx.stroke();
 ctx.fillStyle='#fff';ctx.font='700 14px '+F;ctx.fillText('Close',W/2,closeBtn.y+21);
 panelBox={x,y,w,h}}
-try{best=+localStorage.getItem('arcaneBest')||0;pname=localStorage.getItem('arcaneName')||'';runs=JSON.parse(localStorage.getItem('arcaneRuns')||'[]');diff=Math.min(2,Math.max(0,+localStorage.getItem('arcaneDiff')||0));
+try{pname=localStorage.getItem('arcaneName')||'';runs=JSON.parse(localStorage.getItem('arcaneRuns')||'[]');diff=Math.min(2,Math.max(0,+localStorage.getItem('arcaneDiff')||0));
+for(const r of runs)best=Math.max(best,runScore(r));
 const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const k in KB)if(sk[k])KB[k]=sk[k]}catch(e){}
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',rs);
@@ -320,11 +327,13 @@ G.gm=G.gm.filter(g=>!g.got);
 if(p.xp>=p.need){p.xp-=p.need;p.lvl++;p.need=Math.floor(p.need*1.35+4);offer()}
 for(const q of G.pt){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;q.l-=dt}G.pt=G.pt.filter(q=>q.l>0);
 for(const f of G.fx)f.l-=dt;G.fx=G.fx.filter(f=>f.l>0)}
-function end(){S='over';const p=G.p;prevBest=best;newBest=G.t>best;curRun=Date.now();
-runs.push({n:pname||'Wanderer',t:+G.t.toFixed(1),lvl:p.lvl,k:G.kills,d:curRun,g:DIFFS[diff].k});
-runs.sort((a,b)=>b.t-a.t);runs=runs.slice(0,10);
-if(newBest)best=G.t;
-try{localStorage.setItem('arcaneBest',best);localStorage.setItem('arcaneRuns',JSON.stringify(runs))}catch(e){}}
+function end(){S='over';const p=G.p;prevBest=best;curRun=Date.now();
+const r={n:pname||'Wanderer',t:+G.t.toFixed(1),lvl:p.lvl,k:G.kills,d:curRun,g:DIFFS[diff].k};
+r.s=Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*DIFFS[diff].sc);
+runScore_last=r.s;newBest=r.s>best;
+runs.push(r);runs.sort((a,b)=>runScore(b)-runScore(a));runs=runs.slice(0,10);
+if(newBest)best=r.s;
+try{localStorage.setItem('arcaneRuns',JSON.stringify(runs))}catch(e){}}
 function offer(mode){const p=G.p,pool=[];
 if(mode==='art'){const a=Object.keys(ART).sort(()=>Math.random()-.5).slice(0,3);
 choices=a.map(k=>({t:'ar',k}));G.art=1;S='level';return}
@@ -592,7 +601,7 @@ ctx.fillStyle='#9b90c4';ctx.font='13px '+F;ctx.fillText(DIFFS[diff].d,W/2,py+62)
 kbButton(py+88);
 ctx.textAlign='center';ctx.font='15px '+F;ctx.fillStyle='#bfb2e8';ctx.fillText('WASD or arrows to move · mouse to aim · P pauses · M mutes',W/2,py+160);
 ctx.fillStyle='#fff';ctx.font='700 20px '+F;ctx.globalAlpha=.6+.4*Math.sin(tt*4);ctx.fillText('Type your name, then press Enter to begin',W/2,py+192);ctx.globalAlpha=1;
-if(best){ctx.font='14px '+F;ctx.fillStyle='#ffd36e';ctx.fillText('Longest survival: '+fmt(best)+(runs[0]?' by '+runs[0].n:''),W/2,py+220)}
+if(best){ctx.font='14px '+F;ctx.fillStyle='#ffd36e';ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),W/2,py+220)}
 if(kbOpen)keyPanel();return}
 const p=G.p;world(p.x-W/2,p.y-H/2);hud();minimap();if(S==='play')flyout();
 if(S==='level'){dim();ctx.fillStyle='#fff';title(G.brFor?SP[G.brFor].n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
@@ -604,21 +613,25 @@ ctx.fillStyle='#8f84bd';ctx.font='13px '+F;ctx.fillText('M mutes sound',W/2,H/2+
 drawBar();if(kbOpen)keyPanel();else flyout()}
 else if(S==='over'){dim(.8);const top=H/2-210;
 title(newBest?'A new personal best':'The magic fades',top,42);
-ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 20px '+F;
-ctx.fillText((pname||'Wanderer')+' survived '+fmt(G.t)+'  ·  Level '+p.lvl+'  ·  '+G.kills+' defeated',W/2,top+44);
-ctx.font='15px '+F;ctx.fillStyle=newBest?'#ffd36e':'#bfb2e8';
-ctx.fillText(newBest?(prevBest?'Beat your previous best of '+fmt(prevBest)+' by '+fmt(G.t-prevBest):'Your first run on the board'):'Best so far: '+fmt(best)+' — '+fmt(best-G.t)+' more to beat it',W/2,top+74);
-const tw=Math.min(520,W-40),tx=W/2-tw/2,ty=top+112;
+ctx.textAlign='center';
+ctx.fillStyle=newBest?'#ffd36e':'#fff';ctx.font='800 40px '+F;ctx.fillText(grp(runScore_last),W/2,top+58);
+ctx.fillStyle='#8f84bd';ctx.font='700 12px '+F;ctx.fillText('SCORE',W/2,top+76);
+ctx.fillStyle='#cfc4f5';ctx.font='15px '+F;
+ctx.fillText((pname||'Wanderer')+'  ·  '+fmt(G.t)+'  ·  Level '+p.lvl+'  ·  '+G.kills+' defeated  ·  '+DIFFS[diff].n+' ×'+DIFFS[diff].sc,W/2,top+102);
+ctx.font='14px '+F;ctx.fillStyle=newBest?'#ffd36e':'#8f84bd';
+ctx.fillText(newBest?(prevBest?'Beat your previous best of '+grp(prevBest):'Your first run on the board'):'Best so far: '+grp(best)+' — '+grp(best-runScore_last)+' more to beat it',W/2,top+126);
+const tw=Math.min(560,W-40),tx=W/2-tw/2,ty=top+164;
 ctx.textAlign='left';ctx.fillStyle='#8f84bd';ctx.font='700 12px '+F;
-ctx.fillText('YOUR LONGEST RUNS',tx,ty);
+ctx.fillText('YOUR BEST RUNS',tx,ty);
 ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(tx,ty+8);ctx.lineTo(tx+tw,ty+8);ctx.stroke();
 runs.slice(0,5).forEach((r,i)=>{const y=ty+34+i*26,me=r.d===curRun;
 if(me){ctx.fillStyle='rgba(255,211,110,.14)';ctx.beginPath();ctx.roundRect(tx-8,y-16,tw+16,24,6);ctx.fill()}
 ctx.fillStyle=me?'#ffd36e':'#cfc4f5';ctx.font=(me?'700 ':'')+'15px '+F;
 ctx.textAlign='left';ctx.fillText('#'+(i+1),tx,y);ctx.fillText(r.n,tx+34,y);
-const dg=DIFFS.find(o=>o.k===r.g)||DIFFS[0];ctx.fillStyle=me?'#ffd36e':dg.c;ctx.font='13px '+F;ctx.fillText(dg.n,tx+tw*.42,y);
+const dg=DIFFS.find(o=>o.k===r.g)||DIFFS[0];ctx.fillStyle=me?'#ffd36e':dg.c;ctx.font='13px '+F;ctx.fillText(dg.n,tx+tw*.36,y);
 ctx.fillStyle=me?'#ffd36e':'#cfc4f5';ctx.font=(me?'700 ':'')+'15px '+F;
-ctx.textAlign='right';ctx.fillText(fmt(r.t),tx+tw*.68,y);ctx.fillText('Lv '+r.lvl,tx+tw*.83,y);ctx.fillText(r.k+' kills',tx+tw,y)});
+ctx.textAlign='right';ctx.fillText(fmt(r.t),tx+tw*.64,y);ctx.fillText(r.k+' kills',tx+tw*.82,y);
+ctx.font='700 15px '+F;ctx.fillText(grp(runScore(r)),tx+tw,y)});
 ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 18px '+F;
 ctx.fillText('Press Space or click to cast again',W/2,ty+54+Math.min(5,runs.length)*26)}}
 function loop(n){const dt=Math.min((n-last)/1000,.05);last=n;if(S==='play')update(dt);render();requestAnimationFrame(loop)}
