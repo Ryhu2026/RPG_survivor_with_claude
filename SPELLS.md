@@ -59,7 +59,7 @@ Both paths dropped the old three-chains-at-once evolution, which is the delibera
 ### Frost Cone — Common
 Forks at rank 5. Colour `#1668D8`.
 
-A permanent cone of frost held out toward your cursor, travelling with you. There is no cast and nothing to time: anything standing in it takes damage every 0.45s, and it cannot miss.
+A permanent cone of frost held out toward your cursor, travelling with you. There is no cast and nothing to time: anything standing in it takes damage every 0.45s, and it cannot miss. Snow drifts outward through it, so the area it covers is readable at a glance even in a crowd.
 
 | Rank | Damage per tick | Reach | DPS per enemy |
 |---|---|---|---|
@@ -226,7 +226,7 @@ Three of the five are offered each time, and repeats stack.
 
 | Artifact | Effect |
 |---|---|
-| Soul Harvest | One charge. Press `E` to pull in every gem on the map at once, then it is spent until you pick it up again |
+| Soul Harvest | One charge. Press `E` to pull in every gem on the map at once, then it is spent until you pick it up again. Each gem pays out as it reaches you, not on cast, so a big harvest chains level-ups as the souls land |
 | Eviscerate | One charge. Press `Q` to slay everything on screen, dropping all its experience |
 | Heart of the Grove | +60 max health and a full heal |
 | Avarice | ×1.5 XP from every gem |

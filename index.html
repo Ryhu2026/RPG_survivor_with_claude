@@ -127,9 +127,9 @@ harvest:()=>p.hv++, evisc:()=>p.ev++, heart:()=>{p.mhp+=60;p.hp=p.mhp},
 avarice:()=>p.xpm*=1.5, heart2:()=>p.rev++})[k]()}
 // Spending a Soul Harvest charge. Disabled at zero until another is picked up.
 function harvest(){const p=G.p;if(p.hv<1||!G.gm.length)return;p.hv--;
-let s=0;for(const g of G.gm){s+=Math.max(1,Math.round(g.v*p.xpm));g.got=1;
-G.fx.push({k:'soul',x:g.x,y:g.y,big:g.v>=4,l:.52+Math.random()*.2,m:.72})}
-p.xp+=s;G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};
+let s=0;for(const g of G.gm){const v=Math.max(1,Math.round(g.v*p.xpm));s+=v;g.got=1;
+G.fx.push({k:'soul',x:g.x,y:g.y,v,big:g.v>=4,l:.52+Math.random()*.2,m:.72})}
+G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};
 burst(p.x,p.y,'#59f0ff',26,300);
 for(let i=0;i<3;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:140+i*120,l:.42+i*.1,m:.42+i*.1,c:'#59f0ff'})}
 function eviscerate(){const p=G.p;if(p.ev<1)return;
@@ -244,7 +244,7 @@ fire:[['meteor','Meteor Strike','🌠','Calls meteors down around your cursor'],
 ['burn','Immolation','🔥','Fireballs set foes alight, burning away their health']],
 bolt:[['para','Overload','⛓️','Strikes have a chance to root a foe in place'],
 ['storm','Thunderhead','🌩️','A cloud gathers over the thickest crowd and strikes it']]};
-function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,cls:[],gw:[],bar:[],boon:300}}
+function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -297,6 +297,10 @@ const IL=p.sp.ice;
 if(IL){const ev5=IL>=5,full=ev5&&p.br.ice==='ring',chill=ev5&&p.br.ice==='slow',
 half=full?Math.PI:.58,r=125+14*IL,a=aim(),dmg=(7+2.2*IL)*p.dmg,iv=.45*Math.max(.3,Math.pow(.9,p.cdr));
 G.cone={x:p.x,y:p.y,a,half,r};
+if(G.snow.length<76)for(let i=G.snow.length;i<76;i++)
+G.snow.push({p:Math.random(),o:Math.random()*2-1,s:Math.random(),w:Math.random()*TAU,st:Math.random()<.22});
+for(const f of G.snow){f.p+=dt*(.42+f.s*.34);f.w+=dt*(1.6+f.s);
+if(f.p>1){f.p-=1;f.o=Math.random()*2-1;f.s=Math.random();f.st=Math.random()<.22}}
 for(const e of G.en){if(e.ct>0)continue;
 const dx=e.x-p.x,dy=e.y-p.y,dd=Math.hypot(dx,dy);
 if(dd>r+e.r)continue;
@@ -339,7 +343,9 @@ const mr=90*p.mag;for(const g of G.gm){const d=Math.hypot(p.x-g.x,p.y-g.y);if(d<
 G.gm=G.gm.filter(g=>!g.got);
 if(p.xp>=p.need){p.xp-=p.need;p.lvl++;p.need=Math.floor(p.need*1.35+4);offer()}
 for(const q of G.pt){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;q.l-=dt}G.pt=G.pt.filter(q=>q.l>0);
-for(const f of G.fx)f.l-=dt;G.fx=G.fx.filter(f=>f.l>0)}
+for(const f of G.fx){f.l-=dt;
+if(f.l<=0&&f.v){p.xp+=f.v;f.v=0;burst(p.x,p.y,f.big?'#ff7ad9':'#59f0ff',3,80)}}
+G.fx=G.fx.filter(f=>f.l>0)}
 function end(){S='over';const p=G.p;prevBest=best;curRun=Date.now();
 const r={n:pname||'Wanderer',t:+G.t.toFixed(1),lvl:p.lvl,k:G.kills,d:curRun,g:DIFFS[diff].k};
 r.s=Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*DIFFS[diff].sc);
@@ -475,7 +481,16 @@ ctx.globalAlpha=pu;ctx.fillStyle=rg;ctx.beginPath();
 if(c.half>=Math.PI)ctx.arc(c.x,c.y,c.r,0,TAU);
 else{ctx.moveTo(c.x,c.y);ctx.arc(c.x,c.y,c.r,c.a-c.half,c.a+c.half);ctx.closePath()}
 ctx.fill();
-ctx.strokeStyle='rgba(175,228,255,.3)';ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1}
+ctx.strokeStyle='rgba(175,228,255,.3)';ctx.lineWidth=2;ctx.stroke();
+for(const f of G.snow){const an=c.a+f.o*c.half*.94,rr=(.08+f.p*.92)*c.r,
+sx=c.x+Math.cos(an)*rr+Math.cos(f.w)*6,sy=c.y+Math.sin(an)*rr+Math.sin(f.w)*6,
+fd=Math.sin(f.p*Math.PI)*pu;
+if(f.st){const q=2.4+f.s*2.2;ctx.globalAlpha=fd*.8;ctx.strokeStyle='#f2faff';ctx.lineWidth=1.3;
+ctx.beginPath();for(let k=0;k<3;k++){const ka=f.w+k*1.047;
+ctx.moveTo(sx-Math.cos(ka)*q,sy-Math.sin(ka)*q);ctx.lineTo(sx+Math.cos(ka)*q,sy+Math.sin(ka)*q)}ctx.stroke()}
+else{ctx.globalAlpha=fd*.9;ctx.fillStyle='#eaf6ff';
+ctx.beginPath();ctx.arc(sx,sy,.9+f.s*1.4,0,TAU);ctx.fill()}}
+ctx.globalAlpha=1}
 for(const e of G.en)drawEnemy(e);
 drawPlayer();
 for(const c of G.ch){const dx=c.x-G.p.x,dy=c.y-G.p.y;
