@@ -1,6 +1,8 @@
 # Spells and passives
 
-Every spell ranks up to 5. Rank 5 is an evolution that changes how the spell behaves rather than just raising its numbers, and also cuts the cooldown by 15%.
+Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
+
+What rank 5 *does* depends on the spell. Fireball and Chain Lightning now **fork**: taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. The remaining spells still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -23,7 +25,14 @@ A fireball that flies toward the cursor and explodes on impact.
 | 4 | 30 | 3 | 76 |
 | 5 | 34 | 3 | 83 |
 
-Base cooldown 1.4s, 1.19s at rank 5. The evolution additionally drops four meteors around the cursor for 45 damage each in a 95-radius blast, telegraphed by a ring before they land.
+Base cooldown 1.4s, 1.19s at rank 5. Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| **Meteor Strike** | Each cast also drops four meteors around the cursor for 45 damage in a 95 radius, telegraphed by a ring before they land |
+| **Immolation** | Every blast sets its targets alight for 4s, burning 4% of their *current* health every 0.5s |
+
+Immolation is percentage-based, so it scales with how tough the target is rather than with your damage. Against a full-health ogre it strips roughly a third; against a slime it is almost nothing. It cannot land a killing blow on its own.
 
 ### Chain Lightning — Common
 Evolves into **Thunderstorm**. Colour: layered `#2348D8` → `#6FA8FF` → white.
@@ -38,10 +47,17 @@ Strikes the enemy nearest your cursor, then leaps to further enemies within 170 
 | 4 | 26 | 6 |
 | 5 | 30 | 7 |
 
-Base cooldown 1.0s, 0.85s at rank 5, where it fires three separate chains at once. The highest-damage spell in the game, but it needs enemies clustered near the cursor and does nothing aimed at empty ground.
+Base cooldown 1.0s, 0.85s at rank 5. It needs enemies clustered near the cursor and does nothing aimed at empty ground. Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| **Overload** | Each enemy struck has a 40% chance to be rooted in place for 0.2s |
+| **Thunderhead** | A storm cloud forms over the densest crowd and strikes it every 0.55s for 5s, up to two clouds at once |
+
+Both paths dropped the old three-chains-at-once evolution, which is the deliberate short-term weakening noted above. Overload is control at range; Thunderhead is sustained area damage that keeps working while you reposition.
 
 ### Frost Shards — Common
-Evolves into **Blizzard**. Colour `#1668D8`.
+Evolves into **Blizzard**. Colour `#1668D8`. **Pending a full rework** — no fork yet.
 
 A spread of piercing shards that chill what they hit, halving enemy speed for 1.5s.
 
@@ -152,6 +168,10 @@ Passives have no rank cap except Regeneration.
 Arcane Power compounds on purpose. A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but only +7% on the tenth, so damage flattened exactly as enemy health kept climbing.
 
 Regeneration pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health. Neither detail fits on the card.
+
+## Paths still to design
+
+Thorn Wreath, Arcane Shield, Blink, Mirror Image and Gravity Well still evolve automatically. Frost Shards is pending a full rework rather than a fork. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
 
 ## Artifacts
 

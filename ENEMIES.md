@@ -94,15 +94,15 @@ A gold glow and a health bar mark them. At 10 minutes an elite Troll carries rou
 
 ## Difficulty multipliers
 
-Three tiers exist. None has been tuned away from Baseline v1 yet, so all three play identically.
+Easy softens enemy health and contact damage to 80% of baseline, leaving spawn rate and XP untouched. Hard and Impossible still run Baseline v1 unmodified.
 
 | Tier | HP | Speed | Damage | Spawn | XP |
 |---|---|---|---|---|---|
-| Easy | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
+| Easy | **0.8** | 1.0 | **0.8** | 1.0 | 1.0 |
 | Hard | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
 | Impossible | 1.0 | 1.0 | 1.0 | 1.0 | 1.0 |
 
-The hooks are wired into spawning already, so tuning is a single-table edit in `DIFFS`. Easy is the next one to move: lower `hp`, `dmg` and `spawn`, and raise `xp`.
+The hooks are wired into spawning already, so tuning is a single-table edit in `DIFFS`. Hard and Impossible are the next to move.
 
 ## Where the difficulty currently sits
 

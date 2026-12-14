@@ -1,6 +1,6 @@
 # Thornfall
 
-A fantasy survival game in the spirit of *Vampire Survivors*, built as a single self-contained HTML file. Open `index.html` in a browser and play — no build step, no dependencies.
+A fantasy survival game in the spirit of *Vampire Survivors*. Open `index.html` in a browser and play — no build step, no dependencies. The only asset is the background music in `assets/`.
 
 ## Controls
 
@@ -11,7 +11,7 @@ A fantasy survival game in the spirit of *Vampire Survivors*, built as a single 
 | `Shift` | Blink (once unlocked, rebindable) |
 | `Space` | Summon a mirror image (once unlocked, rebindable) |
 | `E` | Spend a Soul Harvest charge (once held, rebindable) |
-| `M` | Mute or unmute sound |
+| `M` | Mute or unmute the music |
 | `P` / `Esc` | Pause — rebind keys, hover a skill to see what you have |
 
 Active abilities can be rebound from the **Key bindings** menu, reachable from the title screen and the pause screen. Click a binding, press the key you want. Binding a key another ability already uses swaps the two; keys the game reserves for movement, upgrade picks and pause are refused. A new active ability only needs an entry in `BINDS` to appear in the menu.
@@ -22,7 +22,7 @@ Spells cast automatically on their own cooldowns. Your job is positioning and ai
 
 ## Spells
 
-You pick one of three damage spells to open with. Eight spells in all, each ranking up to 5 where it evolves into a stronger form, plus six passives. Upgrades come from level-ups and treasure chests found in the world.
+You pick one of three damage spells to open with. Eight spells in all, each ranking up to 5, plus six passives. Fireball and Chain Lightning fork at rank 5 into a choice of two permanent paths; the rest still evolve automatically for now. Upgrades come from level-ups and treasure chests found in the world.
 
 Every 5 minutes an **artifact** surfaces instead: a separate, stronger tier that never appears anywhere else — a full heal with extra health, richer gems, a charge that saves you from one fatal blow, or a single-use pull of every gem on the map.
 
@@ -45,6 +45,7 @@ The minimap in the top-right shows your position, elite enemies, and an arrow po
 | File | What it holds |
 |---|---|
 | `index.html` | The whole game — logic, rendering and styling in one file |
+| `assets/music.mp3` | Background music |
 | `SPELLS.md` | Every spell and passive, with per-rank numbers |
 | `ENEMIES.md` | Enemy stats, time scaling, spawn rates and elites |
 | `IDEAS.md` | Backlog of things not built yet |
