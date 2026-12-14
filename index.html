@@ -28,11 +28,11 @@ const DESC={fire:['Hurl a fireball that explodes on impact','+1 fireball and a b
 ice:['Fire frost shards that chill enemies','+1 shard','+1 shard, pierces more','+1 shard, more damage','A ring of piercing shards on every cast'],
 bolt:['Lightning leaps between nearby enemies','+1 chain jump','+1 chain jump, more damage','+1 chain jump, more damage','Three storms of lightning strike at once'],
 leaf:['Thorny leaves orbit and shred foes','+1 leaf, wider orbit','+1 leaf, more damage','+1 leaf, more damage','A double ring of razor leaves'],
-shield:['Blocks one hit, then recharges','Recharges faster','Recharges faster','Recharges faster','Recharges fast; breaking it blasts nearby foes'],
+shield:['Blocks one hit, then recharges over 30s','Recharge 5s faster, down to 25s','Recharge 5s faster, down to 20s','Recharge 5s faster, down to 15s','Recharge down to 10s; breaking it blasts nearby foes'],
 blink:['Press Shift to blink toward the mouse','Blink farther','Blink farther','Blink farther','Blink farther and strike foes where you land'],
 mirror:['Press Space to summon a decoy that draws enemies and fights','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Summons two decoys at once'],
 grav:['Drops a well at your cursor that slows enemies caught in it','Wider well, stronger pull, lasts longer','Wider well, stronger pull, lasts longer','Wider well, stronger pull, lasts longer','A singularity that drags enemies toward its centre']};
-const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+12% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','Recover 0.2 HP per second per rank, pausing for 3s after you are hit; rank 5 adds 15 max HP','🌿']};
+const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','Recover 0.2 HP per second per rank, pausing for 3s after you are hit; rank 5 adds 15 max HP','🌿']};
 const RAR={fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare']},RCH={r:.12,u:.35};
 const ET={slime:{n:'Slime',hp:14,spd:55,r:13,dmg:8,xp:1,c:'#7fd4ff'},goblin:{n:'Goblin',hp:12,spd:92,r:11,dmg:7,xp:1,c:'#b6e34f'},hobgoblin:{n:'Hobgoblin',hp:40,spd:68,r:15,dmg:11,xp:2,c:'#e8913f'},wolf:{n:'Dire Wolf',hp:24,spd:135,r:12,dmg:9,xp:2,c:'#aab0c8'},orc:{n:'Orc',hp:95,spd:58,r:19,dmg:16,xp:4,c:'#4f9a7a'},ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:24,xp:10,c:'#d9a066'},troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:20,c:'#7b8fae'}};
@@ -109,7 +109,7 @@ while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TI
 if(G.t>=G.elite){G.elite+=60;spawnE(TIERS[G.ti-1][1],1);G.msg={s:'An elite '+ET[TIERS[G.ti-1][1]].n+' appears!',t:3.5}}
 for(const e of G.en){let tx=p.x,ty=p.y,td=(tx-e.x)**2+(ty-e.y)**2;for(const c of G.cls){const cd=(c.x-e.x)**2+(c.y-e.y)**2;if(cd<420*420&&cd<td*2.2){tx=c.x;ty=c.y;td=cd}}
 const a=Math.atan2(ty-e.y,tx-e.x)+(e.bl>0?e.sd*1.1:0),s=e.spd*(e.sl>0?.45:1)*(e.gt>0?e.gs:1);e.x+=Math.cos(a)*s*dt;e.y+=Math.sin(a)*s*dt;e.gt-=dt;e.sl-=dt;e.fl-=dt;e.lt-=dt;e.bl-=dt;if(collide(e,e.r*.8))e.bl=.5;
-if(!e.dead&&p.inv<=0&&(e.x-p.x)**2+(e.y-p.y)**2<(e.r+14)**2){p.rgT=3;if(p.sh){p.sh=0;p.shT=18-2*p.sp.shield;burst(p.x,p.y,'#8fe8ff',14,200);if(p.sp.shield>=5)boom(p.x,p.y,120,40*p.dmg,'#8fe8ff')}else{p.hp-=e.dmg;burst(p.x,p.y,'#fff',8)}p.inv=.6;if(p.hp<=0){end();return}}}
+if(!e.dead&&p.inv<=0&&(e.x-p.x)**2+(e.y-p.y)**2<(e.r+14)**2){p.rgT=3;if(p.sh){p.sh=0;p.shT=35-5*p.sp.shield;burst(p.x,p.y,'#8fe8ff',14,200);if(p.sp.shield>=5)boom(p.x,p.y,120,40*p.dmg,'#8fe8ff')}else{p.hp-=e.dmg;burst(p.x,p.y,'#fff',8)}p.inv=.6;if(p.hp<=0){end();return}}}
 G.en=G.en.filter(e=>!e.dead);
 const mr=90*p.mag;for(const g of G.gm){const d=Math.hypot(p.x-g.x,p.y-g.y);if(d<mr)g.pull=1;if(g.pull&&d>1){g.x+=(p.x-g.x)/d*380*dt;g.y+=(p.y-g.y)/d*380*dt}if(d<16){p.xp+=g.v;g.got=1}}
 G.gm=G.gm.filter(g=>!g.got);
@@ -132,7 +132,7 @@ if(!got)break;choices.push(got)}}
 S='level'}
 function pick(i){const c=choices[i];if(!c)return;const p=G.p;
 if(c.t==='sp'){p.sp[c.k]=(p.sp[c.k]||0)+1;if(c.k==='shield'&&p.sp.shield===1)p.sh=1}
-else{p.ps[c.k]=(p.ps[c.k]||0)+1;({dmg:()=>p.dmg*=1.2,spd:()=>p.spd*=1.12,mag:()=>p.mag+=.4,cdr:()=>p.cdr++,hp:()=>{p.mhp+=25;p.hp=Math.min(p.mhp,p.hp+25)},regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}}})[c.k]()}
+else{p.ps[c.k]=(p.ps[c.k]||0)+1;({dmg:()=>p.dmg*=1.2,spd:()=>p.spd*=1.08,mag:()=>p.mag+=.4,cdr:()=>p.cdr++,hp:()=>{p.mhp+=25;p.hp=Math.min(p.mhp,p.hp+25)},regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}}})[c.k]()}
 p.inv=1;G.tr=0;S='play'}
 function mirror(){const p=G.p,L=p.sp.mirror;if(!L||p.miT>0)return;p.miT=18-2*L;const n=L>=5?2:1;
 for(let i=0;i<n;i++){const a=aim()+(i?2.1:-.6),c={x:p.x+Math.cos(a)*60,y:p.y+Math.sin(a)*60,t:5+L,hp:30+10*L,cd:.3};collide(c,14);G.cls.push(c);burst(c.x,c.y,'#ffb3f0',14,180)}}
@@ -232,15 +232,19 @@ G.bar.forEach((it,i)=>{const x=14+i*52,y=H-60,sp=it.t==='sp',L=it.L,col=sp&&L>=5
 ctx.fillStyle='rgba(20,10,60,.85)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='24px '+F;ctx.fillStyle='#fff';ctx.fillText(sp?SP[it.k].ic:PS[it.k][2],x+23,y+29);
 ctx.font='700 11px '+F;ctx.fillStyle=col;ctx.fillText(sp&&L>=5?'★ MAX':'Lv '+L,x+23,y+43);
-let cd=0;if(it.k==='blink')cd=Math.max(0,Math.min(1,p.blT/3));else if(it.k==='mirror')cd=Math.max(0,Math.min(1,p.miT/(18-2*L)));else if(it.k==='shield'&&!p.sh)cd=Math.max(0,Math.min(1,p.shT/(18-2*L)));
+let cd=0;if(it.k==='blink')cd=Math.max(0,Math.min(1,p.blT/3));else if(it.k==='mirror')cd=Math.max(0,Math.min(1,p.miT/(18-2*L)));else if(it.k==='shield'&&!p.sh)cd=Math.max(0,Math.min(1,p.shT/(35-5*L)));
 if(cd>0){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x,y,46,46*cd)}})}
 function tip(){const b=(G.bar||[]).find(o=>mx>=o.x&&mx<=o.x+46&&my>=o.y&&my<=o.y+46);if(!b)return;const sp=b.t==='sp',name=sp?(b.L>=5?SP[b.k].ev:SP[b.k].n):PS[b.k][0],desc=sp?DESC[b.k][Math.min(4,b.L-1)]:PS[b.k][1],w=270,h=92,x=Math.min(b.x,W-w-14),y=b.y-h-12;
 ctx.fillStyle='rgba(16,10,40,.97)';ctx.strokeStyle=RC[RAR[b.k]][0];ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.fill();ctx.stroke();
 ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='800 16px '+F;ctx.fillText(name+'  ·  Lv '+b.L,x+14,y+28);ctx.textAlign='right';ctx.font='700 12px '+F;ctx.fillStyle=RC[RAR[b.k]][0];ctx.fillText(RC[RAR[b.k]][1],x+w-14,y+28);ctx.textAlign='left';
 ctx.fillStyle='#cfc4f5';ctx.font='13px '+F;wrap(desc,x+14,y+52,w-28,17)}
-function minimap(){const p=G.p,Z=130,x=W-Z-26,y=60,c=Z/2,k=(c-6)/1000;ctx.save();ctx.translate(x+c,y+c);ctx.fillStyle='rgba(15,40,25,.65)';ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,c,0,TAU);ctx.fill();ctx.stroke();
+function minimap(){const p=G.p,Z=130,x=W-Z-26,y=60,c=Z/2,k=(c-6)/1000;ctx.save();ctx.translate(x+c,y+c);
+ctx.fillStyle='rgba(15,40,25,.65)';ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-c,-c,Z,Z,6);ctx.fill();ctx.stroke();
+ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<3;i++){const o=-c+Z*i/3;ctx.moveTo(o,-c);ctx.lineTo(o,c);ctx.moveTo(-c,o);ctx.lineTo(c,o)}ctx.stroke();
 ctx.fillStyle='#fff';ctx.font='700 11px '+F;ctx.textAlign='center';ctx.fillText('N',0,-c-4);ctx.fillText('S',0,c+13);ctx.fillText('E',c+10,4);ctx.fillText('W',-c-10,4);
-const dot=(wx,wy,col,arrow)=>{let dx=(wx-p.x)*k,dy=(wy-p.y)*k;const d=Math.hypot(dx,dy),lim=c-8;if(d>lim){if(arrow){const a=Math.atan2(dy,dx);ctx.save();ctx.translate(Math.cos(a)*(c-9),Math.sin(a)*(c-9));ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-5,-7);ctx.lineTo(-5,7);ctx.fill();ctx.restore();return}dx*=lim/d;dy*=lim/d}ctx.fillStyle=col;ctx.beginPath();ctx.arc(dx,dy,4,0,TAU);ctx.fill()};
+const dot=(wx,wy,col,arrow)=>{let dx=(wx-p.x)*k,dy=(wy-p.y)*k;const lim=c-8,m=Math.max(Math.abs(dx),Math.abs(dy));
+if(m>lim){if(arrow){const s=(c-9)/m,a=Math.atan2(dy,dx);ctx.save();ctx.translate(dx*s,dy*s);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-5,-7);ctx.lineTo(-5,7);ctx.fill();ctx.restore();return}dx*=lim/m;dy*=lim/m}
+ctx.fillStyle=col;ctx.beginPath();ctx.arc(dx,dy,4,0,TAU);ctx.fill()};
 for(const e of G.en)if(e.el)dot(e.x,e.y,'#ff6b3d',0);for(const h of G.ch)dot(h.x,h.y,'#ffd36e',1);
 ctx.fillStyle='#fff';ctx.strokeStyle='#8fe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,4,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}
 function wrap(t,x,y,w,lh){let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){ctx.fillText(l,x,y);y+=lh;l=wd}else l=n}ctx.fillText(l,x,y)}
@@ -254,7 +258,8 @@ ctx.textAlign='center';ctx.font='54px '+F;ctx.fillStyle='#fff';ctx.fillText(ic,w
 ctx.fillStyle=rc;ctx.font='700 13px '+F;ctx.fillText(sub,w/2,114);
 ctx.fillStyle='#fff';ctx.font='800 19px '+F;ctx.fillText(name,w/2,142);
 ctx.fillStyle='#cfc4f5';ctx.font='14px '+F;wrap(desc,w/2,172,w-28,19);
-ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText('Press '+(i+1),w/2,h-14);ctx.restore()}
+ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(w/2-15,h-44,30,30,9);ctx.fill();ctx.stroke();
+ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 17px '+F;ctx.fillText(String(i+1),w/2,h-23);ctx.restore()}
 function dim(a=.7){ctx.fillStyle='rgba(10,5,30,'+a+')';ctx.fillRect(0,0,W,H);ctx.textAlign='center'}
 function title(t,y,sz=44){ctx.font='800 '+sz+'px '+F;const g=ctx.createLinearGradient(W/2-200,0,W/2+200,0);g.addColorStop(0,'#ff9de2');g.addColorStop(.5,'#ffe9a0');g.addColorStop(1,'#8fe8ff');ctx.fillStyle=g;ctx.shadowColor='#9a6bff';ctx.shadowBlur=24;ctx.fillText(t,W/2,y);ctx.shadowBlur=0}
 function render(){const tt=performance.now()/1000;
