@@ -55,7 +55,7 @@ const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{});
 // fade in, so it does not slam in at full level on the first frame
 clearInterval(m._f);m._f=setInterval(()=>{if(muted||m.volume>=.34){clearInterval(m._f);return}
 m.volume=Math.min(.34,m.volume+.02)},90)}
-const SFX={harvest:'assets/bell.mp3',evisc:'assets/pull_in.mp3'},SB={};
+const SFX={harvest:'assets/pull_in.mp3',evisc:'assets/bell.mp3'},SB={};
 function sfx(k){if(muted)return;let a=SB[k];
 if(!a){try{a=SB[k]=new Audio(SFX[k]);a.preload='auto'}catch(e){return}}
 try{a.currentTime=0;a.volume=.38;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}

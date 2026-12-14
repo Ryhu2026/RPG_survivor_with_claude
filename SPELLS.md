@@ -236,7 +236,7 @@ Three of the five are offered each time, and repeats stack.
 
 Soul Harvest and Eviscerate are the two artifacts you trigger rather than simply gain. Eviscerate reaches only what is on screen, so anything beyond the viewport walks in untouched — the timing matters as much as the charge.
 
-Both carry a short sound: a bell for Soul Harvest, a low pull for Eviscerate. They are the only sound effects in the game, and the mute button silences them along with the music.
+Both carry a short sound: a low pull for Soul Harvest, a bell for Eviscerate. They are the only sound effects in the game, and the mute button silences them along with the music.
 
 Each It sits pinned on the skill bar showing its charge count, greys out when spent, and its key is rebindable like any other active. Holding it until the field is thick with gems can chain several level-ups at once.
 
