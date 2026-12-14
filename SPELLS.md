@@ -56,20 +56,22 @@ Base cooldown 1.0s, 0.85s at rank 5. It needs enemies clustered near the cursor 
 
 Both paths dropped the old three-chains-at-once evolution, which is the deliberate short-term weakening noted above. Overload is control at range; Thunderhead is sustained area damage that keeps working while you reposition.
 
-### Frost Shards — Common
-Evolves into **Blizzard**. Colour `#1668D8`. **Pending a full rework** — no fork yet.
+### Frost Cone — Common
+Evolves into **Blizzard**. Colour `#1668D8`.
 
-A spread of piercing shards that chill what they hit, halving enemy speed for 1.5s.
+A chilling cone sweeping out **in the direction you are walking**, not toward the cursor. It is the one spell you aim with your feet, so it rewards a different playstyle: charging through a crowd rather than kiting away from one. Everything caught is damaged and chilled, halving its speed for 1.5s.
 
-| Rank | Damage | Shards | Pierce |
+| Rank | Damage | Reach | Arc |
 |---|---|---|---|
-| 1 | 11 | 3 | 1 |
-| 2 | 14 | 4 | 1 |
-| 3 | 17 | 5 | 2 |
-| 4 | 20 | 6 | 2 |
-| 5 | 23 | 14 | 4 |
+| 1 | 11 | 127 | 60° |
+| 2 | 13 | 139 | 60° |
+| 3 | 15 | 151 | 60° |
+| 4 | 17 | 163 | 60° |
+| 5 | 19 | 175 | full circle |
 
-Base cooldown 1.1s, 0.94s at rank 5, where the shards fire as a full ring instead of a forward spread.
+Base cooldown 1.1s, 0.94s at rank 5, where the cone opens out into a ring around you and no longer depends on which way you face. Damage and reach climb only slightly per rank; the spell's value is that it never misses and never needs aiming.
+
+If you are standing still it fires along the last direction you moved.
 
 ### Thorn Wreath — Common
 Evolves into **Verdant Storm**. Colour `#7dff8a`.
@@ -164,14 +166,17 @@ Passives have no rank cap except Regeneration.
 | Gem Magnet | Common | +40% pickup radius | Additive |
 | Vitality | Common | +25 max health, heals 25 | Additive |
 | Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
+| Armor | Common | Every hit deals 0.5 less damage | Additive, linear |
 
 Arcane Power compounds on purpose. A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but only +7% on the tenth, so damage flattened exactly as enemy health kept climbing.
 
 Regeneration pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health. Neither detail fits on the card.
 
+Armor subtracts a flat amount before the hit lands and never reduces a hit below 1, so it cannot make you untouchable. It is worth most against swarms of weak enemies and least against a late troll.
+
 ## Paths still to design
 
-Thorn Wreath, Arcane Shield, Blink, Mirror Image and Gravity Well still evolve automatically. Frost Shards is pending a full rework rather than a fork. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
+Frost Cone, Thorn Wreath, Arcane Shield, Blink, Mirror Image and Gravity Well still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
 
 ## Artifacts
 
