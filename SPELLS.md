@@ -1,15 +1,17 @@
 # Spells and passives
 
-Every spell ranks up to 5. Rank 5 is an evolution that changes how the spell behaves rather than just raising its numbers.
+Every spell ranks up to 5. Rank 5 is an evolution that changes how the spell behaves rather than just raising its numbers, and also cuts the cooldown by 15%.
 
-Damage figures below are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
+Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
+
+The in-game cards carry a one-line summary only, so they stay clear of the hotkey badge. The numbers below are the full picture.
 
 ## Damage spells
 
-These cast automatically on a cooldown and aim at your mouse cursor.
+These cast automatically on a cooldown and aim at your mouse cursor. Only these four can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
 
 ### Fireball — Common
-Evolves into **Meteor Rain**.
+Evolves into **Meteor Rain**. Colour `#9B111E`.
 
 A fireball that flies toward the cursor and explodes on impact.
 
@@ -21,12 +23,12 @@ A fireball that flies toward the cursor and explodes on impact.
 | 4 | 30 | 3 | 76 |
 | 5 | 34 | 3 | 83 |
 
-Base cooldown 1.4s, cut to 1.19s at rank 5. The evolution additionally rains four meteors around the cursor for 45 damage each in a 95-radius blast.
+Base cooldown 1.4s, 1.19s at rank 5. The evolution additionally drops four meteors around the cursor for 45 damage each in a 95-radius blast, telegraphed by a ring before they land.
 
 ### Chain Lightning — Common
-Evolves into **Thunderstorm**.
+Evolves into **Thunderstorm**. Colour: layered `#2348D8` → `#6FA8FF` → white.
 
-Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit.
+Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit. Plays a synthesised crack on each cast.
 
 | Rank | Damage | Chain jumps |
 |---|---|---|
@@ -36,10 +38,10 @@ Strikes the enemy nearest your cursor, then leaps to further enemies within 170 
 | 4 | 26 | 6 |
 | 5 | 30 | 7 |
 
-Base cooldown 1.0s, cut to 0.85s at rank 5, where it fires three separate chains at once. The highest-damage spell in the game, but it needs enemies clustered near the cursor and does nothing aimed at empty ground.
+Base cooldown 1.0s, 0.85s at rank 5, where it fires three separate chains at once. The highest-damage spell in the game, but it needs enemies clustered near the cursor and does nothing aimed at empty ground.
 
 ### Frost Shards — Common
-Evolves into **Blizzard**.
+Evolves into **Blizzard**. Colour `#1668D8`.
 
 A spread of piercing shards that chill what they hit, halving enemy speed for 1.5s.
 
@@ -51,10 +53,10 @@ A spread of piercing shards that chill what they hit, halving enemy speed for 1.
 | 4 | 20 | 6 | 2 |
 | 5 | 23 | 14 | 4 |
 
-Base cooldown 1.1s, cut to 0.94s at rank 5, where the shards fire as a full ring instead of a forward spread.
+Base cooldown 1.1s, 0.94s at rank 5, where the shards fire as a full ring instead of a forward spread.
 
 ### Thorn Wreath — Common
-Evolves into **Verdant Storm**.
+Evolves into **Verdant Storm**. Colour `#7dff8a`.
 
 Leaves orbit you and shred anything they touch. No aiming required; each enemy can be hit once every 0.4s.
 
@@ -70,12 +72,14 @@ The evolution adds a second inner ring spinning the opposite way.
 
 ## Active abilities
 
-These are triggered by the player rather than cast automatically, and show live cooldowns on the skill bar.
+Triggered by the player. These stay as individual icons on the skill bar with their cooldown shading visible, and small pips under the character light up when one is ready.
+
+Blink and Mirror Image are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift` and `Space`.
 
 ### Arcane Shield — Uncommon
-Evolves into **Aegis Nova**.
+Evolves into **Aegis Nova**. Colour `#FFC24D`.
 
-Absorbs one hit entirely, then recharges. No key needed; it blocks automatically while up.
+Absorbs one hit entirely, then recharges. No key needed; it blocks automatically while up, and shows as a gold ring around the player.
 
 | Rank | Recharge |
 |---|---|
@@ -85,12 +89,12 @@ Absorbs one hit entirely, then recharges. No key needed; it blocks automatically
 | 4 | 15s |
 | 5 | 10s |
 
-At rank 5, breaking the shield also deals 40 damage in a 120 radius.
+At rank 5, breaking the shield also deals 40 damage in a 130 radius.
 
 ### Blink — Uncommon
-Press `Shift`. Evolves into **Phase Strike**.
+Default `Shift`. Evolves into **Phase Strike**. Colour `#c9a3ff`.
 
-A short teleport toward the cursor with 3s cooldown at every rank, plus a brief moment of invulnerability on arrival.
+A short teleport toward the cursor with a 3s cooldown at every rank, plus a brief moment of invulnerability on arrival. Collides with obstacles, so it will not put you inside a tree.
 
 | Rank | Distance |
 |---|---|
@@ -103,9 +107,9 @@ A short teleport toward the cursor with 3s cooldown at every rank, plus a brief 
 At rank 5 it deals 30 damage where you left and 40 where you land.
 
 ### Mirror Image — Rare
-Press `Space`. Evolves into **Twin Phantoms**.
+Default `Space`. Evolves into **Twin Phantoms**. Colour `#ffb3f0`.
 
-Summons a decoy that enemies chase instead of you, and that fires at nearby enemies for 45% of your damage.
+Summons a decoy that enemies chase instead of you when it is meaningfully closer to them, and that fires at nearby enemies for 45% of your damage.
 
 | Rank | Duration | Decoy health | Cooldown |
 |---|---|---|---|
@@ -118,9 +122,9 @@ Summons a decoy that enemies chase instead of you, and that fires at nearby enem
 Rank 5 summons two decoys at once.
 
 ### Gravity Well — Uncommon
-Evolves into **Singularity**.
+Evolves into **Singularity**. Colour `#b07bff`.
 
-Drops a well at your cursor every 4s that slows everything inside it. Deals no damage of its own, so it is excluded from the opening spell choice — starting with it alone would leave you unable to kill anything.
+Drops a well at your cursor every 4s that slows everything inside it. Deals no damage of its own, which is why it is excluded from the opening choice.
 
 | Rank | Radius | Slow | Duration |
 |---|---|---|---|
@@ -134,19 +138,33 @@ The evolution also drags enemies toward the centre, which bunches them up for Ch
 
 ## Passives
 
-Passives have no rank cap except Regeneration, and stack additively unless noted.
+Passives have no rank cap except Regeneration.
 
-| Passive | Rarity | Effect per rank |
-|---|---|---|
-| Arcane Power | Uncommon | ×1.2 spell damage, compounding |
-| Quick Cast | Uncommon | ×0.9 spell cooldowns, compounding |
-| Swift Boots | Common | ×1.08 move speed, compounding |
-| Gem Magnet | Common | +40% pickup radius |
-| Vitality | Common | +25 max health and heal 25 |
-| Regeneration | Common | +0.2 health per second, pausing 3s after a hit. Caps at rank 5, which also grants +15 max health |
+| Passive | Rarity | Effect per rank | Stacking |
+|---|---|---|---|
+| Arcane Power | Uncommon | ×1.2 spell damage | Compounding |
+| Quick Cast | Uncommon | ×0.9 spell cooldowns | Compounding |
+| Swift Boots | Common | ×1.08 move speed | Compounding |
+| Gem Magnet | Common | +40% pickup radius | Additive |
+| Vitality | Common | +25 max health, heals 25 | Additive |
+| Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
+
+Arcane Power compounds on purpose. A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but only +7% on the tenth, so damage flattened exactly as enemy health kept climbing.
+
+Regeneration pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health. Neither detail fits on the card.
 
 ## How upgrades are offered
 
 Upgrades come from level-ups, treasure chests found in the world, and a bonus power every 5 minutes.
 
-The opening choice is restricted to the four damage spells. After that, each of the three choice slots rolls its rarity independently: Rare at 12%, otherwise Uncommon at 35%, otherwise Common. If the rolled tier has nothing left to offer, it falls through to the next tier rather than wasting the slot.
+The opening choice is restricted to the four damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
+
+| Tier | Chance | Border |
+|---|---|---|
+| Rare | 12% | Blue |
+| Uncommon | 35% of what remains | Green |
+| Common | otherwise | White |
+
+If the rolled tier has nothing left to offer, the slot falls through to the next tier rather than being wasted. A maxed spell shows gold instead of its rarity colour.
+
+XP needed per level grows 35% each level: 5, 10, 17, 26, 39, 56, 79, 110, 152, 209, 286 and so on.

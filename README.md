@@ -10,6 +10,7 @@ A bright arcane-fantasy survival game in the spirit of *Vampire Survivors*, buil
 | Mouse | Aim — spells fire toward your cursor |
 | `Shift` | Blink (once unlocked, rebindable) |
 | `Space` | Summon a mirror image (once unlocked, rebindable) |
+| `M` | Mute or unmute sound |
 | `P` / `Esc` | Pause — rebind keys, hover a skill to see what you have |
 
 Active abilities can be rebound from the **Key bindings** menu, reachable from the title screen and the pause screen. Click a binding, press the key you want. Binding a key another ability already uses swaps the two; keys the game reserves for movement, upgrade picks and pause are refused. A new active ability only needs an entry in `BINDS` to appear in the menu.
@@ -28,7 +29,7 @@ See **[SPELLS.md](SPELLS.md)** for the full list with per-rank numbers, rarities
 
 Tiers arrive over time and ramp in gradually: slimes, goblins, hobgoblins, dire wolves, orcs, ogres, then trolls. An elite version of the strongest current tier appears every minute, marked with a gold glow and shown on the minimap.
 
-Enemy health, damage and speed all scale with elapsed time. Health caps at 5×.
+Enemy health, damage and speed all scale with elapsed time. See **[ENEMIES.md](ENEMIES.md)** for base stats, the scaling formulas and spawn rates.
 
 ## World
 
@@ -42,6 +43,7 @@ The minimap in the top-right shows your position, elite enemies, and an arrow po
 |---|---|
 | `index.html` | The whole game — logic, rendering and styling in one file |
 | `SPELLS.md` | Every spell and passive, with per-rank numbers |
+| `ENEMIES.md` | Enemy stats, time scaling, spawn rates and elites |
 | `IDEAS.md` | Backlog of things not built yet |
 
 ## Credits
