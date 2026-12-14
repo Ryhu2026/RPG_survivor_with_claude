@@ -86,7 +86,7 @@ try{best=+localStorage.getItem('arcaneBest')||0;pname=localStorage.getItem('arca
 const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const k in KB)if(sk[k])KB[k]=sk[k]}catch(e){}
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',rs);
-const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Strike',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#b07bff',ic:'🌀'}};
+const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Strike',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'}};
 // Keep every line short enough for two lines on an upgrade card, or it
 // collides with the hotkey badge. Full detail lives in SPELLS.md.
 const DESC={fire:['Explodes on impact','+1 fireball, bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain down on your foes'],
@@ -96,9 +96,10 @@ leaf:['Orbits you and shreds foes','+1 leaf, wider orbit','+1 leaf, more damage'
 shield:['Blocks one hit, then recharges','Blocks one hit, then recharges','Blocks one hit, then recharges','Blocks one hit, then recharges','The break now blasts nearby foes'],
 blink:['Short teleport toward the cursor','Blink farther','Blink farther','Blink farther','Blink farther, striking at both ends'],
 mirror:['Summons a decoy that draws enemies','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Summons two decoys at once'],
-grav:['Slows enemies caught in the well','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Also drags enemies to its centre']};
+grav:['A well that slows everything inside it','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Opens a path at rank 5'],
+missile:['Homes in on the sturdiest foe nearby','More damage','More damage','More damage','Opens a path at rank 5']};
 const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 0.5 less damage','🪖']};
-const RAR={fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
+const RAR={fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare'],a:['#C8203C','Artifact']},RCH={r:.12,u:.35};
 // Artifact cards get a white-burgundy-red sweep rather than a flat border.
 function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);
@@ -144,7 +145,9 @@ function drawChest(x,y,tm){const Wc=58,L=x-Wc/2,R=x+Wc/2,by=y+21,ly=y-1,dome=ly-
 // halo under the chest, so it reads as glowing without bleaching the woodwork
 ctx.globalCompositeOperation='lighter';gl(x,y,60,'#ffc14d',.32+.12*Math.sin(tm*3.4));ctx.globalCompositeOperation='source-over';
 ctx.fillStyle='rgba(0,40,0,.32)';ctx.beginPath();ctx.ellipse(x+3,by+4,29,8,0,0,TAU);ctx.fill();
-const sil=()=>{ctx.beginPath();ctx.moveTo(L,by);ctx.lineTo(L,ly);ctx.quadraticCurveTo(x,dome-9,R,ly);ctx.lineTo(R,by);ctx.closePath()};
+const sil=()=>{const k=Wc*.3;ctx.beginPath();ctx.moveTo(L,by);ctx.lineTo(L,ly);
+ctx.bezierCurveTo(L,dome,L+k,dome-4,x,dome-4);ctx.bezierCurveTo(R-k,dome-4,R,dome,R,ly);
+ctx.lineTo(R,by);ctx.closePath()};
 ctx.save();sil();ctx.clip();
 const n=8,pw=Wc/n;
 for(let i=0;i<n;i++){const px=L+i*pw,lit=i%2===0;
@@ -208,10 +211,14 @@ ctx.strokeStyle='#a56a35';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x2,y2,th*.46,0
 if(moss){ctx.fillStyle='rgba(96,196,86,.5)';for(const f of[-.28,.06,.3]){
 ctx.beginPath();ctx.ellipse(x+ca*L*f,y+sa*L*f-th*.45,th*.72,th*.34,a,0,TAU);ctx.fill()}}
 ctx.lineCap='butt'}
-const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4},DMGSP={fire:1,ice:1,bolt:1,leaf:1};
+const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1};
 // Rank 5 is a fork, not an automatic evolution. A spell listed here stops
 // evolving on its own and asks the player which path to take.
-const BR={ice:[['slow','Permafrost','🧊','Foes caught in the cone are chilled to half speed'],
+const BR={grav:[['pull','Event Horizon','🕳️','The well hauls everything caught into its centre'],
+['crush','Crush','💥','The well grinds down whatever it holds']],
+missile:[['multi','Barrage','🎇','Looses three missiles at a time'],
+['pierce','Lance','🏹','One missile that drives through four foes']],
+ice:[['slow','Permafrost','🧊','Foes caught in the cone are chilled to half speed'],
 ['ring','Blizzard','🌀','The cone widens into a full ring around you']],
 fire:[['meteor','Meteor Strike','🌠','Calls meteors down around your cursor'],
 ['burn','Immolation','🔥','Fireballs set foes alight, burning away their health']],
@@ -231,7 +238,15 @@ function cast(k,L){const p=G.p,D=p.dmg,ev=L>=5;
 if(k==='fire'){const n=1+(L>=2)+(L>=4),a=aim();
 for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*.25;G.pr.push({k:'fire',x:p.x,y:p.y,vx:Math.cos(q)*360,vy:Math.sin(q)*360,r:9,d:(14+4*L)*D,ex:48+7*L,c:'#9B111E',l:1.6,bn:ev&&p.br.fire==='burn'})}
 if(ev&&p.br.fire==='meteor')for(let i=0;i<4;i++){const m=mx<0?p:mw();G.dl.push({t:.7+i*.18,x:m.x+rnd(-80,80),y:m.y+rnd(-80,80),r:95,d:45*D,c:'#E8384F'})}}
-else if(k==='grav'){const m=mx<0?{x:p.x+Math.cos(aim())*180,y:p.y+Math.sin(aim())*180}:mw();G.gw.push({x:m.x,y:m.y,r:90+18*L,t:3+.5*L,m:3+.5*L,sl:Math.max(.3,.72-.09*L),pull:ev?70:0})}
+else if(k==='missile'){const b5=ev?p.br.missile:0,n2=b5==='multi'?3:1,pi=b5==='pierce'?4:1;
+const near=G.en.filter(e=>!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<640*640).sort((u,v)=>v.hp-u.hp);
+for(let i=0;i<n2;i++){const t=near[Math.min(i,near.length-1)]||null;
+const q=t?Math.atan2(t.y-p.y,t.x-p.x):aim()+(i-(n2-1)/2)*.3;
+G.pr.push({k:'msl',x:p.x,y:p.y,vx:Math.cos(q)*300,vy:Math.sin(q)*300,r:8,d:(16+6*L)*D,pi,
+c:'#2BD9C4',l:2.4,h:new Set(),tgt:t})}}
+else if(k==='grav'){const m=mx<0?{x:p.x+Math.cos(aim())*180,y:p.y+Math.sin(aim())*180}:mw(),b5=ev?p.br.grav:0;
+G.gw.push({x:m.x,y:m.y,r:90+18*L,t:3+.5*L,m:3+.5*L,sl:Math.max(.3,.72-.09*L),
+pull:b5==='pull'?105:0,dmg:b5==='crush'?(8+2.4*L)*D:0,nx:.4})}
 else if(k==='bolt'){const br=ev?p.br.bolt:0,starts=1,jumps=2+L;
 if(br==='storm'&&G.cl.length<2){let best=null,bn=-1;
 for(const e of G.en){let c2=0;for(const o of G.en)if((o.x-e.x)**2+(o.y-e.y)**2<130*130)c2++;if(c2>bn){bn=c2;best=e}}
@@ -251,9 +266,13 @@ if(c.nx<=0){c.nx=.55;const tx2=c.x+rnd(-55,55),ty2=c.y+rnd(-55,55);
 boom(tx2,ty2,62,(26+4*(p.sp.bolt||5))*p.dmg,'#8FC3FF');
 G.fx.push({k:'bolt',pts:jag([{x:c.x,y:c.y-120},{x:tx2,y:ty2}]),br:[],l:.26,m:.26})}}
 G.cl=G.cl.filter(c=>c.t>0);
-for(const g of G.gw){g.t-=dt;for(const e of G.en){const dx=g.x-e.x,dy=g.y-e.y,d=Math.hypot(dx,dy);if(d<g.r){e.gs=g.sl;e.gt=.12;if(g.pull&&d>8){e.x+=dx/d*g.pull*dt;e.y+=dy/d*g.pull*dt}}}}
+for(const g of G.gw){g.t-=dt;let tick=0;
+if(g.dmg){g.nx-=dt;if(g.nx<=0){g.nx=.5;tick=1}}
+for(const e of G.en){const dx=g.x-e.x,dy=g.y-e.y,d=Math.hypot(dx,dy);
+if(d<g.r){e.gs=g.sl;e.gt=.12;if(g.pull&&d>8){e.x+=dx/d*g.pull*dt;e.y+=dy/d*g.pull*dt}
+if(tick)hurt(e,g.dmg,'#9b5bff')}}}
 G.gw=G.gw.filter(g=>g.t>0);
-for(const k of['fire','bolt','grav']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;if(G.ct[k]<=0){cast(k,L);G.ct[k]=BASE[k]*Math.max(.3,Math.pow(.9,p.cdr))*(L>=5?.85:1)}}
+for(const k of['fire','bolt','grav','missile']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;if(G.ct[k]<=0){cast(k,L);G.ct[k]=BASE[k]*Math.max(.3,Math.pow(.9,p.cdr))*(L>=5?.85:1)}}
 const IL=p.sp.ice;
 if(IL){const ev5=IL>=5,full=ev5&&p.br.ice==='ring',chill=ev5&&p.br.ice==='slow',
 half=full?Math.PI:.58,r=125+14*IL,a=aim(),dmg=(7+2.2*IL)*p.dmg,iv=.45*Math.max(.3,Math.pow(.9,p.cdr));
@@ -265,13 +284,20 @@ if(!full&&dd>1){const da=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI)
 hurt(e,dmg,'#1668D8');e.ct=iv;if(chill)e.sl=1.2}}
 else G.cone=null;
 const LL=p.sp.leaf;G.lp=[];
-if(LL){const ev=LL>=5,rings=[[ev?8:2+LL,ev?105:70+4*LL,1]];if(ev)rings.push([5,60,-1]);G.leaf+=dt*3;
+if(LL){const ev=LL>=5,rings=[[ev?8:2+LL,ev?105:70+4*LL,1]];if(ev)rings.push([5,60,-1]);G.leaf+=dt*3/Math.max(.3,Math.pow(.9,p.cdr));
 for(const[n,R,dir]of rings)for(let i=0;i<n;i++){const a=dir*G.leaf+i*TAU/n,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R;G.lp.push({x,y,a});
-for(const e of G.en)if(!e.dead&&e.lt<=0&&(e.x-x)**2+(e.y-y)**2<(e.r+11)**2){hurt(e,(6+3*LL)*p.dmg,'#7dff8a');e.lt=.4}}}
-for(const b of G.pr){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;if(Math.random()<.5)G.pt.push({x:b.x,y:b.y,vx:rnd(-20,20),vy:rnd(-20,20),l:.3,m:.3,c:b.c,s:7});
+for(const e of G.en)if(!e.dead&&e.lt<=0&&(e.x-x)**2+(e.y-y)**2<(e.r+11)**2){hurt(e,(6+3*LL)*p.dmg,'#7dff8a');e.lt=.4*Math.max(.3,Math.pow(.9,p.cdr))}}}
+for(const b of G.pr){
+if(b.k==='msl'){let t=b.tgt;
+if(!t||t.dead)
+{let bh=-1;t=null;for(const e of G.en){if(e.dead||b.h.has(e))continue;const dd=(e.x-b.x)**2+(e.y-b.y)**2;if(dd<520*520&&e.hp>bh){bh=e.hp;t=e}}b.tgt=t}
+if(t){const want=Math.atan2(t.y-b.y,t.x-b.x),cur=Math.atan2(b.vy,b.vx);
+let df=((want-cur+Math.PI*3)%TAU)-Math.PI;df=Math.max(-5.5*dt,Math.min(5.5*dt,df));
+const sp=Math.hypot(b.vx,b.vy);b.vx=Math.cos(cur+df)*sp;b.vy=Math.sin(cur+df)*sp}}
+b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;if(Math.random()<.5)G.pt.push({x:b.x,y:b.y,vx:rnd(-20,20),vy:rnd(-20,20),l:.3,m:.3,c:b.c,s:7});
 if(b.k==='fire'){let hit=0;for(const e of G.en)if(!e.dead&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){hit=1;break}
 if(hit||b.l<=0){boom(b.x,b.y,b.ex,b.d,b.c,b.bn);b.l=-1}}
-else for(const e of G.en)if(!e.dead&&!b.h.has(e)&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){b.h.add(e);hurt(e,b.d,b.c);e.sl=1.5;if(--b.pi<=0){b.l=-1;break}}}
+else for(const e of G.en)if(!e.dead&&!b.h.has(e)&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){b.h.add(e);hurt(e,b.d,b.c);if(b.k==='msl'){b.tgt=null;burst(b.x,b.y,b.c,6,120)}else e.sl=1.5;if(--b.pi<=0){b.l=-1;break}}}
 G.pr=G.pr.filter(b=>b.l>0);
 for(const d of G.dl){d.t-=dt;if(d.t<=0){boom(d.x,d.y,d.r,d.d,d.c);d.done=1}}G.dl=G.dl.filter(d=>!d.done);
 G.sp-=dt;if(G.sp<=0&&G.en.length<350){G.sp=G.t<300?Math.max(.40,1.1*(.85-G.t*.0035)):Math.max(.15,.40-(G.t-300)*.0007);G.sp/=DF().spawn;const n=1;
@@ -410,13 +436,18 @@ ctx.globalCompositeOperation='lighter';gl(c.x,cy,90,'#2348D8',.3*k);ctx.globalCo
 ctx.fillStyle='rgba(32,38,74,'+(.82*k)+')';
 for(const[dx,dy,r]of[[-34,4,24],[-10,-8,30],[22,0,26],[46,8,20]]){ctx.beginPath();ctx.arc(c.x+dx,cy+dy,r,0,TAU);ctx.fill()}
 ctx.globalCompositeOperation='lighter';gl(c.x+rnd(-30,30),cy+14,26,'#6FA8FF',.3*k);ctx.globalCompositeOperation='source-over'}
-for(const g of G.gw){const k=Math.min(1,g.t/.6),sp=performance.now()/450;ctx.globalCompositeOperation='lighter';gl(g.x,g.y,g.r,'#7b4bd8',.3*k);gl(g.x,g.y,g.r*.3,'#b07bff',.4*k);ctx.globalCompositeOperation='source-over';
-ctx.strokeStyle='#c9a3ff';ctx.globalAlpha=.55*k;ctx.lineWidth=2;ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,TAU);ctx.stroke();
+for(const g of G.gw){const k=Math.min(1,g.t/.6),sp=performance.now()/450;ctx.fillStyle='rgba(16,6,38,'+(.46*k)+')';ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,TAU);ctx.fill();
+ctx.fillStyle='rgba(8,2,22,'+(.58*k)+')';ctx.beginPath();ctx.arc(g.x,g.y,g.r*.42,0,TAU);ctx.fill();
+ctx.globalCompositeOperation='lighter';gl(g.x,g.y,g.r*.75,'#4a1f8f',.22*k);ctx.globalCompositeOperation='source-over';
+ctx.strokeStyle='#7c53c4';ctx.globalAlpha=.6*k;ctx.lineWidth=2;ctx.beginPath();ctx.arc(g.x,g.y,g.r,0,TAU);ctx.stroke();
 for(let i=0;i<3;i++){ctx.beginPath();for(let a=0;a<4.4;a+=.25){const rr=g.r*(1-a/5.2);ctx.lineTo(g.x+Math.cos(a+sp+i*2.1)*rr,g.y+Math.sin(a+sp+i*2.1)*rr)}ctx.stroke()}ctx.globalAlpha=1}
 if(G.cone){const c=G.cone,pu=.8+.2*Math.sin(tm*3.5);
 const rg=ctx.createRadialGradient(c.x,c.y,0,c.x,c.y,c.r);
 rg.addColorStop(0,'rgba(165,222,255,.34)');rg.addColorStop(.62,'rgba(34,120,224,.2)');rg.addColorStop(1,'rgba(22,104,216,0)');
-ctx.globalAlpha=pu;ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.arc(c.x,c.y,c.r,c.a-c.half,c.a+c.half);ctx.closePath();ctx.fill();
+ctx.globalAlpha=pu;ctx.fillStyle=rg;ctx.beginPath();
+if(c.half>=Math.PI)ctx.arc(c.x,c.y,c.r,0,TAU);
+else{ctx.moveTo(c.x,c.y);ctx.arc(c.x,c.y,c.r,c.a-c.half,c.a+c.half);ctx.closePath()}
+ctx.fill();
 ctx.strokeStyle='rgba(175,228,255,.3)';ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1}
 for(const e of G.en)drawEnemy(e);
 drawPlayer();

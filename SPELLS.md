@@ -2,7 +2,7 @@
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. Frost Cone, Fireball and Chain Lightning now **fork**: taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. The remaining spells still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
+What rank 5 *does* depends on the spell. Frost Cone, Fireball, Chain Lightning, Gravity Well and Arcane Missile now **fork**: taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. The remaining spells still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -149,9 +149,9 @@ Summons a decoy that enemies chase instead of you when it is meaningfully closer
 Rank 5 summons two decoys at once.
 
 ### Gravity Well — Uncommon
-Evolves into **Singularity**. Colour `#b07bff`.
+Forks at rank 5. Colour `#8a5fd0`.
 
-Drops a well at your cursor every 4s that slows everything inside it. Deals no damage of its own, which is why it is excluded from the opening choice.
+Drops a well at your cursor every 4s. On its own it only slows — it deals no damage, which is why it is excluded from the opening choice.
 
 | Rank | Radius | Slow | Duration |
 |---|---|---|---|
@@ -161,31 +161,40 @@ Drops a well at your cursor every 4s that slows everything inside it. Deals no d
 | 4 | 162 | 64% | 5.0s |
 | 5 | 180 | 70% | 5.5s |
 
-The evolution also drags enemies toward the centre, which bunches them up for Chain Lightning.
+Rank 5 forks:
 
-## Passives
+| Path | Effect |
+|---|---|
+| **Event Horizon** | The well hauls everything caught steadily into its centre |
+| **Crush** | The well grinds down what it holds, dealing 20 damage every 0.5s at rank 5 |
 
-Passives have no rank cap except Regeneration.
+Event Horizon is a setup tool — it bunches a crowd into one spot for Chain Lightning, Meteor Strike or the Frost ring. Crush makes the well a damage source in its own right but leaves foes where they stand.
 
-| Passive | Rarity | Effect per rank | Stacking |
-|---|---|---|---|
-| Arcane Power | Uncommon | ×1.2 spell damage | Compounding |
-| Quick Cast | Uncommon | ×0.9 spell cooldowns | Compounding |
-| Swift Boots | Common | ×1.08 move speed | Compounding |
-| Gem Magnet | Common | +40% pickup radius | Additive |
-| Vitality | Common | +25 max health, heals 25 | Additive |
-| Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
-| Armor | Common | Every hit deals 0.5 less damage | Additive, linear |
+### Arcane Missile — Common
+Forks at rank 5. Colour `#2BD9C4`.
 
-Arcane Power compounds on purpose. A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but only +7% on the tenth, so damage flattened exactly as enemy health kept climbing.
+Fires a homing missile every 1.3s at the **sturdiest** enemy within 640 units, not the nearest. It steers onto its target in flight and re-acquires if that target dies, so it rarely wastes a shot. The one spell that reliably answers an elite while everything else is busy with the crowd.
 
-Regeneration pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health. Neither detail fits on the card.
+| Rank | Damage |
+|---|---|
+| 1 | 22 |
+| 2 | 28 |
+| 3 | 34 |
+| 4 | 40 |
+| 5 | 46 |
 
-Armor subtracts a flat amount before the hit lands and never reduces a hit below 1, so it cannot make you untouchable. It is worth most against swarms of weak enemies and least against a late troll.
+Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| **Barrage** | Three missiles per cast, each sent at a different one of the three sturdiest foes |
+| **Lance** | A single missile that drives through up to four enemies |
+
+Barrage is the answer to several elites at once; Lance to a line of foes stacked behind a tank.
 
 ## Paths still to design
 
-Thorn Wreath, Arcane Shield, Blink, Mirror Image and Gravity Well still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
+Thorn Wreath, Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
 
 ## Artifacts
 
