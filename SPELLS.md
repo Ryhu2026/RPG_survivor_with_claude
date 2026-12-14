@@ -2,7 +2,7 @@
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. Fireball and Chain Lightning now **fork**: taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. The remaining spells still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
+What rank 5 *does* depends on the spell. Frost Cone, Fireball and Chain Lightning now **fork**: taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. The remaining spells still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -57,21 +57,28 @@ Base cooldown 1.0s, 0.85s at rank 5. It needs enemies clustered near the cursor 
 Both paths dropped the old three-chains-at-once evolution, which is the deliberate short-term weakening noted above. Overload is control at range; Thunderhead is sustained area damage that keeps working while you reposition.
 
 ### Frost Cone — Common
-Evolves into **Blizzard**. Colour `#1668D8`.
+Forks at rank 5. Colour `#1668D8`.
 
-A chilling cone sweeping out **in the direction you are walking**, not toward the cursor. It is the one spell you aim with your feet, so it rewards a different playstyle: charging through a crowd rather than kiting away from one. Everything caught is damaged and chilled, halving its speed for 1.5s.
+A permanent cone of frost that travels with you, pointing **in the direction you are walking** rather than toward the cursor. It is the one spell aimed with your feet, so it rewards charging through a crowd instead of kiting away from one. There is no cast and nothing to time: anything standing in it takes damage every 0.45s.
 
-| Rank | Damage | Reach | Arc |
+| Rank | Damage per tick | Reach | Effective DPS |
 |---|---|---|---|
-| 1 | 11 | 127 | 60° |
-| 2 | 13 | 139 | 60° |
-| 3 | 15 | 151 | 60° |
-| 4 | 17 | 163 | 60° |
-| 5 | 19 | 175 | full circle |
+| 1 | 5.2 | 127 | ~11.6 |
+| 2 | 6.4 | 139 | ~14.2 |
+| 3 | 7.6 | 151 | ~16.9 |
+| 4 | 8.8 | 163 | ~19.6 |
+| 5 | 10.0 | 175 | ~22.2 |
 
-Base cooldown 1.1s, 0.94s at rank 5, where the cone opens out into a ring around you and no longer depends on which way you face. Damage and reach climb only slightly per rank; the spell's value is that it never misses and never needs aiming.
+The arc is 60°. Damage and reach climb only slightly per rank; the spell's value is that it never misses and never needs aiming. Quick Cast shortens the tick interval, so it still helps here. Standing still, the cone holds the last direction you moved.
 
-If you are standing still it fires along the last direction you moved.
+Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| **Permafrost** | Foes caught in the cone are chilled to half speed for 1.2s |
+| **Blizzard** | The cone opens into a full ring around you, hitting in every direction |
+
+The base cone no longer chills on its own — that moved into Permafrost so the fork is a real decision. Blizzard trades the chill for all-round coverage and stops caring which way you face.
 
 ### Thorn Wreath — Common
 Evolves into **Verdant Storm**. Colour `#7dff8a`.
@@ -176,7 +183,7 @@ Armor subtracts a flat amount before the hit lands and never reduces a hit below
 
 ## Paths still to design
 
-Frost Cone, Thorn Wreath, Arcane Shield, Blink, Mirror Image and Gravity Well still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
+Thorn Wreath, Arcane Shield, Blink, Mirror Image and Gravity Well still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
 
 ## Artifacts
 
