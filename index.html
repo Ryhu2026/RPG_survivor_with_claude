@@ -44,15 +44,17 @@ const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk&&sk.blink&
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',rs);
 const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#ff7a3d',ic:'🔥'},ice:{n:'Frost Shards',ev:'Blizzard',c:'#6fd8ff',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#ffe45e',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#8fe8ff',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Strike',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#b07bff',ic:'🌀'}};
-const DESC={fire:['Hurl a fireball that explodes on impact','+1 fireball and a bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain from the sky onto your foes'],
-ice:['Fire frost shards that chill enemies','+1 shard','+1 shard, pierces more','+1 shard, more damage','A ring of piercing shards on every cast'],
-bolt:['Lightning leaps between nearby enemies','+1 chain jump','+1 chain jump, more damage','+1 chain jump, more damage','Three storms of lightning strike at once'],
-leaf:['Thorny leaves orbit and shred foes','+1 leaf, wider orbit','+1 leaf, more damage','+1 leaf, more damage','A double ring of razor leaves'],
-shield:['Blocks one hit, then recharges over 30s','Recharge 5s faster, down to 25s','Recharge 5s faster, down to 20s','Recharge 5s faster, down to 15s','Recharge down to 10s; breaking it blasts nearby foes'],
-blink:['Press Shift to blink toward the mouse','Blink farther','Blink farther','Blink farther','Blink farther and strike foes where you land'],
-mirror:['Press Space to summon a decoy that draws enemies and fights','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Summons two decoys at once'],
-grav:['Drops a well at your cursor that slows enemies caught in it','Wider well, stronger pull, lasts longer','Wider well, stronger pull, lasts longer','Wider well, stronger pull, lasts longer','A singularity that drags enemies toward its centre']};
-const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','Recover 0.2 HP per second per rank, pausing for 3s after you are hit; rank 5 adds 15 max HP','🌿']};
+// Keep every line short enough for two lines on an upgrade card, or it
+// collides with the hotkey badge. Full detail lives in SPELLS.md.
+const DESC={fire:['Explodes on impact','+1 fireball, bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain down on your foes'],
+ice:['Piercing shards that chill','+1 shard','+1 shard, pierces more','+1 shard, more damage','Fires a full ring of shards'],
+bolt:['Leaps between nearby enemies','+1 chain jump','+1 jump, more damage','+1 jump, more damage','Three chains strike at once'],
+leaf:['Orbits you and shreds foes','+1 leaf, wider orbit','+1 leaf, more damage','+1 leaf, more damage','A second ring, spinning back'],
+shield:['Blocks one hit, then recharges','Blocks one hit, then recharges','Blocks one hit, then recharges','Blocks one hit, then recharges','The break now blasts nearby foes'],
+blink:['Short teleport toward the cursor','Blink farther','Blink farther','Blink farther','Blink farther, striking at both ends'],
+mirror:['Summons a decoy that draws enemies','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Summons two decoys at once'],
+grav:['Slows enemies caught in the well','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Also drags enemies to its centre']};
+const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿']};
 const RAR={fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare']},RCH={r:.12,u:.35};
 const ET={slime:{n:'Slime',hp:14,spd:55,r:13,dmg:8,xp:1,c:'#7fd4ff'},goblin:{n:'Goblin',hp:12,spd:92,r:11,dmg:7,xp:1,c:'#b6e34f'},hobgoblin:{n:'Hobgoblin',hp:40,spd:68,r:15,dmg:11,xp:2,c:'#e8913f'},wolf:{n:'Dire Wolf',hp:24,spd:135,r:12,dmg:9,xp:2,c:'#aab0c8'},orc:{n:'Orc',hp:95,spd:58,r:19,dmg:16,xp:4,c:'#4f9a7a'},ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:24,xp:10,c:'#d9a066'},troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:20,c:'#7b8fae'}};
@@ -251,7 +253,10 @@ drawBar()}
 const ACTS={shield:1,blink:1,mirror:1};
 const iname=it=>it.t==='sp'?(it.L>=5?SP[it.k].ev:SP[it.k].n):PS[it.k][0];
 const iicon=it=>it.t==='sp'?SP[it.k].ic:PS[it.k][2];
-const idesc=it=>it.t==='sp'?DESC[it.k][Math.min(4,it.L-1)]:PS[it.k][1];
+// A newly taken active names its key, which is rebindable, so build it live.
+function dtext(k,L){const d=DESC[k][Math.min(4,L-1)];
+return L===1&&KB[k]?'Press '+keyName(KB[k])+' — '+d[0].toLowerCase()+d.slice(1):d}
+const idesc=it=>it.t==='sp'?dtext(it.k,it.L):PS[it.k][1];
 const icol=it=>it.t==='sp'&&it.L>=5?'#ffd36e':RC[RAR[it.k]][0];
 function slotCD(it){const p=G.p,L=it.L;
 if(it.k==='blink')return Math.max(0,Math.min(1,p.blT/3));
@@ -305,7 +310,7 @@ for(const e of G.en)if(e.el)dot(e.x,e.y,'#ff6b3d',0);for(const h of G.ch)dot(h.x
 ctx.fillStyle='#fff';ctx.strokeStyle='#8fe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,4,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}
 function wrap(t,x,y,w,lh){let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){ctx.fillText(l,x,y);y+=lh;l=wd}else l=n}ctx.fillText(l,x,y)}
 function card(i,c){const[x,y,w,h]=cr(i),p=G.p,hov=mx>=x&&mx<=x+w&&my>=y&&my<=y+h;let col,ic,name,sub,desc;
-if(c.t==='sp'){const L=(p.sp[c.k]||0)+1,s=SP[c.k];col=s.c;ic=s.ic;name=L===5?s.ev:s.n;sub=L===1?'New spell':L===5?'★ Evolution':'Level '+L;desc=DESC[c.k][L-1]}
+if(c.t==='sp'){const L=(p.sp[c.k]||0)+1,s=SP[c.k];col=s.c;ic=s.ic;name=L===5?s.ev:s.n;sub=L===1?'New spell':L===5?'★ Evolution':'Level '+L;desc=dtext(c.k,L)}
 else{const s=PS[c.k];col='#9be063';ic=s[2];name=s[0];sub='Passive · Lv '+((p.ps[c.k]||0)+1);desc=s[1]}
 ctx.save();ctx.translate(x+w/2,y+h/2);const sc=hov?1.06:1;ctx.scale(sc,sc);ctx.translate(-w/2,-h/2);
 const rc=RC[RAR[c.k]][0],rn=RC[RAR[c.k]][1];sub=rn+' · '+sub;
@@ -313,7 +318,7 @@ ctx.fillStyle='rgba(28,16,70,.96)';ctx.strokeStyle=rc;ctx.lineWidth=hov?5:3;ctx.
 ctx.textAlign='center';ctx.font='54px '+F;ctx.fillStyle='#fff';ctx.fillText(ic,w/2,82);
 ctx.fillStyle=rc;ctx.font='700 13px '+F;ctx.fillText(sub,w/2,114);
 ctx.fillStyle='#fff';ctx.font='800 19px '+F;ctx.fillText(name,w/2,142);
-ctx.fillStyle='#cfc4f5';ctx.font='14px '+F;wrap(desc,w/2,172,w-28,19);
+ctx.fillStyle='#cfc4f5';ctx.font='13px '+F;wrap(desc,w/2,170,w-26,17);
 ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(w/2-15,h-44,30,30,9);ctx.fill();ctx.stroke();
 ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 17px '+F;ctx.fillText(String(i+1),w/2,h-23);ctx.restore()}
 function dim(a=.7){ctx.fillStyle='rgba(10,5,30,'+a+')';ctx.fillRect(0,0,W,H);ctx.textAlign='center'}
