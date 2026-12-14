@@ -6,11 +6,11 @@ Reference for balancing. Everything here is read from `index.html`; if you chang
 
 The **baseline** is the tuned reference configuration that every difficulty tier is expressed as a multiplier on. Difficulty is never changed by editing the baseline itself: to make a tier easier or harder, change its row in `DIFFS` and leave `ET`, `TIERS` and the spawn curve alone. That keeps one known-good reference and describes every tier relative to it.
 
-Everything on this page describes **Baseline v2**, the current configuration.
+Everything on this page describes **Baseline v2**, the current configuration, pinned at commit `62d75ba`.
 
 ### Baseline v2 — current
 
-Changes from v1:
+Pinned at commit `62d75ba`. Changes from v1:
 
 - Every enemy tier after the Slime arrives **15 seconds later**, giving each new foe more room before the next lands.
 - Dire Wolf base speed **135 → 130**. It was marginally too fast to escape even before the time scaling.
