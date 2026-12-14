@@ -192,6 +192,28 @@ Rank 5 forks:
 
 Barrage is the answer to several elites at once; Lance to a line of foes stacked behind a tank.
 
+## Passives
+
+Passives have no rank cap except Regeneration.
+
+| Passive | Rarity | Effect per rank | Stacking |
+|---|---|---|---|
+| Arcane Power | Uncommon | ×1.2 spell damage | Compounding |
+| Quick Cast | Uncommon | ×0.9 spell cooldowns | Compounding |
+| Swift Boots | Common | ×1.08 move speed | Compounding |
+| Gem Magnet | Common | +40% pickup radius | Additive |
+| Vitality | Common | +25 max health, heals 25 | Additive |
+| Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
+| Armor | Common | Every hit deals 0.5 less damage | Additive, linear |
+
+**Arcane Power compounds on purpose.** A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but only +7% on the tenth, so damage used to flatten exactly as enemy health kept climbing.
+
+**Quick Cast reaches every spell**, including the two with no cast timer: it shortens Frost Cone's damage tick and speeds up Thorn Wreath's orbit. The orbit speed matters more than the re-hit timer there, since how often a leaf sweeps past is the real limit.
+
+**Regeneration** pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health.
+
+**Armor** subtracts before the hit lands and never reduces one below 1, so it cannot make you untouchable. Worth most against swarms of weak enemies, least against a late troll.
+
 ## Paths still to design
 
 Thorn Wreath, Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
