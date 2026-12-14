@@ -16,22 +16,9 @@ Spells cast automatically on their own cooldowns. Your job is positioning and ai
 
 ## Spells
 
-Each spell ranks up to 5, where it evolves into a stronger form.
+Eight spells, each ranking up to 5 where it evolves into a stronger form, plus six passives. Upgrades come from level-ups, treasure chests found in the world, and a bonus power every 5 minutes.
 
-| Spell | Rarity | Evolution | Notes |
-|---|---|---|---|
-| Fireball | Common | Meteor Rain | Explodes on impact |
-| Chain Lightning | Common | Thunderstorm | Leaps between nearby enemies |
-| Frost Shards | Common | Blizzard | Piercing, chills enemies |
-| Thorn Wreath | Common | Verdant Storm | Orbits you, no aiming needed |
-| Arcane Shield | Uncommon | Aegis Nova | Blocks one hit, then recharges |
-| Blink | Uncommon | Phase Strike | Short teleport toward the cursor |
-| Gravity Well | Uncommon | Singularity | Slows enemies, deals no damage |
-| Mirror Image | Rare | Twin Phantoms | Decoy that distracts and fights |
-
-Passives: Arcane Power, Quick Cast (both Uncommon), Swift Boots, Gem Magnet, Vitality, Regeneration (Common).
-
-Upgrades are offered on level-up, from treasure chests found in the world, and as a bonus power every 5 minutes. Each choice slot rolls Rare first, then Uncommon, then Common.
+See **[SPELLS.md](SPELLS.md)** for the full list with per-rank numbers, rarities and how the upgrade rolls work.
 
 ## Enemies
 
@@ -42,6 +29,14 @@ Enemy health, damage and speed all scale with elapsed time. Health caps at 5×.
 ## World
 
 Procedurally scattered trees, rocks and fallen logs block both you and your enemies. The minimap in the top-right shows your position, elite enemies, and an arrow pointing toward off-screen treasure chests.
+
+## Repository
+
+| File | What it holds |
+|---|---|
+| `index.html` | The whole game — logic, rendering and styling in one file |
+| `SPELLS.md` | Every spell and passive, with per-rank numbers |
+| `IDEAS.md` | Backlog of things not built yet |
 
 ## Credits
 
