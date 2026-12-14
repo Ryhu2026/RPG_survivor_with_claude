@@ -2,20 +2,27 @@
 
 Reference for balancing. Everything here is read from `index.html`; if you change a number in one place, change it in the other.
 
-## Baseline v1
+## Baselines
 
-Everything on this page is **Baseline v1**: the tuned reference configuration, frozen at commit `5c3f677`. All three difficulty tiers currently run it unmodified.
+The **baseline** is the tuned reference configuration that every difficulty tier is expressed as a multiplier on. Difficulty is never changed by editing the baseline itself: to make a tier easier or harder, change its row in `DIFFS` and leave `ET`, `TIERS` and the spawn curve alone. That keeps one known-good reference and describes every tier relative to it.
 
-Difficulty is expressed as multipliers on top of this baseline, never by editing the baseline itself. To make a tier easier or harder, change its row in `DIFFS`; leave `ET`, `TIERS` and the spawn curve alone. That way the reference stays recoverable and every tier is described relative to one known-good point.
+Everything on this page describes **Baseline v2**, the current configuration.
 
-To see exactly what Baseline v1 was:
+### Baseline v2 — current
+
+Changes from v1:
+
+- Every enemy tier after the Slime arrives **15 seconds later**, giving each new foe more room before the next lands.
+- Dire Wolf base speed **135 → 130**. It was marginally too fast to escape even before the time scaling.
+
+### Baseline v1 — superseded
+
+Pinned at commit `5c3f677`. Kept as the reference the difficulty tiers were first judged against. To see it or diff against it:
 
 ```
 git show 5c3f677:index.html
-git diff 5c3f677 -- index.html    # what has changed since
+git diff 5c3f677 -- index.html
 ```
-
-Full SHA: `5c3f677bd2340bc66170c359cbe4664832048ab7`
 
 ## Base stats
 
@@ -26,7 +33,7 @@ These are the values at the start of a run, before any time scaling.
 | Slime | 0:00 | 14 | 55 | 8 | 13 | 1 | 5 |
 | Goblin | 0:30 | 12 | 92 | 7 | 11 | 1 | 4 |
 | Hobgoblin | 1:15 | 40 | 68 | 11 | 15 | 2 | 3 |
-| Dire Wolf | 1:45 | 24 | 135 | 9 | 12 | 2 | 2 |
+| Dire Wolf | 1:45 | 24 | 130 | 9 | 12 | 2 | 2 |
 | Orc | 2:45 | 95 | 58 | 16 | 19 | 4 | 3 |
 | Ogre | 4:15 | 230 | 44 | 24 | 28 | 10 | 2 |
 | Troll | 6:15 | 520 | 42 | 30 | 34 | 20 | 2 |
