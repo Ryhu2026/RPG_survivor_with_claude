@@ -8,9 +8,13 @@ A bright arcane-fantasy survival game in the spirit of *Vampire Survivors*, buil
 |---|---|
 | `WASD` / arrow keys | Move |
 | Mouse | Aim — spells fire toward your cursor |
-| `Shift` | Blink (once unlocked) |
-| `Space` | Summon a mirror image (once unlocked) |
-| `P` / `Esc` | Pause — hover a skill icon to see what it does |
+| `Shift` | Blink (once unlocked, rebindable) |
+| `Space` | Summon a mirror image (once unlocked, rebindable) |
+| `P` / `Esc` | Pause — rebind keys, hover a skill to see what you have |
+
+Both active abilities can be rebound from the title screen or the pause menu. Click a binding, press the key you want. Binding a key the other ability already uses swaps the two; keys the game reserves for movement, upgrade picks and pause are refused.
+
+The skill bar keeps the active abilities as individual icons so their cooldowns stay visible, and collapses damage spells and passives into two groups. Hover a group to list what it holds.
 
 Spells cast automatically on their own cooldowns. Your job is positioning and aim.
 

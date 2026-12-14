@@ -2,13 +2,9 @@
 
 A backlog of things we want but have not built. Nothing here is committed to a schedule.
 
-## 1. Custom keybinds for active abilities
+## 1. ~~Custom keybinds for active abilities~~ — done
 
-Let the player rebind the active abilities instead of living with the defaults.
-
-Today `Shift` (Blink) and `Space` (Mirror Image) are hardcoded in the keydown handler. The work is a binding map, a rebind screen on the title screen, and persisting the choice in local storage alongside the name and difficulty.
-
-Watch out for: keys already taken (`WASD`, arrow keys, `1`-`4` for upgrade picks, `P`/`Esc` for pause), and the fact that any new active ability added later should register a default binding rather than another hardcoded key.
+Rebindable from the title screen and the pause menu, persisted in local storage. Reserved keys are refused; binding a key the other ability holds swaps them. A new active ability only needs an entry in `BINDS` and a default in `KB`.
 
 ## 2. Background melody (proof of concept)
 
@@ -24,12 +20,6 @@ Watch out for: at late-game cast rates these fire many times per second, so they
 
 Open question for ideas 2 and 3: share a single audio module with a master volume, which is probably right, or keep them as separate experiments.
 
-## 4. Group the skill bar into two flyouts
+## 4. ~~Group the skill bar into two flyouts~~ — done
 
-The bottom-left bar currently shows every spell and passive as an individual icon, which keeps growing as a run goes on.
-
-Collapse it into two flyout entries — one for damage spells, one for passives — each opening a list of what the player holds in that category, with ranks and the existing hover tooltips.
-
-**Decided:** the active abilities (Shield, Blink, Mirror Image) are excluded from the grouping. They stay as individual icons with their cooldown shading always visible, since that is information the player needs at a glance mid-fight.
-
-So the bar reads: pinned actives, then a spells flyout, then a passives flyout.
+The bar reads: pinned actives with live cooldowns and their key labels, then a Spells group, then a Passives group. Each group shows the holder's highest-rank icon, a count badge, and opens a flyout on hover listing every item with its rank and current-rank description.
