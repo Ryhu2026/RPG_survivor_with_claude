@@ -12,7 +12,7 @@ A bright arcane-fantasy survival game in the spirit of *Vampire Survivors*, buil
 | `Space` | Summon a mirror image (once unlocked, rebindable) |
 | `P` / `Esc` | Pause — rebind keys, hover a skill to see what you have |
 
-Both active abilities can be rebound from the title screen or the pause menu. Click a binding, press the key you want. Binding a key the other ability already uses swaps the two; keys the game reserves for movement, upgrade picks and pause are refused.
+Active abilities can be rebound from the **Key bindings** menu, reachable from the title screen and the pause screen. Click a binding, press the key you want. Binding a key another ability already uses swaps the two; keys the game reserves for movement, upgrade picks and pause are refused. A new active ability only needs an entry in `BINDS` to appear in the menu.
 
 The skill bar keeps the active abilities as individual icons so their cooldowns stay visible, and collapses damage spells and passives into two groups. Hover a group to list what it holds.
 
@@ -32,7 +32,9 @@ Enemy health, damage and speed all scale with elapsed time. Health caps at 5×.
 
 ## World
 
-Procedurally scattered trees, rocks and fallen logs block both you and your enemies. The minimap in the top-right shows your position, elite enemies, and an arrow pointing toward off-screen treasure chests.
+Procedurally scattered trees, rocks and fallen logs block both you and your enemies. Each comes in three forms — broadleaf, conifer and birch trees; boulders, stone clusters and angular outcrops — and logs vary in length, thickness and angle, some with branches and twigs, moss patches, or a splintered rather than a clean-cut end.
+
+The minimap in the top-right shows your position, elite enemies, and an arrow pointing toward off-screen treasure chests.
 
 ## Repository
 
