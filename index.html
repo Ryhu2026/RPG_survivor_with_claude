@@ -21,9 +21,9 @@ const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',d:'The balance we have tuned so far'
 {k:'imp',n:'Impossible',c:'#ff5f7a',d:'Not tuned yet — plays like Easy for now',m:{hp:1,spd:1,dmg:1,spawn:1,xp:1}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
-const BINDS=[['blink','Blink'],['mirror','Mirror Image']];
-const RESERVED={KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Digit1:1,Digit2:1,Digit3:1,Digit4:1,KeyP:1,Escape:1,Enter:1,Backspace:1,Tab:1};
-let KB={blink:'ShiftLeft',mirror:'Space'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null;
+const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠']];
+const RESERVED={KeyM:1,KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Digit1:1,Digit2:1,Digit3:1,Digit4:1,KeyP:1,Escape:1,Enter:1,Backspace:1,Tab:1};
+let KB={blink:'ShiftLeft',mirror:'Space',harvest:'KeyE'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null;
 const keyName=c=>!c?'—':c.startsWith('Shift')?'Shift':c.startsWith('Control')?'Ctrl':c.startsWith('Alt')?'Alt':c.startsWith('Meta')?'Meta':c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num'+c.slice(6):c.startsWith('Arrow')?c.slice(5):c;
 const kmatch=(c,b)=>c===b||(/^(Shift|Control|Alt|Meta)/.test(b)&&c.startsWith(b.replace(/(Left|Right)$/,'')));
 function setBind(slot,code){if(RESERVED[code]){kbMsg=keyName(code)+' is already used by the game';return}
@@ -36,7 +36,7 @@ let AC=null,MG=null,NB=null,muted=0,lastCrack=-9,muteBtn=null;
 try{muted=localStorage.getItem('arcaneMute')==='1'?1:0}catch(e){}
 function audio(){if(AC!==null)return AC;
 try{const C=window.AudioContext||window.webkitAudioContext;if(!C){AC=0;return 0}
-AC=new C();MG=AC.createGain();MG.gain.value=.5;const cp=AC.createDynamicsCompressor();MG.connect(cp);cp.connect(AC.destination)}
+AC=new C();MG=AC.createGain();MG.gain.value=.42;const cp=AC.createDynamicsCompressor();MG.connect(cp);cp.connect(AC.destination)}
 catch(e){AC=0}return AC}
 // Shaped against a reference recording: fast attack, a bumpy crackle plateau,
 // and a filter sweeping down so the strike darkens as it decays. The tail is
@@ -52,23 +52,23 @@ hp.type='highpass';hp.Q.value=.7;hp.frequency.setValueAtTime(620*v,t);
 hp.frequency.exponentialRampToValueAtTime(400*v,t+.35);hp.frequency.exponentialRampToValueAtTime(230*v,t+.8);
 lp.type='lowpass';lp.Q.value=.6;lp.frequency.setValueAtTime(5400*v,t);
 lp.frequency.exponentialRampToValueAtTime(3100*v,t+.35);lp.frequency.exponentialRampToValueAtTime(1600*v,t+.8);
-bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(.95,t+.012);
-bg.gain.linearRampToValueAtTime(.6,t+.1);bg.gain.linearRampToValueAtTime(.4,t+.26);
-bg.gain.linearRampToValueAtTime(.22,t+.46);bg.gain.exponentialRampToValueAtTime(.0001,t+.88);
+bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(.44,t+.022);
+bg.gain.linearRampToValueAtTime(.3,t+.1);bg.gain.linearRampToValueAtTime(.19,t+.26);
+bg.gain.linearRampToValueAtTime(.1,t+.46);bg.gain.exponentialRampToValueAtTime(.0001,t+.88);
 bed.connect(hp);hp.connect(lp);lp.connect(bg);bg.connect(MG);
 for(let i=0;i<11;i++){const gt=.004+Math.pow(Math.random(),1.8)*.46,gd=.02+Math.random()*.05;
 const gs=src(gt,gd),bp=c.createBiquadFilter(),gg=c.createGain();
 bp.type='bandpass';bp.frequency.value=(1300+Math.random()*3700)*v;bp.Q.value=3+Math.random()*7;
-gg.gain.setValueAtTime(0,t+gt);gg.gain.linearRampToValueAtTime(.12+Math.random()*.16,t+gt+.002);
+gg.gain.setValueAtTime(0,t+gt);gg.gain.linearRampToValueAtTime(.05+Math.random()*.07,t+gt+.002);
 gg.gain.exponentialRampToValueAtTime(.0001,t+gt+gd);
 gs.connect(bp);bp.connect(gg);gg.connect(MG)}
 const body=src(0,.8),blp=c.createBiquadFilter(),blg=c.createGain();
 blp.type='lowpass';blp.Q.value=.9;blp.frequency.setValueAtTime(420,t);blp.frequency.exponentialRampToValueAtTime(140,t+.7);
-blg.gain.setValueAtTime(0,t);blg.gain.linearRampToValueAtTime(2.4,t+.015);blg.gain.exponentialRampToValueAtTime(.0001,t+.78);
+blg.gain.setValueAtTime(0,t);blg.gain.linearRampToValueAtTime(1.1,t+.02);blg.gain.exponentialRampToValueAtTime(.0001,t+.78);
 body.connect(blp);blp.connect(blg);blg.connect(MG);
 const o=c.createOscillator(),og=c.createGain();o.type='sine';
 o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(52,t+.3);
-og.gain.setValueAtTime(.001,t);og.gain.linearRampToValueAtTime(.62,t+.008);
+og.gain.setValueAtTime(.001,t);og.gain.linearRampToValueAtTime(.26,t+.014);
 og.gain.exponentialRampToValueAtTime(.0001,t+.38);
 o.connect(og);og.connect(MG);o.start(t);o.stop(t+.4)}
 function toggleMute(){muted=muted?0:1;try{localStorage.setItem('arcaneMute',muted?'1':'0')}catch(e){}}
@@ -89,7 +89,7 @@ const hov=on||hit({x:x+18,y:ry,w:bw,h:46});
 ctx.fillStyle=on?'rgba(60,34,120,.95)':hov?'rgba(255,255,255,.09)':'rgba(255,255,255,.04)';
 ctx.strokeStyle=on?'#ffd36e':'rgba(255,255,255,.16)';ctx.lineWidth=on?2.5:1.5;
 ctx.beginPath();ctx.roundRect(x+18,ry,bw,46,9);ctx.fill();ctx.stroke();
-ctx.textAlign='left';ctx.font='21px '+F;ctx.fillStyle='#fff';ctx.fillText(SP[it[0]].ic,x+34,ry+31);
+ctx.textAlign='left';ctx.font='21px '+F;ctx.fillStyle='#fff';ctx.fillText(it[2],x+34,ry+31);
 ctx.font='700 15px '+F;ctx.fillText(it[1],x+68,ry+29);
 const kt=on?'press a key':keyName(KB[it[0]]);ctx.font='700 14px '+F;
 const kw=Math.max(70,ctx.measureText(kt).width+26);
@@ -105,7 +105,7 @@ ctx.beginPath();ctx.roundRect(closeBtn.x,closeBtn.y,cw,32,8);ctx.fill();ctx.stro
 ctx.fillStyle='#fff';ctx.font='700 14px '+F;ctx.fillText('Close',W/2,closeBtn.y+21);
 panelBox={x,y,w,h}}
 try{best=+localStorage.getItem('arcaneBest')||0;pname=localStorage.getItem('arcaneName')||'';runs=JSON.parse(localStorage.getItem('arcaneRuns')||'[]');diff=Math.min(2,Math.max(0,+localStorage.getItem('arcaneDiff')||0));
-const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk&&sk.blink&&sk.mirror)KB=sk}catch(e){}
+const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const k in KB)if(sk[k])KB[k]=sk[k]}catch(e){}
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',rs);
 const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Shards',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Strike',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#b07bff',ic:'🌀'}};
@@ -127,21 +127,19 @@ function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);
 g.addColorStop(0,'#FFF3F4');g.addColorStop(.42,'#7B1028');g.addColorStop(1,'#D8102A');return g}
 // Artifacts: a tier of their own, offered only by the 5-minute boon. They
 // never appear on level-up or from a chest, so each one is a real event.
-const ART={harvest:['Soul Harvest','Draws in every gem on the map at once','💠'],
-surge:['Arcane Surge','+50% spell damage','🔱'],
-windstep:['Windstep','+25% move speed','🌪️'],
+const ART={harvest:['Soul Harvest','One charge: pulls in every gem on the map','💠'],
 heart:['Heart of the Grove','+60 max HP and heal to full','💗'],
-chrono:['Chronobreak','Spells cast 25% faster','⏱️'],
 avarice:['Avarice','Gems are worth 50% more XP','👑'],
-heart2:['Second Heart','Survive one fatal blow at half health','🫀'],
-hoar:['Hoarfrost','Enemies close to you are slowed','🌨️']};
+heart2:['Second Heart','Survive one fatal blow at half health','🫀']};
 for(const k in ART)RAR[k]='a';
 function applyArt(k){const p=G.p;({
-harvest:()=>{let s=0;for(const g of G.gm){s+=Math.max(1,Math.round(g.v*p.xpm));g.got=1}p.xp+=s;
-G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};burst(p.x,p.y,'#59f0ff',30,320)},
-surge:()=>p.dmg*=1.5, windstep:()=>p.spd*=1.25, chrono:()=>p.cdr+=2.6,
-heart:()=>{p.mhp+=60;p.hp=p.mhp}, avarice:()=>p.xpm*=1.5,
-heart2:()=>p.rev++, hoar:()=>p.frost++})[k]()}
+harvest:()=>p.hv++, heart:()=>{p.mhp+=60;p.hp=p.mhp},
+avarice:()=>p.xpm*=1.5, heart2:()=>p.rev++})[k]()}
+// Spending a Soul Harvest charge. Disabled at zero until another is picked up.
+function harvest(){const p=G.p;if(p.hv<1||!G.gm.length)return;p.hv--;
+let s=0;for(const g of G.gm){s+=Math.max(1,Math.round(g.v*p.xpm));g.got=1}p.xp+=s;
+G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};burst(p.x,p.y,'#59f0ff',34,340);
+G.fx.push({k:'ring',x:p.x,y:p.y,r:260,l:.45,m:.45,c:'#59f0ff'})}
 const ET={slime:{n:'Slime',hp:14,spd:55,r:13,dmg:8,xp:1,c:'#7fd4ff'},goblin:{n:'Goblin',hp:12,spd:92,r:11,dmg:7,xp:1,c:'#b6e34f'},hobgoblin:{n:'Hobgoblin',hp:40,spd:68,r:15,dmg:11,xp:2,c:'#e8913f'},wolf:{n:'Dire Wolf',hp:24,spd:135,r:12,dmg:9,xp:2,c:'#aab0c8'},orc:{n:'Orc',hp:95,spd:58,r:19,dmg:16,xp:4,c:'#4f9a7a'},ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:24,xp:10,c:'#d9a066'},troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:20,c:'#7b8fae'}};
 const TIERS=[[0,'slime',5],[15,'goblin',4],[60,'hobgoblin',3],[90,'wolf',2],[150,'orc',3],[240,'ogre',2],[360,'troll',2]];
 function pickType(){const w=TIERS.map(x=>G.t<x[0]?0:x[2]*Math.min(1,(G.t-x[0])/150+.15)*Math.max(.25,1-(G.t-x[0])/420));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0&&w[i])return TIERS[i][1]}return 'slime'}
@@ -233,7 +231,7 @@ if(moss){ctx.fillStyle='rgba(96,196,86,.5)';for(const f of[-.28,.06,.3]){
 ctx.beginPath();ctx.ellipse(x+ca*L*f,y+sa*L*f-th*.45,th*.72,th*.34,a,0,TAU);ctx.fill()}}
 ctx.lineCap='butt'}
 const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4},DMGSP={fire:1,ice:1,bolt:1,leaf:1};
-function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,frost:0,sp:{},ps:{},ar:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,cls:[],gw:[],bar:[],boon:300}}
+function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,sp:{},ps:{},ar:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -262,8 +260,6 @@ if(dx||dy){const m=Math.hypot(dx,dy);p.x+=dx/m*p.spd*dt;p.y+=dy/m*p.spd*dt;if(dx
 p.inv-=dt;p.blT-=dt;if(p.sp.shield&&!p.sh){p.shT-=dt;if(p.shT<=0)p.sh=1}
 p.rgT-=dt;if(p.ps.regen&&p.rgT<=0)p.hp=Math.min(p.mhp,p.hp+.2*p.ps.regen*dt);
 tickClones(dt);
-if(p.frost){const fr=140+20*p.frost,fs=Math.max(.3,Math.pow(.65,p.frost));
-for(const e of G.en)if((e.x-p.x)**2+(e.y-p.y)**2<fr*fr){e.gs=Math.min(e.gs,fs);e.gt=.12}}
 for(const g of G.gw){g.t-=dt;for(const e of G.en){const dx=g.x-e.x,dy=g.y-e.y,d=Math.hypot(dx,dy);if(d<g.r){e.gs=g.sl;e.gt=.12;if(g.pull&&d>8){e.x+=dx/d*g.pull*dt;e.y+=dy/d*g.pull*dt}}}}
 G.gw=G.gw.filter(g=>g.t>0);
 for(const k of['fire','ice','bolt','grav']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;if(G.ct[k]<=0){cast(k,L);G.ct[k]=BASE[k]*Math.max(.3,Math.pow(.9,p.cdr))*(L>=5?.85:1)}}
@@ -337,6 +333,7 @@ else if(e.code==='Backspace')pname=pname.slice(0,-1);
 else if(e.key&&e.key.length===1&&pname.length<14&&/[A-Za-z0-9 _.'-]/.test(e.key))pname+=e.key}
 else if(S==='over'){if(['Space','Enter','KeyR'].includes(e.code))start()}
 else if(S==='level'){const i=+e.key-1;if(i>=0&&i<choices.length)pick(i)}
+else if(S==='play'&&kmatch(e.code,KB.harvest))harvest();
 else if(S==='play'&&kmatch(e.code,KB.mirror))mirror();
 else if(S==='play'&&kmatch(e.code,KB.blink))blink();
 else if((S==='play'||S==='pause')&&e.code==='KeyM')toggleMute();
@@ -391,9 +388,11 @@ ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(p.x-18,p.y+24,36,5);ctx.fillStyle='#
 // Small readiness pips under the player: lit when an active can be used.
 // Deliberately tiny, since this is where the player's eye already is.
 const rp=[];for(const k of['blink','mirror'])if(p.sp[k])rp.push({k,L:p.sp[k]});
+if(p.ar&&p.ar.harvest)rp.push({k:'harvest',L:p.hv});
 rp.forEach((a,i)=>{const ax=p.x-(rp.length-1)*5+i*10,ay=p.y+36;
-if(slotCD({k:a.k,L:a.L})<=0){ctx.globalCompositeOperation='lighter';gl(ax,ay,8,SP[a.k].c,.45);ctx.globalCompositeOperation='source-over';
-ctx.fillStyle=SP[a.k].c;ctx.beginPath();ctx.arc(ax,ay,2.6,0,TAU);ctx.fill()}
+const pc=a.k==='harvest'?'#59f0ff':SP[a.k].c;
+if(slotCD({k:a.k,L:a.L})<=0){ctx.globalCompositeOperation='lighter';gl(ax,ay,8,pc,.45);ctx.globalCompositeOperation='source-over';
+ctx.fillStyle=pc;ctx.beginPath();ctx.arc(ax,ay,2.6,0,TAU);ctx.fill()}
 else{ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(ax,ay,2.6,0,TAU);ctx.stroke()}})}
 function world(cx,cy){bg(cx,cy);ctx.save();ctx.translate(-cx,-cy);drawObs(cx,cy);
 ctx.globalCompositeOperation='lighter';for(const g of G.gm){const b=g.v>=4;gl(g.x,g.y,b?18:12,b?'#ff7ad9':'#59f0ff');gl(g.x,g.y,4,'#fff')}ctx.globalCompositeOperation='source-over';
@@ -442,8 +441,9 @@ function dtext(k,L){const d=DESC[k][Math.min(4,L-1)];
 return L===1&&KB[k]?'Press '+keyName(KB[k])+' — '+d[0].toLowerCase()+d.slice(1):d}
 const idesc=it=>it.t==='ar'?ART[it.k][1]:it.t==='sp'?dtext(it.k,it.L):PS[it.k][1];
 const icol=it=>it.t==='sp'&&it.L>=5?'#ffd36e':RC[RAR[it.k]][0];
-const ilab=it=>it.t==='ar'?(it.L>1?'×'+it.L:'Relic'):it.L>=5&&it.t==='sp'?'★ MAX':'Lv '+it.L;
+const ilab=it=>it.k==='harvest'?(G.p.hv>0?'×'+G.p.hv:'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Relic'):it.L>=5&&it.t==='sp'?'★ MAX':'Lv '+it.L;
 function slotCD(it){const p=G.p,L=it.L;
+if(it.k==='harvest')return p.hv>0?0:1;
 if(it.k==='blink')return Math.max(0,Math.min(1,p.blT/3));
 if(it.k==='mirror')return Math.max(0,Math.min(1,p.miT/(18-2*L)));
 if(it.k==='shield'&&!p.sh)return Math.max(0,Math.min(1,p.shT/(35-5*L)));return 0}
@@ -464,8 +464,9 @@ ctx.fillStyle='#160a36';ctx.font='700 11px '+F;ctx.fillText(g.items.length,x+45,
 function drawBar(){const p=G.p,act=[],spl=[],pas=[],art=[];
 for(const k in p.sp)(ACTS[k]?act:spl).push({k,t:'sp',L:p.sp[k]});
 for(const k in p.ps)pas.push({k,t:'ps',L:p.ps[k]});
-for(const k in p.ar)art.push({k,t:'ar',L:p.ar[k]});
-for(const a of[act,spl,pas,art])a.sort((u,v)=>v.L-u.L);
+for(const k in p.ar)if(k!=='harvest')art.push({k,t:'ar',L:p.ar[k]});
+if(p.ar.harvest)act.push({k:'harvest',t:'ar',L:p.hv,chg:1});
+for(const a of[spl,pas,art])a.sort((u,v)=>v.L-u.L);act.sort((u,v)=>(u.chg?1:0)-(v.chg?1:0)||v.L-u.L);
 G.bar=[];G.grp=[];let i=0;
 for(const it of act){it.x=14+i*52;it.y=H-60;G.bar.push(it);drawSlot(it);i++}
 if(spl.length){const g={items:spl,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Spells','#ffffff');i++}

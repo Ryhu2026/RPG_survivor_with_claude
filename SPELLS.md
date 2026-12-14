@@ -74,7 +74,7 @@ The evolution adds a second inner ring spinning the opposite way.
 
 Triggered by the player. These stay as individual icons on the skill bar with their cooldown shading visible, and small pips under the character light up when one is ready.
 
-Blink and Mirror Image are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift` and `Space`.
+Blink, Mirror Image and Soul Harvest are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift`, `Space` and `E` (Soul Harvest, once you hold one).
 
 ### Arcane Shield — Uncommon
 Evolves into **Aegis Nova**. Colour `#FFC24D`.
@@ -157,20 +157,18 @@ Regeneration pauses for 3 seconds after you take a hit, and rank 5 also grants +
 
 A tier of their own, offered **only** by the boon that surfaces every 5 minutes. They never appear on level-up or from a treasure chest, so each one is an event rather than a filler pick. Cards carry a white-burgundy-red border instead of a flat rarity colour.
 
-Three of the eight are offered each time, and repeats stack.
+Three of the four are offered each time, and repeats stack.
 
 | Artifact | Effect |
 |---|---|
-| Soul Harvest | Instantly draws in every gem on the map, Avarice included |
-| Arcane Surge | ×1.5 spell damage |
-| Windstep | ×1.25 move speed |
+| Soul Harvest | One charge. Press `E` to pull in every gem on the map at once, then it is spent until you pick it up again |
 | Heart of the Grove | +60 max health and a full heal |
-| Chronobreak | ×0.75 spell cooldowns (2.6 ranks of Quick Cast) |
 | Avarice | ×1.5 XP from every gem |
-| Second Heart | Survives one fatal blow at half health, with a shockwave; shield refills |
-| Hoarfrost | Enemies within ~160 of you are slowed 35%, stacking |
+| Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills |
 
-Soul Harvest can chain several level-ups at once, which is the point of taking it late.
+Soul Harvest is the only artifact you trigger rather than simply gain. It sits pinned on the skill bar showing its charge count, greys out when spent, and its key is rebindable like any other active. Holding it until the field is thick with gems can chain several level-ups at once.
+
+Deliberately **not** in the pool: flat damage, move-speed and cooldown multipliers. They made every other choice irrelevant.
 
 ## How upgrades are offered
 

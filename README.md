@@ -10,6 +10,7 @@ A bright arcane-fantasy survival game in the spirit of *Vampire Survivors*, buil
 | Mouse | Aim — spells fire toward your cursor |
 | `Shift` | Blink (once unlocked, rebindable) |
 | `Space` | Summon a mirror image (once unlocked, rebindable) |
+| `E` | Spend a Soul Harvest charge (once held, rebindable) |
 | `M` | Mute or unmute sound |
 | `P` / `Esc` | Pause — rebind keys, hover a skill to see what you have |
 
@@ -23,7 +24,7 @@ Spells cast automatically on their own cooldowns. Your job is positioning and ai
 
 Eight spells, each ranking up to 5 where it evolves into a stronger form, plus six passives. Upgrades come from level-ups and treasure chests found in the world.
 
-Every 5 minutes an **artifact** surfaces instead: a separate, stronger tier that never appears anywhere else — a full heal with extra health, a damage or speed multiplier, a one-shot pull of every gem on the map, or a charge that saves you from one fatal blow.
+Every 5 minutes an **artifact** surfaces instead: a separate, stronger tier that never appears anywhere else — a full heal with extra health, richer gems, a charge that saves you from one fatal blow, or a single-use pull of every gem on the map.
 
 See **[SPELLS.md](SPELLS.md)** for the full list with per-rank numbers, rarities and how the upgrade rolls work.
 
