@@ -21,7 +21,9 @@ Spells cast automatically on their own cooldowns. Your job is positioning and ai
 
 ## Spells
 
-Eight spells, each ranking up to 5 where it evolves into a stronger form, plus six passives. Upgrades come from level-ups, treasure chests found in the world, and a bonus power every 5 minutes.
+Eight spells, each ranking up to 5 where it evolves into a stronger form, plus six passives. Upgrades come from level-ups and treasure chests found in the world.
+
+Every 5 minutes an **artifact** surfaces instead: a separate, stronger tier that never appears anywhere else — a full heal with extra health, a damage or speed multiplier, a one-shot pull of every gem on the map, or a charge that saves you from one fatal blow.
 
 See **[SPELLS.md](SPELLS.md)** for the full list with per-rank numbers, rarities and how the upgrade rolls work.
 

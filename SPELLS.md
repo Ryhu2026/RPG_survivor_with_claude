@@ -28,7 +28,7 @@ Base cooldown 1.4s, 1.19s at rank 5. The evolution additionally drops four meteo
 ### Chain Lightning — Common
 Evolves into **Thunderstorm**. Colour: layered `#2348D8` → `#6FA8FF` → white.
 
-Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit. Plays a synthesised crack on each cast.
+Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit. Plays a synthesised strike, but only when it actually connects — aimed at empty ground it is silent.
 
 | Rank | Damage | Chain jumps |
 |---|---|---|
@@ -153,6 +153,25 @@ Arcane Power compounds on purpose. A flat +0.2 on a multiplier starting at 1.0 i
 
 Regeneration pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health. Neither detail fits on the card.
 
+## Artifacts
+
+A tier of their own, offered **only** by the boon that surfaces every 5 minutes. They never appear on level-up or from a treasure chest, so each one is an event rather than a filler pick. Cards carry a white-burgundy-red border instead of a flat rarity colour.
+
+Three of the eight are offered each time, and repeats stack.
+
+| Artifact | Effect |
+|---|---|
+| Soul Harvest | Instantly draws in every gem on the map, Avarice included |
+| Arcane Surge | ×1.5 spell damage |
+| Windstep | ×1.25 move speed |
+| Heart of the Grove | +60 max health and a full heal |
+| Chronobreak | ×0.75 spell cooldowns (2.6 ranks of Quick Cast) |
+| Avarice | ×1.5 XP from every gem |
+| Second Heart | Survives one fatal blow at half health, with a shockwave; shield refills |
+| Hoarfrost | Enemies within ~160 of you are slowed 35%, stacking |
+
+Soul Harvest can chain several level-ups at once, which is the point of taking it late.
+
 ## How upgrades are offered
 
 Upgrades come from level-ups, treasure chests found in the world, and a bonus power every 5 minutes.
@@ -165,6 +184,6 @@ The opening choice is restricted to the four damage spells. After that, each of 
 | Uncommon | 35% of what remains | Green |
 | Common | otherwise | White |
 
-If the rolled tier has nothing left to offer, the slot falls through to the next tier rather than being wasted. A maxed spell shows gold instead of its rarity colour.
+If the rolled tier has nothing left to offer, the slot falls through to the next tier rather than being wasted. A maxed spell shows gold instead of its rarity colour. Artifacts sit outside this roll entirely.
 
 XP needed per level grows 35% each level: 5, 10, 17, 26, 39, 56, 79, 110, 152, 209, 286 and so on.
