@@ -28,6 +28,8 @@ Open question for ideas 2 and 3: share a single audio module with a master volum
 
 The bottom-left bar currently shows every spell and passive as an individual icon, which keeps growing as a run goes on.
 
-Instead, collapse it to two entries: one for spells and one for passives. Each opens a flyout listing what the player holds in that category, with ranks and the existing hover tooltips.
+Collapse it into two flyout entries — one for damage spells, one for passives — each opening a list of what the player holds in that category, with ranks and the existing hover tooltips.
 
-Watch out for: the active abilities (Shield, Blink, Mirror Image) show live cooldown shading, which is information the player needs at a glance mid-fight. A flyout that hides it would be a downgrade, so the collapsed spell entry likely needs to surface cooldown state on its own, or actives stay pinned outside the flyout.
+**Decided:** the active abilities (Shield, Blink, Mirror Image) are excluded from the grouping. They stay as individual icons with their cooldown shading always visible, since that is information the player needs at a glance mid-fight.
+
+So the bar reads: pinned actives, then a spells flyout, then a passives flyout.
