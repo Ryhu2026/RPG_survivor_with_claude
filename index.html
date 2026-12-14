@@ -49,7 +49,7 @@ else if(o.t==='rock'){ctx.ellipse(x+6*s,y+8*s,28*s,12*s,0,0,TAU);ctx.fill();ctx.
 else{ctx.ellipse(x+4,y+10,o.L*.55,14,o.a,0,TAU);ctx.fill();ctx.lineCap='round';const x1=x-Math.cos(o.a)*o.L/2,y1=y-Math.sin(o.a)*o.L/2,x2=x+Math.cos(o.a)*o.L/2,y2=y+Math.sin(o.a)*o.L/2;
 for(const[w,c]of[[28,'#4e2f17'],[20,'#7a4a24']]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
 ctx.fillStyle='#d9a066';ctx.beginPath();ctx.arc(x2,y2,10,0,TAU);ctx.fill();ctx.strokeStyle='#a56a35';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x2,y2,5,0,TAU);ctx.stroke();ctx.lineCap='butt'}}}
-const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4};
+const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4},DMGSP={fire:1,ice:1,bolt:1,leaf:1};
 function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,sh:0,shT:0,blT:0,miT:0,rgT:0,sp:{},ps:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,ti:0,msg:null,ch:[],chT:20,tr:0,cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
@@ -111,7 +111,7 @@ for(const q of G.pt){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;q.l-=dt}G.pt=
 for(const f of G.fx)f.l-=dt;G.fx=G.fx.filter(f=>f.l>0)}
 function end(){S='over';if(G.t>best){best=G.t;try{localStorage.setItem('arcaneBest',best)}catch(e){}}}
 function offer(first){const p=G.p,pool=[];
-for(const k in SP)if((p.sp[k]||0)<5&&!(first&&(k==='shield'||k==='blink'||k==='mirror')))pool.push({t:'sp',k});
+for(const k in SP)if((p.sp[k]||0)<5&&!(first&&!DMGSP[k]))pool.push({t:'sp',k});
 if(!first)for(const k in PS)if(k!=='regen'||(p.ps.regen||0)<5)pool.push({t:'ps',k});
 if(first)choices=pool;else{choices=[];const bt={c:[],u:[],r:[]},fb={r:['r','u','c'],u:['u','c','r'],c:['c','u','r']};
 for(const o of pool)bt[RAR[o.k]].push(o);
