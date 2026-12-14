@@ -168,7 +168,7 @@ Rank 5 forks:
 | **Event Horizon** | The well hauls everything caught steadily into its centre |
 | **Crush** | The well grinds down what it holds, dealing 20 damage every 0.5s at rank 5 |
 
-Event Horizon is a setup tool — it bunches a crowd into one spot for Chain Lightning, Meteor Strike or the Frost ring. Crush makes the well a damage source in its own right but leaves foes where they stand.
+Event Horizon is a setup tool — it bunches a crowd into one spot for Chain Lightning, Meteor Strike or the Frost ring. The pull is scaled by distance: full strength within the visible dark core (42% of the radius), and 16% of it beyond. Uniform pull across the whole well was far too strong. Crush makes the well a damage source in its own right but leaves foes where they stand.
 
 ### Arcane Missile — Common
 Forks at rank 5. Colour `#2BD9C4`.
@@ -222,16 +222,19 @@ Thorn Wreath, Arcane Shield, Blink and Mirror Image still evolve automatically i
 
 A tier of their own, offered **only** by the boon that surfaces every 5 minutes. They never appear on level-up or from a treasure chest, so each one is an event rather than a filler pick. Cards carry a white-burgundy-red border instead of a flat rarity colour.
 
-Three of the four are offered each time, and repeats stack.
+Three of the five are offered each time, and repeats stack.
 
 | Artifact | Effect |
 |---|---|
 | Soul Harvest | One charge. Press `E` to pull in every gem on the map at once, then it is spent until you pick it up again |
+| Eviscerate | One charge. Press `Q` to slay everything on screen, dropping all its experience |
 | Heart of the Grove | +60 max health and a full heal |
 | Avarice | ×1.5 XP from every gem |
 | Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills |
 
-Soul Harvest is the only artifact you trigger rather than simply gain. It sits pinned on the skill bar showing its charge count, greys out when spent, and its key is rebindable like any other active. Holding it until the field is thick with gems can chain several level-ups at once.
+Soul Harvest and Eviscerate are the two artifacts you trigger rather than simply gain. Eviscerate reaches only what is on screen, so anything beyond the viewport walks in untouched — the timing matters as much as the charge.
+
+Each It sits pinned on the skill bar showing its charge count, greys out when spent, and its key is rebindable like any other active. Holding it until the field is thick with gems can chain several level-ups at once.
 
 Deliberately **not** in the pool: flat damage, move-speed and cooldown multipliers. They made every other choice irrelevant.
 

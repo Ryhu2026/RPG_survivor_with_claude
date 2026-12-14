@@ -13,10 +13,11 @@ Open `index.html` in a browser and play. No build step, no dependencies — the 
 | `Shift` | Blink |
 | `Space` | Mirror Image |
 | `E` | Soul Harvest |
+| `Q` | Eviscerate |
 | `M` | Mute the music |
 | `P` / `Esc` | Pause |
 
-The three ability keys are rebindable from **Key bindings**, on both the title and pause screens. Pause also offers **Restart run**, which keeps your difficulty and deals three fresh opening spells, and **Retire run**, which scores and ends it.
+The four ability keys are rebindable from **Key bindings**, on both the title and pause screens. Pause also offers **Restart run**, which keeps your difficulty and deals three fresh opening spells, and **Retire run**, which scores and ends it.
 
 ## A run
 

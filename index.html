@@ -29,9 +29,10 @@ const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and 
 {k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Far sturdier, far thicker, a little faster',m:{hp:1.6,spd:1.08,dmg:1.35,spawn:1.35,xp:1}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
-const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠']];
+const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️']];
+const CHG={harvest:'hv',evisc:'ev'};   // artifact -> charge counter on the player
 const RESERVED={KeyM:1,KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Digit1:1,Digit2:1,Digit3:1,Digit4:1,KeyP:1,Escape:1,Enter:1,Backspace:1,Tab:1};
-let KB={blink:'ShiftLeft',mirror:'Space',harvest:'KeyE'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null,restartBtn=null,retireBtn=null;
+let KB={blink:'ShiftLeft',mirror:'Space',harvest:'KeyE',evisc:'KeyQ'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null,restartBtn=null,retireBtn=null;
 const keyName=c=>!c?'—':c.startsWith('Shift')?'Shift':c.startsWith('Control')?'Ctrl':c.startsWith('Alt')?'Alt':c.startsWith('Meta')?'Meta':c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num'+c.slice(6):c.startsWith('Arrow')?c.slice(5):c;
 const kmatch=(c,b)=>c===b||(/^(Shift|Control|Alt|Meta)/.test(b)&&c.startsWith(b.replace(/(Left|Right)$/,'')));
 function setBind(slot,code){if(RESERVED[code]){kbMsg=keyName(code)+' is already used by the game';return}
@@ -116,18 +117,28 @@ g.addColorStop(0,'#FFF3F4');g.addColorStop(.42,'#7B1028');g.addColorStop(1,'#D81
 // Artifacts: a tier of their own, offered only by the 5-minute boon. They
 // never appear on level-up or from a chest, so each one is a real event.
 const ART={harvest:['Soul Harvest','One charge: pulls in every gem on the map','💠'],
+evisc:['Eviscerate','One charge: slays everything on screen','🗡️'],
 heart:['Heart of the Grove','+60 max HP and heal to full','💗'],
 avarice:['Avarice','Gems are worth 50% more XP','👑'],
 heart2:['Second Heart','Survive one fatal blow at half health','🫀']};
 for(const k in ART)RAR[k]='a';
 function applyArt(k){const p=G.p;({
-harvest:()=>p.hv++, heart:()=>{p.mhp+=60;p.hp=p.mhp},
+harvest:()=>p.hv++, evisc:()=>p.ev++, heart:()=>{p.mhp+=60;p.hp=p.mhp},
 avarice:()=>p.xpm*=1.5, heart2:()=>p.rev++})[k]()}
 // Spending a Soul Harvest charge. Disabled at zero until another is picked up.
 function harvest(){const p=G.p;if(p.hv<1||!G.gm.length)return;p.hv--;
-let s=0;for(const g of G.gm){s+=Math.max(1,Math.round(g.v*p.xpm));g.got=1}p.xp+=s;
-G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};burst(p.x,p.y,'#59f0ff',34,340);
-G.fx.push({k:'ring',x:p.x,y:p.y,r:260,l:.45,m:.45,c:'#59f0ff'})}
+let s=0;for(const g of G.gm){s+=Math.max(1,Math.round(g.v*p.xpm));g.got=1;
+G.fx.push({k:'soul',x:g.x,y:g.y,big:g.v>=4,l:.52+Math.random()*.2,m:.72})}
+p.xp+=s;G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};
+burst(p.x,p.y,'#59f0ff',26,300);
+for(let i=0;i<3;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:140+i*120,l:.42+i*.1,m:.42+i*.1,c:'#59f0ff'})}
+function eviscerate(){const p=G.p;if(p.ev<1)return;
+const bx=W/2+70,by=H/2+70,hit=G.en.filter(e=>!e.dead&&Math.abs(e.x-p.x)<bx&&Math.abs(e.y-p.y)<by);
+if(!hit.length)return;p.ev--;
+for(const e of hit){G.fx.push({k:'cut',x:e.x,y:e.y,a:rnd(0,TAU),r:e.r*2.6,l:.3,m:.3});hurt(e,e.hp+1,'#ff3b5c')}
+G.msg={s:'Eviscerate — '+hit.length+' slain',t:3};
+burst(p.x,p.y,'#ff3b5c',30,420);
+for(let i=0;i<2;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:260+i*180,l:.4+i*.12,m:.4+i*.12,c:'#ff3b5c'})}
 const ET={slime:{n:'Slime',hp:14,spd:55,r:13,dmg:8,xp:1,c:'#7fd4ff'},goblin:{n:'Goblin',hp:12,spd:92,r:11,dmg:7,xp:1,c:'#b6e34f'},hobgoblin:{n:'Hobgoblin',hp:40,spd:68,r:15,dmg:11,xp:2,c:'#e8913f'},wolf:{n:'Dire Wolf',hp:24,spd:127,r:12,dmg:9,xp:2,c:'#aab0c8'},orc:{n:'Orc',hp:95,spd:58,r:19,dmg:16,xp:4,c:'#4f9a7a'},ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:24,xp:10,c:'#d9a066'},troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:20,c:'#7b8fae'}};
 const TIERS=[[0,'slime',5],[30,'goblin',4],[75,'hobgoblin',3],[105,'wolf',2],[165,'orc',3],[255,'ogre',2],[375,'troll',2]];
 function pickType(){const w=TIERS.map(x=>G.t<x[0]?0:x[2]*Math.min(1,(G.t-x[0])/150+.15)*Math.max(.25,1-(G.t-x[0])/420));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0&&w[i])return TIERS[i][1]}return 'slime'}
@@ -233,7 +244,7 @@ fire:[['meteor','Meteor Strike','🌠','Calls meteors down around your cursor'],
 ['burn','Immolation','🔥','Fireballs set foes alight, burning away their health']],
 bolt:[['para','Overload','⛓️','Strikes have a chance to root a foe in place'],
 ['storm','Thunderhead','🌩️','A cloud gathers over the thickest crowd and strikes it']]};
-function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,cls:[],gw:[],bar:[],boon:300}}
+function reset(){G={t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -255,7 +266,7 @@ G.pr.push({k:'msl',x:p.x,y:p.y,vx:Math.cos(q)*300,vy:Math.sin(q)*300,r:8,d:(16+6
 c:'#2BD9C4',l:2.4,h:new Set(),tgt:t})}}
 else if(k==='grav'){const m=mx<0?{x:p.x+Math.cos(aim())*180,y:p.y+Math.sin(aim())*180}:mw(),b5=ev?p.br.grav:0;
 G.gw.push({x:m.x,y:m.y,r:90+18*L,t:3+.5*L,m:3+.5*L,sl:Math.max(.3,.72-.09*L),
-pull:b5==='pull'?105:0,dmg:b5==='crush'?(8+2.4*L)*D:0,nx:.4})}
+pull:b5==='pull'?95:0,dmg:b5==='crush'?(8+2.4*L)*D:0,nx:.4})}
 else if(k==='bolt'){const br=ev?p.br.bolt:0,starts=1,jumps=2+L;
 if(br==='storm'&&G.cl.length<2){let best=null,bn=-1;
 for(const e of G.en){let c2=0;for(const o of G.en)if((o.x-e.x)**2+(o.y-e.y)**2<130*130)c2++;if(c2>bn){bn=c2;best=e}}
@@ -278,7 +289,7 @@ G.cl=G.cl.filter(c=>c.t>0);
 for(const g of G.gw){g.t-=dt;let tick=0;
 if(g.dmg){g.nx-=dt;if(g.nx<=0){g.nx=.5;tick=1}}
 for(const e of G.en){const dx=g.x-e.x,dy=g.y-e.y,d=Math.hypot(dx,dy);
-if(d<g.r){e.gs=g.sl;e.gt=.12;if(g.pull&&d>8){e.x+=dx/d*g.pull*dt;e.y+=dy/d*g.pull*dt}
+if(d<g.r){e.gs=g.sl;e.gt=.12;if(g.pull&&d>8){const pf=d<g.r*.42?1:.16;e.x+=dx/d*g.pull*pf*dt;e.y+=dy/d*g.pull*pf*dt}
 if(tick)hurt(e,g.dmg,'#9b5bff')}}}
 G.gw=G.gw.filter(g=>g.t>0);
 for(const k of['fire','bolt','grav','missile']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;if(G.ct[k]<=0){cast(k,L);G.ct[k]=BASE[k]*Math.max(.3,Math.pow(.9,p.cdr))*(L>=5?.85:1)}}
@@ -377,6 +388,7 @@ else if(e.key&&e.key.length===1&&pname.length<14&&/[A-Za-z0-9 _.'-]/.test(e.key)
 else if(S==='over'){if(['Space','Enter','KeyR'].includes(e.code))S='title'}
 else if(S==='level'){const i=+e.key-1;if(i>=0&&i<choices.length)pick(i)}
 else if(S==='play'&&kmatch(e.code,KB.harvest))harvest();
+else if(S==='play'&&kmatch(e.code,KB.evisc))eviscerate();
 else if(S==='play'&&kmatch(e.code,KB.mirror))mirror();
 else if(S==='play'&&kmatch(e.code,KB.blink))blink();
 else if((S==='play'||S==='pause')&&e.code==='KeyM')toggleMute();
@@ -437,9 +449,9 @@ ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(p.x-18,p.y+24,36,5);ctx.fillStyle='#
 // Small readiness pips under the player: lit when an active can be used.
 // Deliberately tiny, since this is where the player's eye already is.
 const rp=[];for(const k of['blink','mirror'])if(p.sp[k])rp.push({k,L:p.sp[k]});
-if(p.ar&&p.ar.harvest)rp.push({k:'harvest',L:p.hv});
+if(p.ar)for(const k in CHG)if(p.ar[k])rp.push({k,L:p[CHG[k]]});
 rp.forEach((a,i)=>{const ax=p.x-(rp.length-1)*5+i*10,ay=p.y+36;
-const pc=a.k==='harvest'?'#59f0ff':SP[a.k].c;
+const pc=a.k==='harvest'?'#59f0ff':a.k==='evisc'?'#ff3b5c':SP[a.k].c;
 if(slotCD({k:a.k,L:a.L})<=0){ctx.globalCompositeOperation='lighter';gl(ax,ay,8,pc,.45);ctx.globalCompositeOperation='source-over';
 ctx.fillStyle=pc;ctx.beginPath();ctx.arc(ax,ay,2.6,0,TAU);ctx.fill()}
 else{ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(ax,ay,2.6,0,TAU);ctx.stroke()}})}
@@ -487,6 +499,17 @@ for(const b of G.pr){ctx.fillStyle=b.c;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU
 ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(b.x-b.r*.25,b.y-b.r*.25,b.r*.4,0,TAU);ctx.fill()}
 ctx.globalCompositeOperation='lighter';
 for(const f of G.fx){const k=f.l/f.m;if(f.k==='ring'){ctx.strokeStyle=f.c;ctx.globalAlpha=k;ctx.lineWidth=6*k+1;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1.0-.6*k),0,TAU);ctx.stroke();gl(f.x,f.y,f.r*1.3,f.c,.5*k)}
+else if(f.k==='soul'){const k=1-f.l/f.m,e2=k*k*(3-2*k),tr=Math.max(0,k-.2),e3=tr*tr*(3-2*tr);
+const cx=f.x+(G.p.x-f.x)*e2,cy=f.y+(G.p.y-f.y)*e2,px=f.x+(G.p.x-f.x)*e3,py=f.y+(G.p.y-f.y)*e3;
+ctx.globalAlpha=Math.min(1,(1-k)*2.4);ctx.strokeStyle=f.big?'#ff7ad9':'#59f0ff';ctx.lineWidth=f.big?3:2;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(cx,cy);ctx.stroke();ctx.lineCap='butt';
+gl(cx,cy,f.big?13:9,f.big?'#ff7ad9':'#59f0ff');gl(cx,cy,3,'#fff');ctx.globalAlpha=1}
+else if(f.k==='cut'){const k=f.l/f.m;ctx.globalAlpha=k;
+ctx.strokeStyle='#ff3b5c';ctx.lineWidth=3*k+1;ctx.lineCap='round';
+for(const o of[0,1.25]){ctx.beginPath();
+ctx.moveTo(f.x+Math.cos(f.a+o)*f.r*(1.1-k*.5),f.y+Math.sin(f.a+o)*f.r*(1.1-k*.5));
+ctx.lineTo(f.x-Math.cos(f.a+o)*f.r*(1.1-k*.5),f.y-Math.sin(f.a+o)*f.r*(1.1-k*.5));ctx.stroke()}
+ctx.lineCap='butt';gl(f.x,f.y,f.r*1.2,'#ff3b5c',k*.55);ctx.globalAlpha=1}
 else if(f.k==='cone'){const k2=f.l/f.m;ctx.globalAlpha=k2*.6;
 const rg=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
 rg.addColorStop(0,'rgba(150,215,255,.9)');rg.addColorStop(.55,'rgba(34,120,224,.5)');rg.addColorStop(1,'rgba(22,104,216,0)');
@@ -530,9 +553,9 @@ const idesc=it=>{if(it.t==='ar')return ART[it.k][1];
 if(it.t!=='sp')return(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':'');
 const b=it.L>=5&&bpath(it.k);return b?b[3]:dtext(it.k,it.L)};
 const icol=it=>it.t==='sp'&&it.L>=5?'#ffd36e':RC[RAR[it.k]][0];
-const ilab=it=>it.k==='harvest'?(G.p.hv>0?'×'+G.p.hv:'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Relic'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
+const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Relic'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
 function slotCD(it){const p=G.p,L=it.L;
-if(it.k==='harvest')return p.hv>0?0:1;
+if(CHG[it.k])return p[CHG[it.k]]>0?0:1;
 if(it.k==='blink')return Math.max(0,Math.min(1,p.blT/3));
 if(it.k==='mirror')return Math.max(0,Math.min(1,p.miT/(18-2*L)));
 if(it.k==='shield'&&!p.sh)return Math.max(0,Math.min(1,p.shT/(35-5*L)));return 0}
@@ -553,8 +576,8 @@ ctx.fillStyle='#160a36';ctx.font='700 11px '+F;ctx.fillText(g.items.length,x+45,
 function drawBar(){const p=G.p,act=[],spl=[],pas=[],art=[];
 for(const k in p.sp)(ACTS[k]?act:spl).push({k,t:'sp',L:p.sp[k]});
 for(const k in p.ps)pas.push({k,t:'ps',L:p.ps[k]});
-for(const k in p.ar)if(k!=='harvest')art.push({k,t:'ar',L:p.ar[k]});
-if(p.ar.harvest)act.push({k:'harvest',t:'ar',L:p.hv,chg:1});
+for(const k in p.ar)if(!CHG[k])art.push({k,t:'ar',L:p.ar[k]});
+for(const k in CHG)if(p.ar[k])act.push({k,t:'ar',L:p[CHG[k]],chg:1});
 for(const a of[spl,pas,art])a.sort((u,v)=>v.L-u.L);act.sort((u,v)=>(u.chg?1:0)-(v.chg?1:0)||v.L-u.L);
 G.bar=[];G.grp=[];let i=0;
 for(const it of act){it.x=14+i*52;it.y=H-60;G.bar.push(it);drawSlot(it);i++}
