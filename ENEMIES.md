@@ -4,11 +4,18 @@ Reference for balancing. Everything here is read from `index.html`; if you chang
 
 ## Baseline v1
 
-Everything on this page is **Baseline v1**: the tuned reference configuration, tagged in git as `baseline-v1`. All three difficulty tiers currently run it unmodified.
+Everything on this page is **Baseline v1**: the tuned reference configuration, frozen at commit `5c3f677`. All three difficulty tiers currently run it unmodified.
 
 Difficulty is expressed as multipliers on top of this baseline, never by editing the baseline itself. To make a tier easier or harder, change its row in `DIFFS`; leave `ET`, `TIERS` and the spawn curve alone. That way the reference stays recoverable and every tier is described relative to one known-good point.
 
-To see exactly what Baseline v1 was: `git show baseline-v1`.
+To see exactly what Baseline v1 was:
+
+```
+git show 5c3f677:index.html
+git diff 5c3f677 -- index.html    # what has changed since
+```
+
+Full SHA: `5c3f677bd2340bc66170c359cbe4664832048ab7`
 
 ## Base stats
 
