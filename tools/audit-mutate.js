@@ -37,6 +37,8 @@ const M=[
  ['Regeneration 0.2 -> 0.9 HP/s', s=>s.replace("'+0.2 HP per second'","'+0.9 HP per second'")],
  ['Bramble Tithe 20% -> 60%', s=>s.replace("'Foes the thorns touch yield 20% more XP'","'Foes the thorns touch yield 60% more XP'")],
  ['Warchief 30% faster -> 80%', s=>s.replace('if(e.bf)s=Math.min(s*1.3,SPDCAP)','if(e.bf)s=Math.min(s*1.8,SPDCAP)')],
+ ['Second Heart pip removed', s=>s.replace("if(p.ar&&p.ar.heart2)rp.push({k:'heart2',L:p.rev});","")],
+ ['Armor icon back to a helmet', s=>s.replace('\u{1F9FF}','\u{1FA96}')],
 ];
 let caught=0;
 for(const [name,fn] of M){

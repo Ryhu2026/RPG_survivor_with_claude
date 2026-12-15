@@ -419,3 +419,22 @@ Two things that made the rebuild work are worth keeping:
 - **Scope is the line the name sits on, and nothing wider.** This was the whole difficulty. A 600-character window let Swift Boots' number be satisfied by the `×1.2` in Arcane Power's row one line above; tightening to 240 still let Regeneration's figure be satisfied by Quick Cast's two rows down. Both were false *passes* that looked like coverage. Every entry states its own numbers on its own line, so the line is the right scope and costs nothing.
 
 The lasting change is `tools/audit-mutate.js`, kept in the repo and documented in `CLAUDE.md`. **A gate nobody has tried to get past is not known to be shut.** A pass count measures how much the audit has been asked, never how much it would notice — and that number was off by a factor of nineteen.
+
+
+### D41. Second Heart shows whether it is still there
+
+Second Heart sat in the skill bar looking exactly the same whether the extra life was still in hand or had been spent ten minutes earlier. Of every artifact it is the one that most needs to be readable at a glance, and it was the only one that could not be read at all.
+
+Removing it when spent was the wrong fix — it is still a thing you own, and the bar is a record of your build. So it stays, and the **state** is shown instead: a heart-shaped pip under the character, lit while held and hollow once used, in the same row and the same visual language as the readiness pips for Blink, Mirror Image, Soul Harvest and Eviscerate. That row is already where the eye is.
+
+The obvious implementation was to add `heart2` to `CHG`, the artifact-to-charge-counter map, which would have given it the pip, the dimmed slot and the "spent" label for free. **It would also have moved it out of the Artifacts group and into Actives**, because `CHG` is what the skill bar uses to decide which artifacts are triggerable. Second Heart is not triggerable. It gets its own readiness test instead, three lines rather than one.
+
+The pip is a heart rather than a dot. With up to five pips in the row, colour alone identifies them; a shape says which one went out without the player having to learn the palette.
+
+The slot label now reads "spent" too, since that cost nothing once the state was known.
+
+### D42. The Armor icon was a military helmet
+
+`🪖`, U+1FA96, in a game of warlocks and thorn wreaths. Replaced with `🧿`, a warding amulet: bright, round, jewel-like, and unmistakably a charm rather than equipment.
+
+`🛡️` was unavailable — it belongs to Arcane Shield — and `🪨` is the Ironhide affix's mark, so a stone-skin reading would have collided with an enemy property on the same screen. The constraint that actually decided it is that both passives and affixes are visible at once.

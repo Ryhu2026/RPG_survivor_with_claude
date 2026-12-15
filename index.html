@@ -161,7 +161,7 @@ blink:['Short teleport toward the cursor','Blink farther','Blink farther','Blink
 mirror:['Summons a decoy that draws enemies','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Summons two decoys at once'],
 grav:['A well that slows everything inside it','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Opens a path at rank 5'],
 missile:['Homes in on the sturdiest foe nearby','More damage','More damage','More damage','Opens a path at rank 5']};
-const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🪖']};
+const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🧿']};
 const RAR={fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare'],a:['#C8203C','Artifact']},RCH={r:.12,u:.35};
 // Artifact cards get a white-burgundy-red sweep rather than a flat border.
@@ -1051,11 +1051,22 @@ ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(p.x-18,p.y+24,36,5);ctx.fillStyle='#
 // Deliberately tiny, since this is where the player's eye already is.
 const rp=[];for(const k of['blink','mirror'])if(p.sp[k])rp.push({k,L:p.sp[k]});
 if(p.ar)for(const k in CHG)if(p.ar[k])rp.push({k,L:p[CHG[k]]});
+// Second Heart is not an active and must not join CHG, which would move it
+// out of the Artifacts group. It gets a pip of its own because the skill bar
+// alone cannot say whether it has already been spent.
+if(p.ar&&p.ar.heart2)rp.push({k:'heart2',L:p.rev});
+const pipCD=a=>a.k==='heart2'?(p.rev>0?0:1):slotCD({k:a.k,L:a.L});
 rp.forEach((a,i)=>{const ax=p.x-(rp.length-1)*5+i*10,ay=p.y+36;
-const pc=a.k==='harvest'?'#59f0ff':a.k==='evisc'?'#ff3b5c':SP[a.k].c;
-if(slotCD({k:a.k,L:a.L})<=0){ctx.globalCompositeOperation='lighter';gl(ax,ay,8,pc,.45);ctx.globalCompositeOperation='source-over';
-ctx.fillStyle=pc;ctx.beginPath();ctx.arc(ax,ay,2.6,0,TAU);ctx.fill()}
-else{ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(ax,ay,2.6,0,TAU);ctx.stroke()}})}
+const pc=a.k==='harvest'?'#59f0ff':a.k==='evisc'?'#ff3b5c':a.k==='heart2'?'#ff5f7a':SP[a.k].c;
+const lit=pipCD(a)<=0;
+// A heart rather than a dot, so a glance says which pip went out.
+const shape=()=>{if(a.k!=='heart2'){ctx.beginPath();ctx.arc(ax,ay,2.6,0,TAU);return}
+ const w=3.1,hh=2.9;ctx.beginPath();ctx.moveTo(ax,ay+hh);
+ ctx.bezierCurveTo(ax-w*1.5,ay-hh*.35,ax-w*.45,ay-hh*1.3,ax,ay-hh*.35);
+ ctx.bezierCurveTo(ax+w*.45,ay-hh*1.3,ax+w*1.5,ay-hh*.35,ax,ay+hh);ctx.closePath()};
+if(lit){ctx.globalCompositeOperation='lighter';gl(ax,ay,8,pc,.45);ctx.globalCompositeOperation='source-over';
+ctx.fillStyle=pc;shape();ctx.fill()}
+else{ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1.3;shape();ctx.stroke()}})}
 function world(cx,cy){bg(cx,cy);ctx.save();ctx.translate(-cx,-cy);drawObs(cx,cy);
 ctx.globalCompositeOperation='lighter';
 for(const g of G.gm){const P=gemT(g.v);gl(g.x,g.y,P.r*2,P.h,.3)}
@@ -1188,9 +1199,10 @@ const idesc=it=>{if(it.t==='ar')return ART[it.k][1];
 if(it.t!=='sp')return(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':'');
 const b=it.L>=5&&bpath(it.k);return b?b[3]:dtext(it.k,it.L)};
 const icol=it=>it.t==='sp'&&it.L>=5?'#ffd36e':RC[RAR[it.k]][0];
-const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Artifact'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
+const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.k==='heart2'?(G.p.rev>0?(G.p.rev>1?'×'+G.p.rev:'Artifact'):'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Artifact'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
 function slotCD(it){const p=G.p,L=it.L;
 if(CHG[it.k])return p[CHG[it.k]]>0?0:1;
+if(it.k==='heart2')return p.rev>0?0:1;
 if(it.k==='blink')return Math.max(0,Math.min(1,p.blT/3));
 if(it.k==='mirror')return Math.max(0,Math.min(1,p.miT/(18-2*L)));
 if(it.k==='shield'&&!p.sh)return Math.max(0,Math.min(1,p.shT/(35-5*L)));return 0}

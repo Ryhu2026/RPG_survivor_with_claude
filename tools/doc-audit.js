@@ -173,6 +173,16 @@ check('facing is overridable for portraits',/const fac=e=>e\.fa!=null/.test(src)
 check('one path for every hit on the player',
  (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===3);
 check('the name field has focus state',/nameF/.test(src)&&/nameBox/.test(src));
+// Second Heart's state must be visible somewhere, and it must not become an
+// active: putting it in CHG would move it out of the Artifacts group.
+check('Second Heart has a readiness pip',/p\.ar&&p\.ar\.heart2\)rp\.push/.test(src));
+check('Second Heart reads p.rev, not a charge counter',/a\.k==='heart2'\?\(p\.rev>0\?0:1\)/.test(src));
+check('Second Heart is not an active',!/CHG=\{[^}]*heart2/.test(src));
+check('its slot says "spent" once used',/it\.k==='heart2'\?\(G\.p\.rev>0\?/.test(src));
+check('the pip is documented',/heart-shaped pip/.test(docs['SPELLS.md']));
+// Icons the theme has already rejected.
+for(const [g,why] of [['\u{1FA96}','military helmet']])
+ check('no '+why+' icon in the game',!src.includes(g));
 // The game's own wording must match the documentation's. "Relics" lived in
 // the skill bar for weeks while every document said "Artifacts", so looking
 // up what the game showed you found nothing.

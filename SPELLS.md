@@ -107,6 +107,8 @@ Leaves orbit you and shred anything they touch. No aiming required; each enemy c
 
 Triggered by the player. These stay as individual icons on the skill bar with their cooldown shading visible, and small pips under the character light up when one is ready.
 
+Second Heart borrows those pips even though nothing triggers it. It is the one artifact whose state cannot be read from the skill bar — the slot looks identical whether the life is still there or was spent ten minutes ago — so it gets a heart-shaped pip, lit while held and hollow once used, and its slot now reads "spent". It is **not** an active and stays in the Artifacts group; see [D41](DECISIONS.md#d41-second-heart-shows-whether-it-is-still-there).
+
 Blink, Mirror Image, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
 
 ### Arcane Shield — Uncommon
@@ -243,7 +245,7 @@ Three of the five are offered each time, and repeats stack.
 | Eviscerate | One charge. Press `Q` to slay everything on screen, dropping all its experience |
 | Heart of the Grove | +60 max health and a full heal |
 | Avarice | ×1.5 XP from every gem |
-| Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills |
+| Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills. A **heart-shaped pip** under the character is lit while it is held and hollow once spent |
 
 Soul Harvest and Eviscerate are the two you trigger rather than simply gain. Eviscerate reaches only what is on screen, so anything beyond the viewport walks in untouched — timing matters as much as the charge.
 
