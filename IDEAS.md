@@ -50,3 +50,68 @@ The end screen reports time, level, kills and score, which says nothing about *h
 - XP collected, gems picked up, and how much came from artifacts.
 
 Cheap to collect: a counter object on `G` incremented inside `hurt` and the heal paths, keyed by the source already passed in. The work is mostly in presenting it without crowding the end screen — probably a second panel reached from there rather than more rows on the first.
+
+## 7. Biomes
+
+One grassy forest is the whole world today. The terrain is generated in chunks from a deterministic hash (`hr(i,j,k)`, cached in `OC`, collision circles in `HC`), so the ground colour, the scatter table and the obstacle set are already parameterised in one place — a biome is mostly a palette and a different scatter, not new machinery.
+
+Two ways to reach them, and which one is right is the open question:
+
+- **Chosen at the start**, alongside difficulty. Simple, immediately understandable, and it makes a biome a flavour choice rather than progress. Risks being cosmetic.
+- **Travelled to during a run**, so the map has layers or regions and crossing into one is a visible event. Far more interesting, and it gives the mid-run stretch something to reward moving. This needs the world function to take a region into account — either concentric bands around the origin, or large cells of a coarser hash — and the chunk cache keyed accordingly.
+
+If biomes are travelled to, they should mean something mechanically: different foes weighted per biome, different obstacle density, maybe a hazard. A snowfield where everything is a little faster, a swamp where the obstacles are thick and sight lines short, a scorched plain with no cover at all. That also gives the 30-minute boss somewhere to live.
+
+## 8. Critical strikes
+
+A chance-based damage multiplier, probably two separate passives: one raising crit chance, one raising crit damage. Both **Rare**, which fits — they are multiplicative with everything, and Mirror Image is the only Rare node today.
+
+Mechanically it is a small change. `hurt(e,d,c)` is the single choke point every damage source already passes through, so the roll belongs there, with a brighter hit colour and a larger number on a crit.
+
+The balance question is the real work, and it is not small:
+
+- Arcane Power is already multiplicative at ×1.2 per rank. Crit stacked on top compounds a second time, and the pair is how a run would run away with itself.
+- Thorn Wreath and Frost Cone tick many small hits per second; Fireball and Arcane Missile land few large ones. A flat crit chance is worth far more to the tickers unless crit is weighted per spell or the tick spells are excluded.
+- A high-variance stat makes the enemy scaling curve harder to read, and the curve was tuned against steady damage.
+
+Worth prototyping with the per-spell damage counters from item 6 in place first, so the effect can be measured rather than guessed at.
+
+## 9. An enemy that shoots
+
+Every foe is melee, so the entire threat model is "do not be touched", and movement solves all of it. An archer — a ranged tier that stops at a distance and looses arrows — changes the shape of the problem: cover starts to matter, the trees and rocks become useful rather than only obstructive, and standing still to let Thorn Wreath work carries a cost.
+
+Needs an enemy projectile list (`G.ep`, mirroring `G.pr`), a simple state machine on the enemy — approach to range, stop, wind up, fire, reposition — and a telegraph before the shot so it is dodgeable rather than unfair.
+
+The payoff beyond the enemy itself is that it makes defensive powers meaningful. Arcane Shield currently blocks a melee touch; against arrows it has an obvious job. It also opens the door to powers that exist only because projectiles do — a ward that deflects them, a passive that reduces ranged damage, cover that actually blocks line of fire.
+
+## 10. Arcane Missile: a second missile at rank 3
+
+Right now it fires one missile at every rank and Barrage takes it to three. Better: a second missile at rank 3, so the spell visibly changes before rank 5, and Barrage goes to **five** rather than three.
+
+A one-line change in `cast` (`n2`), but per-missile damage needs to come down to compensate, or rank 3 is a 100% damage jump in one card. Lance, the other path, stays a single piercing missile and will need its own damage look after it, since it would then be one missile against five.
+
+## 11. Potions as a reward
+
+A consumable that restores health on demand, held until used. Everything needed already exists: the artifact charges (`p.hv`, `p.ev`) are exactly this pattern — a counter, an entry in `CHG`, a rebindable key in `BINDS`, a readiness pip under the player.
+
+Open questions: where they come from (chests are the natural home, and chests currently always give an upgrade), whether more than one can be held, and whether healing on demand undercuts Regeneration and Vitality. Probably a small stack, chest-only, healing a percentage rather than a flat amount so it keeps value late.
+
+## 12. Fewer elites, but each one an event
+
+An elite arrives every 60 seconds and is simply a bigger, tougher version of whatever tier is current — 5× health, 1.5× size, 6× XP, a gold glow and a health bar. It is a speed bump, not an encounter.
+
+Make them rarer and make each one matter. Give an elite a property that changes how the fight is fought:
+
+- **Warder** — nearby foes take no damage while it lives, so it has to be killed first
+- **Regenerative** — heals quickly unless the damage is sustained, punishing a single-burst build
+- others in the same spirit: one that splits, one that is immune to slows, one that empowers the pack around it
+
+And an elite should **drop an upgrade** on death, the way chests do. That turns each one into a decision — fight it or leave it — which is exactly what a once-every-few-minutes event should be.
+
+## 13. The dire wolf outruns the player
+
+Two speed cuts have not fixed it, and the cause is the time scaling rather than the base number. The wolf's base is 127 against a player base of 170, but enemy speed scales by `1 + min(t/600, 0.6)`, so the wolf passes the player at about **3:23** and tops out near 203 — faster than an unbooted player can ever move, and roughly level with three ranks of Swift Boots. After that it simply arrives, and nothing the player does with movement prevents the hit.
+
+Lowering the base again only moves the crossing point later; the fix should change what the wolf *does*. The idea worth trying: give it a lunge. It closes to a short distance, stops, telegraphs, then leaps — fast, committed, in a straight line — and if the leap misses it has to recover before trying again. That makes it genuinely dangerous while making it dodgeable, which the current version is not, and it gives the fastest enemy in the game an animation that reads at a glance.
+
+Related: cap enemy speed at something below the player's base, so no foe can ever catch a moving player purely by outrunning them. Speed should buy pressure, not guaranteed contact.
