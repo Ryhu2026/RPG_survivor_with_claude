@@ -60,7 +60,7 @@ The wolf no longer chases in a straight line. It hunts in four states:
 | Stalk | — | ordinary pursuit at capped speed; at 190px with the cooldown ready, it winds up |
 | Wind | 0.45s | stops, crouches, a dashed line shows where the leap will go |
 | Leap | 0.35s | 520 px/s along the stored direction, committed, does not track. Contact deals **×1.6** |
-| Spent | 0.9s | cannot move, flattened, and **cannot damage by contact** |
+| Spent | 0.9s, or 0.80s on Impossible | cannot move, flattened, and **cannot damage by contact** |
 
 Cooldown 2.2s between lunges. Measured leap distance about 182px. Reasoning in [D6](DECISIONS.md#d6-the-dire-wolf-hunts-rather-than-chases).
 
@@ -158,8 +158,12 @@ Easy softens enemy health and contact damage. Hard and Impossible raise health, 
 | Enemy speed | ×1 | ×1 | ×1.08 |
 | XP | ×1 | ×1 | ×1 |
 | Invulnerability after a hit | 0.60s | 0.60s | **0.45s** |
+| Seconds between elites | 150s | 150s | **120s** |
+| Dire wolf recovery after a lunge | 0.90s | 0.90s | **0.80s** |
 
 Impossible's health multiplier came down from 1.6, which was lengthening time-to-kill without making anything more dangerous ([D34](DECISIONS.md#d34-impossibles-health-multiplier-bought-tedium-not-difficulty)). Its shorter invulnerability window is the one tier-specific change aimed at the moment a run actually ends ([D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible)).
+
+The last two rows are **texture, not difficulty, and were measured as such before being taken** ([D35](DECISIONS.md#d35-two-impossible-changes-taken-on-feel-and-one-refused)). Faster elites put a fifth affix on screen in a run that would otherwise show four; the shorter wolf recovery raises wolf uptime by about 11%. A third candidate — lifting the speed cap by 15 on Impossible — was refused.
 
 Tuning is a single-table edit in `DIFFS`. The invulnerability window is `IFRAME` × that tier's `iv`, so the baseline stays frozen.
 

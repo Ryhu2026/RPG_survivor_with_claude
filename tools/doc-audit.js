@@ -19,6 +19,7 @@ function table(name){const i=src.indexOf('const '+name+'=');if(i<0)return null;
  return eval('('+src.slice(j,k+1)+')')}
 const SP=table('SP'),PS=table('PS'),ART=table('ART'),BR=table('BR'),AFF=table('AFF'),ET=table('ET');
 const DIFFS=table('DIFFS'),IFRAME=parseFloat(src.match(/IFRAME=([\d.]+)/)[1]);
+const ELITEI=parseFloat(src.match(/ELITEI=([\d.]+)/)[1]);
 const fail=[],ok=[];
 const check=(l,c,d)=>{(c?ok:fail).push(l+(d!==undefined?'  ['+d+']':''))};
 for(const k in SP){check('spell name "'+SP[k].n+'" documented',docs['SPELLS.md'].includes(SP[k].n));
@@ -33,7 +34,7 @@ for(const k in ET){const e=ET[k];
 const num=re=>{const m=src.match(re);return m&&m[1]};
 // Each entry: label, how to read it from the code, expected value, and how the
 // docs are allowed to phrase it (some are written in human terms, not raw units).
-const C=[['SPDCAP',/SPDCAP=(\d+)/,'158'],['elite interval',/G\.elite\+=(\d+)/,'150'],
+const C=[['SPDCAP',/SPDCAP=(\d+)/,'158'],['elite interval',/ELITEI=(\d+)/,'150'],
  ['elite hp mult',/sc=S0\*\(el\?(\d+):1\)/,'8'],['elite xp mult',/T\.xp\*S0\*\(el\?(\d+):1\)/,'10'],
  ['elite radius',/r:T\.r\*\(el\?([\d.]+):1\)/,'1.7'],['ENDT',/ENDT=(\d+)/,'1800'],
  ['WINB',/WINB=([\d.]+)/,'1.3'],['WARD_R',/WARD_R=(\d+)/,'220'],['CHIEF_R',/CHIEF_R=(\d+)/,'200'],
@@ -45,15 +46,19 @@ for(const [n,re,want] of C){const got=num(re);check(n+' = '+want+' in code',got=
  check(n+' appears in the docs',all.includes(want)||(phrase&&all.includes(phrase)),phrase||want)}
 // Difficulty multipliers, read from DIFFS rather than trusted. Each tier's row in
 // ENEMIES.md must carry every value, so retuning a tier cannot leave the table behind.
-const DM={easy:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1},
- hard:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1},
- imp:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75}};
+const DM={easy:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1,elite:1,wspent:.9},
+ hard:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9},
+ imp:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8}};
 for(const d of DIFFS){const want=DM[d.k];
  check('difficulty "'+d.k+'" known to the audit',!!want);
  if(!want)continue;
  for(const key in want)check(d.k+'.'+key+' = '+want[key],d.m[key]===want[key],d.m[key]);
  const iv=(IFRAME*d.m.iv).toFixed(2)+'s';
- check(d.k+' invulnerability '+iv+' in ENEMIES',docs['ENEMIES.md'].includes(iv),iv)}
+ check(d.k+' invulnerability '+iv+' in ENEMIES',docs['ENEMIES.md'].includes(iv),iv);
+ const el=(ELITEI*d.m.elite)+'s';
+ check(d.k+' elite cadence '+el+' in ENEMIES',docs['ENEMIES.md'].includes(el),el);
+ const ws=d.m.wspent.toFixed(2)+'s';
+ check(d.k+' wolf recovery '+ws+' in ENEMIES',docs['ENEMIES.md'].includes(ws),ws)}
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
@@ -61,6 +66,8 @@ check('5 artifacts',Object.keys(ART).length===5,Object.keys(ART).length);
 check('5 affixes',Object.keys(AFF).length===5,Object.keys(AFF).length);
 check('7 forks, 14 paths',Object.keys(BR).length===7&&paths===14,Object.keys(BR).length+'/'+paths);
 check('docs say seven fork',/[Ss]even of the nine/.test(all));
+check('M mutes on the title screen',/!nameF&&e\.code==='KeyM'/.test(src));
+check('the name field has focus state',/nameF/.test(src)&&/nameBox/.test(src));
 // The game's own wording must match the documentation's. "Relics" lived in
 // the skill bar for weeks while every document said "Artifacts", so looking
 // up what the game showed you found nothing.

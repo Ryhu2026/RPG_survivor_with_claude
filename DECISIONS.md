@@ -317,3 +317,25 @@ Lowered 1.6 → 1.35. Health was never binding: player damage compounds past it 
 The measurement is honest about the direction. With the health change in, Impossible runs *longer* than Hard in all three cells — 205s/27s/21s against 187s/26s/19s — because faster kills mean more gems and a stronger player. Isolating the two changes, the i-frame half alone gave 174s/26s/26s against 163s/27s/20s: also longer.
 
 So this change was justified on tedium, delivered on tedium, and **Impossible is still not harder than Hard by any measure available.** That remains open, and the archer is the next thing to try.
+
+### D35. Two Impossible changes taken on feel, and one refused
+
+Three tier-specific changes were measured together before any were taken. All three verified mechanically; none moved survival; two were kept anyway on grounds that survival time cannot speak to.
+
+**Elites every 120s instead of 150s — taken.** Honest size: one extra elite per twelve minutes, 12 → 15 across a full run, and +1.3% XP (30,396 → 30,801 at 12:00). Not a difficulty change. The case for it is variety: with five affixes and twelve appearances, a run shows roughly four of them, and fifteen shows five.
+
+**Dire wolf recovery 0.9s → 0.8s — taken.** Raises wolf uptime about 11% by shortening the window where it lies flat and harmless. The matching `wind` change, 0.45 → 0.40, was **not** taken: it is 50ms, three frames of telegraph, and the bot cannot register a telegraph at all because it re-plans every frame — the same instrument limit as [D32](DECISIONS.md#d32-spawn-placement-cannot-make-impossible-harder). Shipping a feel change that nothing can check is worse than not shipping it.
+
+**Speed cap +15 to 173 on Impossible — refused.** It reverses [D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap), *nothing may outrun a moving player*, and buys almost nothing for it. In practice it is a dire-wolf-only change: at late-run scaling the only two tiers near the ceiling are the goblin at 159 and the wolf at 219, so +15 moves the goblin by 1 px/s. And 173 against a player's 170 is a **1.8% margin** — three pixels a second, seventeen seconds to gain fifty. Measured with the player pinned at exactly 170 and no Swift Boots, eight runs per cell: 31s/19s against Hard's 24s/21s, noise.
+
+The first measurement of it was invalid and the error is worth recording: the standard test loadout carries two ranks of Swift Boots, putting the bot at 198 px/s, where a 173 wolf is irrelevant by construction. **A difficulty lever aimed at a threshold must be tested against a build that sits on that threshold.**
+
+If wolves should genuinely catch people, the lever is the lunge — range 190, speed 520, cooldown 2.2s — not the walk speed, and it costs no decision to change.
+
+### D36. The name field has focus, so M can mute on the title screen
+
+M muted during a run and on the pause screen but not on the title screen, while the title screen's own footer advertised "M mutes". The cause was a collision, not an oversight: every printable key on the title screen feeds the name field, so binding M would have made it impossible to type Emma, Sam or Tim.
+
+Resolved with the smallest thing that is still correct — the field has a focus state. It starts focused when no name is stored and unfocused when one is, clicking it focuses it, clicking anywhere else or returning from a run unfocuses it. Keystrokes go to the field only when it is focused, so M is free the rest of the time. The caret and the bright border now mean something, and the prompt beneath reads "Press Enter to begin" for a returning player instead of telling them to type a name they already have.
+
+Recorded because the generalisation is cheap: **a screen that both accepts text and claims a hotkey needs a focus concept, not a priority rule.**
