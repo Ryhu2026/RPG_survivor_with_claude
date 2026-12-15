@@ -155,7 +155,8 @@ for(const d of DIFFS){const want=DM[d.k];
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
-check('5 artifacts',Object.keys(ART).length===5,Object.keys(ART).length);
+check('6 artifacts',Object.keys(ART).length===6,Object.keys(ART).length);
+check('docs say three of the six',/[Tt]hree of the six/.test(all));
 check('5 affixes',Object.keys(AFF).length===5,Object.keys(AFF).length);
 check('7 forks, 14 paths',Object.keys(BR).length===7&&paths===14,Object.keys(BR).length+'/'+paths);
 check('docs say seven fork',/[Ss]even of the nine/.test(all));
@@ -180,6 +181,14 @@ check('Second Heart reads p.rev, not a charge counter',/a\.k==='heart2'\?\(p\.re
 check('Second Heart is not an active',!/CHG=\{[^}]*heart2/.test(src));
 check('its slot says "spent" once used',/it\.k==='heart2'\?\(G\.p\.rev>0\?/.test(src));
 check('the pip is documented',/heart-shaped pip/.test(docs['SPELLS.md']));
+// Crystal Edge is the only thing in the game that can end a run outright, so
+// each half of the bargain is checked, and so is the fact that it says so.
+check('Crystal Edge triples damage',/edge:\(\)=>\{p\.dmg\*=3;p\.glass=1\}/.test(src));
+check('a landed blow is fatal under it',/if\(p\.glass\)\{tk=p\.hp;/.test(src));
+check('the shield still blocks it',src.indexOf('if(p.sh){p.sh=0')<src.indexOf('if(p.glass){tk=p.hp;'));
+// The source writes the dash as an escape; the document writes the character.
+check('the health bar says so',/CRYSTAL[^']*ONE HIT/.test(src)&&/CRYSTAL \u2014 ONE HIT/.test(docs['SPELLS.md']));
+check('Crystal Edge documented as x3',/\*\*\u00d73 damage\*\*/.test(docs['SPELLS.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])
  check('no '+why+' icon in the game',!src.includes(g));

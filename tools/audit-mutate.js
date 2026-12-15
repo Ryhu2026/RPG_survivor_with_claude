@@ -39,6 +39,9 @@ const M=[
  ['Warchief 30% faster -> 80%', s=>s.replace('if(e.bf)s=Math.min(s*1.3,SPDCAP)','if(e.bf)s=Math.min(s*1.8,SPDCAP)')],
  ['Second Heart pip removed', s=>s.replace("if(p.ar&&p.ar.heart2)rp.push({k:'heart2',L:p.rev});","")],
  ['Armor icon back to a helmet', s=>s.replace('\u{1F9FF}','\u{1FA96}')],
+ ['Crystal Edge x3 -> x5', s=>s.replace('edge:()=>{p.dmg*=3','edge:()=>{p.dmg*=5')],
+ ['Crystal Edge stops being fatal', s=>s.replace('if(p.glass){tk=p.hp;','if(0){tk=p.hp;')],
+ ['a sixth artifact removed', s=>s.replace(/,\n?edge:\['Crystal Edge'[^\]]*\]/,'')],
 ];
 let caught=0;
 for(const [name,fn] of M){

@@ -122,6 +122,9 @@ window.__armorRun=(c)=>{
   if(k==='dmg')p.dmg*=1.2; else if(k==='spd')p.spd*=1.08; else if(k==='mag')p.mag+=.4;
   else if(k==='cdr')p.cdr++; else if(k==='hp'){p.mhp+=25;p.hp=Math.min(p.mhp,p.hp+25)}
   else if(k==='regen'&&p.ps.regen===5){p.mhp+=15;p.hp+=15}}
+ // Artifacts, through the game's own applyArt so the test cannot drift
+ // from what picking the card actually does.
+ if(c.art)for(const k of c.art){p.ar[k]=(p.ar[k]||0)+1;d.applyArt(k)}
  p.hp=p.mhp;p.lvl=20;
  // Warm-up. A drop-in starts in an empty world and the measurement becomes
  // "survive the ramp", which under-weights anything slow to accumulate -

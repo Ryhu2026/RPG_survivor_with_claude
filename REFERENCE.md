@@ -79,6 +79,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | chest pickup | 34px | How close you must be to open a chest |
 | readiness pips | `p.y+36` | Under the character, 2.6px dots spaced 10px, lit when an active is ready. Second Heart draws a heart instead of a dot and reads `p.rev` rather than `slotCD` |
 | Armor icon | 🧿 | Was 🪖, a military helmet, which belonged to a different game |
+| `p.glass` | 0 / 1 | Crystal Edge. Set by `applyArt`, read in `playerHit`, where it replaces the damage with the player's whole remaining health |
+| Crystal Edge | `#9ef1ff` | The crystal health bar, the character's glow and the turning shards |
 | `G.chT` | 40s | Between timed chests, capped at three on the ground. Elite drops ignore both |
 | `DIFFS.wspent` | 0.9 / 0.8 | Dire wolf recovery after a lunge, in **seconds, not a multiplier** — 0.9 to 0.8 is not a ratio worth reading, so the tier carries the value itself. It was removed from `WLF` rather than left there as a second copy to drift |
 | `ENDT` | 1800 | Seconds at which the run ends as a win |

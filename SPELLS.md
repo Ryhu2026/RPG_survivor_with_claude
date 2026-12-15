@@ -237,7 +237,7 @@ Blink and Mirror Image still evolve automatically into a single fixed form. Each
 
 A tier of their own, offered **only** by the boon that surfaces every 5 minutes — never on level-up, from a chest or from an elite. Each one is an event rather than a filler pick, and cards carry a white-burgundy-red border instead of a flat rarity colour.
 
-Three of the five are offered each time, and repeats stack.
+Three of the six are offered each time, and repeats stack.
 
 | Artifact | Effect |
 |---|---|
@@ -246,6 +246,24 @@ Three of the five are offered each time, and repeats stack.
 | Heart of the Grove | +60 max health and a full heal |
 | Avarice | ×1.5 XP from every gem |
 | Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills. A **heart-shaped pip** under the character is lit while it is held and hollow once spent |
+| Crystal Edge | **×3 damage**, true multiplication on everything. In exchange, any blow that lands is fatal, whatever your health |
+
+### Crystal Edge
+
+The only artifact that is a wager rather than a gain. Damage is multiplied by three — genuinely multiplied, applied to `p.dmg` alongside Arcane Power, so it scales everything including Immolation's burn and Second Heart's revive shockwave. From then on, **any hit that lands ends the run** regardless of health.
+
+What still works, and what stops:
+
+- **Arcane Shield still blocks**, fully. A blocked hit costs the shield, not the run, so the shield stops being a damage sponge and becomes the only thing between you and the end.
+- **Second Heart still saves you**, and is worth far more than usual: it is the one spare hit in a build that has none. It revives at half health, which under Crystal Edge means exactly as much as full health — that is, one more mistake.
+- **Armor does nothing.** It reduces damage, and the hit is fatal at any size. Measured at rank 12, the 60% cap, the blow still kills.
+- **Vitality, Heart of the Grove and Regeneration stop mattering** for survival. Health is no longer a resource.
+
+The health bar says so: it fills with faceted crystal and reads **CRYSTAL — ONE HIT**, and the character gains a cyan glow and a ring of turning shards. A number there would be a lie.
+
+**What it does to a run is not what you would guess.** Measured on Hard, eight runs per cell against the same build without it, the bot's kill rate rose 18–27% and its survival barely moved: 188s/33s/21s against 198s/26s/22s at the three drop-in points. Taken with Second Heart it was clearly ahead everywhere, at 261s/38s/27s.
+
+The reason is the one recorded in [D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible): a run ends in a cluster of four to seven hits over a second or two. Dying on the first of those rather than the fifth costs about a second, while triple damage thins the field for the whole run. **A human should expect a far worse trade than the bot got** — people take chip damage throughout and lean on a health buffer the bot never needs. See [D43](DECISIONS.md#d43-crystal-edge-is-a-wager-the-bot-cannot-price).
 
 Soul Harvest and Eviscerate are the two you trigger rather than simply gain. Eviscerate reaches only what is on screen, so anything beyond the viewport walks in untouched — timing matters as much as the charge.
 

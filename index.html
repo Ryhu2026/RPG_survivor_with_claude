@@ -173,11 +173,13 @@ const ART={harvest:['Soul Harvest','One charge: pulls in every gem on the map','
 evisc:['Eviscerate','One charge: slays everything on screen','🗡️'],
 heart:['Heart of the Grove','+60 max HP and heal to full','💗'],
 avarice:['Avarice','Gems are worth 50% more XP','👑'],
-heart2:['Second Heart','Survive one fatal blow at half health','🫀']};
+heart2:['Second Heart','Survive one fatal blow at half health','🫀'],
+edge:['Crystal Edge','Triple damage, but any blow that lands is fatal','⚔️']};
 for(const k in ART)RAR[k]='a';
 function applyArt(k){const p=G.p;({
 harvest:()=>p.hv++, evisc:()=>p.ev++, heart:()=>{p.mhp+=60;G.st.heal.heart=(G.st.heal.heart||0)+(p.mhp-p.hp);p.hp=p.mhp},
-avarice:()=>p.xpm*=1.5, heart2:()=>p.rev++})[k]()}
+avarice:()=>p.xpm*=1.5, heart2:()=>p.rev++,
+edge:()=>{p.dmg*=3;p.glass=1}})[k]()}
 // Spending a Soul Harvest charge. Disabled at zero until another is picked up.
 function harvest(){const p=G.p;if(p.hv<1||!G.gm.length)return;p.hv--;sfx('harvest');
 let s=0;for(const g of G.gm){const v=Math.max(1,Math.round(g.v*p.xpm));s+=v;g.got=1;
@@ -493,7 +495,7 @@ p.hp=p.mhp;p.god=dvGod?1:0;
 const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
-function reset(){won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+function reset(){won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -529,8 +531,11 @@ return 2}
 function playerHit(hd){const p=G.p;p.rgT=3;
 if(p.god){p.inv=IFRAME;return 0}
 if(p.sh){p.sh=0;p.shT=35-5*p.sp.shield;G.st.blkS+=hd;G.st.blkN++;burst(p.x,p.y,'#FFC24D',18,240);if(p.sp.shield>=5)shieldBreak()}
-else{const tk=Math.max(1,hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR)));
-G.st.taken+=tk;G.st.blkA+=hd-tk;G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}
+else{let tk=Math.max(1,hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR)));
+// Crystal Edge: whatever gets past the shield takes everything. Armor
+// cannot soften it, which is the price of the damage.
+if(p.glass){tk=p.hp;burst(p.x,p.y,'#9ef1ff',16,260)}
+G.st.taken+=tk;G.st.blkA+=Math.max(0,hd-tk);G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}
 p.inv=IFRAME*DF().iv;
 if(p.hp<=0){if(p.rev>0){p.rev--;G.st.heal.heart2=(G.st.heal.heart2||0)+(p.mhp*.5-p.hp);p.hp=p.mhp*.5;p.inv=2;p.sh=p.sp.shield?1:0;
 G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}
@@ -1041,12 +1046,23 @@ poly([[x+w,sy],[x,by],[x+tw*.2,ty]],P.l);
 poly([[x-tw,ty],[x+tw,ty],[x+tw*.55,sy],[x-tw*.55,sy]],P.l);
 poly([[x-tw,ty],[x,ty],[x-tw*.2,sy],[x-tw*.7,sy]],P.g)}
 function drawPlayer(){const p=G.p,t=performance.now()/1000;
-ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,'#8a6bff',.45);ctx.globalCompositeOperation='source-over';
+ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,p.glass?'#9ef1ff':'#8a6bff',.45);
+ctx.globalCompositeOperation='source-over';
+if(p.glass){ctx.strokeStyle='rgba(185,246,255,'+(.62+.3*Math.sin(t*3.2))+')';ctx.lineWidth=2.4;
+ for(let i=0;i<6;i++){const a=t*.5+i*TAU/6,r1=29,r2=43;
+  ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r1,p.y+Math.sin(a)*r1*.72);
+  ctx.lineTo(p.x+Math.cos(a+.16)*r2,p.y+Math.sin(a+.16)*r2*.72);ctx.stroke()}}
 if(p.sh){const pr=38,pu=.75+.25*Math.sin(t*5);ctx.globalCompositeOperation='lighter';gl(p.x,p.y,pr*1.6,'#FFB43C',.26*pu);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=pu;ctx.strokeStyle='#FFD27A';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,pr,0,TAU);ctx.stroke();ctx.fillStyle='rgba(255,198,105,.13)';ctx.fill();ctx.strokeStyle='rgba(255,248,222,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,pr-7,0,TAU);ctx.stroke();ctx.globalAlpha=1}
 if(p.inv>0&&((t*20)|0)%2)ctx.globalAlpha=.5;
 drawChar(p,t);
 ctx.globalAlpha=1;
-ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(p.x-18,p.y+24,36,5);ctx.fillStyle='#ff6b8a';ctx.fillRect(p.x-18,p.y+24,36*Math.max(0,p.hp/p.mhp),5);
+ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(p.x-18,p.y+24,36,5);
+// Crystal Edge reads as a full bar of crystal rather than a health bar,
+// because health has stopped meaning anything: the next hit is the last.
+ctx.fillStyle=p.glass?'#9ef1ff':'#ff6b8a';
+ctx.fillRect(p.x-18,p.y+24,36*(p.glass?1:Math.max(0,p.hp/p.mhp)),5);
+if(p.glass){ctx.fillStyle='rgba(255,255,255,.55)';
+ for(let i=0;i<4;i++)ctx.fillRect(p.x-18+i*9+3.5,p.y+24,1.6,5)}
 // Small readiness pips under the player: lit when an active can be used.
 // Deliberately tiny, since this is where the player's eye already is.
 const rp=[];for(const k of['blink','mirror'])if(p.sp[k])rp.push({k,L:p.sp[k]});
@@ -1155,8 +1171,14 @@ ctx.restore();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
 function hud(){const p=G.p;ctx.textAlign='left';
 ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(0,0,W,10);ctx.fillStyle='#59f0ff';ctx.fillRect(0,0,W*Math.min(1,p.xp/p.need),10);
 ctx.fillStyle='#fff';ctx.font='700 16px '+F;ctx.fillText('Level '+p.lvl,14,32);
-ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(14,42,180,14);ctx.fillStyle='#ff6b8a';ctx.fillRect(14,42,180*Math.max(0,p.hp/p.mhp),14);
-ctx.fillStyle='#fff';ctx.font='12px '+F;ctx.fillText(Math.ceil(Math.max(0,p.hp))+' / '+p.mhp,20,53);
+ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(14,42,180,14);
+ctx.fillStyle=p.glass?'#9ef1ff':'#ff6b8a';
+ctx.fillRect(14,42,180*(p.glass?1:Math.max(0,p.hp/p.mhp)),14);
+if(p.glass){ctx.fillStyle='rgba(255,255,255,.5)';
+ for(let i=1;i<8;i++)ctx.fillRect(14+i*22.5,42,2,14)}
+ctx.fillStyle=p.glass?'#06323c':'#fff';ctx.font=(p.glass?'700 12px ':'12px ')+F;
+// A number would be a lie under Crystal Edge: any hit takes all of it.
+ctx.fillText(p.glass?'CRYSTAL \u2014 ONE HIT':Math.ceil(Math.max(0,p.hp))+' / '+p.mhp,20,53);
 ctx.textAlign='center';ctx.font='800 26px '+F;ctx.fillText(fmt(G.t),W/2,36);
 ctx.font='700 11px '+F;ctx.fillStyle=DIFFS[diff].c;ctx.fillText(DIFFS[diff].n,W/2,52);
 ctx.textAlign='right';ctx.font='700 16px '+F;ctx.fillText('Defeated '+G.kills,W-14,32);

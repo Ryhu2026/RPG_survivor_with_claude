@@ -438,3 +438,26 @@ The slot label now reads "spent" too, since that cost nothing once the state was
 `🪖`, U+1FA96, in a game of warlocks and thorn wreaths. Replaced with `🧿`, a warding amulet: bright, round, jewel-like, and unmistakably a charm rather than equipment.
 
 `🛡️` was unavailable — it belongs to Arcane Shield — and `🪨` is the Ironhide affix's mark, so a stone-skin reading would have collided with an enemy property on the same screen. The constraint that actually decided it is that both passives and affixes are visible at once.
+
+
+### D43. Crystal Edge is a wager the bot cannot price
+
+A sixth artifact: ×3 damage, and any blow that lands is fatal.
+
+Implemented as one flag. `applyArt` multiplies `p.dmg` by three and sets `p.glass`; `playerHit` replaces the computed damage with the player's whole remaining health. Everything downstream then behaves correctly without a special case — the shield branch returns before damage is applied, so **shields still block**; the death path is unchanged, so **Second Heart still revives**; and Armor, which only scales the number, **cannot help**, verified at rank 12 against the 60% cap.
+
+It is stated loudly, because an invisible one-hit-death rule would be indefensible. The health bar fills with faceted crystal and reads **CRYSTAL — ONE HIT** in place of a number that would be a lie, and the character carries a cyan glow and a ring of turning shards.
+
+**The measurement is the interesting part, and it is mostly a lesson about the instrument.** Hard, eight runs per cell, same build with and without it:
+
+| | 4:00 | 12:00 | 20:00 |
+|---|---|---|---|
+| Without | 198s ±13 | 26s ±5 | 22s ±5 |
+| Crystal Edge | 188s ±50 | 33s ±18 | 21s ±4 |
+| With Second Heart | 261s ±26 | 38s ±5 | 27s ±4 |
+
+Kill rate rose 18–27% and survival barely moved. The downside costs the bot almost nothing, for the same structural reason as [D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible): a run ends in a cluster of four to seven hits across a second or two, so dying on the first instead of the fifth forfeits about a second, while triple damage thins the field for the entire run.
+
+**That is a floor, not a verdict.** The bot dodges with perfect information and no reaction time, so it carries a health buffer it never spends; a person spends theirs continuously on chip damage. The honest reading is that Crystal Edge is close to free for a perfect player and a serious gamble for a real one, which is a good shape for an artifact and a bad thing to tune against a bot. No balance change was made on the strength of these numbers.
+
+The synergy with Second Heart was not designed and is worth keeping: it is the one spare hit in a build that has none, and reviving at half health means exactly what full health means under Crystal Edge — one more mistake.
