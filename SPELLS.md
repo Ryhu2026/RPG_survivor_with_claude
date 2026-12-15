@@ -209,23 +209,25 @@ Barrage is the answer to several elites at once; Lance to a line of foes stacked
 
 ## Passives
 
-Passives have no rank cap except Regeneration. The skill bar flyout reports the **running total** a passive has reached, not what one more rank would add — two ranks of Swift Boots read as +16.6%, not +8%.
+Three passives have a ceiling, and **none of them is offered once it is reached**: Regeneration at rank 5, Armor at rank 12, Quick Cast at rank 12. Arcane Power, Swift Boots, Gem Magnet and Vitality compound without limit and are always available. The cut-offs are computed from the ceilings themselves, so retuning `ARMCAP` or the cooldown floor cannot leave a card in the pool that does nothing — [D46](DECISIONS.md#d46-a-passive-at-its-ceiling-was-still-being-offered).
+
+The skill bar flyout reports the **running total** a passive has reached, not what one more rank would add — two ranks of Swift Boots read as +16.6%, not +8%.
 
 | Passive | Rarity | Effect per rank | Stacking |
 |---|---|---|---|
 | Arcane Power | Uncommon | ×1.2 spell damage | Compounding |
-| Quick Cast | Uncommon | ×0.9 spell cooldowns | Compounding |
+| Quick Cast | Uncommon | ×0.9 spell cooldowns | Compounding, floored at ×0.3 — rank 12 |
 | Swift Boots | Common | ×1.08 move speed | Compounding |
 | Gem Magnet | Common | +40% pickup radius | Additive |
 | Vitality | Common | +25 max health, heals 25 | Additive |
 | Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
 | Armor | Common | Turns 5% of each hit | Additive, ceiling 60% at rank 12 |
 
-**Quick Cast reaches every spell**, including the two with no cast timer: it shortens Frost Cone's damage tick and speeds Thorn Wreath's orbit.
+**Quick Cast reaches every spell**, including the two with no cast timer: it shortens Frost Cone's damage tick and speeds Thorn Wreath's orbit. It cannot take a cooldown below 30% of its base, which rank 12 reaches exactly; it is not offered after that.
 
 **Regeneration** pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health.
 
-**Armor** turns a share of each hit and never reduces one below 1 damage, so it cannot make you untouchable. It reaches its 60% ceiling at rank 12.
+**Armor** turns a share of each hit and never reduces one below 1 damage, so it cannot make you untouchable. It reaches its 60% ceiling at rank 12. Rank 12 is the last one offered.
 
 Arcane Power compounds, and Armor is a percentage rather than a flat subtraction, for reasons worth knowing before changing either — [D9](DECISIONS.md#d9-arcane-power-compounds) and [D13](DECISIONS.md#d13-armor-turns-a-percentage-not-a-flat-amount).
 

@@ -47,6 +47,9 @@ const M=[
  ['core multiplier 3 -> 6', s=>s.replace('coreMul:3','coreMul:6')],
  ['Eviscerate deletes the boss again', s=>s.replace('e.boss?e.mhp*.08:e.hp+1','e.hp+1')],
  ['boss can be slowed and pulled', s=>s.replace('if(e.boss){e.sl=0;e.gt=0;e.pz=0;e.kt=0;e.bn=0}','')],
+ ['capped passives offered again', s=>s.replace('if(!PSMAX[k]||(p.ps[k]||0)<PSMAX[k])','if(1)')],
+ ['armor cap typed instead of derived', s=>s.replace('armor:Math.round(ARMCAP/ARMPR)','armor:20')],
+ ['cooldown floor inlined again', s=>s.replace('Math.max(CDRF,Math.pow(CDRB,p.cdr))','Math.max(.3,Math.pow(.9,p.cdr))')],
 ];
 let caught=0;
 for(const [name,fn] of M){

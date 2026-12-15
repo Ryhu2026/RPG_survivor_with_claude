@@ -93,6 +93,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `ENDT` | 1800 | Seconds at which the run ends as a win |
 | `WINB` | 1.3 | Score multiplier for finishing |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
+| `CDRB` / `CDRF` | 0.9 / 0.3 | Quick Cast multiplies each cooldown by `CDRB` per rank, floored at `CDRF` of base |
+| `PSMAX` | regen 5, armor 12, cdr 12 | Last rank of each capped passive that still changes anything. **Derived** from `ARMCAP/ARMPR` and `log(CDRF)/log(CDRB)`, so the offer pool follows the caps automatically |
 | `WARD_R` | 220 | Warder dome radius |
 | `CHIEF_R` | 200 | Warchief aura radius |
 | `RCH` | `{r: .12, u: .35}` | Rare and Uncommon roll chances |

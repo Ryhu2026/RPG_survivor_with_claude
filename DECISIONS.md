@@ -504,3 +504,28 @@ The end boss, built from the concept. It arrives at 28:00, killing it is the win
 **Two test failures worth recording, both the test's fault, which is now the running score.** A single-frame probe reported the boss was not immune to crowd control, because it asserted `sl === 0` where the value lands on −0.02 — zeroed, then decremented by `dt` like everything else, and every real check is `> 0`. And an Eviscerate probe reported it taking 24% rather than the designed 8%, which was correct: the core was open and the player was inside it, so the bite was tripled exactly as intended.
 
 **The drawing budget is the one place in the game where detail is free.** A fleshed-out ordinary enemy costs about 0.03ms, prohibitive at eighty on screen. One boss carries roughly twenty times a goblin's detail for about 0.6ms, some 4% of a frame — layered roots, a pulsing core with crawling veins, moss clusters, antlers with tines, a splintered maw. It is the only thing in the game that is not built from simple shapes, which is most of what makes it read as a boss.
+
+
+### D46. A passive at its ceiling was still being offered
+
+Asked to confirm that Armor stops appearing once its 60% cap is reached. It did not. The filter read:
+
+```js
+if(!first)for(const k in PS)if(k!=='regen'||(p.ps.regen||0)<5)pool.push({t:'ps',k})
+```
+
+Regeneration was the only passive anyone had thought about. Measured with `armor:30`, Armor was offered **1,749 times out of 4,000** — a card that changes nothing, competing for one of three slots at every level-up, which is worse than a weak card because it is indistinguishable from a real choice until it is taken.
+
+**Quick Cast had the same defect and nobody had noticed.** Cooldowns are `Math.max(.3, Math.pow(.9, p.cdr))`, so rank 12 lands exactly on the 0.3 floor and every rank after it is inert. At rank 30 it was offered 2,446 times out of 4,000. Checking the thing that was asked about found a second instance of it.
+
+Fixed with a derived table rather than three typed numbers:
+
+```js
+const PSMAX={regen:5,armor:Math.round(ARMCAP/ARMPR),cdr:Math.ceil(Math.log(CDRF)/Math.log(CDRB))}
+```
+
+Retuning `ARMCAP` or the cooldown floor now moves the cut-off with it. The cooldown curve got names — `CDRB` and `CDRF` — because its ceiling could not be derived while 0.9 and 0.3 sat inline in four places.
+
+Verified at three points: at rank 12/12/5 none of the three appears in 3,000 offers; at 11/11/4 all three do, so the last useful rank is still obtainable; far past the cap they stay gone.
+
+The general shape is worth remembering: **a cap on an effect is only half a cap.** The other half is the offer pool, and nothing connects them unless someone writes it down.

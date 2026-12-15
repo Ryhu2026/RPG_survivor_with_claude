@@ -192,6 +192,17 @@ check('the shield still blocks it',src.indexOf('if(p.sh){p.sh=0')<src.indexOf('i
 // The source writes the dash as an escape; the document writes the character.
 check('the health bar says so',/CRYSTAL[^']*ONE HIT/.test(src)&&/CRYSTAL \u2014 ONE HIT/.test(docs['SPELLS.md']));
 check('Crystal Edge documented as x3',/\*\*\u00d73 damage\*\*/.test(docs['SPELLS.md']));
+// A capped passive must leave the offer pool, or it is a dead card competing
+// for one of three slots. The cut-offs are derived from the caps themselves.
+const CDRB=parseFloat(num(/CDRB=([\d.]+)/)),CDRF=parseFloat(num(/CDRF=([\d.]+)/));
+check('the cooldown curve is named, not inline',
+ !/Math\.max\(\.3,Math\.pow\(\.9,/.test(src)&&CDRB===.9&&CDRF===.3);
+check('capped passives leave the pool',/!PSMAX\[k\]\|\|\(p\.ps\[k\]\|\|0\)<PSMAX\[k\]/.test(src));
+check('the caps are derived, not typed',
+ /armor:Math\.round\(ARMCAP\/ARMPR\)/.test(src)&&/cdr:Math\.ceil\(Math\.log\(CDRF\)\/Math\.log\(CDRB\)\)/.test(src));
+check('Armor caps at rank 12',Math.round(.6/.05)===12);
+check('Quick Cast caps at rank 12',Math.ceil(Math.log(CDRF)/Math.log(CDRB))===12);
+check('the ceilings are documented',/Regeneration at rank 5, Armor at rank 12, Quick Cast at rank 12/.test(docs['SPELLS.md']));
 // Bramblewrath. The boss is the win condition, so the things that could
 // silently undo it are each checked rather than trusted.
 const BT=num(/BOSST=(\d+)/),BE=num(/BOSSENR=(\d+)/),BH=num(/BOSSHP=(\d+)/);
