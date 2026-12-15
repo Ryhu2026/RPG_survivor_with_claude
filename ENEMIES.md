@@ -150,7 +150,18 @@ Worked example: a 10:50 Easy run with 1,500 kills at level 18 scores 18,050. A 4
 
 Easy softens enemy health and contact damage. Hard and Impossible raise health, damage and spawn rate, leave XP alone, and barely touch speed — the shape is deliberate, see [D2](DECISIONS.md#d2-difficulty-leans-on-health-and-density-not-speed).
 
-Tuning is a single-table edit in `DIFFS`.
+| | Easy | Hard | Impossible |
+|---|---|---|---|
+| Enemy health | ×0.8 | ×1.25 | ×1.35 |
+| Contact damage | ×0.8 | ×1.15 | ×1.35 |
+| Spawn rate | ×1 | ×1.15 | ×1.35 |
+| Enemy speed | ×1 | ×1 | ×1.08 |
+| XP | ×1 | ×1 | ×1 |
+| Invulnerability after a hit | 0.60s | 0.60s | **0.45s** |
+
+Impossible's health multiplier came down from 1.6, which was lengthening time-to-kill without making anything more dangerous ([D34](DECISIONS.md#d34-impossibles-health-multiplier-bought-tedium-not-difficulty)). Its shorter invulnerability window is the one tier-specific change aimed at the moment a run actually ends ([D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible)).
+
+Tuning is a single-table edit in `DIFFS`. The invulnerability window is `IFRAME` × that tier's `iv`, so the baseline stays frozen.
 
 ## Where the difficulty currently sits
 
@@ -166,4 +177,15 @@ Harnesses now play Hard explicitly — they used to default to Easy, and the two
 
 The finding that the spells are broadly balanced comes from **Hard**, the stricter tier, and is the one to trust.
 
-**Impossible is the untested tier, and the speed cap cost it most** — it is the only tier with a speed multiplier, so capping took more from it than from Hard. Its health, damage and spawn separation are intact. If it reads as "Hard with thicker crowds", speed is no longer the lever; the options are more density or a tier-specific cap.
+**Impossible is not harder than Hard, and two attempts to fix it failed.** Six bot runs per cell, identical loadout, dropped in at three points: 187s/26s/19s on Hard against 205s/27s/21s on Impossible. It survives *longer*.
+
+Both attempted levers verified mechanically and moved nothing:
+
+| Lever | Did what it was built to do | Changed survival |
+|---|---|---|
+| Packs aimed at the player's heading ([D32](DECISIONS.md#d32-spawn-placement-cannot-make-impossible-harder)) | 56.3% spawned ahead against 23.4%, rate unchanged | No — reverted |
+| Shorter invulnerability ([D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible)) | 43 hits against 34 in sustained contact | No — kept anyway |
+
+The cause is a coupling, not a constant: **the player's clear rate rises with the spawn rate**, because more enemies means more bodies inside the same area damage. At 12:00 Impossible spawns 8.6/s and kills 7.2/s against Hard's 7.5/s and 6.3/s — net accumulation 1.4/s against 1.2/s. Scaling the amount of the horde, or its placement, feeds the thing that removes it.
+
+The next lever must be an enemy that does not feed the clear rate. The archer stands off at ~360px, outside every spell but Chain Lightning and Arcane Missile; see `IDEAS.md`.

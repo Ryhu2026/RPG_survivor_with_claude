@@ -18,6 +18,7 @@ const DSC={easy:1,hard:1.8,imp:3},ENDT=1800,WINB=1.3;
 // No foe may outrun a moving player. 158 is 93% of the player's base 170, so
 // speed buys pressure and forces a decision; it never guarantees contact.
 const SPDCAP=158;
+const IFRAME=.6;        // invulnerability after a hit; tiers scale it via DIFFS.iv
 // Gems are cut stones, not glowing dots: a dark rim, flat facet tones and a
 // white glint. The halo sits behind the body so it never bleaches the colour,
 // and exists only so a small gem is not lost in the grass. Three tiers by
@@ -51,9 +52,9 @@ let pname='',runs=[],newBest=0,prevBest=0,curRun=0,runScore_last=0,diff=0,dbox=[
 // so every tier currently plays the baseline. Tuning a tier means editing its
 // multipliers here and nothing else; the baseline numbers themselves live in
 // ET, TIERS and the spawn curve and should not be edited to change difficulty.
-const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1}},
-{k:'hard',n:'Hard',c:'#ffb347',sc:1.8,d:'Sturdier foes, arriving thicker',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1}},
-{k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Far sturdier, far thicker, a little faster',m:{hp:1.6,spd:1.08,dmg:1.35,spawn:1.35,xp:1}}];
+const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1}},
+{k:'hard',n:'Hard',c:'#ffb347',sc:1.8,d:'Sturdier foes, arriving thicker',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1}},
+{k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Thicker, faster, and far less forgiving of a hit',m:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
 const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️']];
@@ -669,8 +670,8 @@ e.x+=Math.cos(a)*s*dt;e.y+=Math.sin(a)*s*dt}
 e.gt-=dt;
 if(wf===3)continue;
 const hd=(wf===1?e.dmg*WLF.bite:e.dmg)*(e.bf?1.2:1);e.ct-=dt;e.sl-=dt;e.fl-=dt;e.lt-=dt;e.bl-=dt;if(collide(e,e.r*.8))e.bl=.5;
-if(!e.dead&&p.inv<=0&&(e.x-p.x)**2+(e.y-p.y)**2<(e.r+14)**2){p.rgT=3;if(p.god){p.inv=.6;continue}if(p.sh){p.sh=0;p.shT=35-5*p.sp.shield;G.st.blkS+=hd;G.st.blkN++;burst(p.x,p.y,'#FFC24D',18,240);if(p.sp.shield>=5)shieldBreak()}else{const tk=Math.max(1,hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR)));
-G.st.taken+=tk;G.st.blkA+=hd-tk;G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}p.inv=.6;if(p.hp<=0){if(p.rev>0){p.rev--;G.st.heal.heart2=(G.st.heal.heart2||0)+(p.mhp*.5-p.hp);p.hp=p.mhp*.5;p.inv=2;p.sh=p.sp.shield?1:0;G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}else{end();return}}}}
+if(!e.dead&&p.inv<=0&&(e.x-p.x)**2+(e.y-p.y)**2<(e.r+14)**2){p.rgT=3;if(p.god){p.inv=IFRAME;continue}if(p.sh){p.sh=0;p.shT=35-5*p.sp.shield;G.st.blkS+=hd;G.st.blkN++;burst(p.x,p.y,'#FFC24D',18,240);if(p.sp.shield>=5)shieldBreak()}else{const tk=Math.max(1,hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR)));
+G.st.taken+=tk;G.st.blkA+=hd-tk;G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}p.inv=IFRAME*DF().iv;if(p.hp<=0){if(p.rev>0){p.rev--;G.st.heal.heart2=(G.st.heal.heart2||0)+(p.mhp*.5-p.hp);p.hp=p.mhp*.5;p.inv=2;p.sh=p.sp.shield?1:0;G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}else{end();return}}}}
 G.en=G.en.filter(e=>!e.dead);
 const mr=90*p.mag;for(const g of G.gm){const d=Math.hypot(p.x-g.x,p.y-g.y);if(d<mr)g.pull=1;if(g.pull&&d>1){g.x+=(p.x-g.x)/d*380*dt;g.y+=(p.y-g.y)/d*380*dt}if(d<16){const v=Math.max(1,Math.round(g.v*p.xpm));p.xp+=v;G.st.xp+=v;G.st.gems++;g.got=1}}
 G.gm=G.gm.filter(g=>!g.got);

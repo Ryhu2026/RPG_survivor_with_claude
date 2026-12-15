@@ -276,3 +276,44 @@ Two manual audits found the same class of problem: a change lands in the code an
 `tools/doc-audit.js` reads the real tables out of `index.html` and checks every name, count, constant, colour and UI string against the documentation, with a blacklist of retired phrases. `tools/pre-commit` runs it and additionally refuses a commit that stages `index.html` with no document beside it.
 
 **The audit only catches what it has been told to look at.** It has already been wrong once: the fork count went from six to seven in the code while three documents still said six, through a passing audit, because nothing checked the prose. A change that adds something checkable should add the check in the same commit.
+
+### D32. Spawn placement cannot make Impossible harder
+
+**Proposal A, built and rejected.** On Impossible, spawns arrived in packs of 2–3 on a single bearing, with 40% of bearings drawn from a ±0.85 rad cone around the player's heading, so the horde cut the route off instead of filling in behind. Rate-neutral by construction: the gap stretched with the pack, so only the *shape* of the spawn changed.
+
+The mechanism verified end to end:
+
+| | Hard | Impossible |
+|---|---|---|
+| Pack sizes | all 1 | 2 (×64), 3 (×74) |
+| Spawned ahead of the player | 23.4% | 56.3% |
+| Spawns per second | 5.83 | 5.83 |
+
+The bias survived the approach, too. Of 519 enemies that reached the player, 59.3% were ahead when spawned and **48.6% were still ahead on arrival**, against a 31.8% chance baseline, over an average 14.6s walk in. A tracked pack held a 9° spread and a constant bearing for seven seconds, which disproved the obvious failure hypothesis that packs disperse on the way.
+
+Survival did not move: −10%, 4%, 3% at 4:00, 12:00 and 20:00, all inside the noise, indistinguishable from before the change. **Reverted, never committed to `main`.**
+
+Two reasons, and the second is the one that matters:
+
+- **The bot is the wrong instrument for this lever.** It scores 24 headings every frame with perfect knowledge and zero reaction time, so a cut-off route costs it one frame of turning. The change may well be felt by a human and be invisible here. That makes it unmeasurable rather than worthless — but unmeasurable is not a basis for shipping.
+- **The player's clear rate rises with the spawn rate.** Measured at 12:00, Impossible spawns 8.6/s and kills 7.2/s; Hard spawns 7.5/s and kills 6.3/s. Net accumulation 1.4/s against 1.2/s. More enemies means more bodies inside the same area damage, so **spawning more, or better placed, feeds the thing that removes them.** Every spawn-side lever is damped by this coupling.
+
+The lever has to break that coupling — an enemy that does not feed the clear rate. The archer, which stands off at ~360px outside every spell but Chain Lightning and Arcane Missile, is the candidate; see `IDEAS.md`.
+
+### D33. A shorter invulnerability window is real and still invisible
+
+**Proposal B, committed.** Impossible grants 0.45s of invulnerability after a hit against 0.6s elsewhere, expressed as `IFRAME` × `DIFFS.iv` so the baseline stays frozen ([D1](DECISIONS.md#d1-difficulty-is-multipliers-on-a-frozen-baseline)).
+
+Verified directly rather than inferred: a player parked in unbroken contact is granted exactly 0.6 on Hard and exactly 0.45 on Impossible, and absorbs **43 hits against 34 over the same 20 seconds** — 26% more punishment once enclosed, which is what the change was for.
+
+It does not move survival either: 187s/26s/19s on Hard against 205s/27s/21s on Impossible. The reason is structural and worth recording, because it rules out a whole family of ideas. **The terminal phase is too short for the window to matter in aggregate.** A run ends in 4–7 hits total; the window governs how fast those land once escape is already gone, which is one or two seconds of a run measured in tens. Hits taken did rise in the predicted direction — 4.7 against 4.3 at 12:00 — and 0.4 extra hits cannot be seen against a ±6s spread.
+
+Kept regardless. It is correct on its own terms, costs one table entry, and reverses in one edit. But **anything that only sharpens the death spiral is unmeasurable by survival time**, so it cannot be the lever Impossible needs.
+
+### D34. Impossible's health multiplier bought tedium, not difficulty
+
+Lowered 1.6 → 1.35. Health was never binding: player damage compounds past it by minute 6, and Immolation scales with enemy health itself, so ×1.6 lengthened time-to-kill against enemies that died anyway.
+
+The measurement is honest about the direction. With the health change in, Impossible runs *longer* than Hard in all three cells — 205s/27s/21s against 187s/26s/19s — because faster kills mean more gems and a stronger player. Isolating the two changes, the i-frame half alone gave 174s/26s/26s against 163s/27s/20s: also longer.
+
+So this change was justified on tedium, delivered on tedium, and **Impossible is still not harder than Hard by any measure available.** That remains open, and the archer is the next thing to try.

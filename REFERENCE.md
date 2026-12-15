@@ -67,6 +67,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Name | Value | What it is |
 |---|---|---|
 | `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170 |
+| `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ENDT` | 1800 | Seconds at which the run ends as a win |
 | `WINB` | 1.3 | Score multiplier for finishing |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |

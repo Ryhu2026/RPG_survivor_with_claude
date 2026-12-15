@@ -194,50 +194,17 @@ Percentage damage is a legitimate tool — it stops big enemies becoming sponges
 
 One run, so treat the number as a signal rather than a verdict — but the mechanism is clear enough to act on, and the per-spell counters exist now to check the fix.
 
-## Impossible scales the things that do not kill you
+## Impossible is not harder than Hard, and the reason is a coupling
 
-**Measured, not suspected.** Identical loadout, six bot runs per cell, dropped in at three points:
+**Resolved as far as measurement can take it; the remaining fix is the archer.**
 
-| Dropped in at | Hard | Impossible | |
-|---|---|---|---|
-| 4:00 | 181s ±37 | 194s ±33 | Impossible *longer* |
-| 12:00 | 28s ±5 | 26s ±7 | 7% shorter |
-| 20:00 | 23s ±5 | 24s ±6 | no difference |
+Two levers were built, verified mechanically, and changed nothing. Spawning in packs aimed at the player's heading put 56.3% of arrivals ahead of them against 23.4%, rate-neutral, with 48.6% still ahead on contact against a 31.8% chance baseline — and survival did not move, so it was reverted ([D32](DECISIONS.md#d32-spawn-placement-cannot-make-impossible-harder)). A 0.45s invulnerability window produced 43 hits against 34 in sustained contact and also did not move survival, because a run ends in 4–7 hits and the window only governs the last second or two of it; kept anyway, as it is correct on its own terms ([D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible)). Impossible's health came down 1.6 → 1.35 at the same time, on tedium grounds rather than difficulty ([D34](DECISIONS.md#d34-impossibles-health-multiplier-bought-tedium-not-difficulty)).
 
-Every gap is inside the noise. Impossible is not harder than Hard.
+**The cause is that the player's clear rate rises with the spawn rate.** At 12:00 Impossible spawns 8.6/s and kills 7.2/s, against Hard's 7.5/s and 6.3/s: net accumulation 1.4/s against 1.2/s. More enemies means more bodies inside the same area damage, so scaling the horde — in amount, in placement, or in health — feeds the thing that removes it. Damage ×1.35 escapes the coupling but multiplies a hit that lands 4–7 times a run.
 
-It is not the enemy cap — the field holds 62–72 enemies against a cap of 350. The system simply scales **proportionally and modestly**: measured at 12:00, Impossible spawns 8.6/s against Hard's 7.5/s, the player kills 7.2/s against 6.3/s, and the field sits at 69 against 62. About 12–15% more of everything, which is not enough to change an outcome.
+**What is left is an enemy that does not feed the clear rate.** The archer (item 3) stands off at ~360px, outside Frost Cone's 139px, outside Thorn Wreath, outside everything except Chain Lightning and Arcane Missile. It is the only backlog item that attacks the coupling rather than working inside it, and it should be measured on Impossible before anything else is tried there.
 
-Each of the three levers fails for its own reason:
-
-- **Health ×1.6** is absorbed. Player damage compounds (×1.2 per Arcane Power rank, and Immolation scales with enemy health itself), so enemy health stopped being the binding constraint long ago. It makes enemies spongier, not fights harder.
-- **Damage ×1.35** rarely applies. A competent run takes very few hits — 28 across thirteen minutes in the human Impossible run, 4–7 per bot run. Multiplying a number that lands rarely does little.
-- **Spawn ×1.35** is blunted by the floor. At 0.15s divided by 1.35 against 1.15, the real difference is 15% more arrivals.
-
-**What actually kills the player is enclosure** — losing every escape route at once and then being hit repeatedly. None of the three levers targets it.
-
-### Proposal A — spawns that arrive in packs, aimed at where you are going
-
-Today every spawn is one enemy at a uniformly random angle around the player, which makes an even sprinkle: easy to thread even when dense. On Impossible, change the **distribution** rather than the amount:
-
-- spawn in clusters of 2–3 at the same bearing instead of one at a time
-- bias a share of those bearings — perhaps 40% — into a wide cone around the player's current direction of travel
-
-Same enemy count, a completely different problem. An even sprinkle has gaps everywhere; a wall has gaps somewhere else. It attacks route-finding, which is the actual skill the game tests, and enclosure, which is the actual cause of death.
-
-Cheap: both changes live in `spawnE` and the spawn tick. The cone must stay wide and the share moderate, or it reads as the game cheating rather than the horde hunting.
-
-### Proposal B — a shorter invulnerability window
-
-The player gets 0.6s of invulnerability after a hit. On Impossible, 0.45s.
-
-This is deliberately targeted: it barely touches clean play, where hits are already rare and spaced out, but it makes the failure state spiral much faster — once enclosed, you absorb roughly a third more hits before you escape. It punishes the mistake rather than taxing the whole run.
-
-One constant, trivially tunable, trivially reversible. The risk is that invulnerability is a *feel* stat: shortened too far it reads as unfair rather than hard, and Impossible already carries ×1.35 damage, so the two compound.
-
-### And a recommendation that runs the other way
-
-**Lower Impossible's health multiplier, 1.6 → 1.35.** It is not buying difficulty — the measurements show it being absorbed — it is buying tedium, in longer time-to-kill against enemies that die anyway. If either proposal above lands, there is room to give some of that back.
+Also worth testing once it exists: giving ordinary Impossible enemies a low chance of the Warder affix, which suppresses clear rate directly rather than adding bodies.
 
 ## Also superseded: is Impossible actually harder than Hard?
 

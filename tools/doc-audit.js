@@ -12,10 +12,13 @@ const all=Object.values(docs).join('\n');
 const src=h.match(/<script>([\s\S]*)<\/script>/)[1];
 // Pull a top-level `const NAME={...};` by brace matching, so nested braces are safe.
 function table(name){const i=src.indexOf('const '+name+'=');if(i<0)return null;
- let j=src.indexOf('{',i),d=0,k=j;
+ // The table may be an object or an array, so open at whichever bracket comes first.
+ const ob=src.indexOf('{',i),ab=src.indexOf('[',i);
+ let j=ab>=0&&ab<ob?ab:ob,d=0,k=j;
  for(;k<src.length;k++){if(src[k]==='{'||src[k]==='[')d++;else if(src[k]==='}'||src[k]===']')d--;if(d===0)break}
  return eval('('+src.slice(j,k+1)+')')}
 const SP=table('SP'),PS=table('PS'),ART=table('ART'),BR=table('BR'),AFF=table('AFF'),ET=table('ET');
+const DIFFS=table('DIFFS'),IFRAME=parseFloat(src.match(/IFRAME=([\d.]+)/)[1]);
 const fail=[],ok=[];
 const check=(l,c,d)=>{(c?ok:fail).push(l+(d!==undefined?'  ['+d+']':''))};
 for(const k in SP){check('spell name "'+SP[k].n+'" documented',docs['SPELLS.md'].includes(SP[k].n));
@@ -34,11 +37,24 @@ const C=[['SPDCAP',/SPDCAP=(\d+)/,'158'],['elite interval',/G\.elite\+=(\d+)/,'1
  ['elite hp mult',/sc=S0\*\(el\?(\d+):1\)/,'8'],['elite xp mult',/T\.xp\*S0\*\(el\?(\d+):1\)/,'10'],
  ['elite radius',/r:T\.r\*\(el\?([\d.]+):1\)/,'1.7'],['ENDT',/ENDT=(\d+)/,'1800'],
  ['WINB',/WINB=([\d.]+)/,'1.3'],['WARD_R',/WARD_R=(\d+)/,'220'],['CHIEF_R',/CHIEF_R=(\d+)/,'200'],
- ['ARMPR',/ARMPR=([\d.]+)/,'.05'],['ARMCAP',/ARMCAP=([\d.]+)/,'.6']];
-const PHRASE={ENDT:'30 minutes',WINB:'1.3',ARMPR:'5%',ARMCAP:'60%'};
+ ['ARMPR',/ARMPR=([\d.]+)/,'.05'],['ARMCAP',/ARMCAP=([\d.]+)/,'.6'],
+ ['IFRAME',/IFRAME=([\d.]+)/,'.6']];
+const PHRASE={ENDT:'30 minutes',WINB:'1.3',ARMPR:'5%',ARMCAP:'60%',IFRAME:'0.60s'};
 for(const [n,re,want] of C){const got=num(re);check(n+' = '+want+' in code',got===want,got);
  const phrase=PHRASE[n];
  check(n+' appears in the docs',all.includes(want)||(phrase&&all.includes(phrase)),phrase||want)}
+// Difficulty multipliers, read from DIFFS rather than trusted. Each tier's row in
+// ENEMIES.md must carry every value, so retuning a tier cannot leave the table behind.
+const DM={easy:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1},
+ hard:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1},
+ imp:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75}};
+for(const d of DIFFS){const want=DM[d.k];
+ check('difficulty "'+d.k+'" known to the audit',!!want);
+ if(!want)continue;
+ for(const key in want)check(d.k+'.'+key+' = '+want[key],d.m[key]===want[key],d.m[key]);
+ const iv=(IFRAME*d.m.iv).toFixed(2)+'s';
+ check(d.k+' invulnerability '+iv+' in ENEMIES',docs['ENEMIES.md'].includes(iv),iv)}
+check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
 check('5 artifacts',Object.keys(ART).length===5,Object.keys(ART).length);
