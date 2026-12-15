@@ -44,7 +44,8 @@ check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
 check('5 artifacts',Object.keys(ART).length===5,Object.keys(ART).length);
 check('5 affixes',Object.keys(AFF).length===5,Object.keys(AFF).length);
 check('7 forks, 14 paths',Object.keys(BR).length===7&&paths===14,Object.keys(BR).length+'/'+paths);
-const stale=[[/[Ff]ive of the nine/,'"five of the nine" fork'],[/only these four|four damage spells/i,'"four damage spells"'],
+check('docs say seven fork',/[Ss]even of the nine/.test(all));
+const stale=[[/[Ff]ive of the nine/,'"five of the nine" fork'],[/[Ss]ix of the nine/,'"six of the nine" fork'],[/only these four|four damage spells/i,'"four damage spells"'],
  [/elite every minute/i,'"elite every minute"'],[/Meteor Rain/,'"Meteor Rain"'],
  [/Evolves into \*\*Thunderstorm/,'Thunderstorm evolution'],[/Plays a synthesised strike/,'synthesised strike'],
  [/Each It sits/,'broken sentence'],[/the only asset is/,'"the only asset is"'],

@@ -88,7 +88,7 @@ A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but 
 
 ### D10. Rank 5 forks instead of evolving
 
-Spells used to evolve automatically into one fixed form at rank 5. Six of the nine now offer a choice of two permanent paths instead. The automatic evolutions were removed in the process, which weakened the player in the short term — accepted deliberately, because a choice the player makes is worth more than a reward they receive.
+Spells used to evolve automatically into one fixed form at rank 5. Seven of the nine now offer a choice of two permanent paths instead. The automatic evolutions were removed in the process, which weakened the player in the short term — accepted deliberately, because a choice the player makes is worth more than a reward they receive.
 
 Arcane Shield, Blink and Mirror Image still evolve automatically; their paths are not designed yet.
 

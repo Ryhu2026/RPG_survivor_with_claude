@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. Six of the nine now **fork**: Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well and Arcane Missile. Taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
+What rank 5 *does* depends on the spell. Seven of the nine now **fork**: Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Arcane Shield, Gravity Well and Arcane Missile. Taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. Blink and Mirror Image still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
