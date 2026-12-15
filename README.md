@@ -21,6 +21,10 @@ The four ability keys are rebindable from **Key bindings**, on both the title an
 
 **Glossary**, beside it on both screens, lists every power in the game — spells, actives, passives, artifacts and the rank-5 paths. Anything you have not been offered yet stays locked, so the slot is visible but its contents are not.
 
+**Developer**, on the title screen, drops you into a run at any point from 0 to 30 minutes with a loadout you compose — any spell, rank, path, passive or artifact, and an optional god mode. Developer runs are never added to your best runs.
+
+At the end of a run, **Run details** breaks down damage by spell, what was taken, blocked and healed, and what you collected.
+
 ## A run
 
 Pick one of three damage spells and survive. Level-ups and treasure chests offer upgrades; every 5 minutes an **artifact** surfaces instead, from a stronger tier that appears nowhere else.

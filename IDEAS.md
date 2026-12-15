@@ -41,7 +41,7 @@ Open questions worth settling before building it:
 - A win needs to be worth more than a death at the same time, so the scoring in `ENEMIES.md` needs a clear bonus for it.
 - The boss needs its own health bar; the elite bar is too small to carry a 30-minute fight.
 
-## 6. Run statistics on the end screen
+## 6. ~~Run statistics on the end screen~~ — done
 
 The end screen reports time, level, kills and score, which says nothing about *how* the run was played. Track and show a breakdown:
 
@@ -49,7 +49,11 @@ The end screen reports time, level, kills and score, which says nothing about *h
 - Healing and regeneration recovered, damage taken, and hits blocked by Arcane Shield and Armor.
 - XP collected, gems picked up, and how much came from artifacts.
 
-Cheap to collect: a counter object on `G` incremented inside `hurt` and the heal paths, keyed by the source already passed in. The work is mostly in presenting it without crowding the end screen — probably a second panel reached from there rather than more rows on the first.
+Built as a **Run details** panel reached from the end screen, with damage by spell as proportional bars, then survival, healing and collection.
+
+`hurt` and `boom` gained a `src` argument and every call site names itself — including the Mirror Image clone, whose casts are credited to Mirror Image rather than to Fireball. Damage counts what was *applied*, `Math.min(d, e.hp)`, not what was dealt, so overkill does not flatter the spells that tick many small hits.
+
+This is now the balance instrument. Items 8 and 10 should be measured against it rather than argued about.
 
 ## 7. Biomes
 
@@ -123,3 +127,13 @@ Lowering the base again only moves the crossing point later; the fix has to chan
 **Decided: the lunge.** The wolf closes to a short distance, stops, telegraphs, then leaps — fast, committed, in a straight line — and if the leap misses it has to recover before it can try again. That keeps it genuinely dangerous while making it dodgeable, which the current version is not, and it gives the fastest enemy in the game an animation that reads at a glance.
 
 **Decided alongside it: cap enemy speed below the player's base of 170.** No foe should ever catch a moving player purely by outrunning them. Speed buys pressure and forces a decision; it should not guarantee contact. The cap belongs in `spawnE`, where the time multiplier is applied, so it covers every tier at once and holds for anything added later.
+
+## 14. ~~Developer mode~~ — done
+
+A **Developer** button on the title screen opens a panel that composes a run: a start time from 0 to 30 minutes, any rank of any spell with its rank-5 path chosen, any rank of any passive, any artifact, and a god-mode toggle. "Max everything" and "Clear" for the common cases.
+
+This replaces the `?t=` URL parameter idea, which had a flaw: dropping a bare level-1 player into minute 25 only produces a death screen, so it could not actually test the late game.
+
+Granted ranks go through the same `applyPs` and `applyArt` paths as earned ones, so derived stats are identical to a real run, and the level and XP requirement are carried forward to match the loadout. Elites are rescheduled relative to the start time rather than firing immediately.
+
+**Runs started this way are never scored.** They are flagged, kept off the best-runs board and out of local storage, and the end screen says so plainly. The score board is per-browser, so there is nothing to protect from other players — the flag exists so that developer runs do not pollute your own record.
