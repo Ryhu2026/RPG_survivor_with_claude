@@ -137,3 +137,11 @@ This replaces the `?t=` URL parameter idea, which had a flaw: dropping a bare le
 Granted ranks go through the same `applyPs` and `applyArt` paths as earned ones, so derived stats are identical to a real run, and the level and XP requirement are carried forward to match the loadout. Elites are rescheduled relative to the start time rather than firing immediately.
 
 **Runs started this way are never scored.** They are flagged, kept off the best-runs board and out of local storage, and the end screen says so plainly. The score board is per-browser, so there is nothing to protect from other players — the flag exists so that developer runs do not pollute your own record.
+
+## 15. Damage over the run, not only damage in total
+
+Run details reports what each spell dealt across a whole run. That hides *when* it dealt it, and when turns out to matter: Chain Lightning read as dominant over Frost Cone purely because it kills things in the first minutes while the cone is still grinding them down. Both are fine; the measurement could not tell a front-loaded spell from one that ramps.
+
+Split the per-spell counters by time — by minute, or in thirds of the run — and show the shape, either as a small stacked bar per segment or a sparkline beside each spell. The counters exist; this is a bucket index on the existing increment plus a modest amount of drawing.
+
+Worth doing before any balance change that depends on reading those numbers, because the totals alone have already produced one wrong conclusion.

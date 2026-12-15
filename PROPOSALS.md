@@ -345,20 +345,27 @@ Visually it needs to read: stretch the body along the leap axis, dust at take-of
 
 ---
 
-## Suggested order
+## Suggested order — revised 15 December
 
-| | Item | Size | Why here | |
-|---|---|---|---|---|
-| 1 | **6** Statistics | S | The measuring instrument everything else needs | **done** |
-| 2 | **13** Wolf and speed cap | S | Fixes a live complaint | next |
-| 3 | **10** Arcane Missile | XS | Trivial, and item 6 settles Barrage | |
-| 4 | **12** Elites | M | Biggest change to moment-to-moment play; reuses the chest reward | |
-| 5 | **11** Potions | S–M | Small new world object | |
-| 6 | **9** Archer | M | New system, self-contained; makes defence mean something | |
-| 7 | **8** Critical strikes | S code, L balance | Needs item 6 in place to judge | |
-| 8 | **5** Mega boss | L | Better once archers and elite affixes exist to draw on | finish line done |
-| 9 | **7** Biomes | XL | Largest, most splittable, least urgent | |
+Two things changed since the first ordering: the statistics panel is built, so nothing is gated on measurement any more, and **the spells turned out to be broadly balanced in play**. The earlier reading that Chain Lightning overshadowed Frost Cone was an artefact of the early game — Chain Lightning kills things before the cone has had time to grind them down. Totals hid that, because they say how much a spell dealt and never when.
 
-Re-pin the baseline in `ENEMIES.md` once after step 4, and again after step 7.
+That finding reorders the list more than the new tooling does. The previous order front-loaded balance corrections on the assumption that something was wrong. Nothing is, so the work that *adds* should come first and the work that *adjusts* should wait.
 
-Each of steps 4, 6 and 8 adds things to draw rather than things to compute, so each is a point at which the render cost above is worth re-measuring.
+| | Item | Size | Why here |
+|---|---|---|---|
+| 1 | **13** Wolf and speed cap | S | The only thing actively annoying in play. Also forces a baseline re-pin, which is cheaper now than after other changes stack on top |
+| 2 | **12** Elites as events | M | The largest improvement to minute-to-minute play, and it changes the reward economy — so it should land before potions and the boss are designed around that economy |
+| 3 | **9** The archer | M | Changes the threat model rather than a number. Also the dependency for potions: what a heal is worth depends on how damage arrives |
+| 4 | **5** The mega boss | L | Promoted. The finish line now exists and is hollow — the run stops at 30:00 with a trophy and no fight, which is a more visible gap than having no ending at all was. Wants the elite affix machinery and enemy projectiles to already exist |
+| 5 | **11** Potions | S–M | Pleasant, low risk, and properly judgeable only once the archer has changed how damage lands |
+| 6 | **10** Arcane Missile | XS | Demoted. It was half a balance correction, and there is no longer a balance problem to correct. Now purely "rank 3 should feel like something" — slot it in as filler whenever |
+| 7 | **8** Critical strikes | S code, L balance | Demoted, deliberately. It is the single change most likely to break a balance that currently works. Do it when there is an appetite to shake things up, not while things are good |
+| 8 | **7** Biomes | XL | Unchanged. Largest, most splittable, least urgent — and it gives the boss somewhere to live if it slips later |
+
+Re-pin the baseline in `ENEMIES.md` after step 1, and again after step 4.
+
+Steps 2, 3 and 4 each add things to draw rather than things to compute, so each is a point at which the render cost is worth re-measuring. Drawing is about 70% of a frame already.
+
+### The one thing the finding asks us to add
+
+Chain Lightning looked dominant because the statistics measure totals, and a total cannot tell a front-loaded spell from one that ramps. Those are different roles, and the game should let us see which is which: **per-spell damage split across the run**, by minute or in thirds, so the shape is visible and not only the sum. Filed as item 15 in `IDEAS.md`. It is a small change to the counters already in place and it would have caught this reading without a human noticing it first.
