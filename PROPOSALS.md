@@ -1,28 +1,30 @@
 # Implementation proposals
 
-Working through the open items in [IDEAS.md](IDEAS.md). Each one gets a concrete proposal: what to build, the numbers to start from, and what I am unsure about. Nothing here is built yet.
+Working through the open items in [IDEAS.md](IDEAS.md). Each one gets a concrete proposal: what to build, the numbers to start from, and what I am unsure about.
 
 Items 1–4 are closed and not revisited.
+
+**Status as of 15 December.** Built: the statistics panel (6), developer mode, the `hurt` refactor, and the finish line at 30 minutes without its boss (part of 5). Still open: the boss itself, biomes (7), crit (8), the archer (9), the missile change (10), potions (11), elites (12) and the dire wolf (13).
 
 ---
 
 ## Read this first: three things that cut across everything
 
-**We cannot hand-test anything past about ten minutes.** The boss sits at 30:00, the late spawn curve past 10:00 has never been played by a human, and Hard and Impossible have never been played at all. Every judgement about that stretch so far has come from a bot or an estimate. Before building item 5, add a developer time-skip — a URL parameter such as `?t=1740` that starts the clock there, ignored unless it is present. It is a handful of lines and it unblocks real playtesting of the whole back half of the run.
+**~~We cannot hand-test anything past about ten minutes.~~ Solved — developer mode.** The proposal here was a `?t=1740` URL parameter, and it had a flaw: dropping a bare level-1 player into minute 25 only produces a death screen, so it could not test anything. What was built instead is a Developer button on the title screen that composes the whole run — start time, any spell at any rank with its path, passives, artifacts, god mode. The back half of the game is now reachable in about fifteen seconds. Developer runs are flagged and never scored.
 
-**`hurt()` is about to be asked to do four jobs.** Today it is `hurt(e,d,c)` — subtract, flash, drop a gem. Three separate items below want to add to it: the crit roll (8), per-spell damage accounting (6), and the Warder check (12). Changing it three times in a row will make a mess. Change it once, deliberately, at the start:
+**~~`hurt()` is about to be asked to do four jobs.~~ Done.** It is now `hurt(e, d, c, src)` — the source appended rather than inserted, which kept the migration mechanical across all fifteen call sites. Crit (8) and the Warder check (12) slot in without touching it again.
 
-```js
-function hurt(e, d, src, c)      // src is the spell key, c stays the hit colour
-```
+**It has been measured, and it is not a bottleneck.** One call costs about 18–20 nanoseconds including the accounting, measured over 400,000 calls. Under a maxed loadout with 160 foes pressed against the player, the worst single frame made 129 calls — 2.6 microseconds, or 0.016% of a frame. The whole of `update()`, every collision scan included, runs in 0.17–0.30 ms; `render()` takes 9.8–13.4 ms. The simulation is about 2% of a frame and drawing is about 70%. Builds with and without the accounting were statistically indistinguishable.
 
-Roughly fifteen call sites, each already knows what it is, and every later item then slots in cleanly.
+So the scaling pressure from here is on **drawing**, not on damage. Enemies, projectiles and hazards cost draw calls. Adding branches inside `hurt` costs nothing measurable.
 
 **Most of these shift the balance, and the baselines need re-pinning.** `ENEMIES.md` pins baseline v2 at `62d75ba`. The speed cap (13), the elite rework (12) and the missile change (10) each move the curve. Do them, play them, then pin v3 once — not a pin per change.
 
 ---
 
 ## 5. The 30-minute mega boss
+
+**Partly built.** The finish line exists: at 30:00 the run ends as a win, with a warning thirty seconds out, its own end screen, a ×1.3 score bonus and a ★ on the board. What follows is the boss that should occupy that last stretch instead of the clock simply running out.
 
 ### Does the field clear for the fight?
 
@@ -77,9 +79,9 @@ Build this **after** the archer (9) and the elite rework (12). The finale is bet
 
 ---
 
-## 6. Run statistics
+## 6. Run statistics — built
 
-**Build this first.** It is small, and it is the measuring instrument that items 8, 10 and 12 all need. Every balance decision so far has been a bot run or a guess.
+Kept here for the record of what was decided and why. The panel is live; `IDEAS.md` item 6 has the summary.
 
 ### Collection
 
@@ -296,6 +298,12 @@ Ironhide earns its place by being the one that invalidates a strategy rather tha
 
 On death, set `G.tr = 1` and call `offer()` — the chest reward path already exists, so this is reuse, not new code. Message: "The elite leaves something behind."
 
+### One performance trap, worth naming before it is built
+
+**Warder must not be implemented from inside `hurt`.** The obvious version — when something takes damage, look around for a living warder — turns an O(1) function called up to 129 times a frame into an O(n) scan, and the whole thing becomes O(n²). That is the one change on this list that could actually make damage expensive.
+
+Do it the other way round: the warder sets `e.warded` on the enemies near it once per frame, one O(n) pass on its own schedule, and `hurt` reads a flag. Warchief's aura and Ironhide's tick resistance follow the same rule, and so should anything later whose damage depends on a nearby thing — **compute the state on the source's schedule, read it in `hurt`.**
+
 That is what completes the design. A Warder you ignore makes everything around it invulnerable; one you kill hands you an upgrade. Fight it or leave it becomes a real question, which is what a once-every-few-minutes event should be.
 
 Elites keep their health bar, and at ×8 health it should get the same 10% ticks proposed for the boss.
@@ -339,16 +347,18 @@ Visually it needs to read: stretch the body along the leap axis, dust at take-of
 
 ## Suggested order
 
-| | Item | Size | Why here |
-|---|---|---|---|
-| 1 | **6** Statistics | S | The measuring instrument everything else needs |
-| 2 | **13** Wolf and speed cap | S | Fixes a live complaint |
-| 3 | **10** Arcane Missile | XS | Trivial, and item 6 settles Barrage |
-| 4 | **12** Elites | M | Biggest change to moment-to-moment play; reuses the chest reward |
-| 5 | **11** Potions | S–M | Small new world object |
-| 6 | **9** Archer | M | New system, self-contained; makes defence mean something |
-| 7 | **8** Critical strikes | S code, L balance | Needs item 6 in place to judge |
-| 8 | **5** Mega boss | L | Better once archers and elite affixes exist to draw on |
-| 9 | **7** Biomes | XL | Largest, most splittable, least urgent |
+| | Item | Size | Why here | |
+|---|---|---|---|---|
+| 1 | **6** Statistics | S | The measuring instrument everything else needs | **done** |
+| 2 | **13** Wolf and speed cap | S | Fixes a live complaint | next |
+| 3 | **10** Arcane Missile | XS | Trivial, and item 6 settles Barrage | |
+| 4 | **12** Elites | M | Biggest change to moment-to-moment play; reuses the chest reward | |
+| 5 | **11** Potions | S–M | Small new world object | |
+| 6 | **9** Archer | M | New system, self-contained; makes defence mean something | |
+| 7 | **8** Critical strikes | S code, L balance | Needs item 6 in place to judge | |
+| 8 | **5** Mega boss | L | Better once archers and elite affixes exist to draw on | finish line done |
+| 9 | **7** Biomes | XL | Largest, most splittable, least urgent | |
 
 Re-pin the baseline in `ENEMIES.md` once after step 4, and again after step 7.
+
+Each of steps 4, 6 and 8 adds things to draw rather than things to compute, so each is a point at which the render cost above is worth re-measuring.
