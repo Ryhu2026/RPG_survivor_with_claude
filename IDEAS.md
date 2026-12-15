@@ -174,6 +174,32 @@ The bog slow is the gravity-well field code; the ember eruption is the boss's me
 
 ---
 
+## Immolation scales with the enemy, and is swallowing the run
+
+From the first Impossible playtest, 13:06, measured by the statistics panel:
+
+| | share |
+|---|---|
+| Fireball + Immolation | **71%** |
+| Chain Lightning + Thunderhead | 16% |
+| Eviscerate | 12% |
+| Frost Cone | 1% |
+| Arcane Missile | 1% |
+
+The cause is mechanical, not a bad constant. Immolation burns **4% of current health every 0.5s**, which is a fraction of the *enemy's* health rather than a function of the player's damage. Enemy health scales ×5 over a run and ×1.6 again on Impossible, so Immolation's absolute output grows with the enemies while every other spell stays flat. By minute 13 it is the only damage source that kept pace.
+
+Percentage damage is a legitimate tool — it stops big enemies becoming sponges — but at 71% it is crowding out six other spells.
+
+**Proposed fix: cap each burn tick** at a few multiples of the fireball's own hit damage. That keeps it strong against a troll and stops it eclipsing everything by minute ten. Reducing 4% to 2% only halves the problem and delays it.
+
+One run, so treat the number as a signal rather than a verdict — but the mechanism is clear enough to act on, and the per-spell counters exist now to check the fix.
+
+## Also open: is Impossible actually harder than Hard?
+
+That same run reached **13:06 on Impossible**, against a best of **10:50 on Hard**. Different sessions and a better-practised player, so it is not a controlled comparison — but it points the same way as [D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap): the speed cap took more from Impossible than from any other tier, because it was the only one with a speed multiplier.
+
+If Impossible is not meaningfully harder, the levers left are density and health, not speed.
+
 ## Not pursued
 
 **Spell sound effects** — see [D19](DECISIONS.md#d19-no-sound-effects-on-anything-with-a-cast-timer). Browser audio is the wrong medium for short percussive effects fired once a second. Revisit if the game moves off the web.

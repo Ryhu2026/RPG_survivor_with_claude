@@ -209,6 +209,16 @@ The snow is stored in cone-local polar coordinates so it rides the cone's aim an
 
 The ring now pins its base angle at zero. The flakes still drift outward, which is the animation; the pattern simply stops rotating.
 
+### D24c. Gems are cut stones, not glowing dots
+
+They were two radial gradients and nothing else — at real size a soft dot, at 3.4× a bigger blur. There was no object there at all.
+
+A brilliant cut now: dark rim, three flat facet tones, a white glint and a ground shadow, built from five polygons with no gradients anywhere. Three cuts were prototyped — brilliant, hexagonal step and marquise. The marquise was ruled out because its small tier becomes a thin sliver that disappears into the grass.
+
+**The faint halo stays**, at 0.30 and drawn *behind* the body. Without it the small gems genuinely vanish against the grass at real size, and a gem is the one thing a player must never miss. Behind, so it cannot bleach the colour — see D21.
+
+Three value tiers (aqua under 4, violet under 20, ruby above) rather than the old two. Gem worth scales all run, so with two tiers everything became "big" after a few minutes and the distinction stopped carrying information.
+
 ### D25. The frost cone shows its reach with snow alone
 
 The wedge outline and fill were both removed — the fill's straight sides read as an outline even without a stroke on them. Flake count follows the span: 88 for the cone, 224 for the Blizzard ring, which sweeps roughly five times the area and looked thin at the same count.
