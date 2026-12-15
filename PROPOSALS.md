@@ -4,7 +4,7 @@ Working through the open items in [IDEAS.md](IDEAS.md). Each one gets a concrete
 
 Items 1–4 are closed and not revisited.
 
-**Status as of 15 December.** Built: the statistics panel (6), developer mode, the `hurt` refactor, the finish line at 30 minutes without its boss (part of 5), and the dire wolf with the enemy speed cap (13, baseline v3). Still open: the boss itself, biomes (7), crit (8), the archer (9), the missile change (10), potions (11) and elites (12).
+**Status as of 15 December.** Built: the statistics panel (6), developer mode, the `hurt` refactor, the finish line at 30 minutes without its boss (part of 5), the dire wolf with the enemy speed cap (13, baseline v3), and elites as events with five affixes (12). Still open: the boss itself, biomes (7), crit (8), the archer (9), the missile change (10) and potions (11).
 
 ---
 
@@ -356,8 +356,8 @@ That finding reorders the list more than the new tooling does. The previous orde
 | | Item | Size | Why here |
 |---|---|---|---|
 | 1 | **13** Wolf and speed cap | S | The only thing actively annoying in play. Also forces a baseline re-pin, which is cheaper now than after other changes stack on top — **done, baseline v3** |
-| 2 | **12** Elites as events | M | **Next.** The largest improvement to minute-to-minute play, and it changes the reward economy — so it should land before potions and the boss are designed around that economy |
-| 3 | **9** The archer | M | Changes the threat model rather than a number. Also the dependency for potions: what a heal is worth depends on how damage arrives |
+| 2 | **12** Elites as events | M | The largest improvement to minute-to-minute play, and it changes the reward economy — so it should land before potions and the boss are designed around that economy — **done** |
+| 3 | **9** The archer | M | **Next.** Changes the threat model rather than a number. Also the dependency for potions: what a heal is worth depends on how damage arrives |
 | 4 | **5** The mega boss | L | Promoted. The finish line now exists and is hollow — the run stops at 30:00 with a trophy and no fight, which is a more visible gap than having no ending at all was. Wants the elite affix machinery and enemy projectiles to already exist |
 | 5 | **11** Potions | S–M | Pleasant, low risk, and properly judgeable only once the archer has changed how damage lands |
 | 6 | **10** Arcane Missile | XS | Demoted. It was half a balance correction, and there is no longer a balance problem to correct. Now purely "rank 3 should feel like something" — slot it in as filler whenever |

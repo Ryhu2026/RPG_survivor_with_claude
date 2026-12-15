@@ -122,16 +122,39 @@ Then divided by the difficulty's `spawn` multiplier. The field is capped at 350 
 
 ## Elites
 
-One every 60 seconds, always the strongest tier unlocked so far, announced with a banner and marked on the minimap.
+**One every 150 seconds**, always the strongest tier unlocked so far. Rarer than before and much heavier: an elite is an encounter with a decision attached, not a speed bump.
 
-| Property | Multiplier |
-|---|---|
-| HP | ×5 on top of time scaling |
-| Damage | ×1.3 |
-| XP | ×6 |
-| Radius | ×1.5 |
+| Property | Was | Now |
+|---|---|---|
+| Interval | 60s | **150s** |
+| HP | ×5 | **×8** on top of time scaling |
+| XP | ×6 | **×10** |
+| Radius | ×1.5 | **×1.7** |
+| Damage | ×1.3 | ×1.3 |
 
-A gold glow and a health bar mark them. At 10 minutes an elite Troll carries roughly 7,800 HP.
+**Killing an elite yields an upgrade**, through the same path a chest uses. That is what makes each one a choice: fight it or leave it.
+
+### Affixes
+
+Every elite rolls one of five affixes, which changes how the fight is fought rather than how long it takes. The affix is announced with its effect when the elite spawns, named above its health bar, drawn with a mark of its own, and coloured to match on the minimap.
+
+| Affix | Mark | Effect |
+|---|---|---|
+| 🛡️ Warder | A translucent dome, radius 220 | Foes inside it take **no damage at all** while it lives. It has to be killed first |
+| 🌿 Regenerative | Rising green motes | Heals **2% of maximum per second**, suppressed for 1.5s after any damage. Punishes poke, rewards committing. Measured: 114 HP recovered in 2s on a 2,850 HP elite left alone, and nothing at all under sustained fire |
+| 🧬 Splitter | A dashed outline | On death leaves **four** of its own tier at 8% of its health. Killing it is not purely a gain |
+| 👑 Warchief | A dashed aura, radius 200 | Foes inside move **30% faster** and hit **20% harder**. The pack becomes the threat |
+| 🪨 Ironhide | A plated outline | Immune to **slows, pulls and paralysis**, and takes **25% less damage**. The explicit counter to Permafrost, Gravity Well and Overload |
+
+Affected foes carry a ring of their own — cyan for warded, gold for driven — so it is visible which enemies an aura is reaching.
+
+**Warchief's speed buff is applied under the 158 cap**, which has a consequence worth knowing. Measured late-game: a driven Ogre goes from 44 to 57 px/s, exactly ×1.3, but a driven Goblin stays at 158 because it was already pinned there. So the speed half of the affix works on five of the seven tiers and is absorbed entirely on Goblins and Dire Wolves in the late game. The damage half applies to everything regardless.
+
+Left as is rather than worked around. "The already-fast tiers cannot be driven faster" is coherent, and the alternative — letting the affix exceed the cap — would undo the rule that nothing outruns a moving player.
+
+**Warder and Warchief never do a lookup from inside `hurt`.** Both write a flag onto nearby foes once per frame on their own schedule, and `hurt` reads it. The alternative — scanning for a nearby aura on every hit — would turn an O(1) function called up to 129 times a frame into an O(n) scan.
+
+At 10 minutes an elite Troll now carries roughly 12,500 HP.
 
 ## Scoring
 

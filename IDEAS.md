@@ -106,7 +106,7 @@ A consumable that restores health on demand, held until used. Everything needed 
 
 Open questions: where they come from (chests are the natural home, and chests currently always give an upgrade), whether more than one can be held, and whether healing on demand undercuts Regeneration and Vitality. Probably a small stack, chest-only, healing a percentage rather than a flat amount so it keeps value late.
 
-## 12. Fewer elites, but each one an event
+## 12. ~~Fewer elites, but each one an event~~ — done
 
 An elite arrives every 60 seconds and is simply a bigger, tougher version of whatever tier is current — 5× health, 1.5× size, 6× XP, a gold glow and a health bar. It is a speed bump, not an encounter.
 
@@ -117,6 +117,8 @@ Make them rarer and make each one matter. Give an elite a property that changes 
 - others in the same spirit: one that splits, one that is immune to slows, one that empowers the pack around it
 
 And an elite should **drop an upgrade** on death, the way chests do. That turns each one into a decision — fight it or leave it — which is exactly what a once-every-few-minutes event should be.
+
+**Built as described**, with all five affixes, at 150s and ×8 health. `ENEMIES.md` carries the numbers, the marks and the two implementation rules that matter: the Warchief buff is applied under the speed cap so nothing outruns the player, and both auras write a flag once a frame rather than being looked up from inside `hurt`.
 
 ## 13. ~~The dire wolf outruns the player~~ — done
 
