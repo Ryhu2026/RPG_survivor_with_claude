@@ -53,7 +53,7 @@ Every tier after the Slime arrives 15 seconds later than it used to, giving each
 
 Speed is pixels per second; the player moves at 170 before Swift Boots. Weight is the relative chance of being picked once the type is available, before the ramp and fade below.
 
-Every enemy walks straight at the player, or at a Mirror Image decoy when one is closer. Hitting an obstacle makes it veer sideways for 0.5s rather than grind against the collision circle.
+Every enemy except the Dire Wolf walks straight at the player, or at a Mirror Image decoy when one is closer. Hitting an obstacle makes it veer sideways for 0.5s rather than grind against the collision circle. The Dire Wolf stalks and lunges instead — see below.
 
 ## Time scaling
 
@@ -129,6 +129,7 @@ Then divided by the difficulty's `spawn` multiplier. The field is capped at 350 
 | Interval | 60s | **150s** |
 | HP | ×5 | **×8** on top of time scaling |
 | XP | ×6 | **×10** |
+| Reward | — | **an upgrade on death** |
 | Radius | ×1.5 | **×1.7** |
 | Damage | ×1.3 | ×1.3 |
 

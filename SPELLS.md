@@ -2,20 +2,24 @@
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. Frost Cone, Fireball, Chain Lightning, Gravity Well and Arcane Missile now **fork**: taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. The remaining spells still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
+What rank 5 *does* depends on the spell. Six of the nine now **fork**: Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well and Arcane Missile. Taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
 The in-game cards carry a one-line summary only, so they stay clear of the hotkey badge. The numbers below are the full picture.
 
+Run details, on the end screen, reports what each spell actually dealt in a run, with the path it took named beside it. It counts damage *applied* rather than dealt, so overkill does not flatter the spells that tick many small hits.
+
 ## Damage spells
 
-These cast automatically on a cooldown and aim at your mouse cursor. Only these four can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
+Only these five can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
+
+Three of them cast on a cooldown and aim at the cursor (Fireball, Chain Lightning, Arcane Missile). Frost Cone is a permanent aura held toward the cursor, and Thorn Wreath orbits you with no aiming at all.
 
 ### Fireball — Common
-Evolves into **Meteor Rain**. Colour `#9B111E`.
+Forks at rank 5. Colour `#9B111E`.
 
-A fireball that flies toward the cursor and explodes on impact.
+A comet that flies toward the cursor and explodes on impact: a forked flame tail along its line of travel, a banded core and a few sparkles. It was a plain red disc until the Arcane Missile's teal disc made the pair indistinguishable at speed — the shape, not the hue, is what separates them now, and the tail also shows which way a shot is heading.
 
 | Rank | Damage | Projectiles | Blast radius |
 |---|---|---|---|
@@ -35,9 +39,9 @@ Base cooldown 1.4s, 1.19s at rank 5. Rank 5 forks:
 Immolation is percentage-based, so it scales with how tough the target is rather than with your damage. Against a full-health ogre it strips roughly a third; against a slime it is almost nothing. It cannot land a killing blow on its own.
 
 ### Chain Lightning — Common
-Evolves into **Thunderstorm**. Colour: layered `#2348D8` → `#6FA8FF` → white.
+Forks at rank 5. Colour: layered `#2348D8` → `#6FA8FF` → white.
 
-Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit. Plays a synthesised strike, but only when it actually connects — aimed at empty ground it is silent.
+Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit. It once carried a synthesised strike sound; that was dropped along with every other spell effect (see `IDEAS.md` item 3).
 
 | Rank | Damage | Chain jumps |
 |---|---|---|
@@ -103,7 +107,7 @@ Leaves orbit you and shred anything they touch. No aiming required; each enemy c
 
 Triggered by the player. These stay as individual icons on the skill bar with their cooldown shading visible, and small pips under the character light up when one is ready.
 
-Blink, Mirror Image and Soul Harvest are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift`, `Space` and `E` (Soul Harvest, once you hold one).
+Blink, Mirror Image, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
 
 ### Arcane Shield — Uncommon
 Evolves into **Aegis Nova**. Colour `#FFC24D`.
@@ -238,7 +242,7 @@ Soul Harvest and Eviscerate are the two artifacts you trigger rather than simply
 
 Both carry a short sound: a low pull for Soul Harvest, a bell for Eviscerate. They are the only sound effects in the game, and the mute button silences them along with the music.
 
-Each It sits pinned on the skill bar showing its charge count, greys out when spent, and its key is rebindable like any other active. Holding it until the field is thick with gems can chain several level-ups at once.
+Each sits pinned on the skill bar showing its charge count, greys out when spent, and its key is rebindable like any other active. Holding Soul Harvest until the field is thick with gems can chain several level-ups at once.
 
 Deliberately **not** in the pool: flat damage, move-speed and cooldown multipliers. They made every other choice irrelevant.
 
@@ -248,9 +252,9 @@ Every entry below is also in the game, on the **Glossary** screen reachable from
 
 ## How upgrades are offered
 
-Upgrades come from level-ups, treasure chests found in the world, and a bonus power every 5 minutes.
+Upgrades come from level-ups, treasure chests found in the world, **killing an elite**, and a bonus power every 5 minutes.
 
-The opening choice is restricted to the four damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
+The opening choice is restricted to the five damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
 
 | Tier | Chance | Border |
 |---|---|---|
