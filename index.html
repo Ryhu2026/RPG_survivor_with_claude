@@ -369,7 +369,7 @@ if(!ks.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing dealt','0','#8f84bd',null);
 for(const k of ks){const b=G.p.br&&G.p.br[k]&&BR[k]&&BR[k].find(o=>o[0]===G.p.br[k]);
 cy=statRow(lx,cy,lw,ly,lh,srcName(k),grp(Math.round(st.dmg[k])),srcCol(k),tot?st.dmg[k]/tot:0,b?b[2]+' '+b[1]:0)}
 cy+=10;cy=statHead(lx,cy,ly,lh,'Survival');
-cy=statRow(lx,cy,lw,ly,lh,'Damage taken',grp(Math.round(st.taken)),'#ff8da1',null);
+cy=statRow(lx,cy,lw,ly,lh,'Damage taken',grp(Math.round(st.taken))+' over '+st.hits+' hits','#ff8da1',null);
 cy=statRow(lx,cy,lw,ly,lh,'Blocked by Arcane Shield',grp(Math.round(st.blkS))+' over '+st.blkN+' hits','#FFC24D',null);
 cy=statRow(lx,cy,lw,ly,lh,'Turned by Armor',grp(Math.round(st.blkA)),'#cfd6e2',null);
 cy+=10;cy=statHead(lx,cy,ly,lh,'Healing — '+grp(Math.round(hl))+' recovered');
@@ -470,7 +470,7 @@ p.hp=p.mhp;p.god=dvGod?1:0;
 const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
-function reset(){won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+function reset(){won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -638,7 +638,7 @@ e.gt-=dt;
 if(wf===3)continue;
 const hd=(wf===1?e.dmg*WLF.bite:e.dmg)*(e.bf?1.2:1);e.ct-=dt;e.sl-=dt;e.fl-=dt;e.lt-=dt;e.bl-=dt;if(collide(e,e.r*.8))e.bl=.5;
 if(!e.dead&&p.inv<=0&&(e.x-p.x)**2+(e.y-p.y)**2<(e.r+14)**2){p.rgT=3;if(p.god){p.inv=.6;continue}if(p.sh){p.sh=0;p.shT=35-5*p.sp.shield;G.st.blkS+=hd;G.st.blkN++;burst(p.x,p.y,'#FFC24D',18,240);if(p.sp.shield>=5)boom(p.x,p.y,130,40*p.dmg,'#FFC24D',0,'shield')}else{const tk=Math.max(1,hd-(p.ps.armor||0)*.5);
-G.st.taken+=tk;G.st.blkA+=hd-tk;p.hp-=tk;burst(p.x,p.y,'#fff',8)}p.inv=.6;if(p.hp<=0){if(p.rev>0){p.rev--;G.st.heal.heart2=(G.st.heal.heart2||0)+(p.mhp*.5-p.hp);p.hp=p.mhp*.5;p.inv=2;p.sh=p.sp.shield?1:0;G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}else{end();return}}}}
+G.st.taken+=tk;G.st.blkA+=hd-tk;G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}p.inv=.6;if(p.hp<=0){if(p.rev>0){p.rev--;G.st.heal.heart2=(G.st.heal.heart2||0)+(p.mhp*.5-p.hp);p.hp=p.mhp*.5;p.inv=2;p.sh=p.sp.shield?1:0;G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}else{end();return}}}}
 G.en=G.en.filter(e=>!e.dead);
 const mr=90*p.mag;for(const g of G.gm){const d=Math.hypot(p.x-g.x,p.y-g.y);if(d<mr)g.pull=1;if(g.pull&&d>1){g.x+=(p.x-g.x)/d*380*dt;g.y+=(p.y-g.y)/d*380*dt}if(d<16){const v=Math.max(1,Math.round(g.v*p.xpm));p.xp+=v;G.st.xp+=v;G.st.gems++;g.got=1}}
 G.gm=G.gm.filter(g=>!g.got);

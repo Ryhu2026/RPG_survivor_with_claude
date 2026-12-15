@@ -142,6 +142,34 @@ Granted ranks go through the same `applyPs` and `applyArt` paths as earned ones,
 
 **Runs started this way are never scored.** They are flagged, kept off the best-runs board and out of local storage, and the end screen says so plainly. The score board is per-browser, so there is nothing to protect from other players — the flag exists so that developer runs do not pollute your own record.
 
+## 16. Armor is the weakest node in the game, and the fix is structural
+
+Measured, not guessed. Bot runs on Hard with an identical mid-game loadout, varying only the defensive passive, five runs each:
+
+| | at 4:00 | at 12:00 | damage turned |
+|---|---|---|---|
+| No defensive passive | 171s | 23s | — |
+| Armor ×5 | 186s | 25s | 6–7% |
+| Armor ×10 | 182s | 23s | 13–16% |
+| Vitality ×5 | 206s | **42s** | — |
+
+Vitality ×5 nearly doubles survival late. Armor ×10 — twice the picks, same Common rarity — does not measurably move it at all.
+
+The cause is structural rather than a bad constant. Armor subtracts a **fixed** 0.5 per rank from a hit whose size **grows all run** (contact damage scales ×(1 + t/900), and the tier mix gets heavier). Armor ×5 is 2.5 off an average hit: about 7% at four minutes, 6% at twelve, and it keeps shrinking. It decays precisely as the danger rises.
+
+Arithmetic for the total-damage view: Armor ×N saves 0.5·N per hit, so over a run of H hits it is worth 0.5·N·H, against Vitality's flat 25·N. They break even at **H = 50 hits** — more than a run usually contains. And the comparison flatters Armor, because Vitality's health is available the moment it is taken while Armor's value only accrues as you are hit, which is too late.
+
+**Proposed fix: make it a percentage.** A variant with Armor at 4% per rank, capped at 60%, was built and measured alongside:
+
+| | at 4:00 | at 12:00 | damage turned |
+|---|---|---|---|
+| Armor ×10, flat 0.5 | 182s | 23s | 13–16% |
+| Armor ×10, 4% per rank | **236s** | **34s** | 40% |
+
+A percentage never decays, which is the whole point. It stays behind Vitality late (34s against 42s) which seems right for a node that is also uncapped, and the ×(1 − reduction) form is multiplicative with Vitality so the two combine rather than compete. The "never below 1 damage" floor stays, so it cannot grant immunity.
+
+Open question before building: 4% per rank reaches the 60% cap at 15 ranks, which almost no run will see. 5% per rank (cap at 12) would feel better earlier. Worth one more measured pass.
+
 ## 15. Damage over the run, not only damage in total
 
 Run details reports what each spell dealt across a whole run. That hides *when* it dealt it, and when turns out to matter: Chain Lightning read as dominant over Frost Cone purely because it kills things in the first minutes while the cone is still grinding them down. Both are fine; the measurement could not tell a front-loaded spell from one that ramps.

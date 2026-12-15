@@ -220,6 +220,8 @@ Passives have no rank cap except Regeneration. The skill bar flyout reports the 
 
 **Armor** subtracts before the hit lands and never reduces one below 1, so it cannot make you untouchable. Worth most against swarms of weak enemies, least against a late troll.
 
+**Armor is measurably the weakest node in the game.** Bot runs on Hard with identical loadouts, varying only the defensive passive: Armor ×5 turns 6–7% of incoming damage and Armor ×10 turns 13–16%, while Vitality ×5 — the same rarity, half the picks — roughly doubles survival. The cause is structural: Armor subtracts a fixed 0.5 per rank from a hit whose size grows all run, so it decays from useful to negligible exactly as the danger rises. See `IDEAS.md` item 16.
+
 ## Paths still to design
 
 Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
