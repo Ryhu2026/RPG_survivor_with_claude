@@ -385,3 +385,19 @@ It is its own enemy type rather than an affix on existing ones, so it is disting
 Three fair-play properties, all deliberate: the arrow is telegraphed for 0.75s and then flies 0.9s, it does not home, and it is stopped by trees and rocks — the first thing that makes the terrain worth more than an obstacle.
 
 **What it does to difficulty is honestly unresolved, and the reason is instructive.** Against a bot blind to arrows it cut full runs by 68%. Against the same bot taught to dodge, its effect is nil: +8/+4/+10% on Hard, −1/−6/+3% on Impossible, all inside the noise. A telegraphed non-homing projectile is exactly the kind of threat a bot either eats every time or never — and a human is neither. The honest range is "somewhere between a 30% harder game and no change", decided by how well a person reads a telegraph. That is a reasonable thing for a difficulty to test, and an unreasonable thing to ask this instrument about.
+
+
+### D39. An elite drops its reward rather than forcing it
+
+Killing an elite used to open the upgrade screen on the spot. It now drops an ordinary chest where the elite fell.
+
+Two reasons, both the player's:
+
+- **It stopped the fight.** An elite dies in the middle of everything else still happening, and the screen froze the run at the one moment with the most going on. A reward should not be an interruption.
+- **Claiming it is now a decision.** The ground where an elite just died is the most dangerous place on the map, so the chest is a real choice rather than an automatic payout — the same choice the elite itself is meant to be ([D7](DECISIONS.md#d7-elites-are-events-not-speed-bumps)).
+
+No text needed changing, which is a good sign the shape was right: the pickup path already sets `G.tr`, so the screen is already titled "Treasure chest!", and the death toast already read *"— it leaves something behind"*, which was previously a small lie and is now literal.
+
+Two things the implementation is careful about, because a reward that silently fails to appear is worse than no reward. The drop is nudged out of scenery and, if still blocked, hops to the nearest clear point on a 52px ring. And it ignores the three-chest cap on the timed spawner, which exists to stop the world filling with free upgrades, not to withhold one that was earned.
+
+The cost is that a chest can now be lost by dying before reaching it, or by walking away. That is the point.

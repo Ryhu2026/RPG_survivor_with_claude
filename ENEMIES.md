@@ -107,11 +107,15 @@ Then divided by the difficulty's `spawn` multiplier. The field is capped at 350 
 | Interval | 60s | **150s** |
 | HP | ×5 | **×8** on top of time scaling |
 | XP | ×6 | **×10** |
-| Reward | — | **an upgrade on death** |
+| Reward | — | **a chest where it falls** |
 | Radius | ×1.5 | **×1.7** |
 | Damage | ×1.3 | ×1.3 |
 
-**Killing an elite yields an upgrade**, through the same path a chest uses. That is what makes each one a choice: fight it or leave it — [D7](DECISIONS.md#d7-elites-are-events-not-speed-bumps).
+**Killing an elite drops a chest where it fell.** That is what makes each one a choice: fight it or leave it — [D7](DECISIONS.md#d7-elites-are-events-not-speed-bumps). The chest is an ordinary one, so it glows, shows on the minimap, and carries an arrow when off screen; collecting it opens the usual screen, titled "Treasure chest!".
+
+It used to open that screen the instant the elite died. Dropping a chest instead means the reward never interrupts a fight that is still going on, and claiming it is a second decision — the ground around a fallen elite is the most dangerous place on the map. See [D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it).
+
+The chest cannot be lost to scenery: if the elite died against a tree, the drop is nudged clear and, failing that, hops to the nearest clear point on a 52px ring. It also ignores the three-chest cap that limits the timed spawner, since a reward that is earned should not be withheld.
 
 ### Affixes
 

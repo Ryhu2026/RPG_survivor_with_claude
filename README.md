@@ -27,7 +27,7 @@ At the end of a run, **Run details** breaks down damage by spell, what was taken
 
 ## A run
 
-Pick one of three damage spells and survive. Level-ups, treasure chests and elite kills offer upgrades; every 5 minutes an **artifact** surfaces instead, from a stronger tier that appears nowhere else.
+Pick one of three damage spells and survive. Level-ups and treasure chests offer upgrades, and a slain elite drops a chest of its own; every 5 minutes an **artifact** surfaces instead, from a stronger tier that appears nowhere else.
 
 A run ends at **30 minutes** as a win, worth a 30% score bonus and a ★ on the board.
 

@@ -72,6 +72,9 @@ check('Quillback has its own spawn budget, not tier weight',
  TIERS.some(x=>x[1]==='archer'&&x[2]===0)&&/G\.as<=0&&G\.t>=ARCT/.test(src));
 check('a Quillback is never an elite',/while\(ei>0&&TIERS\[ei\]\[1\]==='archer'\)ei--/.test(src));
 check('arrows are stopped by terrain',/if\(collide\(b,3\)\)/.test(src));
+check('an elite drops a chest, it does not force the screen',
+ /felled[\s\S]{0,90}dropChest\(e\.x,e\.y\)/.test(src)&&!/felled[\s\S]{0,60}offer\(\)/.test(src));
+check('an elite chest cannot be lost to scenery',/function dropChest/.test(src)&&/i\*TAU\/16/.test(src));
 check('the new-foe toast carries the enemy key',/New foe: '\+ET\[TIERS\[G\.ti\]\[1\]\]\.n,t:3\.5,k:/.test(src));
 check('the toast draws the real sprite',/if\(G\.msg\.k&&ET\[G\.msg\.k\]\)/.test(src)&&/drawEnemy\(\{k:G\.msg\.k/.test(src));
 check('facing is overridable for portraits',/const fac=e=>e\.fa!=null/.test(src)&&!/Math\.atan2\(G\.p\.y-e\.y,G\.p\.x-e\.x\)[\s\S]{0,40}ox=/.test(src));
