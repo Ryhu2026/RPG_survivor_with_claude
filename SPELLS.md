@@ -242,6 +242,10 @@ Each It sits pinned on the skill bar showing its charge count, greys out when sp
 
 Deliberately **not** in the pool: flat damage, move-speed and cooldown multipliers. They made every other choice irrelevant.
 
+## The glossary
+
+Every entry below is also in the game, on the **Glossary** screen reachable from the title and pause menus. It is gated by discovery: a spell, passive, artifact or path appears only once it has been offered on a card at least once, and until then its row shows a lock and a count. Discovery is stored per browser in `arcaneSeen` and carries across runs.
+
 ## How upgrades are offered
 
 Upgrades come from level-ups, treasure chests found in the world, and a bonus power every 5 minutes.
