@@ -22,32 +22,59 @@ Steps 2 and 3 each add things to draw rather than things to compute. Drawing is 
 
 ---
 
-## The mega boss
+## The mega boss — Bramblewrath
 
-The finish line is in: at 30:00 the run ends as a win. What is missing is something to occupy that last stretch instead of the clock simply running out.
+A root-and-bramble colossus: a hunched mass of braided roots and thorn spurs, moss on its shoulders, antler-like branches, and a **heart-core of green light burning in its open chest**. The silhouette is the point — nothing else in the game is built from wood, and nothing else is that size.
 
-A new enemy, not a scaled troll: a massive health pool and damage well beyond anything in `ET`, and an attack the game has not had before. Two names that fit: **The Hollow Crown**, or **Bramblewrath**.
+**It spawns once, so the drawing budget is unusually generous.** The measured cost of detail is about 0.03ms per enemy for a fleshed-out body; at eighty on screen that was prohibitive, which is why the ordinary enemies stayed simple. One boss can carry twenty times a goblin's detail for roughly 0.6ms, about 4% of a frame. Layered roots, a pulsing core, moss, individually drawn thorns and a slow idle sway are all affordable here and nowhere else.
 
-| | |
-|---|---|
-| Health | ~40,000 at base — a guess until measured against real DPS |
-| Contact damage | 45 |
-| Speed | 60, slow and deliberate |
-| Radius | 70 |
+### How big it has to be, measured
 
-Three attacks:
+The earlier sketch guessed 40,000 health. That was **four to five times too small** — it would have died in eleven seconds.
 
-1. **Meteor rain**, every ~6s. Five to eight telegraph circles grow on the ground for 1.2s then detonate, placed with a lead on the player's velocity so standing still is punished. This is the Meteor Strike fork pointed the other way, and `boom()` already exists.
-2. **Contact damage**, high, so face-tanking is not free.
-3. **Slam shockwave** when the player stays inside ~120px too long — stops the fight being solved by standing in its lap with Thorn Wreath. Reuses the dire wolf's four-state structure.
+Single-target damage at 30:00, all spells at rank 5 with eight Arcane Power, against one parked target:
 
-Phases: below 50% the volleys grow and quicken; below 20% it stops moving and channels continuously. That last phase is a damage check, which is the right way to end a run that was about building damage.
+| Build | DPS | Kills 40,000 in |
+|---|---|---|
+| Meteor Strike | ~3,600 | 11s |
+| Immolation | ~2,420 | 17s |
+| Immolation + Crystal Edge | ~7,260 | 6s |
 
-**The field does not clear.** Spawn interval ×0.35 and the tier weights shifted down instead. Clearing it makes the finale a duel, and a duel rewards single-target builds while making thirty minutes of investment in crowd damage worthless at the one moment it should pay off. It also starves Soul Harvest and Eviscerate of targets.
+For a fight of 45–75 seconds against a strong build, the pool wants to be **150,000–250,000** before difficulty multipliers. A weak build at 30:00 does perhaps a third of that damage, so the fight cannot be sized for both at once — hence the enrage below rather than a health pool tuned to the middle.
 
-**The health bar** needs to be wide and pinned under the clock, with a tick every 10% so progress is legible on a pool that size, and a trailing ghost so a big hit is visible. Reuse the chest direction arrow when the boss is off screen.
+### What would break it, and what turns out not to
 
----
+**Eviscerate would simply delete it.** It calls `hurt(e, e.hp+1)` on everything on screen. The boss must be exempt and take a large fixed bite instead — perhaps 8% of its maximum — so the artifact still feels like the right button without being a win button.
+
+**Crowd control would trivialise it.** Gravity Well's pull, Permafrost's slow, Overload's root and Bulwark's knockback all apply to anything with the right fields. The Ironhide affix already establishes the pattern for shrugging those off; the boss should reuse it rather than invent a second one.
+
+**Immolation turns out to be fine, which I had wrong.** The burn takes 4% of *current* health, so I expected it to make any health pool irrelevant. Measured, it is the **weakest** of the three builds against a boss — 2,420 against Meteor's 3,600 — because a percentage of a shrinking pool shrinks with it. Immolation is a crowd tool that happens to look terrifying on a damage table; against one large target it decays. The open question about capping the burn tick is therefore a *crowd* balance question only, and nothing to do with the boss.
+
+**Short-range spells contributed almost nothing** — Thorn Wreath and Frost Cone both rounded to 0% against a target held at 160px. The geometry in that test was marginal and it deserves its own check, but the direction is clear and it shapes the fight below: a boss you kite is a boss that only rewards ranged builds, and thirty minutes of investment in Thorn Wreath should not be worthless at the finish.
+
+### The fight
+
+**The heart-core is the answer to the short-range problem.** Most of the time the chest is shut and the boss takes normal damage. Every so often the core opens — the chest light flares and the roots peel back — and for a few seconds damage dealt *within* about 150px is multiplied. Standing in front of a boss that is winding up is where Thorn Wreath and Frost Cone earn their thirty minutes, and a ranged build has to decide whether to come in for it.
+
+Three attacks, in the order they should be built:
+
+1. **Root surge.** Telegraph circles bloom on the ground for 1.2s then erupt in thorns, placed with a lead on the player's velocity so standing still is punished. `boom()` already exists; this is the Meteor Strike fork pointed the other way.
+2. **Contact damage**, high, so face-tanking is never free.
+3. **Thorn nova** when the player lingers inside ~120px — the counterweight to the open core, so the reward for closing in has a matching risk. The dire wolf's four-state structure fits it exactly.
+
+**Adds, not a duel.** The horde should thin but not stop. A boss alone starves Soul Harvest and Eviscerate of targets and makes every crowd investment dead weight at the one moment it should pay off.
+
+**Enrage instead of a clock.** The run currently ends at 30:00 as a win. The boss should replace that: it arrives at 28:00 behind a banner, the horde thins, and **killing it is the win**. If it is still alive after a few minutes it escalates rather than the clock cutting the fight off, so a weak build loses the fight instead of being handed a trophy by the timer. This is what makes the ending an ending.
+
+**The health bar** is wide and pinned under the clock, ticked every 10% so a pool that size reads as progress, with a trailing ghost so a big hit is visible, and the chest direction arrow reused when the boss is off screen.
+
+### Before building
+
+Three things to measure first, because each could change the design rather than only the numbers:
+
+- Real DPS across a **range** of builds at 30:00, not one strong one — the spread decides whether enrage is a nudge or the main mechanism.
+- Whether Thorn Wreath and Frost Cone genuinely contribute nothing at boss range, with geometry chosen properly.
+- A frame-cost check once it is drawn, since the whole premise is that one detailed enemy is affordable.
 
 ## Potions
 

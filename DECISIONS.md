@@ -461,3 +461,24 @@ Kill rate rose 18–27% and survival barely moved. The downside costs the bot al
 **That is a floor, not a verdict.** The bot dodges with perfect information and no reaction time, so it carries a health buffer it never spends; a person spends theirs continuously on chip damage. The honest reading is that Crystal Edge is close to free for a perfect player and a serious gamble for a real one, which is a good shape for an artifact and a bad thing to tune against a bot. No balance change was made on the strength of these numbers.
 
 The synergy with Second Heart was not designed and is worth keeping: it is the one spare hit in a build that has none, and reviving at half health means exactly what full health means under Crystal Edge — one more mistake.
+
+
+### D44. Immolation is a crowd tool, not a boss tool
+
+Measured while sizing the end boss, and it corrects a prediction of mine that was confidently wrong in the useful direction.
+
+Immolation burns **4% of an enemy's current health** every 0.5s. I expected that to make any boss health pool irrelevant — a percentage ignores the size of the pool, so a 200,000-health boss should melt at the same rate as a slime. The plan was to cap the burn in absolute terms before the boss could exist.
+
+Against one large target at 30:00, all spells at rank 5 with eight Arcane Power:
+
+| Build | Single-target DPS |
+|---|---|
+| Meteor Strike | ~3,600 |
+| Immolation | ~2,420 |
+| Immolation + Crystal Edge | ~7,260 |
+
+Immolation is the **weakest** of them, not the strongest. A percentage of a *current* pool shrinks as the pool does, so the burn decays while a flat hit does not, and the short burn duration means it is refreshed by fireball hits rather than running continuously.
+
+This also settles what [the earlier 71% reading](DECISIONS.md#d28-totals-hide-timing-and-that-produced-a-wrong-conclusion) was measuring: a horde, where 4% applies to sixty enemies at once. Immolation is crowd-dominant and single-target-weak, which is a coherent identity and arguably a good one. **Capping the burn tick remains an open question about crowd balance and has nothing to do with the boss.**
+
+The sketch's 40,000-health boss would have died in eleven seconds to a Meteor build and six to a Crystal Edge one. A 45-to-75-second fight against a strong build wants 150,000–250,000. Writing down a guessed number cost nothing; shipping it would have cost the whole encounter.
