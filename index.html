@@ -263,7 +263,7 @@ ice:[['slow','Permafrost','🧊','Foes caught in the cone are chilled to half sp
 ['ring','Blizzard','🌀','The cone widens into a full ring around you']],
 fire:[['meteor','Meteor Strike','🌠','Calls meteors down around your cursor'],
 ['burn','Immolation','🔥','Fireballs set foes alight, burning away their health']],
-bolt:[['para','Overload','⛓️','Strikes have a chance to root a foe in place'],
+bolt:[['para','Overload','✴️','Strikes have a chance to root a foe in place'],
 ['storm','Thunderhead','🌩️','A cloud gathers over the thickest crowd and strikes it']]};
 // --- Glossary. Every power in the game, with anything not yet met kept
 // behind a lock, so the first sight of a card is still a discovery. ---
@@ -326,11 +326,13 @@ const srcName=k=>SP[k]?SP[k].n:ART[k]?ART[k][0]:k;
 const srcCol=k=>SP[k]?SP[k].c:'#C8203C';
 const HLN={regen:'Regeneration',hp:'Vitality',heart:'Heart of the Grove',heart2:'Second Heart'};
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
-function statRow(lx,cy,lw,ly,lh,label,val,col,frac){
+function statRow(lx,cy,lw,ly,lh,label,val,col,frac,sub){
 if(cy<ly+lh&&cy+26>ly){
 if(frac!=null){ctx.fillStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.roundRect(lx,cy,lw-16,24,6);ctx.fill();
 ctx.fillStyle=col;ctx.globalAlpha=.42;ctx.beginPath();ctx.roundRect(lx,cy,Math.max(3,(lw-16)*frac),24,6);ctx.fill();ctx.globalAlpha=1}
 ctx.textAlign='left';ctx.font='700 13px '+F;ctx.fillStyle=col;ctx.fillText(label,lx+10,cy+16);
+if(sub){const w0=ctx.measureText(label).width;ctx.font='12px '+F;ctx.globalAlpha=.75;
+ctx.fillStyle='#e8defc';ctx.fillText(sub,lx+18+w0,cy+16);ctx.globalAlpha=1}
 ctx.textAlign='right';ctx.font='13px '+F;ctx.fillStyle='#fff';
 ctx.fillText(val+(frac!=null?'   '+Math.round(frac*100)+'%':''),lx+lw-26,cy+16)}
 return cy+28}
@@ -350,7 +352,8 @@ let cy=ly-stScroll;
 cy=statHead(lx,cy,ly,lh,'Damage by spell');
 const ks=Object.keys(st.dmg).sort((a,b)=>st.dmg[b]-st.dmg[a]);
 if(!ks.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing dealt','0','#8f84bd',null);
-for(const k of ks)cy=statRow(lx,cy,lw,ly,lh,srcName(k),grp(Math.round(st.dmg[k])),srcCol(k),tot?st.dmg[k]/tot:0);
+for(const k of ks){const b=G.p.br&&G.p.br[k]&&BR[k]&&BR[k].find(o=>o[0]===G.p.br[k]);
+cy=statRow(lx,cy,lw,ly,lh,srcName(k),grp(Math.round(st.dmg[k])),srcCol(k),tot?st.dmg[k]/tot:0,b?b[2]+' '+b[1]:0)}
 cy+=10;cy=statHead(lx,cy,ly,lh,'Survival');
 cy=statRow(lx,cy,lw,ly,lh,'Damage taken',grp(Math.round(st.taken)),'#ff8da1',null);
 cy=statRow(lx,cy,lw,ly,lh,'Blocked by Arcane Shield',grp(Math.round(st.blkS))+' over '+st.blkN+' hits','#FFC24D',null);
