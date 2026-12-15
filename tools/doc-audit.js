@@ -171,8 +171,11 @@ check('an elite chest cannot be lost to scenery',/function dropChest/.test(src)&
 check('the new-foe toast carries the enemy key',/New foe: '\+ET\[TIERS\[G\.ti\]\[1\]\]\.n,t:3\.5,k:/.test(src));
 check('the toast draws the real sprite',/if\(G\.msg\.k&&ET\[G\.msg\.k\]\)/.test(src)&&/drawEnemy\(\{k:G\.msg\.k/.test(src));
 check('facing is overridable for portraits',/const fac=e=>e\.fa!=null/.test(src)&&!/Math\.atan2\(G\.p\.y-e\.y,G\.p\.x-e\.x\)[\s\S]{0,40}ox=/.test(src));
+// One definition, and a known set of callers. Every way the player can be
+// hurt must go through it, so a new one is a deliberate edit here: contact,
+// an arrow, the boss's root surge, its thorn nova.
 check('one path for every hit on the player',
- (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===3);
+ (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===5);
 check('the name field has focus state',/nameF/.test(src)&&/nameBox/.test(src));
 // Second Heart's state must be visible somewhere, and it must not become an
 // active: putting it in CHG would move it out of the Artifacts group.
@@ -189,6 +192,25 @@ check('the shield still blocks it',src.indexOf('if(p.sh){p.sh=0')<src.indexOf('i
 // The source writes the dash as an escape; the document writes the character.
 check('the health bar says so',/CRYSTAL[^']*ONE HIT/.test(src)&&/CRYSTAL \u2014 ONE HIT/.test(docs['SPELLS.md']));
 check('Crystal Edge documented as x3',/\*\*\u00d73 damage\*\*/.test(docs['SPELLS.md']));
+// Bramblewrath. The boss is the win condition, so the things that could
+// silently undo it are each checked rather than trusted.
+const BT=num(/BOSST=(\d+)/),BE=num(/BOSSENR=(\d+)/),BH=num(/BOSSHP=(\d+)/);
+check('boss arrives at 28:00',BT==='1680',BT);
+check('enrage begins at 30:00',BE==='1800',BE);
+check('boss health 190000 before difficulty',BH==='190000',BH);
+for(const d of DIFFS)check(d.k+' boss health in ENEMIES',
+ docs['ENEMIES.md'].includes(Math.round(190000*d.m.hp).toLocaleString('en-US')));
+check('killing it is the win',/G\.bs&&G\.bs\.dead\)\{G\.bsDead=1;G\.bs=null;end\(1\)/.test(src));
+check('the clock no longer ends the run',!/G\.t>=ENDT\)\{end\(1\)/.test(src));
+check('the core triples damage from close up',
+ /e\.boss&&e\.core>0&&.*BOSS\.coreR\*BOSS\.coreR\)d\*=BOSS\.coreMul/.test(src));
+check('Eviscerate wounds the boss, never deletes it',/e\.boss\?e\.mhp\*\.08:e\.hp\+1/.test(src));
+check('crowd control does not hold it',/if\(e\.boss\)\{e\.sl=0;e\.gt=0;e\.pz=0;e\.kt=0/.test(src));
+check('it is never knocked back',/e\.dead\|\|e\.af==='iron'\|\|e\.boss\)continue/.test(src));
+for(const [k,v] of [['coreMul',3],['coreR',150],['novaR',135],['surgeR',78]])
+ check('BOSS.'+k+' = '+v,new RegExp(k+':'+v+'\\b').test(src));
+check('the fight is documented',/## Bramblewrath, the end boss/.test(docs['ENEMIES.md'])
+ &&/heart-core/i.test(docs['ENEMIES.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])
  check('no '+why+' icon in the game',!src.includes(g));

@@ -81,6 +81,13 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Armor icon | 🧿 | Was 🪖, a military helmet, which belonged to a different game |
 | `p.glass` | 0 / 1 | Crystal Edge. Set by `applyArt`, read in `playerHit`, where it replaces the damage with the player's whole remaining health |
 | Crystal Edge | `#9ef1ff` | The crystal health bar, the character's glow and the turning shards |
+| `BOSST` / `BOSSENR` | 1680 / 1800 | Bramblewrath arrives at 28:00; enrage begins at 30:00 |
+| `BOSSHP` | 190000 | Before `DIFFS.hp`. Set directly, not through the usual time scaling |
+| `BOSS` | surge 6.5, bloom 1.2, surgeR 78, surgeD 34, novaR 135, novaHold 1.9, novaCD 4.5, novaD 46, coreEvery 12, coreFor 4.2, coreR 150, coreMul 3 | The whole fight in one table |
+| `enr()` | 0 to 3 | Enrage ramp, `(t-1800)/150` clamped. Scales surge rate, surge count, damage and speed |
+| `G.bs` / `G.bsDead` | — | The live boss, and whether it has been killed |
+| `G.sg` | — | Blooming root-surge circles waiting to erupt |
+| Bramblewrath | `#A8FF4D` core, `#6B4A2E` bark | Core, veins, eyes and telegraphs all share the core green |
 | `G.chT` | 40s | Between timed chests, capped at three on the ground. Elite drops ignore both |
 | `DIFFS.wspent` | 0.9 / 0.8 | Dire wolf recovery after a lunge, in **seconds, not a multiplier** — 0.9 to 0.8 is not a ratio worth reading, so the tier carries the value itself. It was removed from `WLF` rather than left there as a second copy to drift |
 | `ENDT` | 1800 | Seconds at which the run ends as a win |

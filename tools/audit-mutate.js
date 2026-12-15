@@ -42,6 +42,11 @@ const M=[
  ['Crystal Edge x3 -> x5', s=>s.replace('edge:()=>{p.dmg*=3','edge:()=>{p.dmg*=5')],
  ['Crystal Edge stops being fatal', s=>s.replace('if(p.glass){tk=p.hp;','if(0){tk=p.hp;')],
  ['a sixth artifact removed', s=>s.replace(/,\n?edge:\['Crystal Edge'[^\]]*\]/,'')],
+ ['boss arrives at the wrong time', s=>s.replace('BOSST=1680','BOSST=900')],
+ ['boss health halved', s=>s.replace('BOSSHP=190000','BOSSHP=95000')],
+ ['core multiplier 3 -> 6', s=>s.replace('coreMul:3','coreMul:6')],
+ ['Eviscerate deletes the boss again', s=>s.replace('e.boss?e.mhp*.08:e.hp+1','e.hp+1')],
+ ['boss can be slowed and pulled', s=>s.replace('if(e.boss){e.sl=0;e.gt=0;e.pz=0;e.kt=0;e.bn=0}','')],
 ];
 let caught=0;
 for(const [name,fn] of M){

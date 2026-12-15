@@ -180,6 +180,45 @@ The first build drew them from the shared tier weight like every other enemy, an
 
 A Quillback is never an elite. The elite picker steps back past it to the previous tier.
 
+## Bramblewrath, the end boss
+
+A root-and-bramble colossus, and the only enemy in the game that is not made of simple shapes. It arrives at **28:00** behind a banner, and **killing it is the win** — the clock no longer ends the run.
+
+| | |
+|---|---|
+| Health | 190,000 before difficulty — 152,000 on Easy, 237,500 on Hard, 256,500 on Impossible |
+| Contact damage | 52 |
+| Speed | 62 |
+| Radius | 72, more than double a troll's |
+| Arrives | 28:00, with a 25-second warning |
+| Enrage | from 30:00, ramping over 150s |
+
+Its health is set directly rather than run through the usual time scaling, and the number comes from measurement rather than taste: single-target damage at 30:00 is around 3,600 for a strong Meteor build, so 237,500 is a fight of roughly a minute for a player who has built well, and considerably longer for one who has not. See [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it).
+
+### The heart-core
+
+Every 12 seconds the chest opens for 4.2s. While it is open, **damage dealt from within 150px is tripled**, and a dashed ring shows exactly where that is.
+
+This exists because of a measurement: against a target held at range, Thorn Wreath and Frost Cone contribute essentially nothing. Without the core, thirty minutes invested in a short-range build is worthless at the one moment it should pay off. The core is the invitation to come in, and the thorn nova below is the reason not to stay.
+
+### Its three attacks
+
+| | |
+|---|---|
+| **Root surge** | Every 6.5s, five to eight circles bloom on the ground for 1.2s and then erupt for 34 damage. They are placed ahead of your heading, so running in a straight line is punished |
+| **Contact** | 52, so standing in it is never free |
+| **Thorn nova** | Linger within 135px for 1.9s and it detonates for 46, then waits 4.5s. This is the counterweight to the open core |
+
+### What it ignores
+
+Slows, pulls, roots and knockback do nothing to it — the same treatment the Ironhide affix gets, so Gravity Well and Permafrost cannot simply hold it still. It takes no affix of its own and is never an elite.
+
+**Eviscerate wounds it rather than killing it**, taking 8% of its maximum health instead of the usual "everything on screen dies". Used while the core is open and from close range that 8% is tripled to 24%, which is a strong play rather than a win button.
+
+### Enrage, instead of a timer
+
+At 30:00 it enrages rather than the run ending. Surges come faster and in greater number, its hits grow by up to half again, and it speeds up — ramping over 150 seconds. A build strong enough to kill it wins; a build too weak loses the fight, instead of being handed a trophy by the clock.
+
 ## Difficulty multipliers
 
 Easy softens enemy health and contact damage. Hard and Impossible raise health, damage and spawn rate, leave XP alone, and barely touch speed — the shape is deliberate, see [D2](DECISIONS.md#d2-difficulty-leans-on-health-and-density-not-speed).

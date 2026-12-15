@@ -190,8 +190,10 @@ for(let i=0;i<3;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:140+i*120,l:.42+i*.1,m:.42
 function eviscerate(){const p=G.p;if(p.ev<1)return;
 const bx=W/2+70,by=H/2+70,hit=G.en.filter(e=>!e.dead&&Math.abs(e.x-p.x)<bx&&Math.abs(e.y-p.y)<by);
 if(!hit.length)return;p.ev--;sfx('evisc');
-for(const e of hit){G.fx.push({k:'cut',x:e.x,y:e.y,a:rnd(0,TAU),r:e.r*2.6,l:.3,m:.3});hurt(e,e.hp+1,'#ff3b5c','evisc')}
-G.msg={s:'Eviscerate — '+hit.length+' slain',t:3};
+for(const e of hit){G.fx.push({k:'cut',x:e.x,y:e.y,a:rnd(0,TAU),r:e.r*2.6,l:.3,m:.3});
+// A boss is wounded by it, never deleted: otherwise the artifact is a win button.
+hurt(e,e.boss?e.mhp*.08:e.hp+1,'#ff3b5c','evisc')}
+G.msg={s:'Eviscerate — '+hit.filter(e=>!e.boss).length+' slain',t:3};
 burst(p.x,p.y,'#ff3b5c',30,420);
 for(let i=0;i<2;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:260+i*180,l:.4+i*.12,m:.4+i*.12,c:'#ff3b5c'})}
 const ET={slime:{n:'Slime',hp:14,spd:55,r:13,dmg:8,xp:1,c:'#3FC8FF'},goblin:{n:'Goblin',hp:12,spd:92,r:11,dmg:7,xp:1,c:'#C6EF2A'},hobgoblin:{n:'Hobgoblin',hp:40,spd:68,r:15,dmg:11,xp:2,c:'#FF6F2C'},wolf:{n:'Dire Wolf',hp:24,spd:127,r:12,dmg:9,xp:2,c:'#DCE4FA'},orc:{n:'Orc',hp:95,spd:58,r:19,dmg:16,xp:4,c:'#10B59A'},archer:{n:'Quillback',hp:30,spd:70,r:16,dmg:8,xp:3,c:'#8A4B2A'},
@@ -495,7 +497,7 @@ p.hp=p.mhp;p.god=dvGod?1:0;
 const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
-function reset(){won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+function reset(){won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -511,6 +513,46 @@ const WLF={range:190,wind:.45,leap:.35,cool:2.2,speed:520,bite:1.6};  // recover
 // that does not feed the area damage clearing everything else.
 const ARC={stand:300,back:235,draw:.75,cool:2.1,speed:330,reach:780};
 const ARCT=135,ARCR=2.5; // first Quillback at 2:15; one more every 2.5s while under the cap
+// Bramblewrath. It arrives at 28:00 and killing it is the win; the clock no
+// longer ends the run. From 30:00 it enrages instead, so a build too weak to
+// finish it loses the fight rather than being handed a trophy by the timer.
+// Health is set directly rather than through the usual time scaling, and sized
+// against measured single-target DPS at 30:00 - see DECISIONS.md D45.
+const BOSST=1680,BOSSHP=190000,BOSSENR=1800;
+const BOSS={spd:62,r:72,dmg:52,
+ surge:6.5, bloom:1.2, surgeR:78, surgeD:34,
+ novaR:135, novaHold:1.9, novaCD:4.5, novaD:46,
+ coreEvery:12, coreFor:4.2, coreR:150, coreMul:3};
+// Enrage ramps from 30:00: faster attacks, harder hits, quicker feet.
+const enr=()=>G.bs?Math.min(3,Math.max(0,(G.t-BOSSENR)/150)):0;
+// Bramblewrath. Three things on three clocks, all telegraphed: roots that
+// bloom on the ground before they erupt, a nova that punishes standing in its
+// lap, and the heart-core that invites you there anyway.
+function bossAI(e,dt,tx,ty){const E=enr();
+ e.cw-=dt;
+ if(e.core>0){e.core-=dt;if(e.core<=0)e.cw=BOSS.coreEvery/(1+E*.25)}
+ else if(e.cw<=0){e.core=BOSS.coreFor;
+  G.msg={s:'The heart-core opens',t:2};
+  G.fx.push({k:'ring',x:e.x,y:e.y,r:BOSS.coreR,l:.5,m:.5,c:'#A8FF4D'})}
+ // Root surge: circles bloom where the player is heading, then erupt.
+ e.sg-=dt*(1+E*.45);
+ if(e.sg<=0){e.sg=BOSS.surge;
+  const n=5+((Math.random()*3)|0)+Math.round(E);
+  const lead=(G.p.mv!=null?G.p.mv:rnd(0,TAU));
+  for(let i=0;i<n;i++){const a=lead+rnd(-1.1,1.1),d=rnd(40,300);
+   G.sg.push({x:tx+Math.cos(a)*d,y:ty+Math.sin(a)*d,t:BOSS.bloom,m:BOSS.bloom})}}
+ // Thorn nova: the counterweight to the open core.
+ const dx=tx-e.x,dy=ty-e.y,d2=dx*dx+dy*dy;
+ e.nvcd-=dt;
+ if(d2<BOSS.novaR*BOSS.novaR&&e.nvcd<=0){e.nv+=dt;
+  if(e.nv>=BOSS.novaHold){e.nv=0;e.nvcd=BOSS.novaCD;
+   const R=BOSS.novaR*1.35;
+   if((G.p.x-e.x)**2+(G.p.y-e.y)**2<R*R&&G.p.inv<=0&&playerHit(BOSS.novaD*(1+E*.4)*DF().dmg))return 9;
+   for(let i=0;i<3;i++)G.fx.push({k:'ring',x:e.x,y:e.y,r:R*(.5+i*.3),l:.4,m:.4,c:'#A8FF4D'});
+   burst(e.x,e.y,'#A8FF4D',26,420)}}
+ else if(d2>=BOSS.novaR*BOSS.novaR)e.nv=0;
+ e.spd=BOSS.spd*(1+E*.18);
+ return 0}
 function archerAI(e,dt,tx,ty){
 const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy)||1;
 if(e.as==='draw'){e.at-=dt;
@@ -559,13 +601,17 @@ return 0}
 // crowd off you instead, trading the damage for the room to move.
 function shieldBreak(){const p=G.p,b=p.br.shield;
 if(b==='repel'){const R=185;
-for(const e of G.en){if(e.dead||e.af==='iron')continue;
+for(const e of G.en){if(e.dead||e.af==='iron'||e.boss)continue;
 const dx=e.x-p.x,dy=e.y-p.y,d2=dx*dx+dy*dy;if(d2>R*R)continue;
 const d=Math.sqrt(d2)||1;e.kx=dx/d;e.ky=dy/d;e.kt=.38}
 for(let i=0;i<3;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:R*(.5+i*.3),l:.3+i*.08,m:.3+i*.08,c:'#FFC24D'});
 burst(p.x,p.y,'#ffe6a8',26,420)}
 else boom(p.x,p.y,130,40*p.dmg,'#FFC24D',0,'shield')}
 function hurt(e,d,c,src){if(e.dead)return;
+// The heart-core is the whole answer to a boss you can only kite: while it is
+// open, damage dealt from close up is multiplied, which is where a Thorn
+// Wreath or Frost Cone build finally gets paid.
+if(e.boss&&e.core>0&&(G.p.x-e.x)**2+(G.p.y-e.y)**2<BOSS.coreR*BOSS.coreR)d*=BOSS.coreMul;
 if(e.wd){e.fl=.05;return}
 if(e.af==='iron')d*=.75;
 if(e.af==='regen')e.rg=1.5;
@@ -618,7 +664,7 @@ if(best&&bn>2)G.cl.push({x:best.x,y:best.y,t:5,nx:.35})}
 for(let s=0;s<starts;s++){let cur=s?G.en[(Math.random()*G.en.length)|0]:mx<0?nearest(p.x,p.y,420):nearest(mw().x,mw().y,150),seen=new Set(),pts=[{x:p.x,y:p.y}];
 for(let j=0;j<jumps&&cur&&!cur.dead;j++){seen.add(cur);hurt(cur,(10+4*L)*D,'#8FC3FF','bolt');if(br==='para'&&Math.random()<.4){cur.pz=.2}pts.push({x:cur.x,y:cur.y});burst(cur.x,cur.y,'#D6E8FF',4,90);cur=nearest(cur.x,cur.y,170,seen)}
 if(pts.length>1){const J=jag(pts),br=[];for(let i=2;i<J.length-2;i+=3){const q=J[i],a=rnd(0,TAU);br.push([q,{x:q.x+Math.cos(a)*30,y:q.y+Math.sin(a)*30},{x:q.x+Math.cos(a+.6)*65,y:q.y+Math.sin(a+.6)*65}])}G.fx.push({k:'bolt',pts:J,br,l:.3,m:.3})}}}}
-function spawnE(k,el,af){const a=rnd(0,TAU),d=Math.max(W,H)*.6+40,T=ET[k],S0=Math.min(5,1+G.t/300),sc=S0*(el?8:1);G.en.push({k,el,x:G.p.x+Math.cos(a)*d,y:G.p.y+Math.sin(a)*d,hp:T.hp*sc*DF().hp,mhp:T.hp*sc*DF().hp,r:T.r*(el?1.7:1),af:el?(af||AFFK[Math.floor(Math.random()*AFFK.length)]):0,rg:0,spd:Math.min(T.spd*(1+Math.min(G.t/600,.6))*DF().spd,SPDCAP),ls:'stalk',wt:0,wc:1.4,wa:0,as:'',at:0,ac:rnd(.6,1.8),dmg:T.dmg*(el?1.3:1)*(1+G.t/900)*DF().dmg,xp:Math.max(1,Math.round(T.xp*S0*(el?10:1)*DF().xp)),col:T.c,kt:0,kx:0,ky:0,sl:0,fl:0,lt:0,bl:0,gs:1,gt:0,ct:0,bn:0,bt:0,pz:0,sd:Math.random()<.5?1:-1})}
+function spawnE(k,el,af){const a=rnd(0,TAU),d=Math.max(W,H)*.6+40,T=ET[k],S0=Math.min(5,1+G.t/300),sc=S0*(el?8:1);const ne={k,el,x:G.p.x+Math.cos(a)*d,y:G.p.y+Math.sin(a)*d,hp:T.hp*sc*DF().hp,mhp:T.hp*sc*DF().hp,r:T.r*(el?1.7:1),af:el?(af||AFFK[Math.floor(Math.random()*AFFK.length)]):0,rg:0,spd:Math.min(T.spd*(1+Math.min(G.t/600,.6))*DF().spd,SPDCAP),ls:'stalk',wt:0,wc:1.4,wa:0,as:'',at:0,ac:rnd(.6,1.8),dmg:T.dmg*(el?1.3:1)*(1+G.t/900)*DF().dmg,xp:Math.max(1,Math.round(T.xp*S0*(el?10:1)*DF().xp)),col:T.c,kt:0,kx:0,ky:0,sl:0,fl:0,lt:0,bl:0,gs:1,gt:0,ct:0,bn:0,bt:0,pz:0,sd:Math.random()<.5?1:-1};G.en.push(ne);return ne}
 function update(dt){const p=G.p;G.t+=dt;
 const dx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),dy=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0);
 if(dx||dy){const m=Math.hypot(dx,dy);p.x+=dx/m*p.spd*dt;p.y+=dy/m*p.spd*dt;if(dx)p.face=dx;p.mv=Math.atan2(dy,dx)}collide(p,12);
@@ -686,12 +732,27 @@ if(collide(b,3)){b.dead=1;burst(b.x,b.y,'#cdbba0',5,90);continue}
 if(p.inv<=0&&(b.x-p.x)**2+(b.y-p.y)**2<17*17){b.dead=1;burst(b.x,b.y,'#e8503a',9,160);
  if(playerHit(b.d))return}}
 G.ab=G.ab.filter(b=>!b.dead);
+// Root surges: a telegraph circle grows for BOSS.bloom, then erupts once.
+for(const r of G.sg){r.t-=dt;
+ if(r.t<=0){r.done=1;
+  const E=enr();
+  boom(r.x,r.y,BOSS.surgeR,0,'#A8FF4D',0,'boss');
+  if((p.x-r.x)**2+(p.y-r.y)**2<(BOSS.surgeR+14)**2&&p.inv<=0){
+   if(playerHit(BOSS.surgeD*(1+E*.5)*DF().dmg))return}}}
+G.sg=G.sg.filter(r=>!r.done);
 for(const d of G.dl){d.t-=dt;if(d.t<=0){boom(d.x,d.y,d.r,d.d,d.c,0,d.src||'fire');d.done=1}}G.dl=G.dl.filter(d=>!d.done);
+if(!G.bs&&!G.bsDead&&G.t>=BOSST){
+ const e=spawnE('troll');
+ e.k='boss';e.boss=1;e.r=BOSS.r;e.spd=BOSS.spd;e.dmg=BOSS.dmg;e.col='#6B4A2E';
+ e.hp=e.mhp=Math.round(BOSSHP*DF().hp);e.xp=0;e.af=0;e.el=0;
+ e.sg=2.4;e.cw=BOSS.coreEvery;e.core=0;e.nv=0;e.nvcd=0;
+ G.bs=e;G.msg={s:'BRAMBLEWRATH — the forest itself stands up',t:6};
+ for(let i=0;i<3;i++)G.fx.push({k:'ring',x:e.x,y:e.y,r:140+i*120,l:.7+i*.15,m:.7+i*.15,c:'#A8FF4D'})}
 G.as-=dt;
 if(G.as<=0&&G.t>=ARCT&&G.en.length<350){G.as=ARCR;
 let nar=0;for(const e of G.en)if(e.k==='archer'&&!e.dead)nar++;
 if(nar<DF().arch)spawnE('archer')}
-G.sp-=dt;if(G.sp<=0&&G.en.length<350){G.sp=G.t<300?Math.max(.40,1.1*(.85-G.t*.0035)):Math.max(.15,.40-(G.t-300)*.0007);G.sp/=DF().spawn;const n=1;
+G.sp-=dt;if(G.sp<=0&&G.en.length<350){G.sp=G.t<300?Math.max(.40,1.1*(.85-G.t*.0035)):Math.max(.15,.40-(G.t-300)*.0007);G.sp/=DF().spawn;if(G.bs)G.sp*=2.1;const n=1;
 for(let i=0;i<n;i++)spawnE(pickType())}
 if(G.msg)G.msg.t-=dt;
 if(G.t>=G.boon){G.boon+=300;G.msg={s:'An artifact surfaces',t:3};offer('art')}
@@ -701,8 +762,9 @@ G.ch=G.ch.filter(c=>!c.got);
 while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TIERS[G.ti][1]].n,t:3.5,k:TIERS[G.ti][1]};G.ti++}
 if(G.t>=G.elite){G.elite+=ELITEI*DF().elite;let ei=G.ti-1;while(ei>0&&TIERS[ei][1]==='archer')ei--;const ek=TIERS[ei][1],ea=AFFK[Math.floor(Math.random()*AFFK.length)];
 spawnE(ek,1,ea);G.msg={s:AFF[ea][1]+'  '+AFF[ea][0]+' '+ET[ek].n+' \u2014 '+AFF[ea][3],t:5}}
-if(G.t>=ENDT-30&&!G.warned){G.warned=1;G.msg={s:'The end is coming — hold out',t:6}}
-if(G.t>=ENDT){end(1);return}
+if(G.t>=BOSST-25&&!G.warned){G.warned=1;G.msg={s:'The end is coming — something is waking',t:6}}
+if(G.bs&&G.bs.dead){G.bsDead=1;G.bs=null;end(1);return}
+if(G.t>=BOSSENR&&!G.enraged&&G.bs){G.enraged=1;G.msg={s:'Bramblewrath is enraged',t:5}}
 // Warder and Warchief write their effect onto nearby foes once a frame, on
 // their own schedule. hurt() and the movement step only ever read a flag, so
 // damage stays O(1) however many elites are alive.
@@ -718,6 +780,7 @@ else if(w.af==='chief')for(const e of G.en){if(e===w||e.dead)continue;
 const dx=e.x-w.x,dy=e.y-w.y;if(dx*dx+dy*dy<CHIEF_R*CHIEF_R)e.bf=1}}
 for(const e of G.en){let tx=p.x,ty=p.y,td=(tx-e.x)**2+(ty-e.y)**2;
 if(e.af==='iron'){e.sl=0;e.gt=0;e.pz=0}
+if(e.boss){e.sl=0;e.gt=0;e.pz=0;e.kt=0;e.bn=0}
 if(e.af==='regen'){e.rg-=dt;if(e.rg<=0&&e.hp<e.mhp)e.hp=Math.min(e.mhp,e.hp+e.mhp*.02*dt)}for(const c of G.cls){const cd=(c.x-e.x)**2+(c.y-e.y)**2;if(cd<420*420&&cd<td*2.2){tx=c.x;ty=c.y;td=cd}}
 if(e.bn>0){e.bn-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.5;hurt(e,e.hp*.04,'#ff7a3d','fire')}}
 if(e.pz>0){e.pz-=dt;e.fl=Math.max(e.fl,.05);continue}
@@ -725,6 +788,7 @@ if(e.kt>0){e.kt-=dt;const ks=640*Math.max(0,e.kt/.38);
 e.x+=e.kx*ks*dt;e.y+=e.ky*ks*dt;e.gt-=dt;continue}
 const wf=e.k==='wolf'?wolfAI(e,dt,tx,ty):0;
 const ar=e.k==='archer'?archerAI(e,dt,tx,ty):0;
+if(e.boss&&bossAI(e,dt,tx,ty)===9)return;
 if(!wf&&ar!==1&&ar!==2){const a=Math.atan2(ty-e.y,tx-e.x)+(e.bl>0?e.sd*1.1:0);
 let s=e.spd*(e.sl>0?.45:1)*(e.gt>0?e.gs:1);
 if(e.bf)s=Math.min(s*1.3,SPDCAP);
@@ -865,7 +929,81 @@ else if(e.af==='split'){ctx.strokeStyle=c;ctx.globalAlpha=.55+.3*pu;ctx.lineWidt
 ctx.beginPath();ctx.arc(e.x,e.y,e.r+5,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}}
 // Which way an enemy faces. Normally at the player; an icon sets e.fa instead.
 const fac=e=>e.fa!=null?e.fa:Math.atan2(G.p.y-e.y,G.p.x-e.x);
+const BKC={d:'#2E2015',m:'#5A3F26',l:'#8A6436',hl:'#B08A52',moss:'#5E8C3A',moss2:'#7BAE44',eye:'#B6FF57'};
+// A tapering, slightly wavy root drawn as a filled ribbon. Everything
+// Bramblewrath is made of is one of these.
+function bRoot(x1,y1,x2,y2,w1,w2,col,seed){const n=8,dx=x2-x1,dy=y2-y1,
+ L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L;
+ ctx.beginPath();
+ for(let i=0;i<=n;i++){const t=i/n,w=w1+(w2-w1)*t,wob=Math.sin(t*5+seed)*L*.035;
+  ctx.lineTo(x1+dx*t+px*(wob+w/2),y1+dy*t+py*(wob+w/2))}
+ for(let i=n;i>=0;i--){const t=i/n,w=w1+(w2-w1)*t,wob=Math.sin(t*5+seed)*L*.035;
+  ctx.lineTo(x1+dx*t+px*(wob-w/2),y1+dy*t+py*(wob-w/2))}
+ ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+function bBlob(x,y,rx,ry,col,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot||0);
+ ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,TAU);ctx.fillStyle=col;ctx.fill();ctx.restore()}
+function bThorn(x,y,a,len,w,col){ctx.beginPath();
+ ctx.moveTo(x+Math.cos(a)*len,y+Math.sin(a)*len);
+ ctx.lineTo(x+Math.cos(a+1.57)*w,y+Math.sin(a+1.57)*w);
+ ctx.lineTo(x+Math.cos(a-1.57)*w,y+Math.sin(a-1.57)*w);ctx.closePath();ctx.fillStyle=col;ctx.fill()}
+// It spawns once, so it can carry far more detail than anything else: about
+// 0.6ms of a 16.7ms frame, against 0.03ms for an ordinary fleshed-out body.
+function drawBoss(e,t){const cx=e.x,cy=e.y,S=e.r/72,g=v=>v*S,open=e.core>0;
+ const sway=Math.sin(t*.8)*g(2.4),hurtF=e.fl>0;
+ ctx.fillStyle='rgba(0,0,0,.22)';ctx.beginPath();ctx.ellipse(cx,cy+g(96),g(104),g(26),0,0,TAU);ctx.fill();
+ const D=hurtF?'#7A5A40':BKC.d,M=hurtF?'#9A7A58':BKC.m,Lc=hurtF?'#C8A878':BKC.l;
+ for(const s of[-1,1]){
+  bRoot(cx+s*g(34),cy+g(16),cx+s*g(46),cy+g(92),g(40),g(30),D,s);
+  bRoot(cx+s*g(32),cy+g(14),cx+s*g(44),cy+g(88),g(28),g(20),M,s+2);
+  for(let i=-1;i<2;i++)bRoot(cx+s*g(44),cy+g(86),cx+s*g(44)+i*g(16),cy+g(100),g(9),g(5),D,i)}
+ for(const s of[-1,1]){const shx=cx+s*g(72),shy=cy-g(34)+sway,elx=cx+s*g(104),ely=cy+g(16),
+   hx=cx+s*g(86),hy2=cy+g(64);
+  bRoot(shx,shy,elx,ely,g(30),g(22),D,s*3);bRoot(elx,ely,hx,hy2,g(22),g(15),D,s*5);
+  bRoot(shx,shy,elx,ely,g(20),g(14),M,s*3+1);bRoot(elx,ely,hx,hy2,g(14),g(9),M,s*5+1);
+  for(let i=-1;i<=1;i++){const a=1.25+i*.42;
+   bRoot(hx,hy2,hx+Math.cos(a)*g(26),hy2+Math.sin(a)*g(26),g(8),g(2),Lc,i)}
+  for(let i=0;i<3;i++)bThorn(shx+s*g(4),shy-g(6)+i*g(9),-1.57+s*(.5+i*.33),g(30-i*5),g(6),Lc)}
+ bBlob(cx,cy-g(6)+sway,g(76),g(62),D);
+ for(let i=-3;i<=3;i++)bRoot(cx+i*g(17),cy-g(60)+sway,cx+i*g(21),cy+g(44),g(16),g(11),i%2?M:D,i);
+ bBlob(cx,cy-g(44)+sway,g(66),g(26),M);
+ for(const s2 of[-1,1])for(let i=0;i<7;i++){const a=-.6+i*.26,rr=g(30+4*Math.sin(i*2.3));
+  bBlob(cx+s2*g(44)+Math.cos(a)*rr*.5,cy-g(48)+sway+Math.sin(a)*g(9),
+   g(9+3*Math.sin(i*1.7)),g(6+2*Math.cos(i)),i%2?BKC.moss:BKC.moss2,a*.4)}
+ const pulse=open?(.84+.16*Math.sin(t*9)):(.5+.08*Math.sin(t*2.2)),cr=g(open?30:19),
+  ccx=cx,ccy=cy+g(2)+sway;
+ ctx.beginPath();ctx.ellipse(ccx,ccy,g(42),g(38),0,0,TAU);ctx.fillStyle='#17100A';ctx.fill();
+ ctx.strokeStyle='rgba(168,255,77,'+(.3+.5*pulse)+')';ctx.lineWidth=g(3.2);ctx.lineCap='round';
+ for(let i=0;i<9;i++){const a=i*TAU/9+Math.sin(t*.6+i)*.12,r1=g(16),r2=g(34+10*Math.sin(i*2.1));
+  ctx.beginPath();ctx.moveTo(ccx+Math.cos(a)*r1,ccy+Math.sin(a)*r1);
+  ctx.quadraticCurveTo(ccx+Math.cos(a+.3)*r2*.8,ccy+Math.sin(a+.3)*r2*.8,
+   ccx+Math.cos(a)*r2,ccy+Math.sin(a)*r2);ctx.stroke()}
+ ctx.lineCap='butt';
+ ctx.globalCompositeOperation='lighter';gl(ccx,ccy,cr*3.1,'#A8FF4D',pulse*.85);
+ ctx.globalCompositeOperation='source-over';
+ ctx.fillStyle='#ECFFC9';ctx.beginPath();ctx.arc(ccx,ccy,cr*.52,0,TAU);ctx.fill();
+ const hy=cy-g(78)+sway;
+ bBlob(cx,hy,g(40),g(34),M);bBlob(cx,hy+g(6),g(34),g(26),D);
+ for(const s of[-1,1])for(let i=0;i<4;i++){const a=-1.57+s*(.2+i*.29),L=g(60-i*8),
+   bx=cx+s*g(5+i*6),by=hy-g(24),tx2=bx+Math.cos(a)*L,ty2=by+Math.sin(a)*L;
+  bRoot(bx,by,tx2,ty2,g(15-i*1.6),g(4),M,i*s);
+  bRoot(bx,by,tx2,ty2,g(9-i),g(2.5),Lc,i*s+3);
+  for(const k of[.55,.8]){const px=bx+Math.cos(a)*L*k,py=by+Math.sin(a)*L*k,
+    a2=a-s*(.75-k*.3),L2=L*(.5-k*.25);
+   bRoot(px,py,px+Math.cos(a2)*L2,py+Math.sin(a2)*L2,g(6),g(2),Lc,k*9)}}
+ ctx.fillStyle=D;ctx.beginPath();ctx.ellipse(cx,hy-g(4),g(34),g(13),0,0,TAU);ctx.fill();
+ ctx.globalCompositeOperation='lighter';
+ for(const s of[-1,1])gl(cx+s*g(15),hy-g(2),g(17),'#B6FF57',.8);
+ ctx.globalCompositeOperation='source-over';
+ for(const s of[-1,1]){ctx.fillStyle=BKC.eye;ctx.beginPath();
+  ctx.ellipse(cx+s*g(15),hy-g(2),g(7),g(5.5),s*.25,0,TAU);ctx.fill()}
+ ctx.fillStyle='#140E08';ctx.beginPath();ctx.ellipse(cx,hy+g(17),g(19),g(13),0,0,TAU);ctx.fill();
+ for(let i=0;i<7;i++){const fx2=cx-g(15)+i*g(5);
+  bThorn(fx2,hy+g(8),1.57,g(9+(i%2)*4),g(2.4),BKC.hl);
+  bThorn(fx2,hy+g(27),-1.57,g(8+((i+1)%2)*4),g(2.2),BKC.hl)}
+ if(open){ctx.strokeStyle='rgba(168,255,77,'+(.3+.2*Math.sin(t*6))+')';ctx.lineWidth=2.5;
+  ctx.setLineDash([10,9]);ctx.beginPath();ctx.arc(cx,cy,BOSS.coreR,0,TAU);ctx.stroke();ctx.setLineDash([])}}
 function drawEnemy(e){const t=performance.now()/1000;
+if(e.boss){drawBoss(e,t);return}
 if(e.el){ctx.globalCompositeOperation='lighter';
 gl(e.x,e.y,e.r*2.6,e.af?AFF[e.af][2]:'#ffd36e',.5);
 ctx.globalCompositeOperation='source-over'}
@@ -1112,11 +1250,11 @@ ctx.beginPath();ctx.arc(sx,sy,.9+f.s*1.4,0,TAU);ctx.fill()}}
 ctx.globalAlpha=1}
 for(const e of G.en)drawEnemy(e);
 drawPlayer();
-for(const c of G.ch){const dx=c.x-G.p.x,dy=c.y-G.p.y;
+for(const c of (G.bs?G.ch.concat([G.bs]):G.ch)){const dx=c.x-G.p.x,dy=c.y-G.p.y;
 if(Math.abs(dx)<W/2-46&&Math.abs(dy)<H/2-46)continue;
 const a=Math.atan2(dy,dx),pz=.62+.22*Math.sin(tm*4);
 ctx.save();ctx.translate(G.p.x+Math.cos(a)*64,G.p.y+Math.sin(a)*64);ctx.rotate(a);
-ctx.globalAlpha=pz;ctx.fillStyle='#ffd36e';ctx.strokeStyle='rgba(60,34,8,.5)';ctx.lineWidth=1.5;
+ctx.globalAlpha=pz;ctx.fillStyle=c===G.bs?'#A8FF4D':'#ffd36e';ctx.strokeStyle='rgba(60,34,8,.5)';ctx.lineWidth=1.5;
 ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-6,-7);ctx.lineTo(-2,0);ctx.lineTo(-6,7);ctx.closePath();
 ctx.fill();ctx.stroke();ctx.globalAlpha=1;ctx.restore()}
 for(const c of G.cls){ctx.globalAlpha=Math.min(1,c.t)*.75;ctx.globalCompositeOperation='lighter';gl(c.x,c.y,54,'#ffb3f0',.5);ctx.globalCompositeOperation='source-over';
@@ -1148,6 +1286,17 @@ ctx.lineTo(q.x-cx*15-Math.cos(q.a+sgn*1.6)*4.5,q.y-sy*15-Math.sin(q.a+sgn*1.6)*4
 ctx.lineTo(q.x-cx*8,q.y-sy*8);ctx.closePath();ctx.fill()}}
 ctx.lineCap='butt';
 ctx.globalCompositeOperation='lighter';
+// Blooming root circles: a ring that closes as the ground opens.
+for(const r of G.sg){const k=1-r.t/r.m;
+ ctx.fillStyle='rgba(168,255,77,'+(.07+.16*k)+')';
+ ctx.beginPath();ctx.arc(r.x,r.y,BOSS.surgeR,0,TAU);ctx.fill();
+ ctx.strokeStyle='rgba(168,255,77,'+(.45+.5*k)+')';ctx.lineWidth=2+3*k;
+ ctx.beginPath();ctx.arc(r.x,r.y,BOSS.surgeR,0,TAU);ctx.stroke();
+ ctx.strokeStyle='rgba(236,255,201,'+(.3+.6*k)+')';ctx.lineWidth=2;
+ ctx.beginPath();ctx.arc(r.x,r.y,BOSS.surgeR*(1-k*.86),0,TAU);ctx.stroke();
+ for(let i=0;i<7;i++){const a=i*TAU/7+k*.6,L=BOSS.surgeR*k*.8;
+  ctx.strokeStyle='rgba(122,90,48,'+(.5*k)+')';ctx.lineWidth=3*k+1;
+  ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x+Math.cos(a)*L,r.y+Math.sin(a)*L);ctx.stroke()}}
 for(const f of G.fx){const k=f.l/f.m;if(f.k==='ring'){ctx.strokeStyle=f.c;ctx.globalAlpha=k;ctx.lineWidth=6*k+1;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1.0-.6*k),0,TAU);ctx.stroke();gl(f.x,f.y,f.r*1.3,f.c,.5*k)}
 else if(f.k==='soul'){const k=1-f.l/f.m,e2=k*k*(3-2*k),tr=Math.max(0,k-.2),e3=tr*tr*(3-2*tr);
 const cx=f.x+(G.p.x-f.x)*e2,cy=f.y+(G.p.y-f.y)*e2,px=f.x+(G.p.x-f.x)*e3,py=f.y+(G.p.y-f.y)*e3;
@@ -1186,6 +1335,23 @@ muteBtn={x:W-40,y:H-44,w:30,h:30};const mh=hit(muteBtn);
 ctx.globalAlpha=mh?1:.55;ctx.fillStyle='rgba(16,10,40,.7)';ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1.5;
 ctx.beginPath();ctx.roundRect(muteBtn.x,muteBtn.y,30,30,8);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='15px '+F;ctx.fillStyle='#fff';ctx.fillText(muted?'🔇':'🔊',muteBtn.x+15,muteBtn.y+21);ctx.globalAlpha=1;
+if(G.bs){const b=G.bs,bw=Math.min(W-380,660),bx=(W-bw)/2,by0=118;
+ const fr=Math.max(0,b.hp/b.mhp);
+ b.gh=b.gh==null?fr:(fr<b.gh?Math.max(fr,b.gh-.006):fr);
+ ctx.fillStyle='rgba(8,4,20,.72)';ctx.beginPath();ctx.roundRect(bx-6,by0-26,bw+12,46,9);ctx.fill();
+ ctx.strokeStyle='rgba(168,255,77,.55)';ctx.lineWidth=2;ctx.stroke();
+ ctx.textAlign='center';ctx.fillStyle='#CFF59A';ctx.font='800 15px '+F;
+ ctx.fillText('BRAMBLEWRATH'+(G.enraged?'  \u2014  ENRAGED':''),W/2,by0-10);
+ ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(bx,by0,bw,14);
+ ctx.fillStyle='rgba(255,120,120,.55)';ctx.fillRect(bx,by0,bw*b.gh,14);
+ ctx.fillStyle=G.enraged?'#ff7a3d':'#A8FF4D';ctx.fillRect(bx,by0,bw*fr,14);
+ ctx.fillStyle='rgba(0,0,0,.35)';
+ for(let i=1;i<10;i++)ctx.fillRect(bx+bw*i/10,by0,1.5,14);
+ ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='700 11px '+F;
+ ctx.fillText(Math.ceil(b.hp).toLocaleString()+' / '+b.mhp.toLocaleString(),bx+bw-4,by0+11);
+ if(b.core>0){ctx.textAlign='left';ctx.fillStyle='#ECFFC9';ctx.font='700 11px '+F;
+  ctx.fillText('CORE OPEN \u2014 strike it up close',bx+4,by0+11)}
+ ctx.textAlign='center'}
 if(G.msg&&G.msg.t>0){ctx.textAlign='center';ctx.globalAlpha=Math.min(1,G.msg.t);
 ctx.fillStyle='#ffd36e';ctx.font='800 22px '+F;
 let ix=0;
@@ -1278,7 +1444,8 @@ ctx.fillStyle='#fff';ctx.font='700 11px '+F;ctx.textAlign='center';ctx.fillText(
 const dot=(wx,wy,col,arrow)=>{let dx=(wx-p.x)*k,dy=(wy-p.y)*k;const lim=c-8,m=Math.max(Math.abs(dx),Math.abs(dy));
 if(m>lim){if(arrow){const s=(c-9)/m,a=Math.atan2(dy,dx);ctx.save();ctx.translate(dx*s,dy*s);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-5,-7);ctx.lineTo(-5,7);ctx.fill();ctx.restore();return}dx*=lim/m;dy*=lim/m}
 ctx.fillStyle=col;ctx.beginPath();ctx.arc(dx,dy,4,0,TAU);ctx.fill()};
-for(const e of G.en)if(e.el)dot(e.x,e.y,e.af?AFF[e.af][2]:'#ff6b3d',0);for(const h of G.ch)dot(h.x,h.y,'#ffd36e',1);
+for(const e of G.en)if(e.el)dot(e.x,e.y,e.af?AFF[e.af][2]:'#ff6b3d',0);
+if(G.bs)dot(G.bs.x,G.bs.y,'#A8FF4D',1);for(const h of G.ch)dot(h.x,h.y,'#ffd36e',1);
 ctx.fillStyle='#fff';ctx.strokeStyle='#8fe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,4,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}
 function wrap(t,x,y,w,lh){let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){ctx.fillText(l,x,y);y+=lh;l=wd}else l=n}ctx.fillText(l,x,y)}
 function card(i,c){const[x,y,w,h]=cr(i),p=G.p,hov=mx>=x&&mx<=x+w&&my>=y&&my<=y+h;let col,ic,name,sub,desc;

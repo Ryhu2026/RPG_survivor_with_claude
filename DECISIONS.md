@@ -482,3 +482,25 @@ Immolation is the **weakest** of them, not the strongest. A percentage of a *cur
 This also settles what [the earlier 71% reading](DECISIONS.md#d28-totals-hide-timing-and-that-produced-a-wrong-conclusion) was measuring: a horde, where 4% applies to sixty enemies at once. Immolation is crowd-dominant and single-target-weak, which is a coherent identity and arguably a good one. **Capping the burn tick remains an open question about crowd balance and has nothing to do with the boss.**
 
 The sketch's 40,000-health boss would have died in eleven seconds to a Meteor build and six to a Crystal Edge one. A 45-to-75-second fight against a strong build wants 150,000–250,000. Writing down a guessed number cost nothing; shipping it would have cost the whole encounter.
+
+
+### D45. Bramblewrath, and the systems that had to be told about it
+
+The end boss, built from the concept. It arrives at 28:00, killing it is the win, and from 30:00 it enrages instead of the clock ending the run — so a build strong enough finishes the fight and a build too weak loses it, rather than being handed a trophy by the timer.
+
+**Its health came from measurement, not taste.** Single-target damage at 30:00 with all spells at rank 5 and eight Arcane Power is about 3,600 for a Meteor build, 2,420 for Immolation and 7,260 with Crystal Edge. At 190,000 before difficulty — 237,500 on Hard — that is roughly a minute for a player who has built well. The earlier sketch's 40,000 would have lasted eleven seconds. Health is assigned directly rather than run through the time scaling in `spawnE`, so the number in the table is the number in the fight.
+
+**The heart-core answers a measured problem rather than a guessed one.** Against a target held at range, Thorn Wreath and Frost Cone contribute essentially nothing, so a boss you can only kite makes thirty minutes of short-range investment worthless at the finish. Every 12s the chest opens for 4.2s and damage dealt from within 150px is tripled, with a dashed ring showing exactly where. The thorn nova — linger within 135px for 1.9s and it detonates — is the reason not to simply move in and stay.
+
+**Four systems would each have quietly broken it**, and each had to be told the boss exists:
+
+- **Eviscerate** calls `hurt(e, e.hp+1)` on everything on screen. It now takes 8% of the boss's maximum instead. Used from inside an open core that becomes 24%, which is a strong play rather than a win button.
+- **Slows, pulls, roots and knockback** all apply to anything with the right fields. The boss clears them every frame, the same treatment Ironhide gets. Verified over 7,752 consecutive frames of applying all four: nothing stuck.
+- **The clock** ended the run at 30:00 as a win. That now belongs to the boss.
+- **The horde** had to thin without stopping — spawns are stretched 2.1× while it is alive. A duel starves Soul Harvest, Eviscerate and every crowd spell of anything to work with, at the one moment the run should pay off.
+
+`spawnE` now returns the enemy it created, which it never did.
+
+**Two test failures worth recording, both the test's fault, which is now the running score.** A single-frame probe reported the boss was not immune to crowd control, because it asserted `sl === 0` where the value lands on −0.02 — zeroed, then decremented by `dt` like everything else, and every real check is `> 0`. And an Eviscerate probe reported it taking 24% rather than the designed 8%, which was correct: the core was open and the player was inside it, so the bite was tripled exactly as intended.
+
+**The drawing budget is the one place in the game where detail is free.** A fleshed-out ordinary enemy costs about 0.03ms, prohibitive at eighty on screen. One boss carries roughly twenty times a goblin's detail for about 0.6ms, some 4% of a frame — layered roots, a pulsing core with crawling veins, moss clusters, antlers with tines, a splintered maw. It is the only thing in the game that is not built from simple shapes, which is most of what makes it read as a boss.
