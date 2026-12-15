@@ -1056,7 +1056,7 @@ const idesc=it=>{if(it.t==='ar')return ART[it.k][1];
 if(it.t!=='sp')return(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':'');
 const b=it.L>=5&&bpath(it.k);return b?b[3]:dtext(it.k,it.L)};
 const icol=it=>it.t==='sp'&&it.L>=5?'#ffd36e':RC[RAR[it.k]][0];
-const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Relic'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
+const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Artifact'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
 function slotCD(it){const p=G.p,L=it.L;
 if(CHG[it.k])return p[CHG[it.k]]>0?0:1;
 if(it.k==='blink')return Math.max(0,Math.min(1,p.blT/3));
@@ -1073,7 +1073,10 @@ ctx.fillStyle='rgba(20,10,60,.5)';ctx.strokeStyle='rgba(255,255,255,.18)';ctx.li
 for(const o of[6,3]){ctx.beginPath();ctx.roundRect(x+o,y-o,46,46,10);ctx.fill();ctx.stroke()}
 ctx.fillStyle='rgba(20,10,60,.92)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='21px '+F;ctx.fillStyle='#fff';ctx.fillText(iicon(g.items[0]),x+23,y+27);
-ctx.font='700 9px '+F;ctx.fillStyle=col;ctx.fillText(label,x+23,y+41);
+// Shrink rather than overflow, so a longer group name stays inside the tile.
+let lf=9;ctx.font='700 9px '+F;
+while(ctx.measureText(label).width>41&&lf>7){lf-=.5;ctx.font='700 '+lf+'px '+F}
+ctx.fillStyle=col;ctx.fillText(label,x+23,y+41);
 ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+45,y+1,9,0,TAU);ctx.fill();
 ctx.fillStyle='#160a36';ctx.font='700 11px '+F;ctx.fillText(g.items.length,x+45,y+5)}
 function drawBar(){const p=G.p,act=[],spl=[],pas=[],art=[];
@@ -1085,8 +1088,8 @@ for(const a of[spl,pas,art])a.sort((u,v)=>v.L-u.L);act.sort((u,v)=>(u.chg?1:0)-(
 G.bar=[];G.grp=[];let i=0;
 for(const it of act){it.x=14+i*52;it.y=H-60;G.bar.push(it);drawSlot(it);i++}
 if(spl.length){const g={items:spl,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Spells','#ffffff');i++}
-if(pas.length){const g={items:pas,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Passive','#9be063');i++}
-if(art.length){const g={items:art,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Relics','#C8203C');i++}}
+if(pas.length){const g={items:pas,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Passives','#9be063');i++}
+if(art.length){const g={items:art,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Artifacts','#C8203C');i++}}
 function panel(x,y,w,h,col){ctx.fillStyle='rgba(16,10,40,.97)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.fill();ctx.stroke()}
 function flyout(){const g=(G.grp||[]).find(o=>mx>=o.x&&mx<=o.x+46&&my>=o.y&&my<=o.y+46);
 if(!g)return tip();

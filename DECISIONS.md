@@ -227,6 +227,16 @@ The wedge outline and fill were both removed — the fill's straight sides read 
 
 ## Tooling and process
 
+### D25b. One name per thing, and the game must use the documented one
+
+The skill bar labelled the artifact group **"Relics"** while every document, every upgrade card, the rarity tier and the glossary said **"Artifacts"**. Nineteen uses of one word in the documentation and none of the other, against the word the game actually showed the player.
+
+It surfaced the way these things do: someone read "Relics" on screen, searched the documentation for it, and found nothing.
+
+The audit could not catch it because it only checked names drawn from the data tables, and this was a hand-written UI string. It now checks the game's own wording too, and rejects a handful of plausible synonyms outright.
+
+Group labels also auto-shrink rather than overflow their tile, so the next longer name does not have to be chosen for length.
+
 ### D26. Developer mode replaced a time-skip parameter
 
 The original plan was `?t=1740` to start the clock late. It had a flaw: dropping a bare level-1 player into minute 25 only produces a death screen, so it could not test anything.
