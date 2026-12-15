@@ -29,9 +29,9 @@ Both synths are recoverable from git history if that happens. The groundwork tha
 
 The bar reads: pinned actives with live cooldowns and their key labels, then a Spells group, then a Passives group. Each group shows the holder's highest-rank icon, a count badge, and opens a flyout on hover listing every item with its rank and current-rank description.
 
-## 5. An ending at 30 minutes — a mega boss
+## 5. An ending at 30 minutes — a mega boss (the ending exists; the boss does not)
 
-The run currently has no end: it goes until you die, and the spawn curve flattens out long before that. The plan is to give it a finish line.
+**The finish line is in.** At 30:00 the run ends as a win: a distinct end screen, a ×1.3 score bonus, a ★ beside the run on the board, and a warning thirty seconds out. Everything below about the boss still stands — it is what will occupy that last stretch instead of the run simply stopping.
 
 At 30 minutes a banner announces it — *"The end is coming"* or similar — and a mega boss spawns. It is a new enemy, not a scaled troll: a massive health pool and damage well beyond anything in `ET`, and an attack the game has not had before. The working idea is that it rains meteors down on the player, so the fight is about movement and positioning rather than kiting a melee blob.
 

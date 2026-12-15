@@ -29,6 +29,8 @@ At the end of a run, **Run details** breaks down damage by spell, what was taken
 
 Pick one of three damage spells and survive. Level-ups and treasure chests offer upgrades; every 5 minutes an **artifact** surfaces instead, from a stronger tier that appears nowhere else.
 
+A run ends at **30 minutes** as a win, worth a 30% score bonus and a ★ on the board.
+
 Spells rank up to 5. Five of the nine fork there into a choice of two permanent paths. Enemies arrive in tiers — slimes through to trolls — growing tougher, faster and more numerous as the clock runs, with an elite every minute.
 
 Runs are ranked by **score**, not time survived, so a short run on a harder tier can outrank a long one on Easy.

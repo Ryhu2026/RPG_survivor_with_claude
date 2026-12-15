@@ -14,8 +14,8 @@ const cv=document.getElementById('c'),ctx=cv.getContext('2d'),TAU=Math.PI*2,F='s
 // A run is ranked by score, not by time: on Easy you simply live longer, so
 // time alone always put Easy at the top. Kills carry most of the weight, and
 // the tier multiplier is stored per run so retuning never revalues the board.
-const DSC={easy:1,hard:1.8,imp:3};
-const runScore=r=>r.s!=null?r.s:Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*(DSC[r.g]||1));
+const DSC={easy:1,hard:1.8,imp:3},ENDT=1800,WINB=1.3;
+const runScore=r=>r.s!=null?r.s:Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*(DSC[r.g]||1)*(r.w?WINB:1));
 const grp=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const rnd=(a,b)=>a+Math.random()*(b-a),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 let W,H,S='title',G,best=0,mx=-1,my=-1,choices=[],K={},last=performance.now();
@@ -45,7 +45,7 @@ let muted=0,muteBtn=null;
 // Everything the player has been offered at least once. The glossary shows
 // only these, so meeting a power for the first time stays a discovery.
 let seen={},glOpen=0,glScroll=0,glMax=0,glBtn=null,glClose=null,glBox=null;
-let stOpen=0,stScroll=0,stMax=0,stBtn=null,stClose=null,stBox=null;
+let won=0,stOpen=0,stScroll=0,stMax=0,stBtn=null,stClose=null,stBox=null;
 // Developer mode: compose a loadout and a clock, then drop into a run with it.
 // Runs started this way are flagged and kept off the score board.
 let dvOpen=0,dvScroll=0,dvMax=0,dvBtn=null,dvClose=null,dvBox=null,dvGo=null,dvBits=[],
@@ -456,7 +456,7 @@ p.hp=p.mhp;p.god=dvGod?1:0;
 const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
-function reset(){G={st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+function reset(){won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -472,7 +472,7 @@ function jag(pts){const o=[pts[0]];for(let i=1;i<pts.length;i++){const a=pts[i-1
 const mw=()=>({x:G.p.x-W/2+mx,y:G.p.y-H/2+my}),aim=()=>mx<0?(G.p.face>0?0:Math.PI):Math.atan2(my-H/2,mx-W/2);
 function cast(k,L){const p=G.p,D=p.dmg,ev=L>=5;
 if(k==='fire'){const n=1+(L>=2)+(L>=4),a=aim();
-for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*.25;G.pr.push({k:'fire',x:p.x,y:p.y,vx:Math.cos(q)*360,vy:Math.sin(q)*360,r:9,d:(14+4*L)*D,ex:48+7*L,c:'#9B111E',l:1.6,src:'fire',bn:ev&&p.br.fire==='burn'})}
+for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*.25;G.pr.push({k:'fire',x:p.x,y:p.y,vx:Math.cos(q)*360,vy:Math.sin(q)*360,r:9,d:(14+4*L)*D,ex:48+7*L,c:'#9B111E',l:1.6,src:'fire',cm:1,ph:Math.random()*9,bn:ev&&p.br.fire==='burn'})}
 if(ev&&p.br.fire==='meteor')for(let i=0;i<4;i++){const m=mx<0?p:mw();G.dl.push({t:.7+i*.18,x:m.x+rnd(-80,80),y:m.y+rnd(-80,80),r:95,d:45*D,c:'#E8384F',src:'fire'})}}
 else if(k==='missile'){const b5=ev?p.br.missile:0,n2=b5==='multi'?3:1,pi=b5==='pierce'?4:1;
 const near=G.en.filter(e=>!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<640*640).sort((u,v)=>v.hp-u.hp);
@@ -513,8 +513,10 @@ const IL=p.sp.ice;
 if(IL){const ev5=IL>=5,full=ev5&&p.br.ice==='ring',chill=ev5&&p.br.ice==='slow',
 half=full?Math.PI:.58,r=125+14*IL,a=aim(),dmg=(7+2.2*IL)*p.dmg,iv=.45*Math.max(.3,Math.pow(.9,p.cdr));
 G.cone={x:p.x,y:p.y,a,half,r};
-if(G.snow.length<76)for(let i=G.snow.length;i<76;i++)
+const want=full?224:88;
+if(G.snow.length<want)for(let i=G.snow.length;i<want;i++)
 G.snow.push({p:Math.random(),o:Math.random()*2-1,s:Math.random(),w:Math.random()*TAU,st:Math.random()<.22});
+else if(G.snow.length>want)G.snow.length=want;
 for(const f of G.snow){f.p+=dt*(.42+f.s*.34);f.w+=dt*(1.6+f.s);
 if(f.p>1){f.p-=1;f.o=Math.random()*2-1;f.s=Math.random();f.st=Math.random()<.22}}
 for(const e of G.en){if(e.ct>0)continue;
@@ -558,6 +560,8 @@ for(const c of G.ch)if((c.x-p.x)**2+(c.y-p.y)**2<34*34){c.got=1;G.tr=1;G.msg={s:
 G.ch=G.ch.filter(c=>!c.got);
 while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TIERS[G.ti][1]].n,t:3.5};G.ti++}
 if(G.t>=G.elite){G.elite+=60;spawnE(TIERS[G.ti-1][1],1);G.msg={s:'An elite '+ET[TIERS[G.ti-1][1]].n+' appears!',t:3.5}}
+if(G.t>=ENDT-30&&!G.warned){G.warned=1;G.msg={s:'The end is coming — hold out',t:6}}
+if(G.t>=ENDT){end(1);return}
 for(const e of G.en){let tx=p.x,ty=p.y,td=(tx-e.x)**2+(ty-e.y)**2;for(const c of G.cls){const cd=(c.x-e.x)**2+(c.y-e.y)**2;if(cd<420*420&&cd<td*2.2){tx=c.x;ty=c.y;td=cd}}
 if(e.bn>0){e.bn-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.5;hurt(e,e.hp*.04,'#ff7a3d','fire')}}
 if(e.pz>0){e.pz-=dt;e.fl=Math.max(e.fl,.05);continue}
@@ -572,9 +576,10 @@ for(const q of G.pt){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;q.l-=dt}G.pt=
 for(const f of G.fx){f.l-=dt;
 if(f.l<=0&&f.v){p.xp+=f.v;G.st.xp+=f.v;G.st.gems++;f.v=0;burst(p.x,p.y,f.big?'#ff7ad9':'#59f0ff',3,80)}}
 G.fx=G.fx.filter(f=>f.l>0)}
-function end(){S='over';const p=G.p;prevBest=best;curRun=Date.now();
+function end(win){S='over';const p=G.p;prevBest=best;curRun=Date.now();won=win?1:0;
 const r={n:pname||'Wanderer',t:+G.t.toFixed(1),lvl:p.lvl,k:G.kills,d:curRun,g:DIFFS[diff].k};
-r.s=Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*DIFFS[diff].sc);
+if(won)r.w=1;
+r.s=Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*DIFFS[diff].sc*(won?WINB:1));
 runScore_last=r.s;newBest=!devRun&&r.s>best;
 if(devRun)return;
 runs.push(r);runs.sort((a,b)=>runScore(b)-runScore(a));runs=runs.slice(0,10);
@@ -737,6 +742,37 @@ ctx.beginPath();ctx.ellipse(X+f*4.8,y-21.4,1.5,2.1,0,0,TAU);ctx.fill();
 ctx.fillStyle='#b32f9e';ctx.beginPath();ctx.moveTo(gx,gy-9);ctx.lineTo(gx+5,gy-1);ctx.lineTo(gx,gy+7);ctx.lineTo(gx-5,gy-1);ctx.fill();
 ctx.fillStyle='#e76ad0';ctx.beginPath();ctx.moveTo(gx,gy-9);ctx.lineTo(gx+5,gy-1);ctx.lineTo(gx,gy+1);ctx.fill();
 ctx.globalCompositeOperation='lighter';gl(gx,gy-1,19,'#e76ad0',.55*pu);gl(gx,gy-1,6,'#ffd8f6',.6*pu);ctx.globalCompositeOperation='source-over'}
+// A comet rather than a coloured disc: a forked flame tail along the line of
+// travel, a banded core and a few sparkles. Keeps Fireball distinct from the
+// Arcane Missile, which stays a plain teal bead.
+function comet(b,t){const r=b.r,fl=1+Math.sin(t*19+b.ph)*.09;
+ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));
+const tail=(len,wid,col,st)=>{ctx.beginPath();
+ctx.moveTo(r*.3,-wid);
+ctx.quadraticCurveTo(-len*.42,-wid*1.2,-len,-wid*.32);
+ctx.quadraticCurveTo(-len*.46,-wid*.05,-len*.70,0);
+ctx.quadraticCurveTo(-len*.46,wid*.05,-len,wid*.32);
+ctx.quadraticCurveTo(-len*.42,wid*1.2,r*.3,wid);
+ctx.closePath();
+if(st){ctx.strokeStyle=st;ctx.lineWidth=r*.4;ctx.lineJoin='round';ctx.stroke()}
+ctx.fillStyle=col;ctx.fill()};
+tail(r*4.7*fl,r*1.3,'#B5215A','#4E0A18');
+tail(r*3.2*fl,r*.74,'#E8541F');
+tail(r*2.1*fl,r*.38,'#F7C04A');
+ctx.fillStyle='#4E0A18';ctx.beginPath();ctx.arc(0,0,r*1.04,0,TAU);ctx.fill();
+ctx.fillStyle='#D93A14';ctx.beginPath();ctx.arc(0,0,r*.86,0,TAU);ctx.fill();
+ctx.fillStyle='#F7922B';ctx.beginPath();ctx.arc(0,0,r*.58,0,TAU);ctx.fill();
+ctx.fillStyle='#FFD98A';ctx.beginPath();ctx.arc(0,0,r*.3,0,TAU);ctx.fill();
+const sp=(x,y,sz,c,ph)=>{const k=.45+.55*Math.sin(t*7+ph+b.ph);if(k<.2)return;
+ctx.globalAlpha=k;ctx.fillStyle=c;ctx.beginPath();
+ctx.moveTo(x,y-sz);ctx.quadraticCurveTo(x+sz*.22,y-sz*.22,x+sz,y);
+ctx.quadraticCurveTo(x+sz*.22,y+sz*.22,x,y+sz);
+ctx.quadraticCurveTo(x-sz*.22,y+sz*.22,x-sz,y);
+ctx.quadraticCurveTo(x-sz*.22,y-sz*.22,x,y-sz);ctx.fill();ctx.globalAlpha=1};
+sp(-r*2.3,-r*1.8,r*.42,'#F7C04A',0);
+sp(-r*4.1,r*1.2,r*.34,'#B5215A',2.1);
+sp(-r*1.3,r*2.0,r*.3,'#F7C04A',4.2);
+ctx.restore()}
 function drawPlayer(){const p=G.p,t=performance.now()/1000;
 ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,'#8a6bff',.45);ctx.globalCompositeOperation='source-over';
 if(p.sh){const pr=38,pu=.75+.25*Math.sin(t*5);ctx.globalCompositeOperation='lighter';gl(p.x,p.y,pr*1.6,'#FFB43C',.26*pu);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=pu;ctx.strokeStyle='#FFD27A';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,pr,0,TAU);ctx.stroke();ctx.fillStyle='rgba(255,198,105,.13)';ctx.fill();ctx.strokeStyle='rgba(255,248,222,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,pr-7,0,TAU);ctx.stroke();ctx.globalAlpha=1}
@@ -793,9 +829,10 @@ for(const d of G.dl){ctx.strokeStyle='#E8384F';ctx.globalAlpha=.45+.35*Math.sin(
 for(const l of G.lp){gl(l.x,l.y,l.f?30:20,'#7dff8a');ctx.fillStyle=l.f?'#f0fff0':'#d6ffd9';ctx.beginPath();ctx.ellipse(l.x,l.y,l.f?12:9,l.f?6:4,l.a+1.2,0,TAU);ctx.fill()}
 // Additive glow alone washes any hue out to white, so the body is a solid
 // disc in source-over and only the halo is additive.
-for(const b of G.pr)gl(b.x,b.y,b.r*3.2,b.c);
+for(const b of G.pr)gl(b.x,b.y,b.r*(b.cm?2.4:3.2),b.c,b.cm?.72:1);
 ctx.globalCompositeOperation='source-over';
-for(const b of G.pr){ctx.fillStyle=b.c;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill();
+for(const b of G.pr){if(b.cm){comet(b,tm);continue}
+ctx.fillStyle=b.c;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill();
 ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(b.x-b.r*.25,b.y-b.r*.25,b.r*.4,0,TAU);ctx.fill()}
 ctx.globalCompositeOperation='lighter';
 for(const f of G.fx){const k=f.l/f.m;if(f.k==='ring'){ctx.strokeStyle=f.c;ctx.globalAlpha=k;ctx.lineWidth=6*k+1;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1.0-.6*k),0,TAU);ctx.stroke();gl(f.x,f.y,f.r*1.3,f.c,.5*k)}
@@ -963,14 +1000,14 @@ ctx.fillStyle='#fff';ctx.font='700 17px '+F;ctx.fillText('Press P to resume',W/2
 ctx.fillStyle='#8f84bd';ctx.font='13px '+F;ctx.fillText('M mutes the music',W/2,H/2+142);
 drawBar();if(kbOpen)keyPanel();else if(glOpen)glPanel();else flyout()}
 else if(S==='over'){dim(.8);const top=H/2-210;
-title(devRun?'Developer run':newBest?'A new personal best':'The magic fades',top,42);
+title(won?'You outlasted the horde':devRun?'Developer run':newBest?'A new personal best':'The magic fades',top,42);
 ctx.textAlign='center';
 ctx.fillStyle=newBest?'#ffd36e':'#fff';ctx.font='800 40px '+F;ctx.fillText(grp(runScore_last),W/2,top+58);
 ctx.fillStyle='#8f84bd';ctx.font='700 12px '+F;ctx.fillText('SCORE',W/2,top+76);
 ctx.fillStyle='#cfc4f5';ctx.font='15px '+F;
 ctx.fillText((pname||'Wanderer')+'  ·  '+fmt(G.t)+'  ·  Level '+p.lvl+'  ·  '+G.kills+' defeated  ·  '+DIFFS[diff].n+' ×'+DIFFS[diff].sc,W/2,top+102);
 ctx.font='14px '+F;ctx.fillStyle=devRun?'#ff8da1':newBest?'#ffd36e':'#8f84bd';
-ctx.fillText(devRun?'Started from the developer panel — not added to your best runs':newBest?(prevBest?'Beat your previous best of '+grp(prevBest):'Your first run on the board'):'Best so far: '+grp(best)+' — '+grp(best-runScore_last)+' more to beat it',W/2,top+126);
+ctx.fillText(devRun?'Started from the developer panel — not added to your best runs':won?'Thirty minutes survived — score raised by '+Math.round((WINB-1)*100)+'% for finishing':newBest?(prevBest?'Beat your previous best of '+grp(prevBest):'Your first run on the board'):'Best so far: '+grp(best)+' — '+grp(best-runScore_last)+' more to beat it',W/2,top+126);
 const tw=Math.min(560,W-40),tx=W/2-tw/2,ty=top+164;
 if(runs.length){ctx.textAlign='left';ctx.fillStyle='#8f84bd';ctx.font='700 12px '+F;
 ctx.fillText('YOUR BEST RUNS',tx,ty);
@@ -978,7 +1015,7 @@ ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.move
 runs.slice(0,5).forEach((r,i)=>{const y=ty+34+i*26,me=r.d===curRun;
 if(me){ctx.fillStyle='rgba(255,211,110,.14)';ctx.beginPath();ctx.roundRect(tx-8,y-16,tw+16,24,6);ctx.fill()}
 ctx.fillStyle=me?'#ffd36e':'#cfc4f5';ctx.font=(me?'700 ':'')+'15px '+F;
-ctx.textAlign='left';ctx.fillText('#'+(i+1),tx,y);ctx.fillText(r.n,tx+34,y);
+ctx.textAlign='left';ctx.fillText('#'+(i+1),tx,y);ctx.fillText((r.w?'\u2605 ':'')+r.n,tx+34,y);
 const dg=DIFFS.find(o=>o.k===r.g)||DIFFS[0];ctx.fillStyle=me?'#ffd36e':dg.c;ctx.font='13px '+F;ctx.fillText(dg.n,tx+tw*.36,y);
 ctx.fillStyle=me?'#ffd36e':'#cfc4f5';ctx.font=(me?'700 ':'')+'15px '+F;
 ctx.textAlign='right';ctx.fillText(fmt(r.t),tx+tw*.64,y);ctx.fillText(r.k+' kills',tx+tw*.82,y);

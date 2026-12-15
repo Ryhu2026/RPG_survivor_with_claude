@@ -106,8 +106,10 @@ A gold glow and a health bar mark them. At 10 minutes an elite Troll carries rou
 A run is ranked by score, not by time survived. Time alone always put Easy on top, because softer enemies simply let you live longer.
 
 ```
-score = (kills × 10 + seconds × 4 + level × 25) × tier multiplier
+score = (kills × 10 + seconds × 4 + level × 25) × tier multiplier × finish bonus
 ```
+
+A run that reaches 30 minutes ends as a win and takes a **×1.3 finish bonus**. A multiplier rather than a flat number, so the tier ordering below is preserved automatically and Impossible is not flattened by a fixed amount. Finished runs carry a ★ on the board.
 
 | Tier | Score multiplier |
 |---|---|
