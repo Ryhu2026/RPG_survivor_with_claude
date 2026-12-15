@@ -6,7 +6,7 @@ Reference for balancing. Everything here is read from `index.html`; if you chang
 
 The **baseline** is the tuned reference configuration that every difficulty tier is expressed as a multiplier on. Difficulty is never changed by editing the baseline itself: to make a tier easier or harder, change its row in `DIFFS` and leave `ET`, `TIERS` and the spawn curve alone. That keeps one known-good reference and describes every tier relative to it.
 
-Everything on this page describes **Baseline v3**, the current configuration. Pin the commit once it has been played.
+Everything on this page describes **Baseline v3**, the current configuration, pinned at commit `f5190bf`.
 
 ### Baseline v3 — current
 
