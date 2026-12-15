@@ -6,9 +6,18 @@ Reference for balancing. Everything here is read from `index.html`; if you chang
 
 The **baseline** is the tuned reference configuration that every difficulty tier is expressed as a multiplier on. Difficulty is never changed by editing the baseline itself: to make a tier easier or harder, change its row in `DIFFS` and leave `ET`, `TIERS` and the spawn curve alone. That keeps one known-good reference and describes every tier relative to it.
 
-Everything on this page describes **Baseline v2**, the current configuration, pinned at commit `62d75ba`.
+Everything on this page describes **Baseline v3**, the current configuration. Pin the commit once it has been played.
 
-### Baseline v2 — current
+### Baseline v3 — current
+
+Changes from v2:
+
+- **A hard speed cap of 158** on every enemy, applied in `spawnE` after the time and difficulty multipliers. 158 is 93% of the player's base 170, so a moving player always out-walks everything by at least 7%, Impossible's ×1.08 included.
+- **The Dire Wolf lunges** instead of simply arriving. See *Time scaling* and *The dire wolf* below.
+
+Measured after the change: at 25 minutes, every tier tops out at 158 — Dire Wolf 158, Goblin 147, Hobgoblin 109, Orc 93, Slime 88, Ogre 70, Troll 67.
+
+### Baseline v2 — superseded
 
 Pinned at commit `62d75ba`. Changes from v1:
 
@@ -51,13 +60,34 @@ Applied at spawn, so an enemy keeps the stats it was born with.
 | Stat | Formula | At 5 min | At 10 min | At 20 min |
 |---|---|---|---|---|
 | HP | `×min(5, 1 + t/300)` | 2.0× | 3.0× | 5.0× (capped) |
-| Speed | `×(1 + min(t/600, 0.6))` | 1.5× | 1.6× (capped) | 1.6× |
+| Speed | `×(1 + min(t/600, 0.6))`, then capped at 158 | 1.5× | 1.6× (capped) | 1.6× |
 | Damage | `×(1 + t/900)` | 1.33× | 1.67× | 2.33× |
 | XP | `×min(5, 1 + t/300)` | 2.0× | 3.0× | 5.0× (capped) |
 
 XP scales with HP on purpose: without it, levelling stalls exactly when enemy health climbs, and the run dies in a spiral it cannot recover from.
 
-The speed cap matters more than it looks. At 1.6× a Dire Wolf moves at 216 against the player's 170, so from about 6 minutes on, walking away stops working and the run depends on Blink, Gravity Well and positioning.
+**This is the problem the 158 cap fixes.** At 1.6× an uncapped Dire Wolf reached 203 against the player's 170, crossing it at about 3:23, after which nothing the player did with movement prevented the hit. Speed should buy pressure and force a decision; it should never guarantee contact. The cap sits in `spawnE` so it covers every tier at once and holds for anything added later.
+
+One consequence accepted deliberately: speed scaling was carrying some of the late-game pressure, and the cap takes that away. Density should carry it instead — if the late game now feels slack, the spawn curve is the dial to turn, not the cap.
+
+### The dire wolf
+
+The wolf no longer chases in a straight line. It hunts in four states:
+
+| State | Duration | Behaviour |
+|---|---|---|
+| Stalk | — | ordinary pursuit at capped speed; at 190px with the cooldown ready, it winds up |
+| Wind | 0.45s | stops, crouches, a dashed line shows where the leap will go |
+| Leap | 0.35s | 520 px/s along the stored direction, committed, does not track. Contact deals **×1.6** |
+| Spent | 0.9s | cannot move, flattened, and **cannot damage by contact** |
+
+Cooldown 2.2s between lunges. Measured leap distance: about 182px.
+
+The wind-up makes it dodgeable, which the old version was not; the 520 px/s leap makes standing still worse than it was; the spent window is the reward for reading the tell. A wolf that connects is more dangerous than before. One that misses is free damage for the player.
+
+The same four states are what the boss slam and any future charging enemy should reuse.
+
+The old note, kept for the record: at 1.6× a Dire Wolf moved at 216 against the player's 170, so from about 6 minutes on, walking away stopped working and the run depends on Blink, Gravity Well and positioning.
 
 ## Tier mixing
 

@@ -4,7 +4,7 @@ Working through the open items in [IDEAS.md](IDEAS.md). Each one gets a concrete
 
 Items 1–4 are closed and not revisited.
 
-**Status as of 15 December.** Built: the statistics panel (6), developer mode, the `hurt` refactor, and the finish line at 30 minutes without its boss (part of 5). Still open: the boss itself, biomes (7), crit (8), the archer (9), the missile change (10), potions (11), elites (12) and the dire wolf (13).
+**Status as of 15 December.** Built: the statistics panel (6), developer mode, the `hurt` refactor, the finish line at 30 minutes without its boss (part of 5), and the dire wolf with the enemy speed cap (13, baseline v3). Still open: the boss itself, biomes (7), crit (8), the archer (9), the missile change (10), potions (11) and elites (12).
 
 ---
 
@@ -330,6 +330,8 @@ spd: Math.min(T.spd * (1 + Math.min(G.t/600, .6)) * DF().spd, 158)
 
 Four states, cooldown 2.2s:
 
+**Built as proposed.** The numbers below are what shipped.
+
 | State | Duration | Behaviour |
 |---|---|---|
 | **stalk** | — | normal pursuit at capped speed; at 190px with the cooldown ready, wind up |
@@ -353,8 +355,8 @@ That finding reorders the list more than the new tooling does. The previous orde
 
 | | Item | Size | Why here |
 |---|---|---|---|
-| 1 | **13** Wolf and speed cap | S | The only thing actively annoying in play. Also forces a baseline re-pin, which is cheaper now than after other changes stack on top |
-| 2 | **12** Elites as events | M | The largest improvement to minute-to-minute play, and it changes the reward economy — so it should land before potions and the boss are designed around that economy |
+| 1 | **13** Wolf and speed cap | S | The only thing actively annoying in play. Also forces a baseline re-pin, which is cheaper now than after other changes stack on top — **done, baseline v3** |
+| 2 | **12** Elites as events | M | **Next.** The largest improvement to minute-to-minute play, and it changes the reward economy — so it should land before potions and the boss are designed around that economy |
 | 3 | **9** The archer | M | Changes the threat model rather than a number. Also the dependency for potions: what a heal is worth depends on how damage arrives |
 | 4 | **5** The mega boss | L | Promoted. The finish line now exists and is hollow — the run stops at 30:00 with a trophy and no fight, which is a more visible gap than having no ending at all was. Wants the elite affix machinery and enemy projectiles to already exist |
 | 5 | **11** Potions | S–M | Pleasant, low risk, and properly judgeable only once the archer has changed how damage lands |

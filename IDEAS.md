@@ -118,7 +118,7 @@ Make them rarer and make each one matter. Give an elite a property that changes 
 
 And an elite should **drop an upgrade** on death, the way chests do. That turns each one into a decision — fight it or leave it — which is exactly what a once-every-few-minutes event should be.
 
-## 13. The dire wolf outruns the player
+## 13. ~~The dire wolf outruns the player~~ — done
 
 Two speed cuts have not fixed it, and the cause is the time scaling rather than the base number. The wolf's base is 127 against a player base of 170, but enemy speed scales by `1 + min(t/600, 0.6)`, so the wolf passes the player at about **3:23** and tops out near 203 — faster than an unbooted player can ever move, and roughly level with three ranks of Swift Boots. After that it simply arrives, and nothing the player does with movement prevents the hit.
 
@@ -127,6 +127,8 @@ Lowering the base again only moves the crossing point later; the fix has to chan
 **Decided: the lunge.** The wolf closes to a short distance, stops, telegraphs, then leaps — fast, committed, in a straight line — and if the leap misses it has to recover before it can try again. That keeps it genuinely dangerous while making it dodgeable, which the current version is not, and it gives the fastest enemy in the game an animation that reads at a glance.
 
 **Decided alongside it: cap enemy speed below the player's base of 170.** No foe should ever catch a moving player purely by outrunning them. Speed buys pressure and forces a decision; it should not guarantee contact. The cap belongs in `spawnE`, where the time multiplier is applied, so it covers every tier at once and holds for anything added later.
+
+**Both are built**, at a cap of 158 — 93% of the player's base. Verified: every tier tops out at 158 at 25 minutes, the four states cycle cleanly, the leap carries about 182px, a standing player is bitten, and a player walking flat out now finishes 565px *ahead* of a pack that used to catch them. `ENEMIES.md` carries the numbers and the baseline is now v3.
 
 ## 14. ~~Developer mode~~ — done
 
