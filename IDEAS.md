@@ -194,7 +194,52 @@ Percentage damage is a legitimate tool — it stops big enemies becoming sponges
 
 One run, so treat the number as a signal rather than a verdict — but the mechanism is clear enough to act on, and the per-spell counters exist now to check the fix.
 
-## Also open: is Impossible actually harder than Hard?
+## Impossible scales the things that do not kill you
+
+**Measured, not suspected.** Identical loadout, six bot runs per cell, dropped in at three points:
+
+| Dropped in at | Hard | Impossible | |
+|---|---|---|---|
+| 4:00 | 181s ±37 | 194s ±33 | Impossible *longer* |
+| 12:00 | 28s ±5 | 26s ±7 | 7% shorter |
+| 20:00 | 23s ±5 | 24s ±6 | no difference |
+
+Every gap is inside the noise. Impossible is not harder than Hard.
+
+It is not the enemy cap — the field holds 62–72 enemies against a cap of 350. The system simply scales **proportionally and modestly**: measured at 12:00, Impossible spawns 8.6/s against Hard's 7.5/s, the player kills 7.2/s against 6.3/s, and the field sits at 69 against 62. About 12–15% more of everything, which is not enough to change an outcome.
+
+Each of the three levers fails for its own reason:
+
+- **Health ×1.6** is absorbed. Player damage compounds (×1.2 per Arcane Power rank, and Immolation scales with enemy health itself), so enemy health stopped being the binding constraint long ago. It makes enemies spongier, not fights harder.
+- **Damage ×1.35** rarely applies. A competent run takes very few hits — 28 across thirteen minutes in the human Impossible run, 4–7 per bot run. Multiplying a number that lands rarely does little.
+- **Spawn ×1.35** is blunted by the floor. At 0.15s divided by 1.35 against 1.15, the real difference is 15% more arrivals.
+
+**What actually kills the player is enclosure** — losing every escape route at once and then being hit repeatedly. None of the three levers targets it.
+
+### Proposal A — spawns that arrive in packs, aimed at where you are going
+
+Today every spawn is one enemy at a uniformly random angle around the player, which makes an even sprinkle: easy to thread even when dense. On Impossible, change the **distribution** rather than the amount:
+
+- spawn in clusters of 2–3 at the same bearing instead of one at a time
+- bias a share of those bearings — perhaps 40% — into a wide cone around the player's current direction of travel
+
+Same enemy count, a completely different problem. An even sprinkle has gaps everywhere; a wall has gaps somewhere else. It attacks route-finding, which is the actual skill the game tests, and enclosure, which is the actual cause of death.
+
+Cheap: both changes live in `spawnE` and the spawn tick. The cone must stay wide and the share moderate, or it reads as the game cheating rather than the horde hunting.
+
+### Proposal B — a shorter invulnerability window
+
+The player gets 0.6s of invulnerability after a hit. On Impossible, 0.45s.
+
+This is deliberately targeted: it barely touches clean play, where hits are already rare and spaced out, but it makes the failure state spiral much faster — once enclosed, you absorb roughly a third more hits before you escape. It punishes the mistake rather than taxing the whole run.
+
+One constant, trivially tunable, trivially reversible. The risk is that invulnerability is a *feel* stat: shortened too far it reads as unfair rather than hard, and Impossible already carries ×1.35 damage, so the two compound.
+
+### And a recommendation that runs the other way
+
+**Lower Impossible's health multiplier, 1.6 → 1.35.** It is not buying difficulty — the measurements show it being absorbed — it is buying tedium, in longer time-to-kill against enemies that die anyway. If either proposal above lands, there is room to give some of that back.
+
+## Also superseded: is Impossible actually harder than Hard?
 
 That same run reached **13:06 on Impossible**, against a best of **10:50 on Hard**. Different sessions and a better-practised player, so it is not a controlled comparison — but it points the same way as [D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap): the speed cap took more from Impossible than from any other tier, because it was the only one with a speed multiplier.
 
