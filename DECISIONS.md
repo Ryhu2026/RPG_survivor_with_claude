@@ -269,6 +269,10 @@ Two bot designs were discarded on the way: a summed potential field (cancels to 
 
 ### D31. Documentation is checked by a script, not by care
 
+**The standing rule: every code change is reflected in the documentation in the same commit.** Written at the top of `CLAUDE.md` so a session reads it before touching anything, and at the top of `README.md` for everyone else.
+
 Two manual audits found the same class of problem: a change lands in the code and the prose stays behind. The first found a silently deleted Passives section; the second found elite XP still at ×6 while documented at ×10, and two damage sources missing from the statistics entirely.
 
-`tools/doc-audit.js` reads the real tables out of `index.html` and checks every name, count and constant against the documentation, with a blacklist of retired phrases. Run it after anything that moves a number or renames something.
+`tools/doc-audit.js` reads the real tables out of `index.html` and checks every name, count, constant, colour and UI string against the documentation, with a blacklist of retired phrases. `tools/pre-commit` runs it and additionally refuses a commit that stages `index.html` with no document beside it.
+
+**The audit only catches what it has been told to look at.** It has already been wrong once: the fork count went from six to seven in the code while three documents still said six, through a passing audit, because nothing checked the prose. A change that adds something checkable should add the check in the same commit.

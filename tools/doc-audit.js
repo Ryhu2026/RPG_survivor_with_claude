@@ -6,7 +6,7 @@
 const fs=require('fs');
 process.chdir(__dirname+'/..');
 const h=fs.readFileSync('index.html','utf8');
-const files=['README.md','SPELLS.md','ENEMIES.md','IDEAS.md','DECISIONS.md','REFERENCE.md'];
+const files=['README.md','SPELLS.md','ENEMIES.md','IDEAS.md','DECISIONS.md','REFERENCE.md','CLAUDE.md'];
 const docs=Object.fromEntries(files.map(f=>[f,fs.readFileSync(f,'utf8')]));
 const all=Object.values(docs).join('\n');
 const src=h.match(/<script>([\s\S]*)<\/script>/)[1];
@@ -51,6 +51,10 @@ check('docs say seven fork',/[Ss]even of the nine/.test(all));
 for(const w of ['Relic','Rune','Charm','Trinket'])
  check('code does not call artifacts "'+w+'"',!new RegExp("'"+w+"s?'").test(src));
 check('skill bar labels artifacts "Artifacts"',/drawGroup\(g,'Artifacts'/.test(src));
+// the standing rule must stay stated where a session will actually see it
+check('CLAUDE.md states the same-commit documentation rule',
+ /same commit/i.test(docs['CLAUDE.md'])&&/reflected in the documentation/i.test(docs['CLAUDE.md']));
+check('README points at the rule',/same commit/i.test(docs['README.md']));
 const stale=[[/[Ff]ive of the nine/,'"five of the nine" fork'],[/[Ss]ix of the nine/,'"six of the nine" fork'],[/only these four|four damage spells/i,'"four damage spells"'],
  [/elite every minute/i,'"elite every minute"'],[/Meteor Rain/,'"Meteor Rain"'],
  [/Evolves into \*\*Thunderstorm/,'Thunderstorm evolution'],[/Plays a synthesised strike/,'synthesised strike'],

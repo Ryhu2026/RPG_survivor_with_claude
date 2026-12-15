@@ -1,0 +1,15 @@
+#!/bin/sh
+# Refuses a commit whose documentation no longer matches the code.
+# Install once:  ln -sf ../../tools/pre-commit .git/hooks/pre-commit
+if git diff --cached --name-only | grep -q '^index\.html$'; then
+  if ! git diff --cached --name-only | grep -q '\.md$'; then
+    echo
+    echo "  index.html is staged but no document is."
+    echo "  Every code change must be reflected in the documentation, same commit."
+    echo "  See CLAUDE.md for which file. If this really is documentation-neutral,"
+    echo "  commit with --no-verify."
+    echo
+    exit 1
+  fi
+fi
+node tools/doc-audit.js || exit 1

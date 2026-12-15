@@ -37,6 +37,10 @@ Enemies arrive in tiers — slimes through to trolls — growing tougher and mor
 
 Runs are ranked by **score**, not time survived, so a short run on a harder tier can outrank a long one on Easy.
 
+## The one rule
+
+**Every change to the code is reflected in the documentation, in the same commit.** Which file to update, and why this is enforced rather than hoped for, is in [CLAUDE.md](CLAUDE.md). Run `node tools/doc-audit.js` before committing; a git hook can do it for you.
+
 ## Documentation
 
 Five files, each with one job.

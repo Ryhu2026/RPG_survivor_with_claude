@@ -1,0 +1,56 @@
+# Working on Thornfall
+
+## The rule that matters most
+
+**Every change to the code must be reflected in the documentation, in the same commit.**
+
+Not "soon", not "in a follow-up", not "once it settles". The same commit. A change that is in `index.html` and not in the documents is an unfinished change.
+
+This is not bureaucracy. It has already cost real time twice:
+
+- A documentation audit found the **Passives section had been silently deleted** from `SPELLS.md` by a careless section rewrite, and nobody noticed for days.
+- A second audit found **elite XP still paying ×6 while the documents said ×10**, and two damage sources missing from the statistics entirely — meaning a balance instrument was quietly lying.
+- The skill bar called artifacts **"Relics"** while all five documents said "Artifacts", so a reader searched for what the game showed them and found nothing.
+
+Every one of those was cheap to prevent and expensive to find.
+
+## Which document
+
+| If you changed | Update |
+|---|---|
+| A spell, path, passive or artifact — what it does, its numbers | `SPELLS.md` |
+| Enemy stats, scaling, spawning, elites, difficulty, scoring | `ENEMIES.md` |
+| A colour, a constant, a formula, a code table name | `REFERENCE.md` |
+| **Why** you chose something, what you measured, what you rejected | `DECISIONS.md` |
+| Something not built yet, or a plan for it | `IDEAS.md` |
+| Controls, how to run, the file map | `README.md` |
+
+Most changes touch two: the document that says *what is true* and `DECISIONS.md` for *why*. A balance change with a measurement behind it always belongs in `DECISIONS.md` — a number with no recorded reason gets "fixed" by someone later who assumes it was arbitrary.
+
+`DECISIONS.md` is append-only. A reversed decision stays, with the reversal noted beneath it. The reasoning that failed is worth as much as the reasoning that held.
+
+## Check before committing
+
+```
+node tools/doc-audit.js
+```
+
+It reads the real tables out of `index.html` — spells, passives, artifacts, forks, affixes, enemies — and checks every name, count, constant, colour and the game's own UI wording against the documents, plus a blacklist of phrases already retired. It must pass.
+
+**It only catches what it has been told to look at.** 115 passing checks means 115 things are right, not that everything is. When a change adds something the audit could verify, add the check in the same commit. It has already been wrong once: the fork count went from six to seven in the code while three documents still said six, through a *passing* audit, because nothing checked the prose.
+
+There is a hook that runs it automatically. Install it once:
+
+```
+ln -sf ../../tools/pre-commit .git/hooks/pre-commit
+```
+
+## Other things worth knowing
+
+**The game is one file.** `index.html`, no build step, no dependencies. The only assets are three audio files.
+
+**Difficulty is multipliers on a frozen baseline.** Never retune a tier by editing `ET`, `TIERS` or the spawn curve — change its row in `DIFFS`. See `DECISIONS.md` D1.
+
+**Verify with the headless harness, and play Hard.** Harnesses default to Easy from cleared local storage, which once left bot measurements and human playtests describing different games for weeks. Developer mode reaches any point in a run in seconds.
+
+**When a test disagrees with the game, suspect the test.** It has been the test every time so far — stale `G` references across a `reset()`, a level-up screen silently freezing `update()`, enemies spawned out of spell range, the one enemy tier already pinned to the speed cap.
