@@ -9,9 +9,8 @@ Why the built things are the way they are lives in [DECISIONS.md](DECISIONS.md).
 | | Item | Size | Why here |
 |---|---|---|---|
 | 1 | [Elites as events](DECISIONS.md#d7-elites-are-events-not-speed-bumps) | — | **done** |
-| 2 | [The archer](#the-archer) | M | Changes the threat model rather than a number. Also the dependency for potions: what a heal is worth depends on how damage arrives |
 | 3 | [The mega boss](#the-mega-boss) | L | The finish line exists and is hollow — the run stops at 30:00 with a trophy and no fight. Wants the elite affix machinery and enemy projectiles to exist first |
-| 4 | [Potions](#potions) | S–M | Only properly judgeable once the archer has changed how damage arrives |
+| 4 | [Potions](#potions) | S–M | Now judgeable: the Quillback has changed how damage arrives |
 | 5 | [Damage over the run](#damage-over-the-run-not-only-in-total) | S | Small, and the instrument has already produced one wrong conclusion without it |
 | 6 | [Arcane Missile's second missile](#arcane-missile-a-second-missile-at-rank-3) | XS | Was half a balance correction, and there is no longer a balance problem. Slot it in as filler |
 | 7 | [Critical strikes](#critical-strikes) | S code, L balance | Deliberately late. The single change most likely to break a balance that currently works |
@@ -47,33 +46,6 @@ Phases: below 50% the volleys grow and quicken; below 20% it stops moving and ch
 **The field does not clear.** Spawn interval ×0.35 and the tier weights shifted down instead. Clearing it makes the finale a duel, and a duel rewards single-target builds while making thirty minutes of investment in crowd damage worthless at the one moment it should pay off. It also starves Soul Harvest and Eviscerate of targets.
 
 **The health bar** needs to be wide and pinned under the clock, with a tick every 10% so progress is legible on a pool that size, and a trailing ghost so a big hit is visible. Reuse the chest direction arrow when the boss is off screen.
-
----
-
-## The archer
-
-Every foe is melee, so the whole threat model is "do not be touched" and movement solves all of it. An archer makes cover matter, turns the trees and rocks from nuisances into terrain, and gives standing still for Thorn Wreath a cost.
-
-```js
-archer: { n:'Goblin Archer', hp:18, spd:70, r:11, dmg:10, xp:3, c:'#E8D44D' }
-```
-
-Slotted into `TIERS` around 135s at weight **1.5** — deliberately low.
-
-Four states, driven in the existing enemy loop:
-
-- **close** — pursue until within 360px
-- **aim** — stop, 0.9s, a thin line brightens toward the player's position and the body flashes
-- **fire** — an arrow at *the position at release*, not tracking, so sidestepping during the wind-up dodges it
-- **cool** — 1.6s, backing away if the player closes inside 140px
-
-The wind-up is the whole design. Without it this is an unfair enemy; with it, a positioning problem.
-
-Needs `G.ep` mirroring `G.pr`: move, expire, check the player, and — importantly — **check obstacles with `collide()`**. That one line is what makes cover real. An arrow hitting while Arcane Shield is up is absorbed like a contact hit, giving the shield a job it does not really have today.
-
-**Density guard.** Eight archers firing every 2.5s is 3.2 arrows a second, which is a bullet hell rather than a positioning problem. Cap the live count at six: if `pickType()` returns archer and the cap is met, fall through to the next type.
-
-Keep the scope here. A ward that deflects projectiles and a ranged-damage passive are good follow-ons, but build the archer and play it first.
 
 ---
 
@@ -202,7 +174,7 @@ Two levers were built, verified mechanically, and changed nothing. Spawning in p
 
 **The cause is that the player's clear rate rises with the spawn rate.** At 12:00 Impossible spawns 8.6/s and kills 7.2/s, against Hard's 7.5/s and 6.3/s: net accumulation 1.4/s against 1.2/s. More enemies means more bodies inside the same area damage, so scaling the horde — in amount, in placement, or in health — feeds the thing that removes it. Damage ×1.35 escapes the coupling but multiplies a hit that lands 4–7 times a run.
 
-**What is left is an enemy that does not feed the clear rate.** The archer (item 3) stands off at ~360px, outside Frost Cone's 139px, outside Thorn Wreath, outside everything except Chain Lightning and Arcane Missile. It is the only backlog item that attacks the coupling rather than working inside it, and it should be measured on Impossible before anything else is tried there.
+**Built: the Quillback.** It stands at 300px, outside Frost Cone's 195 and Thorn Wreath's 207, and is the one enemy that does not feed the clear rate. What it does to difficulty is unresolved and may not be resolvable with a bot — see [D38](DECISIONS.md#d38-the-quillback-and-why-a-capped-enemy-needs-its-own-budget). Note also that the premise of this whole section was wrong: the harness was comparing Hard with itself ([D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it)). Impossible is 25–33% shorter than Hard and always was.
 
 Also worth testing once it exists: giving ordinary Impossible enemies a low chance of the Warder affix, which suppresses clear rate directly rather than adding bodies.
 

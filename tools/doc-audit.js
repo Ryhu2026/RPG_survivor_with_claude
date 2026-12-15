@@ -18,6 +18,7 @@ function table(name){const i=src.indexOf('const '+name+'=');if(i<0)return null;
  for(;k<src.length;k++){if(src[k]==='{'||src[k]==='[')d++;else if(src[k]==='}'||src[k]===']')d--;if(d===0)break}
  return eval('('+src.slice(j,k+1)+')')}
 const SP=table('SP'),PS=table('PS'),ART=table('ART'),BR=table('BR'),AFF=table('AFF'),ET=table('ET');
+const TIERS=table('TIERS');
 const DIFFS=table('DIFFS'),IFRAME=parseFloat(src.match(/IFRAME=([\d.]+)/)[1]);
 const ELITEI=parseFloat(src.match(/ELITEI=([\d.]+)/)[1]);
 const fail=[],ok=[];
@@ -67,6 +68,12 @@ check('5 affixes',Object.keys(AFF).length===5,Object.keys(AFF).length);
 check('7 forks, 14 paths',Object.keys(BR).length===7&&paths===14,Object.keys(BR).length+'/'+paths);
 check('docs say seven fork',/[Ss]even of the nine/.test(all));
 check('M mutes on the title screen',/!nameF&&e\.code==='KeyM'/.test(src));
+check('Quillback has its own spawn budget, not tier weight',
+ TIERS.some(x=>x[1]==='archer'&&x[2]===0)&&/G\.as<=0&&G\.t>=ARCT/.test(src));
+check('a Quillback is never an elite',/while\(ei>0&&TIERS\[ei\]\[1\]==='archer'\)ei--/.test(src));
+check('arrows are stopped by terrain',/if\(collide\(b,3\)\)/.test(src));
+check('one path for every hit on the player',
+ (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===3);
 check('the name field has focus state',/nameF/.test(src)&&/nameBox/.test(src));
 // The game's own wording must match the documentation's. "Relics" lived in
 // the skill bar for weeks while every document said "Artifacts", so looking

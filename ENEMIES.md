@@ -24,12 +24,15 @@ git diff 5c3f677 -- index.html
 
 These are the values at the start of a run, before any time scaling.
 
+The Quillback's weight is **0 on purpose**: it is the one enemy not drawn from the shared spawn weight. See its section below.
+
 | Enemy | First seen | HP | Speed | Contact damage | Radius | XP | Weight |
 |---|---|---|---|---|---|---|---|
 | Slime | 0:00 | 14 | 55 | 8 | 13 | 1 | 5 |
 | Goblin | 0:30 | 12 | 92 | 7 | 11 | 1 | 4 |
 | Hobgoblin | 1:15 | 40 | 68 | 11 | 15 | 2 | 3 |
 | Dire Wolf | 1:45 | 24 | 127 | 9 | 12 | 2 | 2 |
+| Quillback | 2:15 | 30 | 70 | 8 | 16 | 3 | 0 |
 | Orc | 2:45 | 95 | 58 | 16 | 19 | 4 | 3 |
 | Ogre | 4:15 | 230 | 44 | 24 | 28 | 10 | 2 |
 | Troll | 6:15 | 520 | 42 | 30 | 34 | 20 | 2 |
@@ -145,6 +148,31 @@ A run that reaches 30 minutes ends as a win and takes a **×1.3 finish bonus** �
 Kills carry most of the weight, since they reflect what the run did rather than how long it lasted. The tier multiplier is **stored on each run** rather than looked up at display time, so retuning a tier never revalues a board that is already set.
 
 Worked example: a 10:50 Easy run with 1,500 kills at level 18 scores 18,050. A 4:20 Impossible run with 480 kills at level 11 scores 18,345 — less than half the time, and it still wins.
+
+## The Quillback
+
+The archer, and the only enemy that does not walk into you. It holds at **300px** and looses arrows.
+
+That distance is chosen, not arbitrary. Frost Cone reaches 195 at rank 5 and Thorn Wreath 207 at full Thornburst flare, so the Quillback stands **outside every aura in the game**. It is answered by the aimed spells — Fireball, Chain Lightning, Arcane Missile — or by walking at it, which makes it back away. A build with no ranged option has no answer but its feet.
+
+| | |
+|---|---|
+| Holds at | 300px; backs away inside 235px |
+| Draw | 0.75s, with a dashed aim line and the bowstring hauled back |
+| Arrow | 330 px/s, no homing, aimed where you stood when it loosed |
+| Arrow damage | 1.15× its contact damage |
+| Between shots | 2.1s |
+| Reach | 780px, then the arrow falls |
+
+**Arrows are stopped by trees, rocks and logs.** This is the first thing in the game that makes the terrain worth anything beyond an obstacle to avoid.
+
+### Why it has its own spawn budget
+
+Quillbacks are **capped per difficulty** — 2 on Easy, 3 on Hard, 5 on Impossible — and spawned by their own timer, one every 2.5s while under the cap, from 2:15.
+
+The first build drew them from the shared tier weight like every other enemy, and that made them a *substitute* for the horde rather than an addition. Measured on Impossible, trading heavy bodies for something that deliberately stands off made runs **53% longer** at 20:00 — the opposite of the intent. A capped enemy must have a budget of its own, or the cap quietly becomes a discount on everything else. See [D38](DECISIONS.md#d38-the-quillback-and-why-a-capped-enemy-needs-its-own-budget).
+
+A Quillback is never an elite. The elite picker steps back past it to the previous tier.
 
 ## Difficulty multipliers
 

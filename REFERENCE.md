@@ -49,6 +49,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Hobgoblin | `#FF6F2C` | red-orange |
 | Dire Wolf | `#DCE4FA` | pale silver |
 | Orc | `#10B59A` | teal |
+| Quillback | `#8A4B2A` | warm bark brown; quills are tan `#bb9560`, fletching a muted rust `#a8402c` |
 | Ogre | `#EFB13A` | gold |
 | Troll | `#4668B0` | deep blue |
 
@@ -69,6 +70,10 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170 |
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
+| `ARC` | stand 300, back 235, draw 0.75, cool 2.1, speed 330, reach 780 | Quillback standoff behaviour and its arrows |
+| `ARCT` / `ARCR` | 135 / 2.5 | First Quillback at 2:15, then one more every 2.5s while under the cap |
+| `DIFFS.arch` | 2 / 3 / 5 | How many Quillbacks may be alive at once, by tier |
+| `G.ab` | — | Arrows in flight. Enemy projectiles are a separate list from `G.pr`, the player's |
 | `DIFFS.wspent` | 0.9 / 0.8 | Dire wolf recovery after a lunge, in **seconds, not a multiplier** — 0.9 to 0.8 is not a ratio worth reading, so the tier carries the value itself. It was removed from `WLF` rather than left there as a second copy to drift |
 | `ENDT` | 1800 | Seconds at which the run ends as a win |
 | `WINB` | 1.3 | Score multiplier for finishing |

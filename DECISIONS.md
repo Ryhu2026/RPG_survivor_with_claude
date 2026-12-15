@@ -279,6 +279,8 @@ Two manual audits found the same class of problem: a change lands in the code an
 
 ### D32. Spawn placement cannot make Impossible harder
 
+> **Correction, same day.** Every survival number in this entry came from a harness that forced Hard on both arms — see [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it). The two cells were the same difficulty, which is why nothing ever moved. The mechanism measurements here are unaffected and still stand; the conclusion that spawn placement does nothing is **unproven**, not disproven. Proposal A was reverted and has never been tested against a real Impossible.
+
 **Proposal A, built and rejected.** On Impossible, spawns arrived in packs of 2–3 on a single bearing, with 40% of bearings drawn from a ±0.85 rad cone around the player's heading, so the horde cut the route off instead of filling in behind. Rate-neutral by construction: the gap stretched with the pack, so only the *shape* of the spawn changed.
 
 The mechanism verified end to end:
@@ -302,6 +304,8 @@ The lever has to break that coupling — an enemy that does not feed the clear r
 
 ### D33. A shorter invulnerability window is real and still invisible
 
+> **Correction, same day.** Every survival number in this entry came from a harness that forced Hard on both arms — see [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it). The two cells were the same difficulty, which is why nothing ever moved. The direct measurement — 43 hits against 34 in sustained contact — stands, since it never went through the bot. "Still invisible" was an artefact. The change is kept.
+
 **Proposal B, committed.** Impossible grants 0.45s of invulnerability after a hit against 0.6s elsewhere, expressed as `IFRAME` × `DIFFS.iv` so the baseline stays frozen ([D1](DECISIONS.md#d1-difficulty-is-multipliers-on-a-frozen-baseline)).
 
 Verified directly rather than inferred: a player parked in unbroken contact is granted exactly 0.6 on Hard and exactly 0.45 on Impossible, and absorbs **43 hits against 34 over the same 20 seconds** — 26% more punishment once enclosed, which is what the change was for.
@@ -312,6 +316,8 @@ Kept regardless. It is correct on its own terms, costs one table entry, and reve
 
 ### D34. Impossible's health multiplier bought tedium, not difficulty
 
+> **Correction, same day.** Every survival number in this entry came from a harness that forced Hard on both arms — see [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it). The two cells were the same difficulty, which is why nothing ever moved. The claim that Impossible ran *longer* than Hard was the bug, not a finding. With the harness fixed, Impossible is 25–33% shorter than Hard at every drop-in point. Lowering health to 1.35 is still defensible on tedium grounds, but the evidence offered here for it was not evidence.
+
 Lowered 1.6 → 1.35. Health was never binding: player damage compounds past it by minute 6, and Immolation scales with enemy health itself, so ×1.6 lengthened time-to-kill against enemies that died anyway.
 
 The measurement is honest about the direction. With the health change in, Impossible runs *longer* than Hard in all three cells — 205s/27s/21s against 187s/26s/19s — because faster kills mean more gems and a stronger player. Isolating the two changes, the i-frame half alone gave 174s/26s/26s against 163s/27s/20s: also longer.
@@ -319,6 +325,8 @@ The measurement is honest about the direction. With the health change in, Imposs
 So this change was justified on tedium, delivered on tedium, and **Impossible is still not harder than Hard by any measure available.** That remains open, and the archer is the next thing to try.
 
 ### D35. Two Impossible changes taken on feel, and one refused
+
+> **Correction, same day.** Every survival number in this entry came from a harness that forced Hard on both arms — see [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it). The two cells were the same difficulty, which is why nothing ever moved. The elite and wolf changes were taken on grounds survival time could not speak to anyway, so they stand. The refusal of the +15 speed cap also stands: its arithmetic — a 1.8% margin against [D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap) — never depended on the bot.
 
 Three tier-specific changes were measured together before any were taken. All three verified mechanically; none moved survival; two were kept anyway on grounds that survival time cannot speak to.
 
@@ -339,3 +347,41 @@ M muted during a run and on the pause screen but not on the title screen, while 
 Resolved with the smallest thing that is still correct — the field has a focus state. It starts focused when no name is stored and unfocused when one is, clicking it focuses it, clicking anywhere else or returning from a run unfocuses it. Keystrokes go to the field only when it is focused, so M is free the rest of the time. The caret and the bright border now mean something, and the prompt beneath reads "Press Enter to begin" for a returning player instead of telling them to type a name they already have.
 
 Recorded because the generalisation is cheap: **a screen that both accepts text and claims a hotkey needs a focus concept, not a priority rule.**
+
+
+### D37. The harness forced Hard, and four entries were built on it
+
+`__armorRun` and `__play` in the bot harness both opened with `d.diff=1`, **after** the caller had set the difficulty. Every tier comparison run through them was Hard against Hard. Confirmed directly: asking for Impossible produced a run using `hp 1.25, iv 1`.
+
+This is the single most expensive mistake in the project so far. It produced four decision entries — [D32](DECISIONS.md#d32-spawn-placement-cannot-make-impossible-harder) through [D35](DECISIONS.md#d35-two-impossible-changes-taken-on-feel-and-one-refused) — and a confident thesis that "Impossible is not harder than Hard, and six levers prove nothing can fix it." The thesis was an artefact of comparing a tier with itself.
+
+With the line removed, six runs per cell, identical loadout:
+
+| Dropped in at | Easy | Hard | Impossible |
+|---|---|---|---|
+| 4:00 | 243s ±23 | 182s ±32 | **121s ±32** |
+| 12:00 | 51s ±13 | 24s ±6 | **18s ±3** |
+| 20:00 | 42s ±14 | 26s ±12 | **19s ±5** |
+
+Monotonic, and Impossible is 25–33% shorter than Hard everywhere. **Impossible was always harder.** Nothing needed fixing.
+
+How it survived: the line was added deliberately for [D29](DECISIONS.md#d29-harnesses-play-hard), when every harness was supposed to play Hard. `tiers.js` was written later to compare tiers and set the difficulty from the outside, which looked like it worked — the two cells returned different numbers, because the seeds differed. Noise is indistinguishable from a null result, and a null result was what the thesis predicted, so every run confirmed it.
+
+Two things follow, and they are the reason this entry exists:
+
+- **A comparison must assert that its arms differ.** Every harness now reads the difficulty back out of the running game and reports it beside the result; a cell that ran at the wrong tier is flagged `BAD` rather than averaged in.
+- **The harness is now in the repository**, under `tools/bot/`. It had lived in a scratch directory for weeks, unreviewed and unversioned, while being the instrument every balance decision rested on. `CLAUDE.md` already said to suspect the test before the game. It could not be suspected while nobody could read it.
+
+### D38. The Quillback, and why a capped enemy needs its own budget
+
+The archer, built to break the coupling in [D32](DECISIONS.md#d32-spawn-placement-cannot-make-impossible-harder): the player's clear rate rises with the spawn rate, because more bodies means more targets inside the same area damage. A foe that stands at 300px — outside Frost Cone's 195 and Thorn Wreath's 207 — is the one that does not feed it.
+
+It is its own enemy type rather than an affix on existing ones, so it is distinguishable at a glance: a quilled silhouette with fletched arrows in its back, a bow, a dashed aim line while it draws.
+
+**Capped, not rate-limited**: 2 on Easy, 3 on Hard, 5 on Impossible. Something that holds position outside the area damage accumulates without a ceiling.
+
+**And given a spawn budget of its own**, which is the part worth remembering. The first build drew Quillbacks from the shared tier weight, which made them a substitute for the horde instead of an addition — on Impossible, trading heavy bodies for something that deliberately stands off made runs **53% longer at 20:00**. Its tier weight is now 0 and a dedicated timer tops it up to the cap. **A capped enemy drawn from a shared budget is a discount on everything else in that budget.**
+
+Three fair-play properties, all deliberate: the arrow is telegraphed for 0.75s and then flies 0.9s, it does not home, and it is stopped by trees and rocks — the first thing that makes the terrain worth more than an obstacle.
+
+**What it does to difficulty is honestly unresolved, and the reason is instructive.** Against a bot blind to arrows it cut full runs by 68%. Against the same bot taught to dodge, its effect is nil: +8/+4/+10% on Hard, −1/−6/+3% on Impossible, all inside the noise. A telegraphed non-homing projectile is exactly the kind of threat a bot either eats every time or never — and a human is neither. The honest range is "somewhere between a 30% harder game and no change", decided by how well a person reads a telegraph. That is a reasonable thing for a difficulty to test, and an unreasonable thing to ask this instrument about.
