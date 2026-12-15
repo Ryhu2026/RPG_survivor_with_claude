@@ -1,5 +1,7 @@
 # Spells and passives
 
+What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.md); exact colours, formulas and code identifiers are in [REFERENCE.md](REFERENCE.md).
+
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
 What rank 5 *does* depends on the spell. Six of the nine now **fork**: Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well and Arcane Missile. Taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
@@ -17,7 +19,7 @@ Only these five can appear as your opening choice — a run that started with a 
 Three of them cast on a cooldown and aim at the cursor (Fireball, Chain Lightning, Arcane Missile). Frost Cone is a permanent aura held toward the cursor, and Thorn Wreath orbits you with no aiming at all.
 
 ### Fireball — Common
-Forks at rank 5. Colour `#9B111E`.
+Forks at rank 5.
 
 A comet that flies toward the cursor and explodes on impact: a forked flame tail along its line of travel, a banded core and a few sparkles. It was a plain red disc until the Arcane Missile's teal disc made the pair indistinguishable at speed — the shape, not the hue, is what separates them now, and the tail also shows which way a shot is heading.
 
@@ -36,10 +38,10 @@ Base cooldown 1.4s, 1.19s at rank 5. Rank 5 forks:
 | **Meteor Strike** | Each cast also drops four meteors around the cursor for 45 damage in a 95 radius, telegraphed by a ring before they land |
 | **Immolation** | Every blast sets its targets alight for 4s, burning 4% of their *current* health every 0.5s |
 
-Immolation is percentage-based, so it scales with how tough the target is rather than with your damage. Against a full-health ogre it strips roughly a third; against a slime it is almost nothing. It cannot land a killing blow on its own.
+Immolation scales with how tough the target is rather than with your damage: roughly a third of a full-health ogre, almost nothing on a slime. It cannot land a killing blow on its own.
 
 ### Chain Lightning — Common
-Forks at rank 5. Colour: layered `#2348D8` → `#6FA8FF` → white.
+Forks at rank 5. 
 
 Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit. It once carried a synthesised strike sound; that was dropped along with every other spell effect (see `IDEAS.md` item 3).
 
@@ -58,10 +60,10 @@ Base cooldown 1.0s, 0.85s at rank 5. It needs enemies clustered near the cursor 
 | **Overload** | Each enemy struck has a 40% chance to be rooted in place for 0.2s |
 | **Thunderhead** | A storm cloud forms over the densest crowd and strikes it every 0.55s for 5s, up to two clouds at once |
 
-Both paths dropped the old three-chains-at-once evolution, which is the deliberate short-term weakening noted above. Overload is control at range; Thunderhead is sustained area damage that keeps working while you reposition.
+Overload is control at range; Thunderhead is sustained area damage that keeps working while you reposition.
 
 ### Frost Cone — Common
-Forks at rank 5. Colour `#1668D8`.
+Forks at rank 5.
 
 A permanent cone of frost held out toward your cursor, travelling with you. There is no cast and nothing to time: anything standing in it takes damage every 0.45s, and it cannot miss. Snow drifts outward through it, so the area it covers is readable at a glance even in a crowd.
 
@@ -73,9 +75,7 @@ A permanent cone of frost held out toward your cursor, travelling with you. Ther
 | 4 | 15.8 | 181 | ~35 |
 | 5 | 18.0 | 195 | ~40 |
 
-The arc is 66°. With five enemies inside at rank 5 that is roughly 200 DPS in total, which puts it alongside Chain Lightning's ~247 — the trade being that the cone needs no clustering and never whiffs, while lightning hits harder when the crowd cooperates.
-
-Quick Cast shortens the tick interval, so it helps here as much as anywhere.
+The arc is 66°. It needs no clustering and never whiffs, which is the trade against Chain Lightning's higher ceiling. Quick Cast shortens the tick interval.
 
 Rank 5 forks:
 
@@ -84,10 +84,10 @@ Rank 5 forks:
 | **Permafrost** | Foes caught in the cone are chilled to half speed for 1.2s |
 | **Blizzard** | The cone opens into a full ring around you, hitting in every direction |
 
-The base cone does not chill on its own — that lives in Permafrost so the fork is a real decision. Blizzard trades the chill for all-round coverage.
+The base cone does not chill on its own — that lives in Permafrost, so the fork is a real decision. Blizzard trades the chill for all-round coverage.
 
 ### Thorn Wreath — Common
-Forks at rank 5. Colour `#7dff8a`.
+Forks at rank 5.
 
 Leaves orbit you and shred anything they touch. No aiming required; each enemy can be hit once every 0.4s. It is the one spell that only pays out at close range, so both of its paths reward standing in the crowd.
 
@@ -110,7 +110,7 @@ Triggered by the player. These stay as individual icons on the skill bar with th
 Blink, Mirror Image, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
 
 ### Arcane Shield — Uncommon
-Evolves into **Aegis Nova**. Colour `#FFC24D`.
+Evolves into **Aegis Nova**.
 
 Absorbs one hit entirely, then recharges. No key needed; it blocks automatically while up, and shows as a gold ring around the player.
 
@@ -125,7 +125,7 @@ Absorbs one hit entirely, then recharges. No key needed; it blocks automatically
 At rank 5, breaking the shield also deals 40 damage in a 130 radius.
 
 ### Blink — Uncommon
-Default `Shift`. Evolves into **Phase Strike**. Colour `#c9a3ff`.
+Default `Shift`. Evolves into **Phase Strike**.
 
 A short teleport toward the cursor with a 3s cooldown at every rank, plus a brief moment of invulnerability on arrival. Collides with obstacles, so it will not put you inside a tree.
 
@@ -140,7 +140,7 @@ A short teleport toward the cursor with a 3s cooldown at every rank, plus a brie
 At rank 5 it deals 30 damage where you left and 40 where you land.
 
 ### Mirror Image — Rare
-Default `Space`. Evolves into **Twin Phantoms**. Colour `#ffb3f0`.
+Default `Space`. Evolves into **Twin Phantoms**.
 
 Summons a decoy that enemies chase instead of you when it is meaningfully closer to them, and that fires at nearby enemies for 45% of your damage.
 
@@ -155,7 +155,7 @@ Summons a decoy that enemies chase instead of you when it is meaningfully closer
 Rank 5 summons two decoys at once.
 
 ### Gravity Well — Uncommon
-Forks at rank 5. Colour `#8a5fd0`.
+Forks at rank 5.
 
 Drops a well at your cursor every 4s. On its own it only slows — it deals no damage, which is why it is excluded from the opening choice.
 
@@ -174,10 +174,10 @@ Rank 5 forks:
 | **Event Horizon** | The well hauls everything caught steadily into its centre |
 | **Crush** | The well grinds down what it holds, dealing 20 damage every 0.5s at rank 5 |
 
-Event Horizon is a setup tool — it bunches a crowd into one spot for Chain Lightning, Meteor Strike or the Frost ring. The pull is scaled by distance: full strength within the visible dark core (42% of the radius), and 16% of it beyond. Uniform pull across the whole well was far too strong. Crush makes the well a damage source in its own right but leaves foes where they stand.
+Event Horizon is a setup tool: it bunches a crowd into one spot for Chain Lightning, Meteor Strike or the Frost ring. The pull is full strength within the visible dark core (42% of the radius) and 16% beyond it. Crush makes the well a damage source in its own right but leaves foes where they stand.
 
 ### Arcane Missile — Common
-Forks at rank 5. Colour `#2BD9C4`.
+Forks at rank 5.
 
 Fires a homing missile every 1.3s at the **sturdiest** enemy within 640 units, not the nearest. It steers onto its target in flight and re-acquires if that target dies, so it rarely wastes a shot. The one spell that reliably answers an elite while everything else is busy with the crowd.
 
@@ -210,17 +210,15 @@ Passives have no rank cap except Regeneration. The skill bar flyout reports the 
 | Gem Magnet | Common | +40% pickup radius | Additive |
 | Vitality | Common | +25 max health, heals 25 | Additive |
 | Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
-| Armor | Common | Every hit deals 0.5 less damage | Additive, linear |
+| Armor | Common | Turns 5% of each hit | Additive, ceiling 60% at rank 12 |
 
-**Arcane Power compounds on purpose.** A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but only +7% on the tenth, so damage used to flatten exactly as enemy health kept climbing.
-
-**Quick Cast reaches every spell**, including the two with no cast timer: it shortens Frost Cone's damage tick and speeds up Thorn Wreath's orbit. The orbit speed matters more than the re-hit timer there, since how often a leaf sweeps past is the real limit.
+**Quick Cast reaches every spell**, including the two with no cast timer: it shortens Frost Cone's damage tick and speeds Thorn Wreath's orbit.
 
 **Regeneration** pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health.
 
-**Armor** subtracts before the hit lands and never reduces one below 1, so it cannot make you untouchable. Worth most against swarms of weak enemies, least against a late troll.
+**Armor** turns a share of each hit and never reduces one below 1 damage, so it cannot make you untouchable. It reaches its 60% ceiling at rank 12.
 
-**Armor is measurably the weakest node in the game.** Bot runs on Hard with identical loadouts, varying only the defensive passive: Armor ×5 turns 6–7% of incoming damage and Armor ×10 turns 13–16%, while Vitality ×5 — the same rarity, half the picks — roughly doubles survival. The cause is structural: Armor subtracts a fixed 0.5 per rank from a hit whose size grows all run, so it decays from useful to negligible exactly as the danger rises. See `IDEAS.md` item 16.
+Arcane Power compounds, and Armor is a percentage rather than a flat subtraction, for reasons worth knowing before changing either — [D9](DECISIONS.md#d9-arcane-power-compounds) and [D13](DECISIONS.md#d13-armor-turns-a-percentage-not-a-flat-amount).
 
 ## Paths still to design
 
@@ -228,7 +226,7 @@ Arcane Shield, Blink and Mirror Image still evolve automatically into a single f
 
 ## Artifacts
 
-A tier of their own, offered **only** by the boon that surfaces every 5 minutes. They never appear on level-up or from a treasure chest, so each one is an event rather than a filler pick. Cards carry a white-burgundy-red border instead of a flat rarity colour.
+A tier of their own, offered **only** by the boon that surfaces every 5 minutes — never on level-up, from a chest or from an elite. Each one is an event rather than a filler pick, and cards carry a white-burgundy-red border instead of a flat rarity colour.
 
 Three of the five are offered each time, and repeats stack.
 
@@ -240,13 +238,13 @@ Three of the five are offered each time, and repeats stack.
 | Avarice | ×1.5 XP from every gem |
 | Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills |
 
-Soul Harvest and Eviscerate are the two artifacts you trigger rather than simply gain. Eviscerate reaches only what is on screen, so anything beyond the viewport walks in untouched — the timing matters as much as the charge.
+Soul Harvest and Eviscerate are the two you trigger rather than simply gain. Eviscerate reaches only what is on screen, so anything beyond the viewport walks in untouched — timing matters as much as the charge.
 
-Both carry a short sound: a low pull for Soul Harvest, a bell for Eviscerate. They are the only sound effects in the game, and the mute button silences them along with the music.
+Both carry a short sound, the only effects in the game; the mute button silences them along with the music. See [D19](DECISIONS.md#d19-no-sound-effects-on-anything-with-a-cast-timer) for why nothing else has one.
 
 Each sits pinned on the skill bar showing its charge count, greys out when spent, and its key is rebindable like any other active. Holding Soul Harvest until the field is thick with gems can chain several level-ups at once.
 
-Deliberately **not** in the pool: flat damage, move-speed and cooldown multipliers. They made every other choice irrelevant.
+Deliberately **not** in the pool: flat damage, move-speed and cooldown multipliers — [D18](DECISIONS.md#d18-artifacts-deliberately-exclude-flat-multipliers).
 
 ## The glossary
 
@@ -264,6 +262,6 @@ The opening choice is restricted to the five damage spells. After that, each of 
 | Uncommon | 35% of what remains | Green |
 | Common | otherwise | White |
 
-If the rolled tier has nothing left to offer, the slot falls through to the next tier rather than being wasted. A maxed spell shows gold instead of its rarity colour. Artifacts sit outside this roll entirely.
+If the rolled tier has nothing left to offer, the slot falls through to the next rather than being wasted. A maxed spell shows gold instead of its rarity colour. Artifacts sit outside this roll entirely.
 
 XP needed per level grows 35% each level: 5, 10, 17, 26, 39, 56, 79, 110, 152, 209, 286 and so on.

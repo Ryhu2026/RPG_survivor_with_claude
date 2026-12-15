@@ -1,0 +1,156 @@
+# Reference
+
+Exact values and where they live in `index.html`. This is the lookup layer — colours, constants, formulas and the names of the tables that hold them. The prose documents describe the game in words; this one is for editing it.
+
+Verified against the source by `node tools/doc-audit.js`.
+
+## Where everything is defined
+
+| Table | Holds |
+|---|---|
+| `SP` | The nine spells: display name, colour, icon |
+| `PS` | The seven passives: name, card text, icon |
+| `ART` | The five artifacts |
+| `BR` | Rank-5 fork paths, keyed by spell |
+| `RAR` / `RC` / `RCH` | Rarity of each node, tier colours and names, roll chances |
+| `ET` | Enemy base stats |
+| `TIERS` | When each enemy type unlocks, and its weight |
+| `AFF` | Elite affixes |
+| `DIFFS` | Difficulty multipliers and score weights |
+| `BINDS` / `KB` / `RESERVED` | Rebindable actives, default keys, keys that cannot be bound |
+| `DMGSP` | The spells allowed as an opening choice |
+| `BASE` | Base cast interval per spell |
+| `CHG` | Which artifacts are spendable charges |
+
+## Colours
+
+### Spells
+
+| Spell | Colour |
+|---|---|
+| Fireball | `#9B111E` |
+| Frost Cone | `#1668D8` |
+| Chain Lightning | `#6FA8FF` (strike layers `#2348D8` → `#6FA8FF` → white) |
+| Thorn Wreath | `#7dff8a` |
+| Arcane Shield | `#FFC24D` |
+| Blink | `#c9a3ff` |
+| Mirror Image | `#ffb3f0` |
+| Gravity Well | `#8a5fd0` |
+| Arcane Missile | `#2BD9C4` |
+
+### Enemies
+
+One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
+
+| Enemy | Colour | |
+|---|---|---|
+| Slime | `#3FC8FF` | bright cyan |
+| Goblin | `#C6EF2A` | acid green |
+| Hobgoblin | `#FF6F2C` | red-orange |
+| Dire Wolf | `#DCE4FA` | pale silver |
+| Orc | `#10B59A` | teal |
+| Ogre | `#EFB13A` | gold |
+| Troll | `#4668B0` | deep blue |
+
+### Rarity and affixes
+
+| Tier | Colour | | Affix | Colour |
+|---|---|---|---|---|
+| Common | `#ffffff` | | Warder | `#8fe8ff` |
+| Uncommon | `#5fd36b` | | Regenerative | `#7dff8a` |
+| Rare | `#5aa9ff` | | Splitter | `#ff8ad9` |
+| Artifact | `#C8203C` | | Warchief | `#ffd36e` |
+| | | | Ironhide | `#cfd6e2` |
+
+## Constants
+
+| Name | Value | What it is |
+|---|---|---|
+| `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170 |
+| `ENDT` | 1800 | Seconds at which the run ends as a win |
+| `WINB` | 1.3 | Score multiplier for finishing |
+| `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
+| `WARD_R` | 220 | Warder dome radius |
+| `CHIEF_R` | 200 | Warchief aura radius |
+| `RCH` | `{r: .12, u: .35}` | Rare and Uncommon roll chances |
+| `DSC` | `{easy: 1, hard: 1.8, imp: 3}` | Score multiplier per tier |
+| Elite interval | 150s | `G.elite += 150` |
+| Elite multipliers | ×8 HP, ×10 XP, ×1.7 radius, ×1.3 damage | in `spawnE` |
+| Enemy cap | 350 | live enemies |
+| Player base speed | 170 | |
+| Player base health | 100 | |
+
+## Formulas
+
+### Enemy scaling, applied at spawn
+
+```
+HP      = base × min(5, 1 + t/300) × difficulty.hp × (elite ? 8 : 1)
+speed   = min(158, base × (1 + min(t/600, 0.6)) × difficulty.spd)
+damage  = base × (elite ? 1.3 : 1) × (1 + t/900) × difficulty.dmg
+XP      = base × min(5, 1 + t/300) × (elite ? 10 : 1) × difficulty.xp
+```
+
+### Tier weighting
+
+```
+weight = base × min(1, (t - start)/150 + 0.15) × max(0.25, 1 - (t - start)/420)
+```
+
+### Spawn interval
+
+```
+t < 300s:  gap = max(0.40, 1.1 × (0.85 - t × 0.0035))
+t ≥ 300s:  gap = max(0.15, 0.40 - (t - 300) × 0.0007)
+```
+
+then divided by `difficulty.spawn`.
+
+### Spell damage, per hit, before Arcane Power
+
+| Spell | Formula at rank L |
+|---|---|
+| Fireball | `14 + 4L`, blast radius `48 + 7L`, projectiles `1 + (L≥2) + (L≥4)` |
+| Chain Lightning | `10 + 4L`, jumps `2 + L` |
+| Frost Cone | `7 + 2.2L` every 0.45s, reach `125 + 14L`, arc 66° |
+| Thorn Wreath | `6 + 3L`, leaves `2 + L`, orbit radius `70 + 4L` |
+| Arcane Missile | `16 + 6L` |
+| Gravity Well (Crush) | `8 + 2.4L` every 0.5s |
+
+Rank 5 multiplies that spell's cast interval by 0.85.
+
+### Passives
+
+| Passive | Per rank |
+|---|---|
+| Arcane Power | `×1.2` damage, compounding |
+| Quick Cast | `×0.9` cast interval, compounding, floor 0.3 |
+| Swift Boots | `×1.08` move speed, compounding |
+| Gem Magnet | `+0.4` pickup multiplier on a 90px base |
+| Vitality | `+25` max health, heals 25 |
+| Regeneration | `+0.2` health per second, pauses 3s after a hit, caps at rank 5 (+15 max health) |
+| Armor | `×(1 − min(0.6, 0.05 × rank))` on each hit, never below 1 damage |
+
+### Scoring and levelling
+
+```
+score  = (kills × 10 + seconds × 4 + level × 25) × tier × (finished ? 1.3 : 1)
+nextXP = floor(previous × 1.35 + 4),  starting at 5
+```
+
+XP thresholds: 5, 10, 17, 26, 39, 56, 79, 110, 152, 209, 286, …
+
+## Local storage
+
+| Key | Holds |
+|---|---|
+| `arcaneName` | Player name |
+| `arcaneDiff` | Selected difficulty index |
+| `arcaneKeys` | Custom key bindings |
+| `arcaneRuns` | Best-runs board, top 10 |
+| `arcaneMute` | Mute toggle |
+| `arcaneSeen` | Which powers the glossary has unlocked |
+
+## Assets
+
+`assets/music.mp3` (96kbps, 2.4MB), `assets/bell.mp3`, `assets/pull_in.mp3`. Everything else is drawn in code.

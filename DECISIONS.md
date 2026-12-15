@@ -1,0 +1,240 @@
+# Decisions
+
+Why the game is the way it is. The other documents say what is true now; this one says how we got there, what we measured, and what we rejected.
+
+Append to it, don't rewrite it. A decision that was later reversed stays here with the reversal noted underneath — the reasoning that failed is worth as much as the reasoning that held.
+
+Entries are grouped by area, not by date. Commit hashes are given where a change is worth diffing against.
+
+---
+
+## Enemies and difficulty
+
+### D1. Difficulty is multipliers on a frozen baseline
+
+The **baseline** is the tuned reference configuration. Difficulty is never changed by editing it: to make a tier easier or harder, change its row in `DIFFS` and leave `ET`, `TIERS` and the spawn curve alone.
+
+One known-good reference, every tier described relative to it. Without this, "harder" becomes a drift of a dozen numbers that cannot be reasoned about or reverted.
+
+Baselines so far: **v1** `5c3f677`, **v2** `62d75ba`, **v3** `f5190bf`.
+
+### D2. Difficulty leans on health and density, not speed
+
+A first attempt raised all five multipliers by a flat 10% for Hard and 25% for Impossible. Reverted on play: it made the game unrewarding rather than harder.
+
+Two reasons. Speed is the sharpest of the five — small increases change the game far more than the same increase elsewhere. And raising XP alongside the rest partly cancelled the extra difficulty, since a faster-levelling player out-scales the tougher enemies.
+
+The tiers now raise health, damage and spawn rate, leave XP alone, and barely touch speed. Enemies you can still outrun, but not out-damage. Impossible nudges speed 8%.
+
+### D3. XP scales with enemy health
+
+Without it, levelling stalls exactly when enemy health climbs, and the run enters a spiral it cannot recover from. An early build cut XP scaling and produced a test run stuck at level 11 for two and a half minutes while enemy count tripled.
+
+### D4. Tier weights ramp in and fade out, with a floor
+
+A type's weight ramps over 150s and fades over 420s, never below 25%.
+
+An earlier build faded tiers to 5% over 240s with no ramp. That produced a 5× jump in incoming HP per second across a single minute at the five-minute mark, and killed every test run at that exact moment. The ramp stops a new tier flooding the field the second it unlocks; the floor keeps weak tiers in the mix so average enemy health does not step sharply when something heavy arrives.
+
+### D5. Nothing may outrun a moving player — the 158 speed cap
+
+Enemy speed scales ×(1 + min(t/600, 0.6)). Uncapped, a Dire Wolf reached 203 against the player's 170, **crossing them at about 3:23**. After that it simply arrived, and nothing the player did with movement prevented the hit.
+
+Two previous base-speed cuts (135 → 131 → 127) failed because the cause was the scaling, not the base: lowering the base only moves the crossing point later.
+
+The cap is **158**, 93% of the player's base 170, applied in `spawnE` after the time and difficulty multipliers so it covers every tier at once and holds for anything added later. A moving player always out-walks everything by at least 7%, Impossible's ×1.08 included.
+
+Measured at 25 minutes: Dire Wolf 158, Goblin 147, Hobgoblin 109, Orc 93, Slime 88, Ogre 70, Troll 67.
+
+**One consequence accepted deliberately.** Speed scaling was carrying some of the late-game pressure and the cap takes that away. Density should carry it instead — if the late game feels slack, the spawn curve is the dial, not the cap.
+
+**And one casualty.** Impossible is the only tier with a speed multiplier, so the cap erased more of its distinctiveness than of Hard's — on the one tier nobody has played. Its remaining separation (health ×1.6, damage ×1.35, spawn ×1.35) is intact, but if it now reads as "Hard with thicker crowds", speed is no longer available as the lever.
+
+### D6. The dire wolf hunts rather than chases
+
+Given D5, the wolf needed to be dangerous without being faster. It now stalks, crouches with a visible tell, leaps in a committed straight line, and is helpless for most of a second if it misses.
+
+The wind-up makes it dodgeable, which the old version was not. The leap at 520 px/s makes standing still worse than before. The spent window is the reward for reading the tell. A wolf that connects is more dangerous than it used to be; one that misses is free damage for the player.
+
+The four states are deliberately general — the boss slam and any future charging enemy should reuse them.
+
+### D7. Elites are events, not speed bumps
+
+They arrived every 60 seconds as a bigger version of the current tier. Now one every 150 seconds at ×8 health and ×10 XP, each carrying one of five affixes, and **killing one yields an upgrade** through the chest path. Fight it or leave it becomes a real question.
+
+Two implementation rules that are load-bearing:
+
+**Warder and Warchief never do a lookup from inside `hurt`.** Both write a flag onto nearby foes once per frame on their own schedule. Scanning for a nearby aura on every hit would turn an O(1) function called up to 129 times a frame into an O(n) scan. Any future effect of the form "damage is modified by a nearby thing" must follow the same shape: compute on the source's schedule, read a flag in `hurt`.
+
+**Warchief's speed buff is applied under the cap** from D5, which costs it something. A driven Ogre goes 44 → 57 px/s, exactly ×1.3, but a driven Goblin stays at 158 because it was already pinned there. So the speed half works on five of seven tiers and is absorbed on Goblins and Dire Wolves late. Left as is: "the already-fast tiers cannot be driven faster" is coherent, and the alternative undoes D5.
+
+### D8. A Warder never shields another elite
+
+The first implementation excluded only the Warder itself. Two Warders that drifted within 220px shielded **each other**, and neither could ever be damaged. Warder + Regenerative and Warder + Ironhide locked the same way, the Regenerative pair healing while invulnerable.
+
+This was not an edge case. Every elite walks toward the player, so elites converge on each other by design. With affixes rolled uniformly from five and one elite every 150s, roughly **a third of runs reaching 15 minutes** and **three quarters reaching 30** would have hit it.
+
+Measured before the fix: a fully maxed loadout dealt 516 damage to a mutually-warded pair over 15 seconds and killed neither. After: 5,843 and one dead. A lone Warder still shields the ordinary foes around it exactly as before. Fixed in `2ee8196`.
+
+**The general shape, for next time:** any affix granting protection to *nearby enemies* can form a mutual-protection cycle with another instance of itself. Ask the question before shipping one.
+
+---
+
+## Spells, passives and progression
+
+### D9. Arcane Power compounds
+
+A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but only +7% on the tenth, so player damage flattened exactly as enemy health kept climbing. It is now ×1.2 per rank.
+
+### D10. Rank 5 forks instead of evolving
+
+Spells used to evolve automatically into one fixed form at rank 5. Six of the nine now offer a choice of two permanent paths instead. The automatic evolutions were removed in the process, which weakened the player in the short term — accepted deliberately, because a choice the player makes is worth more than a reward they receive.
+
+Arcane Shield, Blink and Mirror Image still evolve automatically; their paths are not designed yet.
+
+### D11. The opening choice is damage spells only
+
+A run that opened with a utility spell could kill nothing, earn no XP, and never be offered a second spell. A soft lock, reported in play. Fixed with an allow-list (`DMGSP`) rather than an exclusion list, so a new utility spell cannot reintroduce it by omission.
+
+### D12. Quick Cast reaches the spells with no cast timer
+
+It shortens Frost Cone's damage tick and speeds Thorn Wreath's orbit. For the wreath the orbit speed is the real limit, not the re-hit timer — fixing the wrong one first produced no measurable change. Verified at 735 → 1,005 → 1,365 damage over five seconds at 0, 3 and 6 ranks.
+
+### D13. Armor turns a percentage, not a flat amount
+
+**Superseding the original flat 0.5 per rank.**
+
+Bot runs on Hard with an identical mid-game loadout, varying only the defensive passive, five runs each:
+
+| | at 4:00 | at 12:00 | damage turned |
+|---|---|---|---|
+| No defensive passive | 171s | 23s | — |
+| Armor ×5 (flat) | 186s | 25s | 6–7% |
+| Armor ×10 (flat) | 182s | 23s | 13–16% |
+| Vitality ×5 | 206s | **42s** | — |
+
+Vitality ×5 nearly doubled survival late. Armor ×10 — twice the picks, the same Common rarity — did not measurably move it.
+
+The cause was structural, not a bad constant. A **fixed** subtraction decays against a hit size that **grows all run** (contact damage scales ×(1 + t/900) and the tier mix gets heavier). Armor ×5 was 2.5 off an average hit: ~7% at four minutes, 6% at twelve, shrinking from there.
+
+The arithmetic: flat Armor ×N saved 0.5·N per hit, worth 0.5·N·H over a run of H hits, against Vitality's flat 25·N. Break-even at **H = 50 hits** — more than a run usually contains. And that flattered Armor, since Vitality's health is available the moment it is taken while Armor's value accrues only as you are hit.
+
+**Now 5% per rank, capped at 60%** (reached at rank 12). A percentage never decays, and the ×(1 − reduction) form is multiplicative with Vitality so the two combine rather than compete. The "never below 1 damage" floor stays, so it cannot grant immunity.
+
+4%, 5% and 6% per rank were each built and run six times at 4:00, 12:00 and 20:00. **The survival differences between them were inside the noise** (standard deviations of 3–50s on means of 20–240s), so the choice was made on the deterministic column and on design: 5% gives 25% at five ranks and 50% at ten, and puts the cap at 12 ranks where a long run can actually reach it.
+
+**A separate finding from the same runs, worth remembering:** at 20 minutes *no* defensive passive helped much — every variant died within about 25 seconds, Vitality included. Past some density, survival stops being about effective health. If the late game needs to be survivable, the answer is not a bigger defensive number.
+
+### D14. Thorn Wreath's paths reward the close range it forces
+
+It is the one spell that only pays out in the crowd, so both paths pay that back: Thornburst flings the ring outwards every tenth hit, Bramble Tithe makes anything the thorns touch worth 20% more XP.
+
+The Tithe mark is set on the **hit**, not the kill, so a foe that brushes the wreath and dies to a fireball still pays. Getting close is the risk being rewarded; landing the killing blow with that specific spell is not.
+
+### D15. Critical strikes will use a flat chance across every spell
+
+Not yet built. Thorn Wreath and Frost Cone tick many small hits a second, so a flat chance is worth more to them than to Fireball or Arcane Missile — and **that is the intent, not a flaw to correct**. Both are short-ranged and force the player into the crowd, so the heightened crit value is the reward for the riskier style. This is the one lever that pays close-range play back for the danger it takes on.
+
+Leave it alone unless it proves actively broken in testing.
+
+### D16. Event Horizon pulls hardest at the core
+
+A uniform pull across the whole well was far too strong — it bunched the entire field into one point. The pull is now full strength within the visible dark core (42% of the radius) and 16% beyond it. The visible core is the promise; the falloff keeps it a setup tool rather than a win button.
+
+### D17. Soul Harvest pays out on arrival
+
+XP is granted as each gem reaches the player, not when the charge is spent. The animation then means something, and a big harvest chains level-ups as the souls land rather than resolving in one invisible instant.
+
+### D18. Artifacts deliberately exclude flat multipliers
+
+Flat damage, move-speed and cooldown artifacts were designed and cut. They made every other choice irrelevant — the correct pick was always the multiplier, so the tier stopped being a decision.
+
+---
+
+## Audio
+
+### D19. No sound effects on anything with a cast timer
+
+Two synthesised Chain Lightning strikes were built and both rejected as too grating in a browser: a thunderclap matched to one reference recording, then a brighter electric arc matched to a second. Levels and attack times were softened in between and it still bit.
+
+Browser audio is the wrong medium for short percussive effects fired roughly once a second. Revisit if the game moves off the web.
+
+**Amended** for the two one-shot artifacts: Soul Harvest and Eviscerate each carry a supplied recording, because a charge spent once or twice a run is nothing like a spell fired every second.
+
+The method is worth keeping even though the output was discarded:
+
+- Match a reference by **measurement, not by ear** — onset-aligned RMS envelope, spectral centroid, and energy share across four bands got both attempts within a few percent of their references.
+- Voice limiting and per-cast pitch variance are needed, or repeats machine-gun.
+- The tail must be cut shorter than a reference recording's, or casts a second apart pile into mush.
+
+Both synths are recoverable from git history.
+
+### D20. Background music is a supplied file, not synthesis
+
+The game stopped being a single file for it. Worth the trade for a real piece of music. Re-encoded 256kbps → 96kbps, 6.7MB → 2.4MB: inaudible for ambient background, meaningful for a web page.
+
+---
+
+## Rendering and art
+
+### D21. Solid bodies in `source-over`, glow in `lighter` — never both
+
+Additive glow alone washes any hue out to white. Deep red `#9B111E` Fireballs read as pale orange until projectile bodies were drawn as solid discs with only the halo additive.
+
+**This fault has recurred three times** — projectiles, the treasure chest, and the elite affix colours, where a gold halo drawn *over* the body bleached every affix to the same yellow-white and broke the whole identification scheme. Whenever additive light meets a coloured object, the light goes behind.
+
+### D22. Fireball is a comet, because shape separates better than hue
+
+Fireball and Arcane Missile were both a coloured disc with a white hotspot, so at speed only the hue distinguished them — and hue is the first thing to go in a crowded frame. Fireball is now drawn along its line of travel with a forked flame tail, a banded core and sparkles; the missile stays a plain teal bead as the contrast. The tail also shows which way a shot is heading, which the disc never did.
+
+### D23. The enemy palette is one hue per tier
+
+The Dire Wolf and Troll were both desaturated blue-greys; the Hobgoblin and Ogre were both mid-oranges. Now cyan, acid green, red-orange, pale silver, teal, gold and deep blue. The Orc went further toward teal than the first pass because at a plain jade it sat too close to the grass in value and read as a dark circle rather than a creature.
+
+### D24. The player is a vector warlock, not pixel art
+
+Two designs were built from supplied pixel-art references and the Runed Warlock chosen. Translated into the game's smooth-shape idiom rather than copied: literal pixels would have been the only hard-edged thing on screen.
+
+### D25. The frost cone shows its reach with snow alone
+
+The wedge outline and fill were both removed — the fill's straight sides read as an outline even without a stroke on them. Flake count follows the span: 88 for the cone, 224 for the Blizzard ring, which sweeps roughly five times the area and looked thin at the same count.
+
+---
+
+## Tooling and process
+
+### D26. Developer mode replaced a time-skip parameter
+
+The original plan was `?t=1740` to start the clock late. It had a flaw: dropping a bare level-1 player into minute 25 only produces a death screen, so it could not test anything.
+
+Developer mode composes the whole run instead — start time, any spell at any rank with its path, passives, artifacts, god mode. Granted ranks go through the same `applyPs` and `applyArt` paths as earned ones, so derived stats are identical to a real run.
+
+**Developer runs are never scored.** The board is per-browser so there is nothing to protect from other players; the flag exists so developer runs do not pollute your own record.
+
+### D27. Statistics count damage *applied*, not dealt
+
+`Math.min(d, e.hp)`. Counting damage dealt would flatter the spells that tick many small hits — exactly the ones we most need to measure honestly. The Mirror Image clone's casts are credited to Mirror Image rather than Fireball for the same reason.
+
+### D28. Totals hide timing, and that produced a wrong conclusion
+
+Chain Lightning read as dominating Frost Cone. It was an artefact of the early game: lightning kills things in the first minutes while the cone is still grinding them down. The measurement could not tell a front-loaded spell from one that ramps.
+
+Recorded because the instrument was trusted and was wrong. Splitting the counters by time is item 15 in `IDEAS.md`.
+
+### D29. Harnesses play Hard
+
+Every headless measurement used to default to Easy, because the harness starts from cleared local storage, while every human playtest was on Hard. The two were being read as one body of evidence for weeks.
+
+They are not comparable: Hard carries ×1.25 enemy health, so time-to-kill is longer and sustained damage is worth relatively more than burst. Harnesses now set Hard explicitly.
+
+### D30. The bot is a floor, not a verdict
+
+It reads every enemy position every frame and never panics, but it positions worse than a person and does not plan. It dies around 3–4 minutes on Hard against a human's 10:50. Useful for comparing two builds against each other under identical conditions; useless as a statement about how hard the game is.
+
+Two bot designs were discarded on the way: a summed potential field (cancels to zero when surrounded, so the bot stood still and died at exactly the wrong moment) and a strict priority table for upgrades (tunnels into one node forever and never ranks a spell). It now scores 24 headings and picks the clearest, and applies diminishing returns to repeat picks.
+
+### D31. Documentation is checked by a script, not by care
+
+Two manual audits found the same class of problem: a change lands in the code and the prose stays behind. The first found a silently deleted Passives section; the second found elite XP still at ×6 while documented at ×10, and two damage sources missing from the statistics entirely.
+
+`tools/doc-audit.js` reads the real tables out of `index.html` and checks every name, count and constant against the documentation, with a blacklist of retired phrases. Run it after anything that moves a number or renames something.

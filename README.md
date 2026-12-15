@@ -39,12 +39,17 @@ Runs are ranked by **score**, not time survived, so a short run on a harder tier
 
 ## Documentation
 
+Five files, each with one job.
+
 | File | What it holds |
 |---|---|
-| **[SPELLS.md](SPELLS.md)** | Every spell, path and passive, with per-rank numbers and how upgrades are rolled |
-| **[ENEMIES.md](ENEMIES.md)** | Enemy stats, time scaling, spawn rates, elites, difficulty tiers, scoring, and the baseline history |
-| **[IDEAS.md](IDEAS.md)** | Backlog, and a record of what was tried and dropped |
-| **[PROPOSALS.md](PROPOSALS.md)** | Implementation plans for the open backlog items, and the order to build them in |
+| **[SPELLS.md](SPELLS.md)** | What every spell, path, passive and artifact does, with per-rank numbers |
+| **[ENEMIES.md](ENEMIES.md)** | Enemy stats, scaling, spawning, elites, difficulty and scoring |
+| **[IDEAS.md](IDEAS.md)** | What is not built yet, how to build it, and in what order |
+| **[DECISIONS.md](DECISIONS.md)** | Why things are the way they are: what was measured, what was rejected, what was reversed |
+| **[REFERENCE.md](REFERENCE.md)** | Exact colours, constants, formulas and the code tables that hold them |
+
+The first three answer "what" and "what next". **DECISIONS** is the archive — nobody needs to read it start to finish, but when a number looks arbitrary, the reason is in there. **REFERENCE** is the lookup layer for editing the code.
 
 The game itself is one file: `index.html`.
 

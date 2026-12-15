@@ -6,7 +6,7 @@
 const fs=require('fs');
 process.chdir(__dirname+'/..');
 const h=fs.readFileSync('index.html','utf8');
-const files=['README.md','SPELLS.md','ENEMIES.md','IDEAS.md','PROPOSALS.md'];
+const files=['README.md','SPELLS.md','ENEMIES.md','IDEAS.md','DECISIONS.md','REFERENCE.md'];
 const docs=Object.fromEntries(files.map(f=>[f,fs.readFileSync(f,'utf8')]));
 const all=Object.values(docs).join('\n');
 const src=h.match(/<script>([\s\S]*)<\/script>/)[1];
@@ -18,12 +18,14 @@ function table(name){const i=src.indexOf('const '+name+'=');if(i<0)return null;
 const SP=table('SP'),PS=table('PS'),ART=table('ART'),BR=table('BR'),AFF=table('AFF'),ET=table('ET');
 const fail=[],ok=[];
 const check=(l,c,d)=>{(c?ok:fail).push(l+(d!==undefined?'  ['+d+']':''))};
-for(const k in SP)check('spell name "'+SP[k].n+'" documented',docs['SPELLS.md'].includes(SP[k].n));
+for(const k in SP){check('spell name "'+SP[k].n+'" documented',docs['SPELLS.md'].includes(SP[k].n));
+ check('spell colour '+SP[k].c+' in REFERENCE',docs['REFERENCE.md'].toLowerCase().includes(SP[k].c.toLowerCase()))}
 let paths=0;for(const k in BR)for(const o of BR[k]){paths++;check('path "'+o[1]+'" documented',docs['SPELLS.md'].includes(o[1]))}
 for(const k in ART)check('artifact "'+ART[k][0]+'" documented',docs['SPELLS.md'].includes(ART[k][0]));
 for(const k in PS)check('passive "'+PS[k][0]+'" documented',docs['SPELLS.md'].includes(PS[k][0]));
 for(const k in AFF)check('affix "'+AFF[k][0]+'" documented',docs['ENEMIES.md'].includes(AFF[k][0]));
 for(const k in ET){const e=ET[k];
+ check('enemy colour '+e.c+' in REFERENCE',docs['REFERENCE.md'].toLowerCase().includes(e.c.toLowerCase()));
  check('enemy "'+e.n+'" row has hp/spd',new RegExp('\\|\\s*'+e.n+'\\s*\\|[^|]*\\|\\s*'+e.hp+'\\s*\\|\\s*'+e.spd+'\\s*\\|').test(docs['ENEMIES.md']),e.hp+'/'+e.spd)}
 const num=re=>{const m=src.match(re);return m&&m[1]};
 // Each entry: label, how to read it from the code, expected value, and how the
@@ -31,8 +33,9 @@ const num=re=>{const m=src.match(re);return m&&m[1]};
 const C=[['SPDCAP',/SPDCAP=(\d+)/,'158'],['elite interval',/G\.elite\+=(\d+)/,'150'],
  ['elite hp mult',/sc=S0\*\(el\?(\d+):1\)/,'8'],['elite xp mult',/T\.xp\*S0\*\(el\?(\d+):1\)/,'10'],
  ['elite radius',/r:T\.r\*\(el\?([\d.]+):1\)/,'1.7'],['ENDT',/ENDT=(\d+)/,'1800'],
- ['WINB',/WINB=([\d.]+)/,'1.3'],['WARD_R',/WARD_R=(\d+)/,'220'],['CHIEF_R',/CHIEF_R=(\d+)/,'200']];
-const PHRASE={ENDT:'30 minutes',WINB:'30%'};
+ ['WINB',/WINB=([\d.]+)/,'1.3'],['WARD_R',/WARD_R=(\d+)/,'220'],['CHIEF_R',/CHIEF_R=(\d+)/,'200'],
+ ['ARMPR',/ARMPR=([\d.]+)/,'.05'],['ARMCAP',/ARMCAP=([\d.]+)/,'.6']];
+const PHRASE={ENDT:'30 minutes',WINB:'1.3',ARMPR:'5%',ARMCAP:'60%'};
 for(const [n,re,want] of C){const got=num(re);check(n+' = '+want+' in code',got===want,got);
  const phrase=PHRASE[n];
  check(n+' appears in the docs',all.includes(want)||(phrase&&all.includes(phrase)),phrase||want)}
@@ -45,7 +48,9 @@ const stale=[[/[Ff]ive of the nine/,'"five of the nine" fork'],[/only these four
  [/elite every minute/i,'"elite every minute"'],[/Meteor Rain/,'"Meteor Rain"'],
  [/Evolves into \*\*Thunderstorm/,'Thunderstorm evolution'],[/Plays a synthesised strike/,'synthesised strike'],
  [/Each It sits/,'broken sentence'],[/the only asset is/,'"the only asset is"'],
- [/×5 on top of time scaling/,'old elite x5'],[/One every 60 seconds/,'old 60s elite interval']];
+ [/×5 on top of time scaling/,'old elite x5'],[/One every 60 seconds/,'old 60s elite interval'],
+ [/0\.5 less damage|Additive, linear/,'old flat Armor'],
+ [/PROPOSALS\.md/,'reference to the deleted PROPOSALS.md']];
 for(const [re,n] of stale)check('no stale: '+n,!re.test(all));
 for(const f of files)check(f+' linked from README',f==='README.md'||docs['README.md'].includes(f));
 console.log('PASS '+ok.length);
