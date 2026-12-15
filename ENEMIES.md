@@ -8,6 +8,8 @@ The **baseline** is the tuned reference configuration that every difficulty tier
 
 Everything on this page describes **Baseline v3**, the current configuration, pinned at commit `f5190bf`.
 
+> **v3 is provisional.** It is pinned as a diff target, not as a judgement: it was pinned immediately on being built and has not been played. The speed cap removed pressure the late game was relying on, so if minute 20 now feels slack the spawn curve will change, and that becomes v4. Confirm or supersede v3 after a Hard run that reaches the back half.
+
 ### Baseline v3 — current
 
 Changes from v2:
@@ -161,6 +163,22 @@ The hooks are wired into spawning already, so tuning is a single-table edit in `
 
 ## Where the difficulty currently sits
 
-A scripted bot that kites consistently and never panics reaches 10 minutes when it draws Arcane Power well, and dies around 9 minutes when it does not. A human playtest reached 10:50. The outcome turns on build quality rather than on the clock, which is the intent.
+**The two sources of evidence are on different tiers, and were conflated until now.**
 
-The bot is a weak oracle for this: it dodges more consistently than a person and positions worse for Chain Lightning. Treat "the bot survived" as a floor, not a verdict.
+| Source | Tier | Result |
+|---|---|---|
+| Human playtests | **Hard** | 8:05, then 10:50, then 10 minutes with two artifacts |
+| Scripted bot, and every headless measurement in this repo | **Easy** | ~10 minutes with a good Arcane Power draw, ~9 without |
+| Anyone at all | **Impossible** | never played |
+
+The bot and the harness default to Easy because they start from cleared local storage. Every per-spell damage figure quoted from the statistics panel so far is therefore an **Easy** figure, and every impression of how the game actually feels is a **Hard** one. They are not directly comparable and should not be averaged.
+
+This matters for reading the spell balance. Hard carries ×1.25 enemy health, so time-to-kill is longer and sustained damage is worth relatively more than burst. The finding that the spells are broadly balanced, and that Chain Lightning's apparent dominance over Frost Cone was an early-game artefact, comes from **Hard** — the stricter test of the two, and the one to trust.
+
+The bot is a weak oracle regardless: it dodges more consistently than a person and positions worse for Chain Lightning. Treat "the bot survived" as a floor, not a verdict.
+
+### Impossible is the untested tier, and the speed cap bites it hardest
+
+Impossible is the only tier with a speed multiplier (×1.08). Before the 158 cap, a late Dire Wolf on Impossible ran at 219 against Hard's 203; both now cap to 158. So the cap erased more of Impossible's distinctiveness than of Hard's, on the one tier nobody has played.
+
+Impossible's remaining separation is health ×1.6, damage ×1.35 and spawn ×1.35 — all intact. But if it now feels like Hard with thicker crowds rather than its own tier, speed is no longer the lever, and the honest options are more density or a lower cap applied only to that tier.
