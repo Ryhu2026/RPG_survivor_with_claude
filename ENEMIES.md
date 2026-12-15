@@ -140,7 +140,7 @@ Every elite rolls one of five affixes, which changes how the fight is fought rat
 
 | Affix | Mark | Effect |
 |---|---|---|
-| 🛡️ Warder | A translucent dome, radius 220 | Foes inside it take **no damage at all** while it lives. It has to be killed first |
+| 🛡️ Warder | A translucent dome, radius 220 | Ordinary foes inside it take **no damage at all** while it lives. It has to be killed first. **Never shields another elite** — see below |
 | 🌿 Regenerative | Rising green motes | Heals **2% of maximum per second**, suppressed for 1.5s after any damage. Punishes poke, rewards committing. Measured: 114 HP recovered in 2s on a 2,850 HP elite left alone, and nothing at all under sustained fire |
 | 🧬 Splitter | A dashed outline | On death leaves **four** of its own tier at 8% of its health. Killing it is not purely a gain |
 | 👑 Warchief | A dashed aura, radius 200 | Foes inside move **30% faster** and hit **20% harder**. The pack becomes the threat |
@@ -151,6 +151,10 @@ Affected foes carry a ring of their own — cyan for warded, gold for driven —
 **Warchief's speed buff is applied under the 158 cap**, which has a consequence worth knowing. Measured late-game: a driven Ogre goes from 44 to 57 px/s, exactly ×1.3, but a driven Goblin stays at 158 because it was already pinned there. So the speed half of the affix works on five of the seven tiers and is absorbed entirely on Goblins and Dire Wolves in the late game. The damage half applies to everything regardless.
 
 Left as is rather than worked around. "The already-fast tiers cannot be driven faster" is coherent, and the alternative — letting the affix exceed the cap — would undo the rule that nothing outruns a moving player.
+
+**A Warder never shields another elite, and this is load-bearing.** The first implementation excluded only the Warder itself, which meant two Warders that drifted within 220px of each other shielded each other and neither could ever be damaged. Since every elite walks toward the player, they always drift together, so this was not an edge case: with affixes rolled uniformly from five and an elite every 150s, roughly a third of runs reaching 15 minutes would hit it, and about three quarters of runs reaching 30. Warder + Regenerative and Warder + Ironhide were unkillable the same way.
+
+Measured before the fix: a fully maxed loadout dealt 516 damage to a mutually-warded pair over 15 seconds and killed neither. After: 5,843 damage and one dead. A lone Warder still shields the ordinary foes around it exactly as before.
 
 **Warder and Warchief never do a lookup from inside `hurt`.** Both write a flag onto nearby foes once per frame on their own schedule, and `hurt` reads it. The alternative — scanning for a nearby aura on every hit — would turn an O(1) function called up to 129 times a frame into an O(n) scan.
 
