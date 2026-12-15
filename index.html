@@ -143,7 +143,7 @@ for(const e of hit){G.fx.push({k:'cut',x:e.x,y:e.y,a:rnd(0,TAU),r:e.r*2.6,l:.3,m
 G.msg={s:'Eviscerate — '+hit.length+' slain',t:3};
 burst(p.x,p.y,'#ff3b5c',30,420);
 for(let i=0;i<2;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:260+i*180,l:.4+i*.12,m:.4+i*.12,c:'#ff3b5c'})}
-const ET={slime:{n:'Slime',hp:14,spd:55,r:13,dmg:8,xp:1,c:'#7fd4ff'},goblin:{n:'Goblin',hp:12,spd:92,r:11,dmg:7,xp:1,c:'#b6e34f'},hobgoblin:{n:'Hobgoblin',hp:40,spd:68,r:15,dmg:11,xp:2,c:'#e8913f'},wolf:{n:'Dire Wolf',hp:24,spd:127,r:12,dmg:9,xp:2,c:'#aab0c8'},orc:{n:'Orc',hp:95,spd:58,r:19,dmg:16,xp:4,c:'#4f9a7a'},ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:24,xp:10,c:'#d9a066'},troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:20,c:'#7b8fae'}};
+const ET={slime:{n:'Slime',hp:14,spd:55,r:13,dmg:8,xp:1,c:'#3FC8FF'},goblin:{n:'Goblin',hp:12,spd:92,r:11,dmg:7,xp:1,c:'#C6EF2A'},hobgoblin:{n:'Hobgoblin',hp:40,spd:68,r:15,dmg:11,xp:2,c:'#FF6F2C'},wolf:{n:'Dire Wolf',hp:24,spd:127,r:12,dmg:9,xp:2,c:'#DCE4FA'},orc:{n:'Orc',hp:95,spd:58,r:19,dmg:16,xp:4,c:'#10B59A'},ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:24,xp:10,c:'#EFB13A'},troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:20,c:'#4668B0'}};
 const TIERS=[[0,'slime',5],[30,'goblin',4],[75,'hobgoblin',3],[105,'wolf',2],[165,'orc',3],[255,'ogre',2],[375,'troll',2]];
 function pickType(){const w=TIERS.map(x=>G.t<x[0]?0:x[2]*Math.min(1,(G.t-x[0])/150+.15)*Math.max(.25,1-(G.t-x[0])/420));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++){r-=w[i];if(r<=0&&w[i])return TIERS[i][1]}return 'slime'}
 const CH=480,OC=new Map(),HC=new Map();
