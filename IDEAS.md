@@ -68,10 +68,11 @@ A chance-based damage multiplier, probably two separate passives: one raising cr
 
 Mechanically it is a small change. `hurt(e,d,c)` is the single choke point every damage source already passes through, so the roll belongs there, with a brighter hit colour and a larger number on a crit.
 
-The balance question is the real work, and it is not small:
+**Decided: a flat crit chance across every spell, with no per-spell weighting and no exclusions.** Thorn Wreath and Frost Cone tick many small hits a second, so a flat chance is worth more to them than to Fireball or Arcane Missile — and that is the intent, not a flaw to correct. Both are short-ranged and force the player into the crowd, so the heightened crit value is the reward for the riskier style. This is the one lever that pays close-range play back for the danger it takes on, and it should be left alone unless it proves actively broken in testing.
+
+What still needs watching:
 
 - Arcane Power is already multiplicative at ×1.2 per rank. Crit stacked on top compounds a second time, and the pair is how a run would run away with itself.
-- Thorn Wreath and Frost Cone tick many small hits per second; Fireball and Arcane Missile land few large ones. A flat crit chance is worth far more to the tickers unless crit is weighted per spell or the tick spells are excluded.
 - A high-variance stat makes the enemy scaling curve harder to read, and the curve was tuned against steady damage.
 
 Worth prototyping with the per-spell damage counters from item 6 in place first, so the effect can be measured rather than guessed at.
@@ -88,7 +89,12 @@ The payoff beyond the enemy itself is that it makes defensive powers meaningful.
 
 Right now it fires one missile at every rank and Barrage takes it to three. Better: a second missile at rank 3, so the spell visibly changes before rank 5, and Barrage goes to **five** rather than three.
 
-A one-line change in `cast` (`n2`), but per-missile damage needs to come down to compensate, or rank 3 is a 100% damage jump in one card. Lance, the other path, stays a single piercing missile and will need its own damage look after it, since it would then be one missile against five.
+**Decided: from rank 3, two missiles at 75% damage each.** That is 150% of the single-missile output — a 50% increase rather than the 100% that two missiles at full strength would give. The spell changes visibly, the card is a real upgrade, and it does not spike.
+
+Still to settle when this is built:
+
+- Barrage at five missiles, each at 75%, comes to 375% against the 300% it gives today. That may be fine for a rank-5 path, but it should be checked rather than assumed.
+- Lance stays a single piercing missile. At 75% it would be a straight nerf against Barrage's five, so it needs its own number — likely back to 100% or above, with the piercing doing the rest.
 
 ## 11. Potions as a reward
 
@@ -112,6 +118,8 @@ And an elite should **drop an upgrade** on death, the way chests do. That turns 
 
 Two speed cuts have not fixed it, and the cause is the time scaling rather than the base number. The wolf's base is 127 against a player base of 170, but enemy speed scales by `1 + min(t/600, 0.6)`, so the wolf passes the player at about **3:23** and tops out near 203 — faster than an unbooted player can ever move, and roughly level with three ranks of Swift Boots. After that it simply arrives, and nothing the player does with movement prevents the hit.
 
-Lowering the base again only moves the crossing point later; the fix should change what the wolf *does*. The idea worth trying: give it a lunge. It closes to a short distance, stops, telegraphs, then leaps — fast, committed, in a straight line — and if the leap misses it has to recover before trying again. That makes it genuinely dangerous while making it dodgeable, which the current version is not, and it gives the fastest enemy in the game an animation that reads at a glance.
+Lowering the base again only moves the crossing point later; the fix has to change what the wolf *does*.
 
-Related: cap enemy speed at something below the player's base, so no foe can ever catch a moving player purely by outrunning them. Speed should buy pressure, not guaranteed contact.
+**Decided: the lunge.** The wolf closes to a short distance, stops, telegraphs, then leaps — fast, committed, in a straight line — and if the leap misses it has to recover before it can try again. That keeps it genuinely dangerous while making it dodgeable, which the current version is not, and it gives the fastest enemy in the game an animation that reads at a glance.
+
+**Decided alongside it: cap enemy speed below the player's base of 170.** No foe should ever catch a moving player purely by outrunning them. Speed buys pressure and forces a decision; it should not guarantee contact. The cap belongs in `spawnE`, where the time multiplier is applied, so it covers every tier at once and holds for anything added later.
