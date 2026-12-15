@@ -131,6 +131,14 @@ It is the one spell that only pays out in the crowd, so both paths pay that back
 
 The Tithe mark is set on the **hit**, not the kill, so a foe that brushes the wreath and dies to a fireball still pays. Getting close is the risk being rewarded; landing the killing blow with that specific spell is not.
 
+### D14b. Arcane Shield's paths trade damage for space
+
+Aegis Nova, the old automatic evolution, became one of two paths rather than being thrown away. The second, Bulwark, does no damage at all and instead throws every foe within 185 outward for about a third of a second.
+
+The point is that it is the only effect in the game that buys **room** rather than trading for it. Every other defensive option converts incoming damage into something else; Bulwark converts a broken shield into distance, which is what a surrounded player actually needs. It reaches further than Nova for the same reason — the value is the space, so the radius is the stat.
+
+Ironhide elites ignore the push, consistent with ignoring every other pull.
+
 ### D15. Critical strikes will use a flat chance across every spell
 
 Not yet built. Thorn Wreath and Frost Cone tick many small hits a second, so a flat chance is worth more to them than to Fireball or Arcane Missile — and **that is the intent, not a flaw to correct**. Both are short-ranged and force the player into the crowd, so the heightened crit value is the reward for the riskier style. This is the one lever that pays close-range play back for the danger it takes on.
@@ -194,6 +202,12 @@ The Dire Wolf and Troll were both desaturated blue-greys; the Hobgoblin and Ogre
 ### D24. The player is a vector warlock, not pixel art
 
 Two designs were built from supplied pixel-art references and the Runed Warlock chosen. Translated into the game's smooth-shape idiom rather than copied: literal pixels would have been the only hard-edged thing on screen.
+
+### D24b. Blizzard's snowfield does not follow the cursor
+
+The snow is stored in cone-local polar coordinates so it rides the cone's aim angle automatically — correct for the cone, wrong for the ring. A full circle has no direction, so swinging the cursor spun the entire snowfield around the player for no reason.
+
+The ring now pins its base angle at zero. The flakes still drift outward, which is the animation; the pattern simply stops rotating.
 
 ### D25. The frost cone shows its reach with snow alone
 

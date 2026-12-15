@@ -43,7 +43,7 @@ check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
 check('5 artifacts',Object.keys(ART).length===5,Object.keys(ART).length);
 check('5 affixes',Object.keys(AFF).length===5,Object.keys(AFF).length);
-check('6 forks, 12 paths',Object.keys(BR).length===6&&paths===12,Object.keys(BR).length+'/'+paths);
+check('7 forks, 14 paths',Object.keys(BR).length===7&&paths===14,Object.keys(BR).length+'/'+paths);
 const stale=[[/[Ff]ive of the nine/,'"five of the nine" fork'],[/only these four|four damage spells/i,'"four damage spells"'],
  [/elite every minute/i,'"elite every minute"'],[/Meteor Rain/,'"Meteor Rain"'],
  [/Evolves into \*\*Thunderstorm/,'Thunderstorm evolution'],[/Plays a synthesised strike/,'synthesised strike'],

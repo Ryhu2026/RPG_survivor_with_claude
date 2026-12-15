@@ -110,7 +110,7 @@ Triggered by the player. These stay as individual icons on the skill bar with th
 Blink, Mirror Image, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
 
 ### Arcane Shield — Uncommon
-Evolves into **Aegis Nova**.
+Forks at rank 5.
 
 Absorbs one hit entirely, then recharges. No key needed; it blocks automatically while up, and shows as a gold ring around the player.
 
@@ -122,7 +122,14 @@ Absorbs one hit entirely, then recharges. No key needed; it blocks automatically
 | 4 | 15s |
 | 5 | 10s |
 
-At rank 5, breaking the shield also deals 40 damage in a 130 radius.
+Rank 5 forks on what happens when the shield goes:
+
+| Path | Effect |
+|---|---|
+| ☀️ **Aegis Nova** | The break deals **40 damage** in a 130 radius |
+| 🌊 **Bulwark** | The break deals no damage but **hurls every foe within 185 outward**, clearing the ground around you for about a third of a second |
+
+Bulwark reaches further than Nova and is the only way to buy space rather than trade for it. Ironhide elites shrug off the push, as they do every other pull.
 
 ### Blink — Uncommon
 Default `Shift`. Evolves into **Phase Strike**.
@@ -222,7 +229,7 @@ Arcane Power compounds, and Armor is a percentage rather than a flat subtraction
 
 ## Paths still to design
 
-Arcane Shield, Blink and Mirror Image still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour in `cast`.
+Blink and Mirror Image still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour.
 
 ## Artifacts
 
