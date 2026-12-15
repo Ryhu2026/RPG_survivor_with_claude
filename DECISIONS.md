@@ -401,3 +401,21 @@ No text needed changing, which is a good sign the shape was right: the pickup pa
 Two things the implementation is careful about, because a reward that silently fails to appear is worse than no reward. The drop is nudged out of scenery and, if still blocked, hops to the nearest clear point on a 52px ring. And it ignores the three-chest cap on the timed spawner, which exists to stop the world filling with free upgrades, not to withhold one that was earned.
 
 The cost is that a chest can now be lost by dying before reaching it, or by walking away. That is the point.
+
+
+### D40. The audit was measured, and it caught 1 of 19
+
+The gate said `PASS 170`. Asked what those checks were worth, by breaking `index.html` in nineteen ways a careless edit plausibly would, it caught **one**.
+
+What sailed through: an ogre's contact damage, a troll's XP, an orc's radius, a tier's arrival time, a spawn weight, both archer caps, the archer's standoff, draw time and first appearance, the wolf's lunge range and cooldown, Swift Boots' speed, Vitality's health, Avarice's XP — and **a plain syntax error**, which means the pre-commit hook would happily have committed a game that does not load.
+
+The cause was structural rather than careless. The audit checked that **names exist** and that twelve named constants match a hardcoded copy. Almost nothing checked a *value* against what the documents actually claim. The enemy table verified HP and speed out of seven documented columns. And the doc-side half of each constant check was `all.includes(want)` — the string anywhere across seven files — so "elite HP ×8" was satisfied by the digit 8 appearing somewhere in several thousand lines of prose. It asserted nothing.
+
+Rebuilt around values. It now parses the source, checks every column of every enemy row against `ET` and `TIERS`, reads the behaviour out of the `ARC` and `WLF` literals, covers the archer caps and the Warchief's buffs, and requires every number a card claims to appear in the docs. **28 of 28 now caught**, at 234 checks.
+
+Two things that made the rebuild work are worth keeping:
+
+- **The docs are allowed their own words.** A card reading `+8% move speed` is satisfied by `×1.08`, because the documents sensibly tabulate multipliers. Only a figure written as a percentage may be restated as a multiplier; `+0.2 HP per second` must appear as 0.2.
+- **Scope is the line the name sits on, and nothing wider.** This was the whole difficulty. A 600-character window let Swift Boots' number be satisfied by the `×1.2` in Arcane Power's row one line above; tightening to 240 still let Regeneration's figure be satisfied by Quick Cast's two rows down. Both were false *passes* that looked like coverage. Every entry states its own numbers on its own line, so the line is the right scope and costs nothing.
+
+The lasting change is `tools/audit-mutate.js`, kept in the repo and documented in `CLAUDE.md`. **A gate nobody has tried to get past is not known to be shut.** A pass count measures how much the audit has been asked, never how much it would notice — and that number was off by a factor of nineteen.

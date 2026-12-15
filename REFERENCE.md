@@ -76,6 +76,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `G.ab` | — | Arrows in flight. Enemy projectiles are a separate list from `G.pr`, the player's |
 | `fac(e)` | — | Which way an enemy faces: `e.fa` when set, otherwise towards the player. Set `fa` to reuse `drawEnemy` outside the world, as the new-foe toast does |
 | `G.msg.k` | — | Optional enemy key on a toast; the HUD draws that enemy's sprite beside the text |
+| chest pickup | 34px | How close you must be to open a chest |
+| `G.chT` | 40s | Between timed chests, capped at three on the ground. Elite drops ignore both |
 | `DIFFS.wspent` | 0.9 / 0.8 | Dire wolf recovery after a lunge, in **seconds, not a multiplier** — 0.9 to 0.8 is not a ratio worth reading, so the tier carries the value itself. It was removed from `WLF` rather than left there as a second copy to drift |
 | `ENDT` | 1800 | Seconds at which the run ends as a win |
 | `WINB` | 1.3 | Score multiplier for finishing |

@@ -37,7 +37,15 @@ node tools/doc-audit.js
 
 It reads the real tables out of `index.html` — spells, passives, artifacts, forks, affixes, enemies — and checks every name, count, constant, colour and the game's own UI wording against the documents, plus a blacklist of phrases already retired. It must pass.
 
-**It only catches what it has been told to look at.** 115 passing checks means 115 things are right, not that everything is. When a change adds something the audit could verify, add the check in the same commit. It has already been wrong once: the fork count went from six to seven in the code while three documents still said six, through a *passing* audit, because nothing checked the prose.
+**It only catches what it has been told to look at.** A passing count means that many things are right, not that everything is. When a change adds something the audit could verify, add the check in the same commit. It has already been wrong twice: the fork count went from six to seven in the code while three documents still said six, through a *passing* audit, because nothing checked the prose. And a mutation test later found the gate was far weaker than its pass count suggested — it caught **1 of 19** deliberate breakages, a syntax error among them ([D40](DECISIONS.md#d40-the-audit-was-measured-and-it-caught-1-of-19)).
+
+So there is a second tool, and it is the one that tells you whether the first is worth anything:
+
+```
+node tools/audit-mutate.js
+```
+
+It breaks `index.html` in ways a careless edit plausibly would and reports any the audit fails to notice. **Every mutation must be caught.** A `MISSED` line is a hole in the gate, not a curiosity. Run it after changing the audit, and add a mutation whenever you add a kind of value the audit now guards. It restores `index.html` when it finishes, so do not run it on a dirty tree.
 
 There is a hook that runs it automatically. Install it once:
 

@@ -1,0 +1,53 @@
+// Audits the audit. Breaks index.html in ways a careless edit plausibly
+// would, and reports any that doc-audit.js fails to notice. Every mutation
+// here MUST be caught; a MISSED line is a hole in the gate.
+//   node tools/audit-mutate.js
+// It restores index.html when it finishes. Do not run it on a dirty tree.
+const fs=require('fs'),cp=require('child_process');
+process.chdir(__dirname+'/..');
+const base=fs.readFileSync('index.html','utf8');
+// Each mutation is a change a careless edit could plausibly make. The audit
+// SHOULD fail on every one of them.
+const M=[
+ ['ogre contact damage 24 -> 30', s=>s.replace("ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:24","ogre:{n:'Ogre',hp:230,spd:44,r:28,dmg:30")],
+ ['troll XP 20 -> 40', s=>s.replace("troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:20","troll:{n:'Troll',hp:520,spd:42,r:34,dmg:30,xp:40")],
+ ['orc radius 19 -> 25', s=>s.replace("orc:{n:'Orc',hp:95,spd:58,r:19","orc:{n:'Orc',hp:95,spd:58,r:25")],
+ ['wolf arrives 105 -> 200', s=>s.replace("[105,'wolf',2]","[200,'wolf',2]")],
+ ['goblin spawn weight 4 -> 9', s=>s.replace("[30,'goblin',4]","[30,'goblin',9]")],
+ ['Impossible archer cap 5 -> 9', s=>s.replace("wspent:.8,arch:5}","wspent:.8,arch:9}")],
+ ['Hard archer cap 3 -> 1', s=>s.replace("wspent:.9,arch:3}","wspent:.9,arch:1}")],
+ ['archer standoff 300 -> 500', s=>s.replace("ARC={stand:300","ARC={stand:500")],
+ ['archer draw 0.75 -> 0.2', s=>s.replace("draw:.75,cool:2.1","draw:.2,cool:2.1")],
+ ['first archer 135 -> 600', s=>s.replace("const ARCT=135","const ARCT=600")],
+ ['wolf lunge cooldown 2.2 -> 1.0', s=>s.replace("leap:.35,cool:2.2","leap:.35,cool:1.0")],
+ ['wolf lunge range 190 -> 400', s=>s.replace("WLF={range:190","WLF={range:400")],
+ ['Swift Boots +8% -> +20%', s=>s.replace("'+8% move speed'","'+20% move speed'")],
+ ['Vitality +25 HP -> +50 HP', s=>s.replace("'+25 max HP and heal 25'","'+50 max HP and heal 50'")],
+ ['Avarice 50% -> 90%', s=>s.replace("'Gems are worth 50% more XP'","'Gems are worth 90% more XP'")],
+ ['chest pickup radius 34 -> 90', s=>s.replace("<34*34){c.got=1","<90*90){c.got=1")],
+ ['artifact boon every 300s -> 120s', s=>s.replace("G.boon+=300","G.boon+=120")],
+ ['a plain syntax error', s=>s.replace("function burst(x,y,c,n,sp=140){","function burst(x,y,c,n,sp=140){{")],
+ ['delete the whole Thorn Wreath fork', s=>s.replace(/leaf:\[\['flare'[\s\S]*?\]\],\n?/,'')],
+ ['elite HP multiplier 8 -> 12', s=>s.replace("sc=S0*(el?8:1)","sc=S0*(el?12:1)")],
+ ['elite XP multiplier 10 -> 25', s=>s.replace("T.xp*S0*(el?10:1)","T.xp*S0*(el?25:1)")],
+ ['Warder aura 220 -> 400', s=>s.replace("WARD_R=220","WARD_R=400")],
+ ['Armor per rank 5% -> 9%', s=>s.replace("ARMPR=.05","ARMPR=.09")],
+ ['arrow damage 1.15 -> 2.0', s=>s.replace("d:e.dmg*1.15","d:e.dmg*2.0")],
+ ['archer refill 2.5 -> 0.5', s=>s.replace("ARCR=2.5","ARCR=0.5")],
+ ['Regeneration 0.2 -> 0.9 HP/s', s=>s.replace("'+0.2 HP per second'","'+0.9 HP per second'")],
+ ['Bramble Tithe 20% -> 60%', s=>s.replace("'Foes the thorns touch yield 20% more XP'","'Foes the thorns touch yield 60% more XP'")],
+ ['Warchief 30% faster -> 80%', s=>s.replace('if(e.bf)s=Math.min(s*1.3,SPDCAP)','if(e.bf)s=Math.min(s*1.8,SPDCAP)')],
+];
+let caught=0;
+for(const [name,fn] of M){
+ const mutated=fn(base);
+ if(mutated===base){console.log('SKIP (pattern not found)  '+name);continue}
+ fs.writeFileSync('index.html',mutated);
+ let out='',code=0;
+ try{out=cp.execSync('node tools/doc-audit.js 2>&1',{encoding:'utf8'})}
+ catch(e){out=e.stdout||'';code=1}
+ if(code===1){caught++;console.log('caught   '+name)}
+ else console.log('MISSED   '+name);
+}
+fs.writeFileSync('index.html',base);
+console.log('\n'+caught+' of '+M.length+' caught');

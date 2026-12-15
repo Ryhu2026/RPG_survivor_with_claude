@@ -22,34 +22,124 @@ const TIERS=table('TIERS');
 const DIFFS=table('DIFFS'),IFRAME=parseFloat(src.match(/IFRAME=([\d.]+)/)[1]);
 const ELITEI=parseFloat(src.match(/ELITEI=([\d.]+)/)[1]);
 const fail=[],ok=[];
+// The cheapest possible guard against committing a game that cannot run.
+// A syntax error anywhere in index.html used to pass all 170 checks, because
+// nothing ever asked the source to parse.
+let parses=true,parseErr='';
+try{new Function(src)}catch(e){parses=false;parseErr=e.message}
+
 const check=(l,c,d)=>{(c?ok:fail).push(l+(d!==undefined?'  ['+d+']':''))};
+check('index.html parses',parses,parseErr||undefined);
 for(const k in SP){check('spell name "'+SP[k].n+'" documented',docs['SPELLS.md'].includes(SP[k].n));
  check('spell colour '+SP[k].c+' in REFERENCE',docs['REFERENCE.md'].toLowerCase().includes(SP[k].c.toLowerCase()))}
 let paths=0;for(const k in BR)for(const o of BR[k]){paths++;check('path "'+o[1]+'" documented',docs['SPELLS.md'].includes(o[1]))}
 for(const k in ART)check('artifact "'+ART[k][0]+'" documented',docs['SPELLS.md'].includes(ART[k][0]));
 for(const k in PS)check('passive "'+PS[k][0]+'" documented',docs['SPELLS.md'].includes(PS[k][0]));
 for(const k in AFF)check('affix "'+AFF[k][0]+'" documented',docs['ENEMIES.md'].includes(AFF[k][0]));
-for(const k in ET){const e=ET[k];
+const mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const tierOf=k=>TIERS.find(x=>x[1]===k);
+for(const k in ET){const e=ET[k],T=tierOf(k);
  check('enemy colour '+e.c+' in REFERENCE',docs['REFERENCE.md'].toLowerCase().includes(e.c.toLowerCase()));
- check('enemy "'+e.n+'" row has hp/spd',new RegExp('\\|\\s*'+e.n+'\\s*\\|[^|]*\\|\\s*'+e.hp+'\\s*\\|\\s*'+e.spd+'\\s*\\|').test(docs['ENEMIES.md']),e.hp+'/'+e.spd)}
+ check('enemy "'+e.n+'" has a tier entry',!!T);
+ if(!T)continue;
+ // Every documented column, in order, so no stat can drift unnoticed. This
+ // used to check hp and speed alone, and a mutation test found that changing
+ // an ogre's damage, a troll's XP or an orc's radius passed silently.
+ const want=[mmss(T[0]),e.hp,e.spd,e.dmg,e.r,e.xp,T[2]];
+ const row=new RegExp('\\|\\s*'+e.n+'\\s*\\|'+want.map(v=>'\\s*'+String(v).replace('.','\\.')+'\\s*\\|').join(''));
+ check('enemy "'+e.n+'" row matches the code',row.test(docs['ENEMIES.md']),want.join(' | '))}
+// Every number a card claims must appear near that thing in the docs. The
+// docs are allowed their own phrasing, so "+20% spell damage" is satisfied by
+// "x1.2" as well as "20%"; what is not allowed is the number simply being
+// absent, or stale. Checked at every mention of the name, since the first one
+// is often a passing reference in some other entry.
+// A number, and whether the card wrote it as a percentage. Only a percentage
+// may also be stated as a multiplier: "+8%" is satisfied by "x1.08", but a
+// flat "+0.2 HP per second" must appear as 0.2 and nothing else. Expanding
+// every number to four renderings let a changed figure find a match in some
+// neighbouring row by coincidence.
+const nums=t=>{const o=new Map();
+ for(const m of t.matchAll(/(\d+(?:\.\d+)?)(%?)/g))if(!o.has(m[1])||m[2])o.set(m[1],!!m[2]);
+ return [...o]};
+const forms=([v,pct])=>{const n=parseFloat(v),o=[v];
+ if(pct&&n<100)o.push(String(+(1+n/100).toFixed(4)),String(+(1-n/100).toFixed(4)));
+ return [...new Set(o)]};
+const has=(w,v)=>forms(v).some(f=>new RegExp('(^|[^\\d.])'+f.replace('.','\\.')+'([^\\d]|$)').test(w));
+const label=ns=>ns.map(x=>x[0]+(x[1]?'%':'')).join(', ');
+function nearName(doc,name,ns){const at=[];let i=doc.indexOf(name);
+ while(i>=0){at.push(i);i=doc.indexOf(name,i+1)}
+ if(!at.length)return 'the name is not in the document';
+ // Only the line the name sits on. Anything wider reads its neighbours and
+ // finds a coincidental match: a 600-char window let "Swift Boots +8%" be
+ // satisfied by the x1.2 in Arcane Power's row, and a 240-char one let
+ // Regeneration's 0.9 be satisfied by Quick Cast's x0.9 two rows down. Every
+ // entry in the game states its own numbers on its own line, so this costs
+ // nothing and closes the hole.
+ const scopes=at.map(p=>{const a=doc.lastIndexOf('\n',p)+1,b=doc.indexOf('\n',p);
+  return doc.slice(a,b<0?doc.length:b)});
+ const miss=ns.filter(v=>!scopes.some(w=>has(w,v)));
+ return miss.length?'missing '+label(miss):null}
+for(const [obj,ni,di,doc,dn] of [[PS,0,1,docs['SPELLS.md'],'SPELLS.md'],
+ [ART,0,1,docs['SPELLS.md'],'SPELLS.md'],[AFF,0,3,docs['ENEMIES.md'],'ENEMIES.md']])
+ for(const k in obj){const n=nums(obj[k][di]);if(!n.length)continue;
+  const r=nearName(doc,obj[k][ni],n);
+  check('"'+obj[k][ni]+'" numbers ('+label(n)+') in '+dn,!r,r||undefined)}
+for(const k in BR)for(const o of BR[k]){const n=nums(o[3]);if(!n.length)continue;
+ const r=nearName(docs['SPELLS.md'],o[1],n);
+ check('"'+o[1]+'" numbers ('+label(n)+') in SPELLS.md',!r,r||undefined)}
 const num=re=>{const m=src.match(re);return m&&m[1]};
 // Each entry: label, how to read it from the code, expected value, and how the
 // docs are allowed to phrase it (some are written in human terms, not raw units).
-const C=[['SPDCAP',/SPDCAP=(\d+)/,'158'],['elite interval',/ELITEI=(\d+)/,'150'],
- ['elite hp mult',/sc=S0\*\(el\?(\d+):1\)/,'8'],['elite xp mult',/T\.xp\*S0\*\(el\?(\d+):1\)/,'10'],
- ['elite radius',/r:T\.r\*\(el\?([\d.]+):1\)/,'1.7'],['ENDT',/ENDT=(\d+)/,'1800'],
- ['WINB',/WINB=([\d.]+)/,'1.3'],['WARD_R',/WARD_R=(\d+)/,'220'],['CHIEF_R',/CHIEF_R=(\d+)/,'200'],
- ['ARMPR',/ARMPR=([\d.]+)/,'.05'],['ARMCAP',/ARMCAP=([\d.]+)/,'.6'],
- ['IFRAME',/IFRAME=([\d.]+)/,'.6']];
-const PHRASE={ENDT:'30 minutes',WINB:'1.3',ARMPR:'5%',ARMCAP:'60%',IFRAME:'0.60s'};
-for(const [n,re,want] of C){const got=num(re);check(n+' = '+want+' in code',got===want,got);
- const phrase=PHRASE[n];
- check(n+' appears in the docs',all.includes(want)||(phrase&&all.includes(phrase)),phrase||want)}
+// label, how to read it from the code, the expected value, then the exact
+// wording the docs must carry and which file must carry it. The phrase is
+// mandatory: this used to accept the bare value anywhere in any document,
+// which meant "elite HP x8" was satisfied by the digit 8 appearing somewhere
+// in 7,000 lines of prose. It checked nothing.
+const C=[['SPDCAP',/SPDCAP=(\d+)/,'158','capped at 158','ENEMIES.md'],
+ ['elite interval',/ELITEI=(\d+)/,'150','150s','ENEMIES.md'],
+ ['elite hp mult',/sc=S0\*\(el\?(\d+):1\)/,'8','**\u00d78**','ENEMIES.md'],
+ ['elite xp mult',/T\.xp\*S0\*\(el\?(\d+):1\)/,'10','**\u00d710**','ENEMIES.md'],
+ ['elite radius',/r:T\.r\*\(el\?([\d.]+):1\)/,'1.7','**\u00d71.7**','ENEMIES.md'],
+ ['ENDT',/ENDT=(\d+)/,'1800','30 minutes','ENEMIES.md'],
+ ['WINB',/WINB=([\d.]+)/,'1.3','1.3','ENEMIES.md'],
+ ['WARD_R',/WARD_R=(\d+)/,'220','radius 220','ENEMIES.md'],
+ ['CHIEF_R',/CHIEF_R=(\d+)/,'200','radius 200','ENEMIES.md'],
+ ['ARMPR',/ARMPR=([\d.]+)/,'.05','5%','SPELLS.md'],
+ ['ARMCAP',/ARMCAP=([\d.]+)/,'.6','60%','SPELLS.md'],
+ ['IFRAME',/IFRAME=([\d.]+)/,'.6','0.60s','ENEMIES.md'],
+ ['artifact boon interval',/G\.boon\+=(\d+)/,'300','every 5 minutes','SPELLS.md'],
+ ['chest pickup radius',/<(\d+)\*\d+\)\{c\.got=1/,'34','34px','REFERENCE.md'],
+ ['timed chest interval',/G\.chT=(\d+)/,'40','40s','REFERENCE.md'],
+ ['timed chest cap',/G\.ch\.length<(\d)/,'3','three-chest cap','ENEMIES.md']];
+// Behaviour tuned inside an object literal is still behaviour the docs state.
+const lit=(name,key)=>{const m=src.match(new RegExp(name+'=\\{[^}]*\\b'+key+':([\\d.]+)'));return m&&m[1]};
+const BEH=[['ARC','stand','300','300px'],['ARC','back','235','235px'],['ARC','draw','.75','0.75s'],
+ ['ARC','cool','2.1','2.1s'],['ARC','speed','330','330 px/s'],['ARC','reach','780','780px'],
+ ['WLF','range','190','190px'],['WLF','wind','.45','0.45s'],['WLF','leap','.35','0.35s'],
+ ['WLF','cool','2.2','2.2s'],['WLF','speed','520','520 px/s'],['WLF','bite','1.6','1.6']];
+for(const [t,k,want,phrase] of BEH){const got=lit(t,k);
+ check(t+'.'+k+' = '+want+' in code',got===want,got);
+ check(t+'.'+k+' stated as "'+phrase+'" in ENEMIES',docs['ENEMIES.md'].includes(phrase))}
+// The Warchief's buff is two bare multipliers in the middle of the enemy
+// loop, which the affix description does not carry a number for.
+check('Warchief speed buff x1.3',/if\(e\.bf\)s=Math\.min\(s\*1\.3,SPDCAP\)/.test(src));
+check('Warchief damage buff x1.2',(src.match(/e\.bf\?1\.2:1/g)||[]).length===2);
+check('Warchief buffs stated in ENEMIES',
+ docs['ENEMIES.md'].includes('30% faster')&&docs['ENEMIES.md'].includes('20% harder'));
+const ARCT=num(/ARCT=(\d+)/),ARCR=num(/ARCR=([\d.]+)/);
+check('first Quillback at 135s',ARCT==='135',ARCT);
+check('Quillback refill 2.5s',ARCR==='2.5',ARCR);
+check('both stated in ENEMIES',docs['ENEMIES.md'].includes('2:15')&&docs['ENEMIES.md'].includes('2.5s'));
+check('arrow damage 1.15x its contact damage',
+ /d:e\.dmg\*1\.15/.test(src)&&docs['ENEMIES.md'].includes('1.15'));
+for(const [n,re,want,phrase,file] of C){const got=num(re);
+ check(n+' = '+want+' in code',got===want,got);
+ check(n+' stated as "'+phrase+'" in '+file,docs[file].includes(phrase),phrase)}
 // Difficulty multipliers, read from DIFFS rather than trusted. Each tier's row in
 // ENEMIES.md must carry every value, so retuning a tier cannot leave the table behind.
-const DM={easy:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1,elite:1,wspent:.9},
- hard:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9},
- imp:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8}};
+const DM={easy:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1,elite:1,wspent:.9,arch:2},
+ hard:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9,arch:3},
+ imp:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:5}};
 for(const d of DIFFS){const want=DM[d.k];
  check('difficulty "'+d.k+'" known to the audit',!!want);
  if(!want)continue;
@@ -59,7 +149,9 @@ for(const d of DIFFS){const want=DM[d.k];
  const el=(ELITEI*d.m.elite)+'s';
  check(d.k+' elite cadence '+el+' in ENEMIES',docs['ENEMIES.md'].includes(el),el);
  const ws=d.m.wspent.toFixed(2)+'s';
- check(d.k+' wolf recovery '+ws+' in ENEMIES',docs['ENEMIES.md'].includes(ws),ws)}
+ check(d.k+' wolf recovery '+ws+' in ENEMIES',docs['ENEMIES.md'].includes(ws),ws);
+ check(d.k+' archer cap '+d.m.arch+' in ENEMIES',
+  new RegExp('\\b'+d.m.arch+' on '+{easy:'Easy',hard:'Hard',imp:'Impossible'}[d.k]).test(docs['ENEMIES.md']),d.m.arch)}
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
@@ -91,6 +183,10 @@ check('skill bar labels artifacts "Artifacts"',/drawGroup\(g,'Artifacts'/.test(s
 check('CLAUDE.md states the same-commit documentation rule',
  /same commit/i.test(docs['CLAUDE.md'])&&/reflected in the documentation/i.test(docs['CLAUDE.md']));
 check('README points at the rule',/same commit/i.test(docs['README.md']));
+// The mutation test is the only evidence the rest of this file is worth
+// anything. If it stops being mentioned, it stops being run.
+check('CLAUDE.md points at the mutation test',/audit-mutate/.test(docs['CLAUDE.md']));
+check('the mutation test is in the repo',fs.existsSync('tools/audit-mutate.js'));
 const stale=[[/[Ff]ive of the nine/,'"five of the nine" fork'],[/[Ss]ix of the nine/,'"six of the nine" fork'],[/only these four|four damage spells/i,'"four damage spells"'],
  [/elite every minute/i,'"elite every minute"'],[/Meteor Rain/,'"Meteor Rain"'],
  [/Evolves into \*\*Thunderstorm/,'Thunderstorm evolution'],[/Plays a synthesised strike/,'synthesised strike'],

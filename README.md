@@ -39,7 +39,8 @@ Runs are ranked by **score**, not time survived, so a short run on a harder tier
 
 ## The one rule
 
-**Every change to the code is reflected in the documentation, in the same commit.** Which file to update, and why this is enforced rather than hoped for, is in [CLAUDE.md](CLAUDE.md). Run `node tools/doc-audit.js` before committing; a git hook can do it for you.
+**Every change to the code is reflected in the documentation, in the same commit.** Which file to update, and why this is enforced rather than hoped for, is in [CLAUDE.md](CLAUDE.md). Run `node tools/doc-audit.js     # docs still describe the game
+node tools/audit-mutate.js  # the audit still catches things` before committing; a git hook can do it for you.
 
 ## Documentation
 
