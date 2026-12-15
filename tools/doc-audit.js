@@ -72,6 +72,9 @@ check('Quillback has its own spawn budget, not tier weight',
  TIERS.some(x=>x[1]==='archer'&&x[2]===0)&&/G\.as<=0&&G\.t>=ARCT/.test(src));
 check('a Quillback is never an elite',/while\(ei>0&&TIERS\[ei\]\[1\]==='archer'\)ei--/.test(src));
 check('arrows are stopped by terrain',/if\(collide\(b,3\)\)/.test(src));
+check('the new-foe toast carries the enemy key',/New foe: '\+ET\[TIERS\[G\.ti\]\[1\]\]\.n,t:3\.5,k:/.test(src));
+check('the toast draws the real sprite',/if\(G\.msg\.k&&ET\[G\.msg\.k\]\)/.test(src)&&/drawEnemy\(\{k:G\.msg\.k/.test(src));
+check('facing is overridable for portraits',/const fac=e=>e\.fa!=null/.test(src)&&!/Math\.atan2\(G\.p\.y-e\.y,G\.p\.x-e\.x\)[\s\S]{0,40}ox=/.test(src));
 check('one path for every hit on the player',
  (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===3);
 check('the name field has focus state',/nameF/.test(src)&&/nameBox/.test(src));

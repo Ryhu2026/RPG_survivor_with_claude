@@ -74,6 +74,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `ARCT` / `ARCR` | 135 / 2.5 | First Quillback at 2:15, then one more every 2.5s while under the cap |
 | `DIFFS.arch` | 2 / 3 / 5 | How many Quillbacks may be alive at once, by tier |
 | `G.ab` | — | Arrows in flight. Enemy projectiles are a separate list from `G.pr`, the player's |
+| `fac(e)` | — | Which way an enemy faces: `e.fa` when set, otherwise towards the player. Set `fa` to reuse `drawEnemy` outside the world, as the new-foe toast does |
+| `G.msg.k` | — | Optional enemy key on a toast; the HUD draws that enemy's sprite beside the text |
 | `DIFFS.wspent` | 0.9 / 0.8 | Dire wolf recovery after a lunge, in **seconds, not a multiplier** — 0.9 to 0.8 is not a ratio worth reading, so the tier carries the value itself. It was removed from `WLF` rather than left there as a second copy to drift |
 | `ENDT` | 1800 | Seconds at which the run ends as a win |
 | `WINB` | 1.3 | Score multiplier for finishing |

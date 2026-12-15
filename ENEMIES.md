@@ -39,6 +39,8 @@ The Quillback's weight is **0 on purpose**: it is the one enemy not drawn from t
 
 Speed is pixels per second; the player moves at 170 before Swift Boots. Weight is the relative chance of being picked once the type is available, before the ramp and fade below.
 
+Each tier's first arrival is announced across the top of the screen — **"New foe: Troll"**, with the enemy's own sprite drawn beside the words, facing right. It is the real `drawEnemy` call rather than a coloured dot, so the thing named is the thing you then meet: the Hobgoblin's helmet, the Ogre's club, the Quillback's quills and bow.
+
 Every enemy except the Dire Wolf walks straight at the player, or at a Mirror Image decoy when one is closer. Hitting an obstacle makes it veer sideways for 0.5s rather than grind against the collision circle. The Dire Wolf stalks and lunges instead — see below.
 
 ## Time scaling

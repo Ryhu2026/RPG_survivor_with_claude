@@ -683,7 +683,7 @@ if(G.t>=G.boon){G.boon+=300;G.msg={s:'An artifact surfaces',t:3};offer('art')}
 G.chT-=dt;if(G.chT<=0&&G.ch.length<3){G.chT=40;const a=rnd(0,TAU),d=rnd(550,900),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(!collide({x,y},26))G.ch.push({x,y})}
 for(const c of G.ch)if((c.x-p.x)**2+(c.y-p.y)**2<34*34){c.got=1;G.tr=1;G.msg={s:'Treasure! Choose an upgrade',t:2};offer()}
 G.ch=G.ch.filter(c=>!c.got);
-while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TIERS[G.ti][1]].n,t:3.5};G.ti++}
+while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TIERS[G.ti][1]].n,t:3.5,k:TIERS[G.ti][1]};G.ti++}
 if(G.t>=G.elite){G.elite+=ELITEI*DF().elite;let ei=G.ti-1;while(ei>0&&TIERS[ei][1]==='archer')ei--;const ek=TIERS[ei][1],ea=AFFK[Math.floor(Math.random()*AFFK.length)];
 spawnE(ek,1,ea);G.msg={s:AFF[ea][1]+'  '+AFF[ea][0]+' '+ET[ek].n+' \u2014 '+AFF[ea][3],t:5}}
 if(G.t>=ENDT-30&&!G.warned){G.warned=1;G.msg={s:'The end is coming — hold out',t:6}}
@@ -848,13 +848,15 @@ ctx.moveTo(e.x+Math.cos(a)*e.r*.45,e.y+Math.sin(a)*e.r*.45);
 ctx.lineTo(e.x+Math.cos(a)*e.r*.95,e.y+Math.sin(a)*e.r*.95);ctx.stroke()}ctx.globalAlpha=1}
 else if(e.af==='split'){ctx.strokeStyle=c;ctx.globalAlpha=.55+.3*pu;ctx.lineWidth=2.5;ctx.setLineDash([6,5]);
 ctx.beginPath();ctx.arc(e.x,e.y,e.r+5,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}}
+// Which way an enemy faces. Normally at the player; an icon sets e.fa instead.
+const fac=e=>e.fa!=null?e.fa:Math.atan2(G.p.y-e.y,G.p.x-e.x);
 function drawEnemy(e){const t=performance.now()/1000;
 if(e.el){ctx.globalCompositeOperation='lighter';
 gl(e.x,e.y,e.r*2.6,e.af?AFF[e.af][2]:'#ffd36e',.5);
 ctx.globalCompositeOperation='source-over'}
 let tf=0;
 if(e.k==='wolf'&&e.ls&&e.ls!=='stalk'){
-const la=e.ls==='wind'?Math.atan2(G.p.y-e.y,G.p.x-e.x):e.wa;
+const la=e.ls==='wind'?fac(e):e.wa;
 if(e.ls==='wind'){const k=1-e.wt/WLF.wind;
 ctx.strokeStyle='rgba(255,141,161,'+(.25+.45*k)+')';ctx.lineWidth=1.6;ctx.setLineDash([5,5]);
 ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+Math.cos(la)*170*k,e.y+Math.sin(la)*170*k);
@@ -864,7 +866,7 @@ sy=e.ls==='wind'?.76:e.ls==='leap'?.70:.68;
 tf=1;ctx.save();ctx.translate(e.x,e.y);ctx.rotate(la);ctx.scale(sx,sy);ctx.rotate(-la);ctx.translate(-e.x,-e.y)}
 ctx.fillStyle=e.fl>0?'#fff':e.col;ctx.strokeStyle='rgba(20,5,50,.55)';ctx.lineWidth=3;ctx.beginPath();
 if(e.k==='goblin'||e.k==='hobgoblin'||e.k==='wolf'){const q=e.k==='wolf';for(const s of[-1,1]){ctx.beginPath();if(q){ctx.moveTo(e.x+s*e.r*.8,e.y-e.r*.5);ctx.lineTo(e.x+s*e.r*.7,e.y-e.r*1.5);ctx.lineTo(e.x+s*e.r*.1,e.y-e.r*.9)}else{ctx.moveTo(e.x+s*e.r*.7,e.y-e.r*.4);ctx.lineTo(e.x+s*e.r*1.7,e.y-e.r*.8);ctx.lineTo(e.x+s*e.r*.9,e.y+e.r*.3)}ctx.fill();ctx.stroke()}ctx.beginPath()}
-if(e.k==='archer'){const aa=Math.atan2(G.p.y-e.y,G.p.x-e.x);
+if(e.k==='archer'){const aa=fac(e);
 // A tight fan down the spine away from you, longest in the middle, with three
 // fletched arrows among the quills. Narrow on purpose: a wide fan reads as a
 // sea urchin instead of something hunched and facing you.
@@ -884,7 +886,7 @@ for(let i=0;i<7;i++){const u=(i-3)/3,q=aa+Math.PI+u*.62,
 ctx.lineCap='butt';ctx.beginPath()}
 if(e.k==='troll')ctx.roundRect(e.x-e.r,e.y-e.r,e.r*2,e.r*2,e.r*.35);
 else if(e.k==='wolf')ctx.ellipse(e.x,e.y,e.r*1.3,e.r*.9,0,0,TAU);
-else if(e.k==='archer')ctx.ellipse(e.x,e.y,e.r*1.15,e.r*.92,Math.atan2(G.p.y-e.y,G.p.x-e.x),0,TAU);
+else if(e.k==='archer')ctx.ellipse(e.x,e.y,e.r*1.15,e.r*.92,fac(e),0,TAU);
 else if(e.k!=='slime')ctx.arc(e.x,e.y,e.r,0,TAU);
 else{const s=.08*Math.sin(t*6+e.y);ctx.ellipse(e.x,e.y,e.r*(1+s),e.r*(1-s),0,0,TAU)}
 ctx.fill();ctx.stroke();
@@ -893,7 +895,7 @@ if(e.k==='hobgoblin'){ctx.fillStyle='#5a5f6e';ctx.beginPath();ctx.arc(e.x,e.y-e.
 if(e.k==='orc'||e.k==='ogre'||e.k==='troll'){ctx.fillStyle='#fff6d6';for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(e.x+s*e.r*.3,e.y+e.r*.35);ctx.lineTo(e.x+s*e.r*.6,e.y+e.r*.35);ctx.lineTo(e.x+s*e.r*.5,e.y+e.r*.95);ctx.fill()}}
 if(e.k==='ogre'){ctx.strokeStyle='#6b4423';ctx.lineWidth=e.r*.3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(e.x+e.r*1.1,e.y+e.r*.9);ctx.lineTo(e.x+e.r*1.6,e.y-e.r*.8);ctx.stroke();ctx.lineCap='butt'}
 if(e.k==='troll'){ctx.fillStyle='#5dbb4a';for(const[a,b]of[[-.5,-.7],[.1,-.85],[.55,-.6]]){ctx.beginPath();ctx.arc(e.x+a*e.r,e.y+b*e.r,e.r*.22,0,TAU);ctx.fill()}}
-if(e.k==='archer'){const aa=Math.atan2(G.p.y-e.y,G.p.x-e.x),k=e.as==='draw'?1-e.at/ARC.draw:0;
+if(e.k==='archer'){const aa=fac(e),k=e.as==='draw'?1-e.at/ARC.draw:0;
 ctx.fillStyle=e.fl>0?'#fff':'#7a3528';ctx.strokeStyle='rgba(20,5,50,.55)';ctx.lineWidth=2.5;
 ctx.beginPath();ctx.moveTo(e.x+Math.cos(aa)*e.r*1.38,e.y+Math.sin(aa)*e.r*1.38);
 ctx.lineTo(e.x+Math.cos(aa+.75)*e.r*.72,e.y+Math.sin(aa+.75)*e.r*.72);
@@ -920,7 +922,7 @@ if(k>0){ctx.strokeStyle='rgba(232,80,58,'+(.3+.5*k)+')';ctx.lineWidth=1.6;ctx.se
  ctx.stroke();ctx.setLineDash([])}
 ctx.lineCap='butt'}
 if(e.k==='slime'){ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(e.x-e.r*.4,e.y-e.r*.5,e.r*.25,e.r*.15,-.5,0,TAU);ctx.fill()}
-const a=Math.atan2(G.p.y-e.y,G.p.x-e.x),ox=Math.cos(a)*e.r*.18,oy=Math.sin(a)*e.r*.18;
+const a=fac(e),ox=Math.cos(a)*e.r*.18,oy=Math.sin(a)*e.r*.18;
 for(const s of[-1,1]){const ex=e.x+s*e.r*.35,ey=e.y-e.r*.1;ctx.fillStyle=e.k==='archer'?'#ffb45a':'#fff';ctx.beginPath();ctx.arc(ex,ey,e.r*.22,0,TAU);ctx.fill();ctx.fillStyle=e.k==='archer'?'#3a0d06':'#2a0a4a';ctx.beginPath();ctx.arc(ex+ox,ey+oy,e.r*.1,0,TAU);ctx.fill()}
 if(tf)ctx.restore();
 if(e.sl>0){ctx.fillStyle='rgba(42,120,230,.42)';ctx.beginPath();ctx.arc(e.x,e.y,e.r+3,0,TAU);ctx.fill()}
@@ -1141,7 +1143,18 @@ muteBtn={x:W-40,y:H-44,w:30,h:30};const mh=hit(muteBtn);
 ctx.globalAlpha=mh?1:.55;ctx.fillStyle='rgba(16,10,40,.7)';ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1.5;
 ctx.beginPath();ctx.roundRect(muteBtn.x,muteBtn.y,30,30,8);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='15px '+F;ctx.fillStyle='#fff';ctx.fillText(muted?'🔇':'🔊',muteBtn.x+15,muteBtn.y+21);ctx.globalAlpha=1;
-if(G.msg&&G.msg.t>0){ctx.textAlign='center';ctx.globalAlpha=Math.min(1,G.msg.t);ctx.fillStyle='#ffd36e';ctx.font='800 22px '+F;ctx.shadowColor='#000';ctx.shadowBlur=6;ctx.fillText(G.msg.s,W/2,76);ctx.shadowBlur=0;ctx.globalAlpha=1}
+if(G.msg&&G.msg.t>0){ctx.textAlign='center';ctx.globalAlpha=Math.min(1,G.msg.t);
+ctx.fillStyle='#ffd36e';ctx.font='800 22px '+F;
+let ix=0;
+if(G.msg.k&&ET[G.msg.k]){const T=ET[G.msg.k],tw=ctx.measureText(G.msg.s).width,
+ ir=Math.min(15,T.r),gap=ir*1.9+16;
+ ix=gap/2;
+ // The real sprite, facing right, so what the words name is what you then see.
+ drawEnemy({k:G.msg.k,x:W/2-tw/2-gap/2,y:69,r:ir,col:T.c,fa:0,
+  fl:0,el:0,af:0,ls:'stalk',as:'',at:0,wt:0,wa:0})}
+ctx.fillStyle='#ffd36e';ctx.font='800 22px '+F;ctx.textAlign='center';
+ctx.shadowColor='#000';ctx.shadowBlur=6;ctx.fillText(G.msg.s,W/2+ix,76);
+ctx.shadowBlur=0;ctx.globalAlpha=1}
 drawBar()}
 const ACTS={shield:1,blink:1,mirror:1};
 const bpath=k=>{const b=G.p.br[k];return b?BR[k].find(o=>o[0]===b):null};
