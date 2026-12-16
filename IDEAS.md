@@ -8,17 +8,14 @@ Why the built things are the way they are lives in [DECISIONS.md](DECISIONS.md).
 
 | | Item | Size | Why here |
 |---|---|---|---|
-| 1 | [Elites as events](DECISIONS.md#d7-elites-are-events-not-speed-bumps) | — | **done** |
-| 4 | [Potions](#potions) | S–M | Now judgeable: the Quillback has changed how damage arrives |
-| 5 | [Damage over the run](#damage-over-the-run-not-only-in-total) | S | Small, and the instrument has already produced one wrong conclusion without it |
-| 6 | [Arcane Missile's second missile](#arcane-missile-a-second-missile-at-rank-3) | XS | Was half a balance correction, and there is no longer a balance problem. Slot it in as filler |
-| 7 | [Critical strikes](#critical-strikes) | S code, L balance | Deliberately late. The single change most likely to break a balance that currently works |
-| 8 | [Biomes](#biomes) | XL | Largest, most splittable, least urgent — and it gives the boss somewhere to live if it slips |
+| 1 | [Potions](#potions) | S–M | Now judgeable: the Quillback changed how damage arrives |
+| 2 | [Damage over the run](#damage-over-the-run-not-only-in-total) | S | Small, and the instrument has already produced one wrong conclusion without it |
+| 3 | [Arcane Missile's second missile](#arcane-missile-a-second-missile-at-rank-3) | XS | Was half a balance correction, and there is no longer a balance problem. Slot it in as filler |
+| 4 | [Immolation's burn cap](#immolation-is-a-crowd-tool-and-may-still-need-a-cap) | XS | Only a crowd question now, and a smaller one than it looked |
+| 5 | [Critical strikes](#critical-strikes) | S code, L balance | Deliberately late. The single change most likely to break a balance that currently works |
+| 6 | [Biomes](#biomes) | XL | Largest, most splittable, least urgent |
 
-Re-pin the baseline in `ENEMIES.md` after step 3.
-
-Steps 2 and 3 each add things to draw rather than things to compute. Drawing is about 70% of a frame already, so each is a point to re-measure.
-
+Everything that was ahead of these — elites as events, the Quillback, Bramblewrath — is built. The two largest remaining items add things to **draw** rather than things to compute, and drawing is about 70% of a frame already, so each is a point to re-measure.
 ---
 
 ## The mega boss — built
@@ -127,43 +124,27 @@ The bog slow is the gravity-well field code; the ember eruption is the boss's me
 
 ---
 
-## Immolation scales with the enemy, and is swallowing the run
+## Immolation is a crowd tool, and may still need a cap
 
-From the first Impossible playtest, 13:06, measured by the statistics panel:
+A first Impossible playtest put Immolation at **71% of a run's damage**, and the conclusion drawn — that percentage damage scales with enemy health while everything else stays flat — was half right.
 
-| | share |
-|---|---|
-| Fireball + Immolation | **71%** |
-| Chain Lightning + Thunderhead | 16% |
-| Eviscerate | 12% |
-| Frost Cone | 1% |
-| Arcane Missile | 1% |
+Measured properly afterwards ([D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool)), against a single large target Immolation is the **weakest** of three builds: ~2,420 damage per second against Meteor Strike's ~3,600. A percentage of *current* health shrinks as the pool does, so the burn decays. The 71% came from a horde, where 4% applies to sixty enemies at once, and from the player having held it since minute three.
 
-The cause is mechanical, not a bad constant. Immolation burns **4% of current health every 0.5s**, which is a fraction of the *enemy's* health rather than a function of the player's damage. Enemy health scales ×5 over a run and ×1.6 again on Impossible, so Immolation's absolute output grows with the enemies while every other spell stays flat. By minute 13 it is the only damage source that kept pace.
+So it is crowd-dominant and single-target-weak, which is a coherent identity and arguably a good one. **What is left is a narrower question:** does its crowd share still crowd out the other spells? The per-spell statistics and the per-minute breakdown (item 2) can answer it where one run's totals could not.
 
-Percentage damage is a legitimate tool — it stops big enemies becoming sponges — but at 71% it is crowding out six other spells.
+**If a cap is still wanted**, cap each burn tick at a few multiples of the fireball's own hit damage rather than cutting 4% to 2%, which only halves the effect and delays it. Nothing should be changed before the per-minute data exists; see also [D28](DECISIONS.md#d28-totals-hide-timing-and-that-produced-a-wrong-conclusion).
+## Impossible: settled, and a warning about the instrument
 
-**Proposed fix: cap each burn tick** at a few multiples of the fireball's own hit damage. That keeps it strong against a troll and stops it eclipsing everything by minute ten. Reducing 4% to 2% only halves the problem and delays it.
+**This section used to argue that Impossible was no harder than Hard. It was wrong, and the reason is worth keeping.**
 
-One run, so treat the number as a signal rather than a verdict — but the mechanism is clear enough to act on, and the per-spell counters exist now to check the fix.
+The harness forced every run to Hard, so every "Hard versus Impossible" comparison was Hard against itself ([D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it)). With it fixed, Impossible is **25–33% shorter than Hard at every drop-in point** and always was. Nothing needed fixing. Two levers were built and reverted chasing a problem that did not exist, and four decision entries were written on the strength of it.
 
-## Impossible is not harder than Hard, and the reason is a coupling
+What survives from that work and is still true:
 
-**Resolved as far as measurement can take it; the remaining fix is the archer.**
+- **The player's clear rate rises with the spawn rate.** At 12:00 Impossible spawns 8.6/s and kills 7.2/s against Hard's 7.5/s and 6.3/s — net accumulation 1.4/s against 1.2/s. More enemies means more bodies inside the same area damage, so scaling the horde feeds the thing that removes it. Any future difficulty lever should expect to be damped by this.
+- **The Quillback escapes it**, which is why it was built: it holds at 300px, outside every aura, and does not feed the clear rate.
 
-Two levers were built, verified mechanically, and changed nothing. Spawning in packs aimed at the player's heading put 56.3% of arrivals ahead of them against 23.4%, rate-neutral, with 48.6% still ahead on contact against a 31.8% chance baseline — and survival did not move, so it was reverted ([D32](DECISIONS.md#d32-spawn-placement-cannot-make-impossible-harder)). A 0.45s invulnerability window produced 43 hits against 34 in sustained contact and also did not move survival, because a run ends in 4–7 hits and the window only governs the last second or two of it; kept anyway, as it is correct on its own terms ([D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible)). Impossible's health came down 1.6 → 1.35 at the same time, on tedium grounds rather than difficulty ([D34](DECISIONS.md#d34-impossibles-health-multiplier-bought-tedium-not-difficulty)).
-
-**The cause is that the player's clear rate rises with the spawn rate.** At 12:00 Impossible spawns 8.6/s and kills 7.2/s, against Hard's 7.5/s and 6.3/s: net accumulation 1.4/s against 1.2/s. More enemies means more bodies inside the same area damage, so scaling the horde — in amount, in placement, or in health — feeds the thing that removes it. Damage ×1.35 escapes the coupling but multiplies a hit that lands 4–7 times a run.
-
-**Built: the Quillback.** It stands at 300px, outside Frost Cone's 195 and Thorn Wreath's 207, and is the one enemy that does not feed the clear rate. What it does to difficulty is unresolved and may not be resolvable with a bot — see [D38](DECISIONS.md#d38-the-quillback-and-why-a-capped-enemy-needs-its-own-budget). Note also that the premise of this whole section was wrong: the harness was comparing Hard with itself ([D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it)). Impossible is 25–33% shorter than Hard and always was.
-
-Also worth testing once it exists: giving ordinary Impossible enemies a low chance of the Warder affix, which suppresses clear rate directly rather than adding bodies.
-
-## Also superseded: is Impossible actually harder than Hard?
-
-That same run reached **13:06 on Impossible**, against a best of **10:50 on Hard**. Different sessions and a better-practised player, so it is not a controlled comparison — but it points the same way as [D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap): the speed cap took more from Impossible than from any other tier, because it was the only one with a speed multiplier.
-
-If Impossible is not meaningfully harder, the levers left are density and health, not speed.
+Still worth trying if Impossible ever needs more: giving ordinary Impossible enemies a low chance of the Warder affix, which suppresses clear rate directly rather than adding bodies.
 
 ## Not pursued
 
@@ -171,6 +152,6 @@ If Impossible is not meaningfully harder, the levers left are density and health
 
 ## Done
 
-Custom keybinds · background music · skill-bar flyouts · the 30-minute finish line · run statistics · developer mode · elites as events · the dire wolf lunge and speed cap · percentage Armor · the glossary.
+Custom keybinds · background music · skill-bar flyouts · run statistics · developer mode · elites as events and their chests · the dire wolf lunge and speed cap · percentage Armor · the glossary · the Quillback · **Bramblewrath and the ending** · Crystal Edge · forks for all nine spells · Aegis Nova's rework · the mutation test.
 
 The reasoning for each is in [DECISIONS.md](DECISIONS.md).

@@ -253,13 +253,17 @@ Developer mode composes the whole run instead — start time, any spell at any r
 
 Chain Lightning read as dominating Frost Cone. It was an artefact of the early game: lightning kills things in the first minutes while the cone is still grinding them down. The measurement could not tell a front-loaded spell from one that ramps.
 
-Recorded because the instrument was trusted and was wrong. Splitting the counters by time is item 15 in `IDEAS.md`.
+Recorded because the instrument was trusted and was wrong. Splitting the counters by time is still open; see *Damage over the run* in `IDEAS.md`.
+
+> **Later.** The same defect produced a second wrong conclusion — Immolation reading as 71% of a run, from totals that could not separate a crowd effect from a long exposure. [D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool) measured it properly and found the opposite against a single target. The per-minute breakdown has now cost two wrong conclusions by not existing.
 
 ### D29. Harnesses play Hard
 
 Every headless measurement used to default to Easy, because the harness starts from cleared local storage, while every human playtest was on Hard. The two were being read as one body of evidence for weeks.
 
 They are not comparable: Hard carries ×1.25 enemy health, so time-to-kill is longer and sustained damage is worth relatively more than burst. Harnesses now set Hard explicitly.
+
+> **Later, and worse.** "Set Hard explicitly" was implemented as a hardcoded `d.diff=1` inside the harness itself, which silently overrode callers that asked for another tier and turned every subsequent difficulty comparison into Hard against itself — [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it). The fix to one instrument bug introduced a larger one. Hard is still the default; the caller may now override it, and every script reports the tier a run actually used.
 
 ### D30. The bot is a floor, not a verdict
 

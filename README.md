@@ -21,7 +21,7 @@ The four ability keys are rebindable from **Key bindings**, on both the title an
 
 **Glossary**, beside it on both screens, lists every power in the game — spells, actives, passives, artifacts and the rank-5 paths. Anything you have not been offered yet stays locked, so the slot is visible but its contents are not.
 
-**Developer**, on the title screen, drops you into a run at any point from 0 to 30 minutes with a loadout you compose — any spell, rank, path, passive or artifact, and an optional god mode. Developer runs are never added to your best runs.
+**Developer**, on the title screen, drops you into a run at 0, 5, 10, 15, 20, 25 or 30 minutes with a loadout you compose — any spell, rank, path, passive or artifact, and an optional god mode. Developer runs are never added to your best runs.
 
 At the end of a run, **Run details** breaks down damage by spell, what was taken, blocked and healed, and what you collected.
 
@@ -29,18 +29,22 @@ At the end of a run, **Run details** breaks down damage by spell, what was taken
 
 Pick one of three damage spells and survive. Level-ups and treasure chests offer upgrades, and a slain elite drops a chest of its own; every 5 minutes an **artifact** surfaces instead, from a stronger tier that appears nowhere else.
 
-A run ends at **30 minutes** as a win, worth a 30% score bonus and a ★ on the board.
+At **28 minutes** the horde thins and **Bramblewrath** arrives — a root colossus that flattens the forest as it walks. **Killing it is the win**, worth a 30% score bonus and a ★ on the board. The clock does not end the run: at 30 minutes the boss enrages instead, so a build strong enough finishes the fight and one too weak loses it.
 
 Spells rank up to 5. All nine fork there into a choice of two permanent paths.
 
-Enemies arrive in tiers — slimes through to trolls — growing tougher and more numerous as the clock runs. They also grow faster, up to a hard cap below your own speed: nothing can ever catch you by outrunning you. Every 150 seconds an **elite** arrives carrying one of five affixes that changes how the fight is fought, and killing it yields an upgrade.
+Enemies arrive in tiers — slimes through to trolls, plus the **Quillback**, an archer that holds its distance and shoots — growing tougher and more numerous as the clock runs. They also grow faster, up to a hard cap below your own speed: nothing can ever catch you by outrunning you. Every 150 seconds — 120 on Impossible — an **elite** arrives carrying one of five affixes that changes how the fight is fought, and killing it drops a chest where it fell.
 
 Runs are ranked by **score**, not time survived, so a short run on a harder tier can outrank a long one on Easy.
 
 ## The one rule
 
-**Every change to the code is reflected in the documentation, in the same commit.** Which file to update, and why this is enforced rather than hoped for, is in [CLAUDE.md](CLAUDE.md). Run `node tools/doc-audit.js     # docs still describe the game
-node tools/audit-mutate.js  # the audit still catches things` before committing; a git hook can do it for you.
+**Every change to the code is reflected in the documentation, in the same commit.** Which file to update, and why this is enforced rather than hoped for, is in [CLAUDE.md](CLAUDE.md). Before committing, a git hook can run both gates for you:
+
+```
+node tools/doc-audit.js     # the docs still describe the game
+node tools/audit-mutate.js  # the audit still catches things
+```
 
 ## Documentation
 
@@ -58,7 +62,9 @@ The first three answer "what" and "what next". **DECISIONS** is the archive — 
 
 The game itself is one file: `index.html`.
 
-Run `node tools/doc-audit.js` after any change that moves a number or renames something. It reads the real tables out of the source and checks the documentation still matches, so a stale figure or a silently dropped section fails loudly instead of sitting there for weeks.
+`tools/doc-audit.js` reads the real tables out of the source and checks the documentation still matches, so a stale figure or a silently dropped section fails loudly instead of sitting there for weeks. `tools/audit-mutate.js` checks the auditor itself by breaking the game on purpose — it has twice found the gate weaker than its own pass count suggested.
+
+`tools/bot/` holds the scripted player used to compare two builds of the game under identical conditions. Its README says what it can and cannot measure, which matters more than what it reports.
 
 ## Credits
 

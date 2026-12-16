@@ -108,7 +108,6 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `CHIEF_R` | 200 | Warchief aura radius |
 | `RCH` | `{r: .12, u: .35}` | Rare and Uncommon roll chances |
 | `DSC` | `{easy: 1, hard: 1.8, imp: 3}` | Score multiplier per tier |
-| Elite interval | 150s | `G.elite += 150` |
 | Elite multipliers | ×8 HP, ×10 XP, ×1.7 radius, ×1.3 damage | in `spawnE` |
 | Enemy cap | 350 | live enemies |
 | Player base speed | 170 | |

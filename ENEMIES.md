@@ -6,19 +6,20 @@ What the enemies do now. Why they work that way is in [DECISIONS.md](DECISIONS.m
 
 The **baseline** is the tuned reference configuration that every difficulty tier is a multiplier on — see [D1](DECISIONS.md#d1-difficulty-is-multipliers-on-a-frozen-baseline).
 
-Everything on this page describes **Baseline v3**, pinned at commit `f5190bf`.
-
-> **v3 is provisional** — pinned as a diff target, not a judgement. It has not been played. Confirm or supersede it after a Hard run that reaches the back half.
+Everything on this page describes **Baseline v4**, pinned at commit `482cef1`.
 
 | Baseline | Commit | Changes |
 |---|---|---|
-| **v3** — current | `f5190bf` | A hard speed cap of 158 on every enemy ([D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap)); the Dire Wolf lunges ([D6](DECISIONS.md#d6-the-dire-wolf-hunts-rather-than-chases)) |
+| **v4** — current | `482cef1` | The Quillback ([D38](DECISIONS.md#d38-the-quillback-and-why-a-capped-enemy-needs-its-own-budget)); Bramblewrath and the end of the clock ([D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it)); elites drop chests ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)); Impossible health 1.6 → 1.35, its 0.45s invulnerability window, 120s elites and 0.80s wolf recovery |
+| v3 | `f5190bf` | A hard speed cap of 158 on every enemy ([D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap)); the Dire Wolf lunges ([D6](DECISIONS.md#d6-the-dire-wolf-hunts-rather-than-chases)) |
 | v2 | `62d75ba` | Every tier after the Slime arrives 15s later; Dire Wolf base speed 135 → 127 |
 | v1 | `5c3f677` | The reference the difficulty tiers were first judged against |
 
 ```
-git diff 5c3f677 -- index.html
+git diff f5190bf -- index.html
 ```
+
+v3 was marked provisional and unplayed for weeks after it had in fact been played on both Hard and Impossible. v4 is pinned against measurements taken with a harness that honours the difficulty it is given, which v3's were not — [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it).
 
 ## Base stats
 
@@ -100,11 +101,11 @@ Then divided by the difficulty's `spawn` multiplier. The field is capped at 350 
 
 ## Elites
 
-**One every 150 seconds**, always the strongest tier unlocked so far. Rarer than before and much heavier: an elite is an encounter with a decision attached, not a speed bump.
+**One every 150 seconds**, or every 120 on Impossible, always the strongest tier unlocked so far — except the Quillback, which is never an elite. Rarer than before and much heavier: an elite is an encounter with a decision attached, not a speed bump.
 
 | Property | Was | Now |
 |---|---|---|
-| Interval | 60s | **150s** |
+| Interval | 60s | **150s**, 120s on Impossible |
 | HP | ×5 | **×8** on top of time scaling |
 | XP | ×6 | **×10** |
 | Reward | — | **a chest where it falls** |
@@ -267,27 +268,18 @@ Tuning is a single-table edit in `DIFFS`. The invulnerability window is `IFRAME`
 
 ## Where the difficulty currently sits
 
-**The two sources of evidence are on different tiers, and were conflated until now.**
+Six bot runs per cell, identical loadout, dropped in at three points, with a harness that honours the tier it is given:
 
-| Source | Tier | Result |
-|---|---|---|
-| Human playtests | **Hard** | 8:05, then 10:50, then 10 minutes with two artifacts |
-| Scripted bot, and every headless measurement in this repo | **Easy** | ~10 minutes with a good Arcane Power draw, ~9 without |
-| Anyone at all | **Impossible** | never played |
+| Dropped in at | Easy | Hard | Impossible |
+|---|---|---|---|
+| 4:00 | 243s | 182s | **121s** |
+| 12:00 | 51s | 24s | **18s** |
+| 20:00 | 42s | 26s | **19s** |
 
-Harnesses now play Hard explicitly — they used to default to Easy, and the two sets of numbers were being read as one for weeks ([D29](DECISIONS.md#d29-harnesses-play-hard)). The bot is a floor, not a verdict ([D30](DECISIONS.md#d30-the-bot-is-a-floor-not-a-verdict)).
+Monotonic, and Impossible is **25–33% shorter than Hard everywhere**.
 
-The finding that the spells are broadly balanced comes from **Hard**, the stricter tier, and is the one to trust.
+**This page previously claimed the opposite**, and the claim had two decision entries and two reverted code changes behind it. The harness forced every run to Hard, so every comparison was Hard against itself; noise between seeds looked like a null result, and a null result was what the thesis predicted ([D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it)). Nothing needed fixing. Every script now reads the difficulty back out of the running game and flags a cell that ran at the wrong tier.
 
-**Impossible is not harder than Hard, and two attempts to fix it failed.** Six bot runs per cell, identical loadout, dropped in at three points: 187s/26s/19s on Hard against 205s/27s/21s on Impossible. It survives *longer*.
+Human play, for comparison: 8:05, 10:50 and a 10-minute run on **Hard**, and 13:06 on **Impossible**. The bot is a floor, not a verdict ([D30](DECISIONS.md#d30-the-bot-is-a-floor-not-a-verdict)), and there are things it structurally cannot price — a telegraph, a dodge, or whether a one-hit-death artifact is a gamble or free ([D43](DECISIONS.md#d43-crystal-edge-is-a-wager-the-bot-cannot-price)).
 
-Both attempted levers verified mechanically and moved nothing:
-
-| Lever | Did what it was built to do | Changed survival |
-|---|---|---|
-| Packs aimed at the player's heading ([D32](DECISIONS.md#d32-spawn-placement-cannot-make-impossible-harder)) | 56.3% spawned ahead against 23.4%, rate unchanged | No — reverted |
-| Shorter invulnerability ([D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible)) | 43 hits against 34 in sustained contact | No — kept anyway |
-
-The cause is a coupling, not a constant: **the player's clear rate rises with the spawn rate**, because more enemies means more bodies inside the same area damage. At 12:00 Impossible spawns 8.6/s and kills 7.2/s against Hard's 7.5/s and 6.3/s — net accumulation 1.4/s against 1.2/s. Scaling the amount of the horde, or its placement, feeds the thing that removes it.
-
-The next lever must be an enemy that does not feed the clear rate. The archer stands off at ~360px, outside every spell but Chain Lightning and Arcane Missile; see `IDEAS.md`.
+One finding from that period survives and still shapes design: **the player's clear rate rises with the spawn rate**, because more enemies means more bodies inside the same area damage. At 12:00 Impossible spawns 8.6/s and kills 7.2/s against Hard's 7.5/s and 6.3/s — net accumulation 1.4/s against 1.2/s. Any lever that works through the amount, placement or health of the horde is damped by this. The Quillback was built because it escapes it: it holds at 300px, outside every aura in the game.

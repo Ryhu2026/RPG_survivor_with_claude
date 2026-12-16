@@ -43,7 +43,7 @@ Immolation scales with how tough the target is rather than with your damage: rou
 ### Chain Lightning — Common
 Forks at rank 5. 
 
-Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit. It once carried a synthesised strike sound; that was dropped along with every other spell effect (see `IDEAS.md` item 3).
+Strikes the enemy nearest your cursor, then leaps to further enemies within 170 units of the last one hit. It once carried a synthesised strike sound; that was dropped along with every other spell effect — [D19](DECISIONS.md#d19-no-sound-effects-on-anything-with-a-cast-timer).
 
 | Rank | Damage | Chain jumps |
 |---|---|---|
@@ -99,9 +99,16 @@ Leaves orbit you and shred anything they touch. No aiming required; each enemy c
 | 4 | 18 | 6 | 86 |
 | 5 | 21 | 7 | 90 |
 
-**Thornburst** — every tenth hit flings the whole ring outwards and hauls it back, a 0.55s sweep out to roughly 2.3× the resting radius. During the sweep the leaves are larger, their hit radius grows from 11 to 17, and the re-hit timer drops from 0.4s to 0.16s, so the pass connects with everything it crosses. Reaches foes the wreath normally never touches.
+Rank 5 forks:
 
-**Bramble Tithe** — anything the thorns touch is marked, and its gem is worth 20% more XP when it dies. The mark is set on the hit, not on the kill, so a foe that brushes the wreath and dies to a fireball still pays. Multiplies with Avarice.
+| Path | Effect |
+|---|---|
+| 🌪️ **Thornburst** | Every tenth hit flings the ring outwards and hauls it back |
+| 🌱 **Bramble Tithe** | Foes the thorns touch yield 20% more XP |
+
+**Thornburst** is a 0.55s sweep out to roughly 2.3× the resting radius. During it the leaves are larger, their hit radius grows from 11 to 17, and the re-hit timer drops from 0.4s to 0.16s, so the pass connects with everything it crosses. Reaches foes the wreath normally never touches.
+
+**Bramble Tithe** marks anything the thorns touch, and its gem is worth 20% more XP when it dies. The mark is set on the hit, not on the kill, so a foe that brushes the wreath and dies to a fireball still pays. Multiplies with Avarice.
 
 ## Active abilities
 
@@ -276,10 +283,6 @@ The skill bar flyout reports the **running total** a passive has reached, not wh
 
 Arcane Power compounds, and Armor is a percentage rather than a flat subtraction, for reasons worth knowing before changing either — [D9](DECISIONS.md#d9-arcane-power-compounds) and [D13](DECISIONS.md#d13-armor-turns-a-percentage-not-a-flat-amount).
 
-## Paths still to design
-
-Every spell now forks. Nothing evolves automatically any more.
-
 ## Artifacts
 
 A tier of their own, offered **only** by the boon that surfaces every 5 minutes — never on level-up, from a chest or from an elite. Each one is an event rather than a filler pick, and cards carry a white-burgundy-red border instead of a flat rarity colour.
@@ -289,7 +292,7 @@ Three of the six are offered each time, and repeats stack.
 | Artifact | Effect |
 |---|---|
 | Soul Harvest | One charge. Press `E` to pull in every gem on the map at once, then it is spent until you pick it up again. Each gem pays out as it reaches you, not on cast, so a big harvest chains level-ups as the souls land |
-| Eviscerate | One charge. Press `Q` to slay everything on screen, dropping all its experience |
+| Eviscerate | One charge. Press `Q` to slay everything on screen, dropping all its experience. Bramblewrath is wounded for 8% of its maximum instead of killed |
 | Heart of the Grove | +60 max health and a full heal |
 | Avarice | ×1.5 XP from every gem |
 | Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills. A **heart-shaped pip** under the character is lit while it is held and hollow once spent |
@@ -326,7 +329,7 @@ Every entry below is also in the game, on the **Glossary** screen reachable from
 
 ## How upgrades are offered
 
-Upgrades come from level-ups, treasure chests found in the world, **killing an elite**, and a bonus power every 5 minutes.
+Upgrades come from level-ups, treasure chests — found in the world, or dropped by a slain elite where it fell — and a bonus power every 5 minutes. An elite's chest is an ordinary one: it waits on the ground, so claiming it is a second decision, taken on the most dangerous patch of the map ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)).
 
 The opening choice is restricted to the five damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
 
