@@ -25,7 +25,29 @@ Steps 2 and 3 each add things to draw rather than things to compute. Drawing is 
 
 Shipped as **Bramblewrath**: arrives at 28:00, killing it is the win, enrage from 30:00 replaces the clock. The heart-core, the root surge and the thorn nova are all in. See `ENEMIES.md` for the fight and [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it) for why each number is what it is.
 
-Still open around it: a dedicated boss music or sting, a death animation worth the build-up, and whether the run should offer a final upgrade when it falls.
+### Open on Bramblewrath
+
+Reported from play, and each checked against the code rather than taken on trust.
+
+**1. He gets stuck on trees and rocks.** Confirmed: the boss runs through the same `collide(e, e.r*.8)` as every other enemy, which at r=72 is a 58px body shouldering through a forest. Measured walking him across open ground toward a target 600px away, he **moved less than 0.2px in 83% of frames** — he spends most of the fight wedged rather than walking.
+
+A colossus made of roots should not be stopped by a sapling. The cheap fix is to skip the collision for `e.boss`, the way crowd control already is. The better one is to let him flatten what he walks through: the obstacle tables are generated from a deterministic hash (`hr`, `OC`, `HC`), so removing one permanently needs a per-chunk exception set rather than a mutation — worth scoping before choosing, because "walks through trees" and "smashes trees" look identical in code and completely different on screen.
+
+**2. Enrage is weaker than not being enraged, and the cause is the core.** The cadence line reads `e.cw = BOSS.coreEvery/(1+E*.25)`, so enrage makes the heart-core open *more often* — and the core is where the player deals triple damage. Measured over two-minute windows:
+
+| | core uptime | surges | speed |
+|---|---|---|---|
+| E≈0 (30:00) | 26.8% | 22 | 71 |
+| E≈1.6 (32:00) | 29.0% | 29 | 80 |
+| E=3 (37:30) | **35.1%** | 44 | 95 |
+
+Enrage hands the player **a third more of their biggest damage multiplier**. Everything else does scale — surges double, speed rises 34% — but it is being paid for with the one thing that matters most. The core cadence should hold constant under enrage, or lengthen; it must not shorten.
+
+**3. Enrage also ramps far too slowly to be felt.** `enr()` is `(t-1800)/150` clamped at 3, so full enrage lands at **37:30 — seven and a half minutes after it begins**. Across the two minutes a player is likely to actually experience, it only reaches 0.8. Whatever enrage does, most of it currently happens long after anyone is still alive. The ramp wants to be minutes, not a quarter of an hour, and speed is the right thing to put at the front of it.
+
+**4. He needs a projectile.** Three attacks are all positional — ground circles, contact, and a nova that only fires if you come close. A player who kites at range and ignores the core is under no pressure at all. A thrown root or a spray of thorn shards reusing the Quillback's arrow list (`G.ab`) would cover that gap, and it is the one attack that reaches someone playing him safely.
+
+Also still open: a dedicated boss sting or music, a death animation worth the build-up, and whether killing him should offer a final upgrade.
 
 ## Potions
 
