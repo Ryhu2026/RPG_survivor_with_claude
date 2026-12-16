@@ -116,6 +116,18 @@ function toggleMute(){muted=muted?0:1;try{localStorage.setItem('arcaneMute',mute
 if(muted){const m=music();if(m){clearInterval(m._f);m.pause()}}else musicPlay()}
 const hit=b=>b&&mx>=b.x&&mx<=b.x+b.w&&my>=b.y&&my<=b.y+b.h;
 const hitKey=()=>kbox.find(hit);
+// Draws an emoji icon, fitted to the room it has. An icon made of several
+// glyphs (Barrage is three missiles) overlaps them and shrinks the lot to fit,
+// so a triple never spills out of a 46px slot (D66).
+const GLY=/\p{Extended_Pictographic}\uFE0F?/gu;
+function icon(str,x,y,sz,al,mw){const gs=str.match(GLY)||[str],n=gs.length;
+ ctx.fillStyle='#fff';ctx.textAlign='left';ctx.font=sz+'px '+F;
+ const w1=ctx.measureText(gs[0]).width,step=n>1?.76:1,tot=w1*(1+(n-1)*step);let k=1;
+ if(tot>mw){k=mw/tot;ctx.font=Math.floor(sz*k)+'px '+F}
+ const g1=w1*k,x0=al==='center'?x-g1*(1+(n-1)*step)/2:al==='right'?x-g1*(1+(n-1)*step):x;
+ const yy=y-(sz-Math.floor(sz*k))*.35;
+ gs.forEach((g,i)=>ctx.fillText(g,x0+i*g1*step,yy));
+ ctx.textAlign=al}
 function btn(cy,label,col,w,cx){w=w||190;cx=cx||W/2;const x=cx-w/2,b={x,y:cy,w,h:40},on=hit(b);
 plaque(x,cy,w,40,{seed:(w+cy)|0,acc:col,lit:on,thorn:4,top:'#5A4229',bot:'#33230f'});
 ctx.textAlign='center';ctx.fillStyle=col;ctx.font='700 15px '+F;
@@ -379,15 +391,15 @@ const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3},DMGSP={fire:1,ice:1,bo
 const BR={blink:[['phase','Phase Walk','🌫️','You arrive untouchable for a moment longer'],
 ['riftlock','Riftlock','🕸️','Foes you tore away from are held where they stood']],
 mirror:[['twin','Twin Phantoms','👥','Two images step out instead of one'],
-['echo','Echo of the Caster','🪞','One image, and it casts every spell you do']],
+['echo','Echo of the Caster','🪞','Mirrors caster spells']],
 shield:[['nova','Aegis Nova','☀️','The burst takes 30% from everything near'],
 ['repel','Bulwark','🌊','The shield bursts outward, hurling foes away']],
 leaf:[['flare','Thornburst','🌪️','Every tenth hit flings the ring outwards'],
 ['tithe','Bramble Tithe','🌱','Foes the thorns touch yield 20% more XP']],
 grav:[['pull','Event Horizon','🕳️','The well hauls everything caught into its centre'],
 ['crush','Crush','💥','The well grinds down whatever it holds']],
-missile:[['multi','Barrage','🎇','Looses three missiles at a time'],
-['pierce','Lance','🏹','One missile that drives through four foes']],
+missile:[['multi','Barrage','💫💫💫','Looses three missiles at a time'],
+['pierce','Lance','☄️','One missile that drives through four foes']],
 ice:[['slow','Permafrost','🧊','Foes caught in the cone are chilled to half speed'],
 ['ring','Blizzard','🌀','The cone widens into a full ring around you']],
 fire:[['meteor','Meteor Strike','🌠','Calls meteors down around your cursor'],
@@ -412,8 +424,7 @@ ctx.globalAlpha=got?1:.6;
 ctx.fillStyle=got?'rgba(255,255,255,.055)':'rgba(255,255,255,.02)';
 ctx.strokeStyle=got?col:'rgba(255,255,255,.13)';ctx.lineWidth=got?1.6:1;
 ctx.beginPath();ctx.roundRect(lx+ind,cy,lw-ind-16,rh-7,8);ctx.fill();ctx.stroke();
-ctx.textAlign='left';ctx.font=(sub?'15px ':'19px ')+F;ctx.fillStyle='#fff';
-ctx.fillText(got?(sub?o[2]:glIcon(k)):'\u{1F512}',lx+ind+11,cy+(sub?24:26));
+icon(got?(sub?o[2]:glIcon(k)):'\u{1F512}',lx+ind+11,cy+(sub?24:26),sub?15:19,'left',sub?24:26);
 ctx.font=(sub?'700 14px ':'700 16px ')+F;ctx.fillStyle=got?(sub?'#fff':col):'#A6B58C';
 ctx.fillText(got?(sub?o[1]:glName(k)):'???',lx+ind+40,cy+(sub?20:23));
 ctx.font=(sub?'11.5px ':'12.5px ')+F;ctx.fillStyle='#9FAE86';
@@ -541,7 +552,7 @@ ic=kind==='sp'?SP[k].ic:kind==='ps'?PS[k][2]:ART[k][2];
 ctx.fillStyle=lvl?'rgba(255,255,255,.055)':'rgba(255,255,255,.02)';
 ctx.strokeStyle=lvl?col:'rgba(255,255,255,.12)';ctx.lineWidth=lvl?1.6:1;
 ctx.beginPath();ctx.roundRect(lx,cy,lw-16,rh-6,8);ctx.fill();ctx.stroke();
-ctx.textAlign='left';ctx.font='17px '+F;ctx.fillStyle='#fff';ctx.fillText(ic,lx+11,cy+24);
+icon(ic,lx+11,cy+24,17,'left',24);
 ctx.font='700 14px '+F;ctx.fillStyle=lvl?col:'#A6B58C';ctx.fillText(nm,lx+38,cy+23);
 ctx.textAlign='right';ctx.font='700 13px '+FN;ctx.fillStyle='#fff';
 ctx.fillText(lvl?String(lvl):'—',lx+lw-96,cy+23);
@@ -1616,7 +1627,7 @@ if(it.k==='mirror')return Math.max(0,Math.min(1,p.miT/(18-2*L)));
 if(it.k==='shield'&&!p.sh)return Math.max(0,Math.min(1,p.shT/(35-5*L)));return 0}
 function drawSlot(it){const x=it.x,y=it.y,col=icol(it);
 ctx.fillStyle='rgba(34,24,14,.85)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
-ctx.textAlign='center';ctx.font='24px '+F;ctx.fillStyle='#fff';ctx.fillText(iicon(it),x+23,y+29);
+icon(iicon(it),x+23,y+29,24,'center',40);
 ctx.font='700 11px '+FN;ctx.fillStyle=col;ctx.fillText(ilab(it),x+23,y+43);
 const cd=slotCD(it);if(cd>0){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x,y,46,46*cd)}
 if(KB[it.k]){ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='700 10px '+FN;ctx.fillText(keyName(KB[it.k]),x+23,y-5)}}
@@ -1624,7 +1635,7 @@ function drawGroup(g,label,col){const x=g.x,y=g.y;
 ctx.fillStyle='rgba(34,24,14,.5)';ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1.5;
 for(const o of[6,3]){ctx.beginPath();ctx.roundRect(x+o,y-o,46,46,10);ctx.fill();ctx.stroke()}
 ctx.fillStyle='rgba(34,24,14,.92)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
-ctx.textAlign='center';ctx.font='21px '+F;ctx.fillStyle='#fff';ctx.fillText(iicon(g.items[0]),x+23,y+27);
+icon(iicon(g.items[0]),x+23,y+27,21,'center',40);
 // Shrink rather than overflow, so a longer group name stays inside the tile.
 let lf=9;ctx.font='700 9px '+FN;
 while(ctx.measureText(label).width>41&&lf>7){lf-=.5;ctx.font='700 '+lf+'px '+FN}
@@ -1651,7 +1662,7 @@ if(!g)return tip();
 const its=g.items,w=340,rh=42,h=16+its.length*rh,x=Math.min(g.x,W-w-14),y=g.y-h-10;
 panel(x,y,w,h,'rgba(255,255,255,.35)');
 its.forEach((it,i)=>{const ry=y+12+i*rh,col=icol(it);
-ctx.textAlign='left';ctx.font='20px '+F;ctx.fillStyle='#fff';ctx.fillText(iicon(it),x+14,ry+22);
+icon(iicon(it),x+14,ry+22,20,'left',28);
 ctx.font='700 14px '+F;ctx.fillStyle=col;ctx.fillText(iname(it),x+46,ry+17);
 ctx.font='11px '+FN;ctx.fillStyle='#9FAE86';const d=idesc(it);ctx.fillText(d.length>54?d.slice(0,52)+'…':d,x+46,ry+32);
 ctx.textAlign='right';ctx.font='700 12px '+F;ctx.fillStyle=col;ctx.fillText(ilab(it),x+w-14,ry+17)})}
@@ -1689,7 +1700,7 @@ plaque(0,0,w,h,{seed:40+i*17,acc,lit:hov,ring:1,thorn:hov?9:7,spine:1,moss:!ar,g
 ctx.restore();
 ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.arc(w/2,66,37,0,TAU);ctx.fill();
 ctx.strokeStyle=rgba(acc,.6);ctx.lineWidth=1.6;ctx.stroke();
-ctx.textAlign='center';ctx.font='50px '+F;ctx.fillStyle='#fff';ctx.fillText(ic,w/2,83);
+icon(ic,w/2,83,50,'center',70);
 ctx.fillStyle=ar?'#FFD9DD':rc;ctx.font='700 13px '+F;ctx.fillText(sub,w/2,118);
 let nf=19;ctx.font='800 '+nf+'px '+F;while(ctx.measureText(name).width>w-26&&nf>13){nf-=.5;ctx.font='800 '+nf+'px '+F}
 ctx.fillStyle='#FFF1CC';ctx.fillText(name,w/2,146);

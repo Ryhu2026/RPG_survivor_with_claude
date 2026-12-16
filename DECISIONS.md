@@ -882,3 +882,11 @@ Checked on one screenshot of a chunk holding both (limbs thin but legible, bore 
 ## D65: Echo of the Caster's card says what it does, not how many
 
 The card read "One image, and it casts every spell you do", which counted images the player can already see and was long for a three-line card. It now reads **"Mirrors caster spells"**. The numbers (one image, 50% power) stay in `SPELLS.md`, where they are checked against the code; the card was never the place they were guaranteed.
+
+## D66: Barrage is three missiles, Lance is a comet
+
+The Lance fork showed a bow (🏹) and Barrage a firework (🎇); neither said "missile", and a bow suggested arrows, which the game has other uses for. **Barrage is now `💫💫💫`: the Arcane Missile's own icon three times**, which says what the fork does (three at once) and reads as a family with the spell it came from. **Lance is `☄️`**, a single streaking comet. The dagger was rejected for Lance because Eviscerate already uses it; a dagger on two different things would be a new "Relics/Artifacts" kind of confusion.
+
+Three glyphs do not fit where one did, so every icon is now drawn through `icon()`, which overlaps and shrinks multi-glyph strings to the room available. Wiring it exposed a bug I introduced and caught on a screenshot: the helper left `textAlign` set to left, which pushed the following name and description off-centre on the card. It now leaves the alignment the caller asked for. The bow is on the audit's rejected-icon list.
+
+Checked: reward card, skill bar. Not looked at in this change: the Developer panel rows and the glossary at the new size (they use the same helper).

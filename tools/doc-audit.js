@@ -369,9 +369,12 @@ check('dead trees: 30% of trees, drawn bare, own hash so nothing else moves',
  /dead:H_\(16\)<\.3/.test(src)&&/function drawDeadTree\(/.test(src)&&/if\(o\.dead\)return drawDeadTree\(o\)/.test(src)&&docs['REFERENCE.md'].includes('drawDeadTree'));
 check('hollow logs are their own entity: 40% of logs, own type and drawing',/hollow=H_\(17\)<\.4/.test(src)&&/t:hollow\?'hollow':'log'/.test(src)&&/o\.t==='hollow'\?drawHollowLog/.test(src)&&/function drawHollowLog\(/.test(src)&&!/splintered break/.test(src)&&!/if\(o\.hollow\)/.test(src)&&docs['REFERENCE.md'].includes('drawHollowLog'));
 check('Echo of the Caster card reads "Mirrors caster spells" and SPELLS.md says so',/'Echo of the Caster','🪞','Mirrors caster spells'/.test(src)&&docs['SPELLS.md'].includes('Mirrors caster spells'));
+check('Barrage is three Arcane Missile icons, Lance a comet, every icon fitted by icon()',
+ new RegExp("\\['multi','Barrage','"+SP.missile.ic.repeat(3)+"'").test(src)&&/\['pierce','Lance','☄️'/.test(src)&&/function icon\(str,x,y,sz,al,mw\)/.test(src)
+ &&(src.match(/\bicon\(/g)||[]).length>=7&&!/fillText\(iicon\(/.test(src)&&!/fillText\(ic,/.test(src));
 check('controls are documented',/## Controls/.test(docs['README.md'])&&/Controls/.test(docs['README.md']));
 // Icons the theme has already rejected.
-for(const [g,why] of [['\u{1FA96}','military helmet']])
+for(const [g,why] of [['\u{1FA96}','military helmet'],['\u{1F3F9}','bow']])
  check('no '+why+' icon in the game',!src.includes(g));
 // The game's own wording must match the documentation's. "Relics" lived in
 // the skill bar for weeks while every document said "Artifacts", so looking
