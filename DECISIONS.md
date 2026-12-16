@@ -791,3 +791,40 @@ So survival was never the binding constraint. **58% of shards already arrive wit
 This reframes the fix. If the shards are meant to pressure a player kiting at range, the lever is **flight time or aim** — `shardSpd`, or leading the target the way an archer does not — and not the flattening rule. Clearing ground was a plausible, mechanically correct, almost entirely useless idea.
 
 **A second effect, suggestive but not established.** An earlier version of this experiment let the bot kite freely instead of holding range, and the player escaped to 2,202px from the boss at smash 200 against 77px at baseline — flattened ground removes the obstacles that slow *the player*, and the boss at 62 speed cannot follow someone at 170 across open terrain. That arm also makes the boss trivially kitable. It is one run per arm and non-monotonic (400px gave 668), so it is an observation needing its own test, not a finding. But it points the same way: **widening the smash radius looks more likely to make the fight easier than harder.**
+
+---
+
+## D60: The shards were too slow to hit anyone, and 400 is the whole fix
+
+[D59](#d59-widening-the-smash-radius-would-deliver-more-shards-and-barely-more-threat) found the binding constraint was flight time, not the forest. Swept `shardSpd` with the player pinned to a 350px orbit, 120 seconds per arm:
+
+| `shardSpd` | flight at 350px | reached the player | within 120px |
+|---|---|---|---|
+| **300 (shipped)** | 1.17s | **4%** | 63% |
+| **400** | **0.88s** | **29%** | 62% |
+| 450 | 0.78s | 31% | 66% |
+| 500 | 0.70s | 30% | 67% |
+| 600 | 0.58s | 29% | 86% |
+
+**It is a knee, not a ramp.** Everything from 400 up is one plateau within noise; below it the delivery rate collapses by a factor of seven. There is no tuning curve here to sit somewhere sensible on — there is a cliff at around 350 px/s, and the shipped value was under it.
+
+Damage confirms the same shape. Player held at 350px with the horde suppressed, so i-frames are not being spent on contact damage, three minutes per arm:
+
+| `shardSpd` | shard hits/min | damage/min |
+|---|---|---|
+| 300 | 4.3 | 282 |
+| 400 | 20.0 | 1,100 |
+| 450 | 20.0 | 1,126 |
+| 500 | 20.3 | 1,140 |
+
+20 hits a minute is one landing every three seconds against a 3.4s volley — almost exactly one shard per fan, which is what the attack was written to do.
+
+**Shipped at 400, the lowest value on the plateau.** 450 and 500 are indistinguishable from it on both tables, so they buy nothing and cost reaction time: 0.88s of flight instead of 0.78s or 0.70s. Where a range of values performs identically, the one that gives the player the most time to react is the right one — and the attack was also unreadable, which more flight time helps rather than hurts.
+
+Range is unaffected. Lifetime is `shardReach / shardSpd`, so the shards still stop at 900px; only the time they spend covering it changed.
+
+**Two caveats on the damage figure.** The orbit is smooth and perfectly predictable, which is the easiest thing in the world for an unled projectile to hit by accident, and the horde is suppressed, so nothing else is consuming i-frames. Both push 1,100/min upward of what a real fight will produce. It is a ceiling, not a forecast, and the first human run at 400 is the measurement that matters.
+
+**A negative result worth keeping.** The first attempt to measure this used the free-kiting bot and reported 2 shard hits at 300 against **0** at 400 — i.e. that the change made things worse. It was worthless: the bot runs directly away, and a player at 170 leaves a boss at 62 behind entirely, so the shards were never in range. The horde was also hitting the bot constantly, and every one of those hits granted i-frames that a shard then passed through harmlessly. **A bot that plays badly measures nothing**, and the failure is quiet — it returns a confident small number rather than an error. The pinned orbit exists because of this.
+
+That second point is a real design observation hiding in a broken test: **contact damage from the horde protects the player from the boss**, because one i-frame window serves against everything. Worth its own investigation, not pursued here.

@@ -209,7 +209,7 @@ This exists because of a measurement: against a target held at range, Thorn Wrea
 | **Root surge** | Every 6.5s, five to eight circles bloom on the ground for 1.2s and then erupt for 34 damage. They are placed ahead of your heading, so running in a straight line is punished. The bloom shortens as it enrages, to 1.02s at full — 15% less warning |
 | **Contact** | 52, so standing in it is never free |
 | **Thorn nova** | Linger within 135px for 1.9s and it detonates for 46, then waits 4.5s. This is the counterweight to the open core |
-| **Root shards** | Every 3.4s, a fan of three wooden spears at 300 px/s for 30 each. Five when enraged, six at full fury. **About half are stopped by trees within 130px of leaving him** — see [D57](DECISIONS.md#d57-the-root-shards-draw-correctly-and-are-invisible-anyway) This is the only attack that reaches a player kiting at range |
+| **Root shards** | Every 3.4s, a fan of three wooden spears at **400 px/s** for 30 each. Five when enraged, six at full fury. Roughly half are still stopped by trees, which costs almost nothing — see [D59](DECISIONS.md#d59-widening-the-smash-radius-would-deliver-more-shards-and-barely-more-threat). This is the only attack that reaches a player kiting at range, and at 300 px/s it did not: [D60](DECISIONS.md#d60-the-shards-were-too-slow-to-hit-anyone-and-400-is-the-whole-fix) |
 
 ### It walks through the forest, not around it
 

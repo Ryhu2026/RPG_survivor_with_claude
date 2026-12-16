@@ -88,7 +88,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `BOSS` | surge 6.5, bloom 1.2, surgeR 78, surgeD 34, novaR 135, novaHold 1.9, novaCD 4.5, novaD 46, coreEvery 12, coreFor 4.2, coreR 150, coreMul 3 | The whole fight in one table |
 | `enr()` | 0 to 3 | Enrage ramp, `(t-1800)/50` clamped, so full at 32:30. Scales speed (×1.9), contact damage (×2.35), surge rate and count, shard count and damage. **Not** the core cadence |
 | `eyeCol()` | `#B6FF57` → `#FF3B2E` | Bramblewrath's eye colour, lerped on `enr()/3`. Pass an alpha for an rgba string |
-| `BOSS.volley` etc. | volley 3.4, shards 3, shardSpd 300, shardD 30, shardReach 900 | Root shards. They ride `G.ab` with `root:1`, so terrain stops them like a Quillback arrow |
+| `BOSS.volley` etc. | volley 3.4, shards 3, shardSpd **400**, shardD 30, shardReach 900 | Root shards. They ride `G.ab` with `root:1`, so terrain stops them like a Quillback arrow. Lifetime is `shardReach/shardSpd`, so speed changes the flight time and never the range |
 | `o.sm` | — | An obstacle Bramblewrath has flattened. Its `cs` is emptied and the `HC` entries that can see it are dropped |
 | `G.bs` / `G.bsDead` | — | The live boss, and whether it has been killed |
 | `G.sg` | — | Blooming root-surge circles waiting to erupt |

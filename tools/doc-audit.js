@@ -306,6 +306,14 @@ check('a gravity well remembers who cast it',
 check('the root surge opens no damage row',
  /boom\(r\.x,r\.y,BOSS\.surgeR,0,'#A8FF4D',0,0\);/.test(src));
 check('the boss has a ranged attack',/root:1/.test(src)&&/BOSS\.shardSpd/.test(src));
+// Speed is the whole of the fix: at 300 the shards arrived near the player
+// and missed. The delivery rate collapses below 400. D60.
+check('shards fly at 400',/shardSpd:400\b/.test(src));
+check('shard range is speed-independent',/l:BOSS\.shardReach\/BOSS\.shardSpd/.test(src));
+check('they outpace a Quillback arrow',(()=>{const a=+/ARC=\{[^}]*speed:(\d+)/.exec(src)[1],
+ b=+/shardSpd:(\d+)/.exec(src)[1];return b>a})(),'arrow vs shard');
+check('400 is stated in ENEMIES and REFERENCE',
+ /400 px\/s/.test(docs['ENEMIES.md'])&&/shardSpd \*\*400\*\*/.test(docs['REFERENCE.md']));
 check('the boss does not collide with scenery',/if\(!e\.boss&&collide\(e,e\.r\*\.8\)\)/.test(src));
 check('it flattens what it touches',/function smash\(e\)/.test(src)&&/HC\.delete\(i\*100003\+j\)/.test(src));
 check('the forest grows back between runs',/function reset\(\)\{OC\.clear\(\);HC\.clear\(\)/.test(src));

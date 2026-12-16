@@ -60,6 +60,8 @@ const M=[
  ['enrage goes back to a 150s ramp', s=>s.replace("const enr=()=>!G.bs?0:G.t>=BOSSENR2?3:G.t>=BOSSENR?1.5:0;","const enr=()=>G.bs?Math.min(3,Math.max(0,(G.t-BOSSENR)/50)):0;")],
  ['full fury pushed out of the run', s=>s.replace("BOSSENR2=1845","BOSSENR2=2000")],
  ['the second enrage step never announces', s=>s.replace("G.enraged=2;G.msg={s:'Bramblewrath is consumed by fury',t:5}","G.enraged=2")],
+ ['shards slowed back to 300', s=>s.replace("shardSpd:400","shardSpd:300")],
+ ['shard lifetime decoupled from speed', s=>s.replace("l:BOSS.shardReach/BOSS.shardSpd","l:3")],
  ['root shards removed', s=>s.replace('root:1,','')],
  ['eyes stop reddening', s=>s.replace('ctx.fillStyle=eyeCol();','ctx.fillStyle=BKC.eye;')],
  ['surge telegraph no longer shortens', s=>s.replace('BOSS.bloom*(1-.05*E)','BOSS.bloom')],
