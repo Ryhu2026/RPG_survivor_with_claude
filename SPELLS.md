@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. Eight of the nine now **fork**: Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Arcane Shield, Gravity Well, Arcane Missile and Mirror Image. Taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. Only Blink still evolves automatically into a single fixed form; it will be converted to a fork as its paths are designed.
+What rank 5 *does* depends on the spell. **All nine fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -57,7 +57,7 @@ Base cooldown 1.0s, 0.85s at rank 5. It needs enemies clustered near the cursor 
 
 | Path | Effect |
 |---|---|
-| **Overload** | Each enemy struck has a 40% chance to be rooted in place for 0.2s |
+| **Overload** | Each enemy struck has a **25%** chance to be rooted in place for 0.2s |
 | **Thunderhead** | A storm cloud forms over the densest crowd and strikes it every 0.55s for 5s, up to two clouds at once |
 
 Overload is control at range; Thunderhead is sustained area damage that keeps working while you reposition.
@@ -145,9 +145,9 @@ Bulwark reaches further than Nova and is the only way to buy space rather than t
 The old flat number is kept as a floor so the change is never a nerf against weak enemies, and the boss is capped so a ten-second cycle cannot out-damage a whole build. See [D50](DECISIONS.md#d50-aegis-nova-scaled-with-nothing).
 
 ### Blink — Uncommon
-Default `Shift`. Evolves into **Phase Strike**.
+Default `Shift`. Forks at rank 5.
 
-A short teleport toward the cursor with a 3s cooldown at every rank, plus a brief moment of invulnerability on arrival. Collides with obstacles, so it will not put you inside a tree.
+A short teleport toward the cursor with a 3s cooldown at every rank, plus a brief moment of invulnerability on arrival. Collides with obstacles, so it will not put you inside a tree. **Neither path deals damage** — it is a mobility tool, and a damage rider on it was both weak and the wrong shape; see [D52](DECISIONS.md#d52-blink-forks-on-mobility-because-that-is-what-it-is).
 
 | Rank | Distance |
 |---|---|
@@ -157,7 +157,24 @@ A short teleport toward the cursor with a 3s cooldown at every rank, plus a brie
 | 4 | 290 |
 | 5 | 340 |
 
-At rank 5 it deals 30 damage where you left and 40 where you land.
+Rank 5 forks on what the teleport buys you:
+
+| Path | Effect |
+|---|---|
+| 🌫️ **Phase Walk** | You arrive invulnerable for **1s** instead of 0.3s |
+| 🕸️ **Riftlock** | Everything within **150** of where you left is **held in place for 0.2s** |
+
+Phase Walk answers blinking blindly into something worse: a second is long enough to read the field and move again. Riftlock answers being followed — a held enemy cannot move *or* touch you, so it breaks contact rather than just adding distance. Ironhide elites and Bramblewrath shrug the hold off, as they do every other control effect.
+
+Measured on Hard against the same build without the spell:
+
+| | survived at 12:00 | at 20:00 |
+|---|---|---|
+| No Blink | 33s | 27s |
+| Phase Walk | 47s | 46s |
+| Riftlock | 49s | 39s |
+
+0.2s sounds like nothing and is not: a held enemy stops dealing contact damage, which is what actually kills you.
 
 ### Mirror Image — Rare
 Default `Space`. Forks at rank 5.
@@ -261,7 +278,7 @@ Arcane Power compounds, and Armor is a percentage rather than a flat subtraction
 
 ## Paths still to design
 
-Only Blink still evolves automatically into a single fixed form. It needs two paths defined; adding them is a `BR` entry plus the branch behaviour.
+Every spell now forks. Nothing evolves automatically any more.
 
 ## Artifacts
 

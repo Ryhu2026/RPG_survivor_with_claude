@@ -97,6 +97,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `ENDT` | 1800 | Seconds at which the run ends as a win |
 | `WINB` | 1.3 | Score multiplier for finishing |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
+| `PARAC` | 0.25 | Overload's chance to root an enemy it strikes. Was 0.40 |
+| `BLKI` / `BLKR` / `BLKZ` | 1 / 150 / 0.2 | Blink: Phase Walk's invulnerability, Riftlock's radius and its hold |
 | `ECHOP` / `TWINP` | 0.5 / 0.2 | The share of your spell damage an image casts at, by Mirror Image path |
 | `cast(k,L,o)` | — | `o` is an echoing image, or undefined for the player. It supplies the origin, aims at what is nearest to **it**, and scales damage by `o.ec` |
 | `c.ec` | 0 / 0.2 / 0.5 | An image's casting power. 0 means the pre-rank-5 bolt instead |

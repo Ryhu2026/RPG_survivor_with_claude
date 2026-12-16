@@ -63,6 +63,10 @@ const M=[
  ['Twin images stop casting', s=>s.replace("b==='twin'?TWINP:0",'0')],
  ['images aim at the cursor instead', s=>s.replace('oe=o?nearest(o.x,o.y,700):null','oe=null')],
  ['the mirror fork removed', s=>s.replace(/mirror:\[\['twin'[\s\S]*?\]\],\n/,'')],
+ ['Blink deals damage again', s=>s.replace("p.inv=Math.max(p.inv,b==='phase'?BLKI:.3);","p.inv=Math.max(p.inv,b==='phase'?BLKI:.3);boom(p.x,p.y,90,40*p.dmg,'#c9a3ff',0,'blink');")],
+ ['Phase Walk invulnerability cut', s=>s.replace('BLKI=1,','BLKI=.3,')],
+ ['Riftlock stops holding', s=>s.replace('e.pz=Math.max(e.pz,BLKZ)','e.pz=e.pz')],
+ ['Overload back to 40%', s=>s.replace('PARAC=.25','PARAC=.4')],
 ];
 let caught=0;
 for(const [name,fn] of M){

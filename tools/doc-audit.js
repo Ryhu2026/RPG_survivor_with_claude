@@ -158,9 +158,13 @@ check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
 check('6 artifacts',Object.keys(ART).length===6,Object.keys(ART).length);
 check('docs say three of the six',/[Tt]hree of the six/.test(all));
 check('5 affixes',Object.keys(AFF).length===5,Object.keys(AFF).length);
-check('8 forks, 16 paths',Object.keys(BR).length===8&&paths===16,Object.keys(BR).length+'/'+paths);
+// Every spell forks now, so this is also a check that none has lost its paths.
+check('9 forks, 18 paths',Object.keys(BR).length===9&&paths===18,Object.keys(BR).length+'/'+paths);
+check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
+ Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.
-check('docs say eight fork',/[Ee]ight of the nine/.test(all)&&!/[Ss]even of the nine fork/.test(all));
+check('docs say all nine fork',/[Aa]ll nine fork/.test(all)
+ &&!/[Ss]even of the nine fork/.test(all)&&!/[Ee]ight of the nine fork/.test(all));
 check('M mutes on the title screen',/!nameF&&e\.code==='KeyM'/.test(src));
 check('Quillback has its own spawn budget, not tier weight',
  TIERS.some(x=>x[1]==='archer'&&x[2]===0)&&/G\.as<=0&&G\.t>=ARCT/.test(src));
@@ -212,6 +216,18 @@ check('an image casts from its own position',/function cast\(k,L,o\)/.test(src)&
 check('an image aims at what is nearest to it',/oe=o\?nearest\(o\.x,o\.y,700\):null/.test(src));
 check('the player casts echo to every image',/for\(const c of G\.cls\)if\(c\.ec\)cast\(k,L,c\)/.test(src));
 check('Twin gives two images, Echo one',/n=b==='twin'\?2:1/.test(src));
+// Blink is a mobility tool: neither path may deal damage.
+const BI=num(/BLKI=(\d+)/),BZ=num(/BLKZ=([\d.]+)/),PC=num(/PARAC=([\d.]+)/);
+check('Phase Walk grants 1s of invulnerability',BI==='1',BI);
+check('Riftlock holds for 0.2s',BZ==='.2',BZ);
+// Reading a constant is not checking it is used. This is the second time a
+// mutation that left the constant alone and removed its application slipped
+// past a value-only check; prefer asserting the line that applies it.
+check('Riftlock actually applies the hold',
+ /b==='riftlock'/.test(src)&&/e\.pz=Math\.max\(e\.pz,BLKZ\)/.test(src));
+check('neither Blink path deals damage',!/src:'blink'/.test(src)&&!/'#c9a3ff',0,'blink'/.test(src));
+check('Overload roots 25% of the time',PC==='.25'&&/br==='para'&&Math\.random\(\)<PARAC/.test(src),PC);
+check('Overload 25% stated in SPELLS',/\*\*25%\*\* chance to be rooted/.test(docs['SPELLS.md']));
 // A capped passive must leave the offer pool, or it is a dead card competing
 // for one of three slots. The cut-offs are derived from the caps themselves.
 const CDRB=parseFloat(num(/CDRB=([\d.]+)/)),CDRF=parseFloat(num(/CDRF=([\d.]+)/));

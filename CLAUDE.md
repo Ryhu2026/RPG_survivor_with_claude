@@ -47,6 +47,8 @@ node tools/audit-mutate.js
 
 It breaks `index.html` in ways a careless edit plausibly would and reports any the audit fails to notice. **Every mutation must be caught.** A `MISSED` line is a hole in the gate, not a curiosity. Run it after changing the audit, and add a mutation whenever you add a kind of value the audit now guards. It restores `index.html` when it finishes, so do not run it on a dirty tree.
 
+**Check the line that uses a constant, not the constant.** Twice now a check has read a value out of the code and passed while a mutation removed the code that applied it — `TWINP` and `BLKZ`. A number nothing reads is not a behaviour.
+
 There is a hook that runs it automatically. Install it once:
 
 ```

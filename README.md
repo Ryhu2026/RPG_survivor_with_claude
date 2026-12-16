@@ -31,7 +31,7 @@ Pick one of three damage spells and survive. Level-ups and treasure chests offer
 
 A run ends at **30 minutes** as a win, worth a 30% score bonus and a ★ on the board.
 
-Spells rank up to 5. Eight of the nine fork there into a choice of two permanent paths.
+Spells rank up to 5. All nine fork there into a choice of two permanent paths.
 
 Enemies arrive in tiers — slimes through to trolls — growing tougher and more numerous as the clock runs. They also grow faster, up to a hard cap below your own speed: nothing can ever catch you by outrunning you. Every 150 seconds an **elite** arrives carrying one of five affixes that changes how the fight is fought, and killing it yields an upgrade.
 

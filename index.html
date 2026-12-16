@@ -154,7 +154,7 @@ for(const r of runs)best=Math.max(best,runScore(r));
 const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const k in KB)if(sk[k])KB[k]=sk[k]}catch(e){}
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',rs);
-const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Strike',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'}};
+const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Walk',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'}};
 // Keep every line short enough for two lines on an upgrade card, or it
 // collides with the hotkey badge. Full detail lives in SPELLS.md.
 const DESC={fire:['Explodes on impact','+1 fireball, bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain down on your foes'],
@@ -307,7 +307,9 @@ ctx.lineCap='butt'}
 const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1};
 // Rank 5 is a fork, not an automatic evolution. A spell listed here stops
 // evolving on its own and asks the player which path to take.
-const BR={mirror:[['twin','Twin Phantoms','👥','Two images step out instead of one'],
+const BR={blink:[['phase','Phase Walk','🌫️','You arrive untouchable for a moment longer'],
+['riftlock','Riftlock','🕸️','Foes you tore away from are held where they stood']],
+mirror:[['twin','Twin Phantoms','👥','Two images step out instead of one'],
 ['echo','Echo of the Caster','🪞','One image, and it casts every spell you do']],
 shield:[['nova','Aegis Nova','☀️','The burst takes 30% from everything near'],
 ['repel','Bulwark','🌊','The shield bursts outward, hurling foes away']],
@@ -705,6 +707,10 @@ const mw=()=>({x:G.p.x-W/2+mx,y:G.p.y-H/2+my}),aim=()=>mx<0?(G.p.face>0?0:Math.P
 // A literal full-power copy measured +46% damage and tripled survival, which
 // is not a choice against the other path, it is the only choice. D51.
 const ECHOP=.5,TWINP=.2;
+const PARAC=.25;        // Overload's chance to root. 40% left Thunderhead no room.
+// Blink is a mobility tool, so neither of its paths deals damage. One buys
+// time on arrival, the other buys distance by pinning what you left behind.
+const BLKI=1,BLKR=150,BLKZ=.2;
 function cast(k,L,o){const p=G.p,D=p.dmg*(o?o.ec:1),ev=L>=5;
 // o is an echoing phantom, or undefined for the player.
 const O=o||p,oe=o?nearest(o.x,o.y,700):null;
@@ -728,7 +734,7 @@ if(br==='storm'&&G.cl.length<2){let best=null,bn=-1;
 for(const e of G.en){let c2=0;for(const o of G.en)if((o.x-e.x)**2+(o.y-e.y)**2<130*130)c2++;if(c2>bn){bn=c2;best=e}}
 if(best&&bn>2)G.cl.push({x:best.x,y:best.y,t:5,nx:.35})}
 for(let s=0;s<starts;s++){let cur=s?G.en[(Math.random()*G.en.length)|0]:(o?oe:(mx<0?nearest(p.x,p.y,420):nearest(mw().x,mw().y,150))),seen=new Set(),pts=[{x:O.x,y:O.y}];
-for(let j=0;j<jumps&&cur&&!cur.dead;j++){seen.add(cur);hurt(cur,(10+4*L)*D,'#8FC3FF','bolt');if(br==='para'&&Math.random()<.4){cur.pz=.2}pts.push({x:cur.x,y:cur.y});burst(cur.x,cur.y,'#D6E8FF',4,90);cur=nearest(cur.x,cur.y,170,seen)}
+for(let j=0;j<jumps&&cur&&!cur.dead;j++){seen.add(cur);hurt(cur,(10+4*L)*D,'#8FC3FF','bolt');if(br==='para'&&Math.random()<PARAC){cur.pz=.2}pts.push({x:cur.x,y:cur.y});burst(cur.x,cur.y,'#D6E8FF',4,90);cur=nearest(cur.x,cur.y,170,seen)}
 if(pts.length>1){const J=jag(pts),br=[];for(let i=2;i<J.length-2;i+=3){const q=J[i],a=rnd(0,TAU);br.push([q,{x:q.x+Math.cos(a)*30,y:q.y+Math.sin(a)*30},{x:q.x+Math.cos(a+.6)*65,y:q.y+Math.sin(a+.6)*65}])}G.fx.push({k:'bolt',pts:J,br,l:.3,m:.3})}}}}
 function spawnE(k,el,af){const a=rnd(0,TAU),d=Math.max(W,H)*.6+40,T=ET[k],S0=Math.min(5,1+G.t/300),sc=S0*(el?8:1);const ne={k,el,x:G.p.x+Math.cos(a)*d,y:G.p.y+Math.sin(a)*d,hp:T.hp*sc*DF().hp,mhp:T.hp*sc*DF().hp,r:T.r*(el?1.7:1),af:el?(af||AFFK[Math.floor(Math.random()*AFFK.length)]):0,rg:0,spd:Math.min(T.spd*(1+Math.min(G.t/600,.6))*DF().spd,SPDCAP),ls:'stalk',wt:0,wc:1.4,wa:0,as:'',at:0,ac:rnd(.6,1.8),dmg:T.dmg*(el?1.3:1)*(1+G.t/900)*DF().dmg,xp:Math.max(1,Math.round(T.xp*S0*(el?10:1)*DF().xp)),col:T.c,kt:0,kx:0,ky:0,sl:0,fl:0,lt:0,bl:0,gs:1,gt:0,ct:0,bn:0,bt:0,pz:0,sd:Math.random()<.5?1:-1};G.en.push(ne);return ne}
 function update(dt){const p=G.p;G.t+=dt;
@@ -930,7 +936,19 @@ for(const c of G.cls){
 for(const e of G.en)if(!e.dead&&(e.x-c.x)**2+(e.y-c.y)**2<(e.r+16)**2)c.hp-=e.dmg*dt*3;
 if(c.t<=0||c.hp<=0){burst(c.x,c.y,'#ffb3f0',16,220);c.dead=1}}
 G.cls=G.cls.filter(c=>!c.dead)}
-function blink(){const p=G.p,L=p.sp.blink;if(!L||p.blT>0)return;p.blT=3;const a=aim(),d=90+50*L,ox=p.x,oy=p.y;burst(ox,oy,'#c9a3ff',14,200);if(L>=5)boom(ox,oy,80,30*p.dmg,'#c9a3ff',0,'blink');p.x+=Math.cos(a)*d;p.y+=Math.sin(a)*d;collide(p,12);p.inv=Math.max(p.inv,.3);burst(p.x,p.y,'#c9a3ff',14,200);if(L>=5)boom(p.x,p.y,90,40*p.dmg,'#c9a3ff',0,'blink');G.fx.push({k:'ring',x:p.x,y:p.y,r:50,l:.3,m:.3,c:'#c9a3ff'})}
+function blink(){const p=G.p,L=p.sp.blink;if(!L||p.blT>0)return;p.blT=3;
+const a=aim(),d=90+50*L,ox=p.x,oy=p.y,b=L>=5?p.br.blink:0;
+burst(ox,oy,'#c9a3ff',14,200);
+// Riftlock: whatever you tore yourself away from is pinned where it stood.
+if(b==='riftlock'){for(const e of G.en){if(e.dead||e.af==='iron'||e.boss)continue;
+ const qx=e.x-ox,qy=e.y-oy;if(qx*qx+qy*qy<BLKR*BLKR)e.pz=Math.max(e.pz,BLKZ)}
+ G.fx.push({k:'ring',x:ox,y:oy,r:BLKR,l:.4,m:.4,c:'#8FC3FF'});
+ G.fx.push({k:'ring',x:ox,y:oy,r:BLKR*.6,l:.3,m:.3,c:'#8FC3FF'})}
+p.x+=Math.cos(a)*d;p.y+=Math.sin(a)*d;collide(p,12);
+// Phase Walk: you arrive untouchable for long enough to read the field.
+p.inv=Math.max(p.inv,b==='phase'?BLKI:.3);
+burst(p.x,p.y,'#c9a3ff',14,200);
+G.fx.push({k:'ring',x:p.x,y:p.y,r:50,l:.3,m:.3,c:'#c9a3ff'})}
 function start(){devRun=0;musicPlay();try{localStorage.setItem('arcaneName',pname);localStorage.setItem('arcaneDiff',diff)}catch(e){}reset();offer('first')}
 addEventListener('keydown',e=>{K[e.code]=1;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
 if(listen){e.preventDefault();if(e.code==='Escape'){listen=null;kbMsg=''}else setBind(listen,e.code);return}

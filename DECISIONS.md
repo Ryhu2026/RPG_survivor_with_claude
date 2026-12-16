@@ -88,7 +88,7 @@ A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but 
 
 ### D10. Rank 5 forks instead of evolving
 
-Spells used to evolve automatically into one fixed form at rank 5. Eight of the nine now offer a choice of two permanent paths instead. The automatic evolutions were removed in the process, which weakened the player in the short term — accepted deliberately, because a choice the player makes is worth more than a reward they receive.
+Spells used to evolve automatically into one fixed form at rank 5. All nine now offer a choice of two permanent paths instead. The automatic evolutions were removed in the process, which weakened the player in the short term — accepted deliberately, because a choice the player makes is worth more than a reward they receive.
 
 Arcane Shield, Blink and Mirror Image still evolve automatically; their paths are not designed yet.
 
@@ -605,3 +605,19 @@ Dampening the echo to half power was not enough either — it still led on both 
 So both paths now cast what you cast, and differ in how much and how many: two images at 20%, or one at 50%. That is 40% of your output spread across two places against 50% concentrated in one, plus a second body to pull aggro. Measured, the two land within 2% of each other on damage and within about 12% on survival, both far ahead of not taking the spell.
 
 Worth carrying forward: **when one side of a fork looks overpowered, check whether the other side is simply broken.** Two of the last three balance problems in this project have been the same flat-number-against-scaling-health defect, and it will keep appearing in anything that deals a fixed amount.
+
+
+### D52. Blink forks on mobility, because that is what it is
+
+The ninth and last fork, and the first one where the old automatic evolution was deleted rather than kept as a path.
+
+Blink's rank 5 dealt 30 damage where you left and 40 where you landed. Flat numbers again, and [D50](DECISIONS.md#d50-aegis-nova-scaled-with-nothing) says what happens to those — but the real objection is that it was the wrong shape. Blink is how you get out of somewhere. A damage rider asks a mobility tool to be a weak weapon instead of a better escape, so both paths are now mobility:
+
+- **Phase Walk** — you arrive invulnerable for 1s instead of 0.3s. This answers the actual failure of blinking: you cannot see where you are going to land in a crowded field, and arriving somewhere worse used to be punished immediately.
+- **Riftlock** — everything within 150 of where you left is held for 0.2s. A held enemy skips its whole update, so it cannot move *or* deal contact damage. It breaks contact rather than merely adding distance.
+
+Measured on Hard against the same build without Blink, survival at 12:00 and 20:00: 33s/27s with no Blink, 47s/46s with Phase Walk, 49s/39s with Riftlock. Both paths are worth taking and neither dominates.
+
+**0.2s was expected to be negligible and is not.** It was specified as a small number and I assumed it would measure as noise; instead Riftlock lifts 12:00 survival by half as much again. The reason is that the hold stops contact damage, not just movement, and contact damage is what actually ends runs.
+
+Noted the same day: **Overload's root chance drops from 40% to 25%**, reported from human play as landing so often that Thunderhead had no room beside it. The two effects share the same 0.2s hold, which is now a deliberate piece of shared vocabulary rather than a coincidence.
