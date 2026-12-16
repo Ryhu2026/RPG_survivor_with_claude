@@ -76,6 +76,7 @@ const M=[
  ['reward cards stop being plaques', s=>s.replace(/(function card\(i,c\)\{[\s\S]*?)plaque\(/,'$1void(')],
  ['the bright grass returns', s=>s.replace("g.addColorStop(0,'#2D6032');g.addColorStop(1,'#16381F')","g.addColorStop(0,'#6cbf50');g.addColorStop(1,'#3b8a3c')")],
  ['dead trees stop being drawn bare', s=>s.replace('if(o.dead)return drawDeadTree(o);','')],
+ ['the splintered end returns', s=>s.replace('// bark body','// splintered break at the far end, behind the body\nctx.fillStyle=\'#8A6238\';ctx.fillRect(-hl-8,-R*.8,8,R*1.6);\n// bark body')],
  ['hollow logs are drawn as plain logs again', s=>s.replace("o.t==='hollow'?drawHollowLog:",'')],
  ['root shards removed', s=>s.replace('root:1,','')],
  ['eyes stop reddening', s=>s.replace('ctx.fillStyle=eyeCol();','ctx.fillStyle=BKC.eye;')],

@@ -314,16 +314,12 @@ ctx.fillStyle='#7d8597';ctx.strokeStyle='#4a5063';ctx.lineWidth=3;ctx.beginPath(
 ctx.fillStyle='#a9b1c4';ctx.beginPath();ctx.ellipse(x-7*s,y-11*s,12*s,7*s,-.3,0,TAU);ctx.fill()}}
 // A hollow log is its own thing, not a log with a hole painted in. A fat, rotted
 // trunk: split open along the top so the dark interior shows, an open mouth at
-// one end, a splintered break at the other, shelf fungi on the bark and a few
+// one end, a plain rounded bark end at the other, shelf fungi on the bark and a few
 // pale lights glowing inside. Drawn in local space along its own axis (D64).
 function drawHollowLog(o){const{x,y,a,L,th}=o,R=th*1.3,sd=Math.round(x)*13+Math.round(y)*7,q=(k)=>hr(sd,k,5);
 shad(x+4,y+R*.8,L*.58,R+3,a);
 ctx.save();ctx.translate(x,y);ctx.rotate(a);
 const hl=L/2,rr=(a,b,c,d,e)=>{ctx.beginPath();ctx.roundRect(a,b,c,d,e)};
-// splintered break at the far end, behind the body
-ctx.fillStyle='#8A6238';ctx.beginPath();ctx.moveTo(-hl,-R*.8);
-for(let k=0;k<6;k++){const f=k/5;ctx.lineTo(-hl-R*(.18+q(k)*.5),-R*.8+f*R*1.6)}
-ctx.lineTo(-hl,R*.8);ctx.closePath();ctx.fill();
 // bark body
 const bg2=ctx.createLinearGradient(0,-R,0,R);bg2.addColorStop(0,'#2E2015');bg2.addColorStop(.35,'#6A4A2B');bg2.addColorStop(.7,'#563B22');bg2.addColorStop(1,'#2A1C11');
 rr(-hl,-R,L,R*2,R*.55);ctx.fillStyle=bg2;ctx.fill();ctx.strokeStyle='#1E140B';ctx.lineWidth=2;ctx.stroke();
