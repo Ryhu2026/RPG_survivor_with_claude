@@ -388,6 +388,8 @@ It is its own enemy type rather than an affix on existing ones, so it is disting
 
 Three fair-play properties, all deliberate: the arrow is telegraphed for 0.75s and then flies 0.9s, it does not home, and it is stopped by trees and rocks — the first thing that makes the terrain worth more than an obstacle.
 
+> **Later, [D67](#d67-quillbacks-harder-on-hard-and-impossible):** the cap is now 6 on Impossible, and arrow speed and the 0.75s telegraph scale by tier (Easy unchanged). The numbers above are the Easy values.
+
 **What it does to difficulty is honestly unresolved, and the reason is instructive.** Against a bot blind to arrows it cut full runs by 68%. Against the same bot taught to dodge, its effect is nil: +8/+4/+10% on Hard, −1/−6/+3% on Impossible, all inside the noise. A telegraphed non-homing projectile is exactly the kind of threat a bot either eats every time or never — and a human is neither. The honest range is "somewhere between a 30% harder game and no change", decided by how well a person reads a telegraph. That is a reasonable thing for a difficulty to test, and an unreasonable thing to ask this instrument about.
 
 

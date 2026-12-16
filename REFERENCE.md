@@ -74,7 +74,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170 |
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
-| `ARC` | stand 300, back 235, draw 0.75, cool 2.1, speed 330, reach 780 | Quillback standoff behaviour and its arrows |
+| `ARC` | stand 300, back 235, draw 0.75, cool 2.1, speed 330, reach 780 | Quillback standoff behaviour and its arrows. These are the **Easy** values; Hard and Impossible scale speed and draw through `DIFFS.as` / `DIFFS.ad` |
 | `DIFFS.as` / `DIFFS.ad` | arrow speed ×1 / 1.1 / 1.15; draw time ×1 / 0.9 / 0.85 | Quillback arrow speed (reach stays 780px, so the arrow's life shortens) and its draw time, by tier. `ARC` stays the Easy baseline (D67) |
 | `ARCT` / `ARCR` | 135 / 2.5 | First Quillback at 2:15, then one more every 2.5s while under the cap |
 | `DIFFS.arch` | 2 / 3 / 6 | How many Quillbacks may be alive at once, by tier |

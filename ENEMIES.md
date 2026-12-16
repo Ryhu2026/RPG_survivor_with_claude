@@ -144,7 +144,7 @@ A run is ranked by score, not by time survived. Time alone always put Easy on to
 score = (kills × 10 + seconds × 4 + level × 25) × tier multiplier × finish bonus
 ```
 
-A run that reaches 30 minutes ends as a win and takes a **×1.3 finish bonus** — a multiplier rather than a flat number, so the tier ordering below survives automatically. Finished runs carry a ★ on the board.
+A run ends as a win only when **Bramblewrath is killed** (it arrives at 28:00, so that can come before 30:00), and takes a **×1.3 finish bonus**; the end screen reads "Bramblewrath felled — score raised by 30% for finishing" ([D62](DECISIONS.md#d62-every-screen-gets-the-titles-treatment-and-figures-stay-sans)). Reaching 30:00 does not end the run: the boss enrages instead — a multiplier rather than a flat number, so the tier ordering below survives automatically. Finished runs carry a ★ on the board.
 
 | Tier | Score multiplier |
 |---|---|
@@ -269,7 +269,9 @@ Easy softens enemy health and contact damage. Hard and Impossible raise health, 
 
 Impossible's health multiplier came down from 1.6, which was lengthening time-to-kill without making anything more dangerous ([D34](DECISIONS.md#d34-impossibles-health-multiplier-bought-tedium-not-difficulty)). Its shorter invulnerability window is the one tier-specific change aimed at the moment a run actually ends ([D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible)).
 
-The last two rows are **texture, not difficulty, and were measured as such before being taken** ([D35](DECISIONS.md#d35-two-impossible-changes-taken-on-feel-and-one-refused)). Faster elites put a fifth affix on screen in a run that would otherwise show four; the shorter wolf recovery raises wolf uptime by about 11%. A third candidate — lifting the speed cap by 15 on Impossible — was refused.
+The elite-cadence and wolf-recovery rows are **texture, not difficulty, and were measured as such before being taken** ([D35](DECISIONS.md#d35-two-impossible-changes-taken-on-feel-and-one-refused)). Faster elites put a fifth affix on screen in a run that would otherwise show four; the shorter wolf recovery raises wolf uptime by about 11%. A third candidate — lifting the speed cap by 15 on Impossible — was refused.
+
+The three Quillback rows (arrow speed, draw time, how many at once) were added on the user's request to make Hard and Impossible archers harder to ignore, in small steps and without a measured damage cost ([D67](DECISIONS.md#d67-quillbacks-harder-on-hard-and-impossible)). Easy is unchanged.
 
 Tuning is a single-table edit in `DIFFS`. The invulnerability window is `IFRAME` × that tier's `iv`, so the baseline stays frozen.
 

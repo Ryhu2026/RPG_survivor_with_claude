@@ -256,10 +256,10 @@ Rank 5 forks:
 
 | Path | Effect |
 |---|---|
-| **Barrage** | Three missiles per cast, each sent at a different one of the three sturdiest foes |
-| **Lance** | A single missile that drives through up to four enemies |
+| 💫💫💫 **Barrage** | Three missiles per cast, each sent at a different one of the three sturdiest foes |
+| ☄️ **Lance** | A single missile that drives through up to four enemies |
 
-Barrage is the answer to several elites at once; Lance to a line of foes stacked behind a tank.
+Barrage's icon is the Arcane Missile's own, three times, so the fork reads as three missiles; Lance's is a comet, not a bow ([D66](DECISIONS.md#d66-barrage-is-three-missiles-lance-is-a-comet)). Barrage is the answer to several elites at once; Lance to a line of foes stacked behind a tank.
 
 ## Passives
 
