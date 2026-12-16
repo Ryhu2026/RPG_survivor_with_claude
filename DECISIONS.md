@@ -848,3 +848,15 @@ Three things that only showed up on screen:
 **Controls moved into their own panel**, which is what the fourth plaque is for. A line of key hints across the bottom of the art was the thing stopping the title screen from being a picture. The panel itself keeps the existing overlay style shared with Key bindings and Glossary rather than the new woodwork, so the three siblings still look like siblings.
 
 The audit gained ten checks here, including one that the wordmark still samples the contour and one that the glow fills a rect its gradient can fade inside, plus six mutations. **A menu is the one screen every player reads, and nothing else in the gate asserted a word of it** — the tagline could have reverted to the old one, or the Controls panel could have become impossible to close, and 364 passing checks would have said nothing.
+
+## D62: Every screen gets the title's treatment, and figures stay sans
+
+The title screen was carved timber; the end screen, reward cards, toast, boss banner, panels and buttons were still flat violet boxes. They now share `plaque()`: `panel()` and `btn()` build on it, so every dialog inherits the look, and `card()`, the "new foe" toast and the boss banner call it directly. Headings go through `title()` (gilt serif, green glow, sprigs). The violet palette is retired wholesale and the audit blacklists it.
+
+**Typography: serif `F` for words, sans `FN` for pure figures and anything 11px or smaller.** Georgia has old-style numerals, so "385,702" hangs below the line and reads as noise at small sizes. This was chosen by reasoning, not by looking: **this machine has no Georgia**, so screenshots used a fallback serif. The worst case was tested instead with `SHOTFONT="DejaVu Serif"` (wider than Georgia): all 76 reward descriptions wrap to at most three lines in the 250px card. One overflow showed up there, the Controls "Cast" line, which is now shorter. Real Georgia rendering is unverified.
+
+**Faults found only on screenshots:** a hovered tall card's glow was scaled into a 400px column (clamped, `Math.min(1.15,…)`); dim overlays too light over bright grass (default now .78); violet panel overlays still behind panels (recoloured); the end-screen table's vine ran through the subtitle (table moved down); the toast and boss banner touched (banner nudged 6px).
+
+**A stale claim, found on the way:** the win line said "Thirty minutes survived", which is false: `end(1)` runs when the boss dies, and he spawns at 28:00. It now reads "Bramblewrath felled — score raised by N% for finishing".
+
+Eight checks and six mutations added; each mutation deletes behaviour rather than changing a number.

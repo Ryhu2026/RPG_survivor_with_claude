@@ -45,6 +45,7 @@ screenshot shows what a player would see.
 
 ```
 node tools/bot/build-shot.js      # writes tools/bot/shot/
+SHOTFONT="DejaVu Serif" node tools/bot/build-shot.js   # same, with a serif wider than Georgia
 ```
 
 ### Two traps that have now cost time twice each

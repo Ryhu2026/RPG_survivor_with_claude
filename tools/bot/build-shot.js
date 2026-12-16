@@ -9,6 +9,7 @@ let h=fs.readFileSync(SRC+'/index.html','utf8');
 const shim=`<script>(()=>{let T=0;window.__RA=[];performance.now=()=>T;
 window.requestAnimationFrame=f=>{window.__RA.push(f);return window.__RA.length};
 window.__adv=(ms)=>{T+=ms};window.__now=()=>T;})()<\/script>`;
+if(process.env.SHOTFONT)h=h.split('Georgia,"Iowan Old Style","Palatino Linotype",serif').join(process.env.SHOTFONT);
 h=h.replace('<script>',shim+'\n<script>');
 h=h.replace('rs();reset();requestAnimationFrame(loop);',
 `window.__g=()=>({get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
@@ -16,7 +17,11 @@ h=h.replace('rs();reset();requestAnimationFrame(loop);',
  set mx(v){mx=v},set my(v){my=v},get K(){return K},
  get diff(){return diff},set diff(v){diff=v},DIFFS,SP,PS,ART,BR,AFF,ET,ARC,BOSS,
  chunkProbe:chunk,collideProbe:collide,eyeProbe:()=>eyeCol(),
- get W(){return W},get H(){return H}});
+ get W(){return W},get H(){return H},
+ offer,end,dtext,wrap,card,cr,hud,RC,RAR,ET:ET,
+ set kbOpen(v){kbOpen=v},set glOpen(v){glOpen=v},set ctOpen(v){ctOpen=v},set dvOpen(v){dvOpen=v},set stOpen(v){stOpen=v},
+ get kbOpen(){return kbOpen},get stOpen(){return stOpen},
+ setChoices(c){choices=c},showChoices,set devRun(v){devRun=v},get won(){return won},setRuns(r){runs=r},set pname(v){pname=v}});
 // One real frame at a fixed step: advance the virtual clock, update, render.
 window.__step=(dt)=>{window.__adv(dt*1000);if(S==='play')update(dt);render()};
 rs();reset();`);

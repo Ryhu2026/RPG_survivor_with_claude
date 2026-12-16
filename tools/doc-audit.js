@@ -178,7 +178,7 @@ check('an elite drops a chest, it does not force the screen',
  /felled[\s\S]{0,90}dropChest\(e\.x,e\.y\)/.test(src)&&!/felled[\s\S]{0,60}offer\(\)/.test(src));
 check('an elite chest cannot be lost to scenery',/function dropChest/.test(src)&&/i\*TAU\/16/.test(src));
 check('the new-foe toast carries the enemy key',/New foe: '\+ET\[TIERS\[G\.ti\]\[1\]\]\.n,t:3\.5,k:/.test(src));
-check('the toast draws the real sprite',/if\(G\.msg\.k&&ET\[G\.msg\.k\]\)/.test(src)&&/drawEnemy\(\{k:G\.msg\.k/.test(src));
+check('the toast draws the real sprite',/hasT=G\.msg\.k&&ET\[G\.msg\.k\]/.test(src)&&/if\(hasT\)drawEnemy/.test(src)&&/drawEnemy\(\{k:G\.msg\.k/.test(src));
 check('facing is overridable for portraits',/const fac=e=>e\.fa!=null/.test(src)&&!/Math\.atan2\(G\.p\.y-e\.y,G\.p\.x-e\.x\)[\s\S]{0,40}ox=/.test(src));
 // One definition, and a known set of callers. Every way the player can be
 // hurt must go through it, so a new one is a deliberate edit here: contact,
@@ -353,6 +353,17 @@ check('the wordmark places thorns on the real glyph contour',
 check('a lit plaque fills a rect its gradient fades inside',
  /ctx\.fillRect\(-R,-R,R\*2,R\*2\)/.test(src));
 check('an unlit plaque is shaded back',/else\{rr\(x,y,w,h,r\);ctx\.fillStyle='rgba\(5,13,7,\.30\)'/.test(src));
+check('serif for words, sans for figures: F and FN both exist',
+ /F='Georgia,[^']*serif'/.test(src)&&/FN='system-ui/.test(src));
+check('the timer is drawn in the figure face',/ctx\.font='800 26px '\+FN/.test(src));
+check('shared panels and buttons are plaques',/function panel\([^\n]*\n[^\n]*\n\s*plaque\(/.test(src)&&/function btn\([^\n]*\n\s*plaque\(/.test(src));
+const body=(re,n)=>{const m=re.exec(src);return m?src.slice(m.index,m.index+n):''};
+check('reward cards are plaques',/plaque\(/.test(body(/function card\(i,c\)/,1500)));
+check('the toast and boss banner are plaques',/plaque\(cL-26/.test(src)&&/plaque\(bx-6/.test(src));
+check('headings carry sprigs',/sprig\(/.test(body(/function title\(t,y,sz/,600).split('function render')[0]));
+check('a plaque glow cannot stretch into a column',/Math\.min\(1\.15,Math\.max\(\.42,h\/w\*2\.1\)\)/.test(src));
+check('the retired violet palette is gone',!/#8f84bd|#bfb2e8|#cfc4f5|#e8defc|#9b90c4|rgba\(8,4,22,|rgba\(16,10,40/i.test(src));
+check('the win line does not claim thirty minutes',!/Thirty minutes survived/.test(src)&&/Bramblewrath felled/.test(src));
 check('controls are documented',/## Controls/.test(docs['README.md'])&&/Controls/.test(docs['README.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])

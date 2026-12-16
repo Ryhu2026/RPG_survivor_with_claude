@@ -10,7 +10,11 @@ canvas{display:block;width:100%;height:100%;cursor:crosshair}
 </style></head><body><canvas id="c"></canvas>
 <script>
 (()=>{
-const cv=document.getElementById('c'),ctx=cv.getContext('2d'),TAU=Math.PI*2,F='system-ui,-apple-system,Segoe UI,sans-serif';
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),TAU=Math.PI*2,F='Georgia,"Iowan Old Style","Palatino Linotype",serif',
+// Georgia's numerals are old-style, so 3, 4, 5, 7 and 9 hang below the line. Fine in
+// a sentence, ragged in a score or a column of totals: pure figures and anything
+// under 12px stay in the sans face. D62.
+FN='system-ui,-apple-system,Segoe UI,sans-serif';
 // A run is ranked by score, not by time: on Easy you simply live longer, so
 // time alone always put Easy at the top. Kills carry most of the weight, and
 // the tier multiplier is stored per run so retuning never revalues the board.
@@ -110,12 +114,12 @@ if(muted){const m=music();if(m){clearInterval(m._f);m.pause()}}else musicPlay()}
 const hit=b=>b&&mx>=b.x&&mx<=b.x+b.w&&my>=b.y&&my<=b.y+b.h;
 const hitKey=()=>kbox.find(hit);
 function btn(cy,label,col,w,cx){w=w||190;cx=cx||W/2;const x=cx-w/2,b={x,y:cy,w,h:40},on=hit(b);
-ctx.beginPath();ctx.roundRect(x,cy,w,40,9);
-ctx.fillStyle=on?'rgba(42,26,88,.95)':'rgba(20,10,60,.7)';ctx.fill();
-ctx.globalAlpha=on?1:.55;ctx.strokeStyle=col;ctx.lineWidth=on?2.5:1.5;ctx.stroke();ctx.globalAlpha=1;
-ctx.textAlign='center';ctx.fillStyle=col;ctx.font='700 14px '+F;ctx.fillText(label,cx,cy+25);return b}
+plaque(x,cy,w,40,{seed:(w+cy)|0,acc:col,lit:on,thorn:4,top:'#5A4229',bot:'#33230f'});
+ctx.textAlign='center';ctx.fillStyle=col;ctx.font='700 15px '+F;
+if(on){ctx.shadowColor=col;ctx.shadowBlur=12}
+ctx.fillText(label,cx,cy+26);ctx.shadowBlur=0;return b}
 function muteButton(){muteBtn={x:W-40,y:H-44,w:30,h:30};const mh=hit(muteBtn);
-ctx.globalAlpha=mh?1:.55;ctx.fillStyle='rgba(16,10,40,.7)';ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1.5;
+ctx.globalAlpha=mh?1:.55;ctx.fillStyle='rgba(22,15,8,.72)';ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1.5;
 ctx.beginPath();ctx.roundRect(muteBtn.x,muteBtn.y,30,30,8);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='15px '+F;ctx.fillStyle='#fff';
 ctx.fillText(muted?'\u{1F507}':'\u{1F50A}',muteBtn.x+15,muteBtn.y+21);ctx.globalAlpha=1}
@@ -126,10 +130,10 @@ glBtn=btn(cy,'Glossary','#ffd36e',bw,x0+sp);
 if(dev)dvBtn=btn(cy,'Developer','#ff8da1',bw,x0+sp*2);else dvBtn=null}
 // One scrolling-free list, so a new active only needs a BINDS entry.
 function keyPanel(){const w=Math.min(430,W-40),rh=54,h=96+BINDS.length*rh+62,x=W/2-w/2,y=H/2-h/2;kbox=[];
-ctx.fillStyle='rgba(8,4,22,.78)';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='rgba(4,12,7,.78)';ctx.fillRect(0,0,W,H);
 panel(x,y,w,h,'#8fe8ff');
-ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 22px '+F;ctx.fillText('Key bindings',W/2,y+42);
-ctx.fillStyle='#8f84bd';ctx.font='13px '+F;ctx.fillText('Click a binding, then press the key you want',W/2,y+64);
+ctx.textAlign='center';title('Key bindings',y+42,26);
+ctx.fillStyle='#A6B58C';ctx.font='13px '+F;ctx.fillText('Click a binding, then press the key you want',W/2,y+64);
 BINDS.forEach((it,i)=>{const ry=y+86+i*rh,on=listen===it[0],bw=w-36;kbox.push({x:x+18,y:ry,w:bw,h:46,k:it[0]});
 const hov=on||hit({x:x+18,y:ry,w:bw,h:46});
 ctx.fillStyle=on?'rgba(60,34,120,.95)':hov?'rgba(255,255,255,.09)':'rgba(255,255,255,.04)';
@@ -143,7 +147,7 @@ ctx.fillStyle=on?'rgba(255,211,110,.2)':'rgba(255,255,255,.1)';ctx.strokeStyle=o
 ctx.beginPath();ctx.roundRect(x+w-34-kw,ry+10,kw,26,7);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.fillStyle=on?'#ffd36e':'#fff';ctx.fillText(kt,x+w-34-kw/2,ry+28)});
 const fy=y+h-54;ctx.textAlign='center';ctx.font='12px '+F;
-ctx.fillStyle=kbMsg?'#ff8da1':'#8f84bd';
+ctx.fillStyle=kbMsg?'#ff8da1':'#A6B58C';
 ctx.fillText(kbMsg||(listen?'Press any key to bind it, or Escape to cancel':'Movement, 1-4, P and Esc are reserved'),W/2,fy);
 const cw=110;closeBtn={x:W/2-cw/2,y:fy+12,w:cw,h:32};const ch=hit(closeBtn);
 ctx.fillStyle=ch?'rgba(255,255,255,.18)':'rgba(255,255,255,.08)';ctx.strokeStyle='rgba(255,255,255,.32)';ctx.lineWidth=1.5;
@@ -346,47 +350,47 @@ ctx.strokeStyle=got?col:'rgba(255,255,255,.13)';ctx.lineWidth=got?1.6:1;
 ctx.beginPath();ctx.roundRect(lx+ind,cy,lw-ind-16,rh-7,8);ctx.fill();ctx.stroke();
 ctx.textAlign='left';ctx.font=(sub?'15px ':'19px ')+F;ctx.fillStyle='#fff';
 ctx.fillText(got?(sub?o[2]:glIcon(k)):'\u{1F512}',lx+ind+11,cy+(sub?24:26));
-ctx.font=(sub?'700 14px ':'700 16px ')+F;ctx.fillStyle=got?(sub?'#fff':col):'#8f84bd';
+ctx.font=(sub?'700 14px ':'700 16px ')+F;ctx.fillStyle=got?(sub?'#fff':col):'#A6B58C';
 ctx.fillText(got?(sub?o[1]:glName(k)):'???',lx+ind+40,cy+(sub?20:23));
-ctx.font=(sub?'11.5px ':'12.5px ')+F;ctx.fillStyle='#9b90c4';
+ctx.font=(sub?'11.5px ':'12.5px ')+F;ctx.fillStyle='#9FAE86';
 ctx.fillText(got?(sub?o[3]:glText(k)):(sub?'A path you have not been shown':'Not yet discovered'),lx+ind+40,cy+(sub?34:40));
-if(!sub&&got){ctx.textAlign='right';ctx.font='700 10.5px '+F;ctx.fillStyle=col;
+if(!sub&&got){ctx.textAlign='right';ctx.font='700 10.5px '+FN;ctx.fillStyle=col;
 ctx.fillText(RC[r][1].toUpperCase(),lx+lw-26,cy+21)}
 ctx.globalAlpha=1}
 return cy+rh}
 // Controls live in their own panel now, so the title screen is not carrying a
 // line of instructions across the bottom of the art.
 const CTRLS=[['Move','WASD or the arrow keys'],['Aim','Move the mouse — spells fire toward the cursor'],
- ['Cast','Automatic. Every spell you own fires on its own cooldown'],
+ ['Cast','Automatic. Every spell fires on its own cooldown'],
  ['Actives','Blink, Mirror Image, Soul Harvest, Eviscerate'],
  ['Pause','P, or Escape'],['Mute','M'],['Begin','Enter']];
 function ctrlPanel(){const w=Math.min(560,W-40),rh=46,h=92+CTRLS.length*rh+58,x=W/2-w/2,y=H/2-h/2;
 ctBox={x,y,w,h};
 ctx.fillStyle='rgba(8,18,10,.82)';ctx.fillRect(0,0,W,H);
 panel(x,y,w,h,'#9BE07A');
-ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 22px '+F;ctx.fillText('Controls',W/2,y+40);
-ctx.fillStyle='#8f84bd';ctx.font='13px '+F;
+ctx.textAlign='center';title('Controls',y+40,26);
+ctx.fillStyle='#A6B58C';ctx.font='13px '+F;
 ctx.fillText('All on the keyboard and mouse. Actives rebind under Key bindings.',W/2,y+62);
 let cy=y+92;
 for(const[k,v]of CTRLS){
  ctx.textAlign='right';ctx.fillStyle='#9BE07A';ctx.font='700 15px '+F;ctx.fillText(k,x+150,cy+6);
- ctx.textAlign='left';ctx.fillStyle='#e8defc';ctx.font='14px '+F;ctx.fillText(v,x+168,cy+6);
+ ctx.textAlign='left';ctx.fillStyle='#EFE6CC';ctx.font='14px '+F;ctx.fillText(v,x+168,cy+6);
  ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;
  ctx.beginPath();ctx.moveTo(x+24,cy+rh-20);ctx.lineTo(x+w-24,cy+rh-20);ctx.stroke();
  cy+=rh}
 ctClose=btn(y+h-50,'Close','#9BE07A',150);}
 function glPanel(){const w=Math.min(640,W-32),h=Math.min(580,H-40),x=W/2-w/2,y=H/2-h/2;
 glBox={x,y,w,h};
-ctx.fillStyle='rgba(8,4,22,.82)';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='rgba(4,12,7,.82)';ctx.fillRect(0,0,W,H);
 panel(x,y,w,h,'#ffd36e');
-ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 22px '+F;ctx.fillText('Glossary',W/2,y+40);
-const[f,t]=glCount();ctx.fillStyle='#8f84bd';ctx.font='13px '+F;
+ctx.textAlign='center';title('Glossary',y+40,26);
+const[f,t]=glCount();ctx.fillStyle='#A6B58C';ctx.font='13px '+F;
 ctx.fillText(f+' of '+t+' discovered \u2014 the rest reveal themselves as you meet them',W/2,y+62);
 const lx=x+18,ly=y+78,lw=w-36,lh=h-78-56;
 ctx.save();ctx.beginPath();ctx.rect(lx,ly,lw,lh);ctx.clip();
 let cy=ly-glScroll;
 for(const[sec,ks]of GLS){
-if(cy+22>ly&&cy<ly+lh){ctx.textAlign='left';ctx.fillStyle='#bfb2e8';ctx.font='700 11.5px '+F;
+if(cy+22>ly&&cy<ly+lh){ctx.textAlign='left';ctx.fillStyle='#CFCB9E';ctx.font='700 11.5px '+F;
 ctx.fillText(sec.toUpperCase(),lx+4,cy+16)}
 cy+=28;
 for(const k of ks()){cy=glRow(lx,cy,lw,ly,lh,k,null);
@@ -414,26 +418,26 @@ if(frac!=null){ctx.fillStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.roundRe
 ctx.fillStyle=col;ctx.globalAlpha=.42;ctx.beginPath();ctx.roundRect(lx,cy,Math.max(3,(lw-16)*frac),24,6);ctx.fill();ctx.globalAlpha=1}
 ctx.textAlign='left';ctx.font='700 13px '+F;ctx.fillStyle=col;ctx.fillText(label,lx+10,cy+16);
 if(sub){const w0=ctx.measureText(label).width;ctx.font='12px '+F;ctx.globalAlpha=.75;
-ctx.fillStyle='#e8defc';ctx.fillText(sub,lx+18+w0,cy+16);ctx.globalAlpha=1}
-ctx.textAlign='right';ctx.font='13px '+F;ctx.fillStyle='#fff';
+ctx.fillStyle='#EFE6CC';ctx.fillText(sub,lx+18+w0,cy+16);ctx.globalAlpha=1}
+ctx.textAlign='right';ctx.font='13px '+FN;ctx.fillStyle='#fff';
 ctx.fillText(val+(frac!=null?'   '+Math.round(frac*100)+'%':''),lx+lw-26,cy+16)}
 return cy+28}
-function statHead(lx,cy,ly,lh,t){if(cy+20>ly&&cy<ly+lh){ctx.textAlign='left';ctx.fillStyle='#bfb2e8';
+function statHead(lx,cy,ly,lh,t){if(cy+20>ly&&cy<ly+lh){ctx.textAlign='left';ctx.fillStyle='#CFCB9E';
 ctx.font='700 11.5px '+F;ctx.fillText(t.toUpperCase(),lx+2,cy+14)}return cy+26}
 function stPanel(){const w=Math.min(620,W-32),h=Math.min(560,H-40),x=W/2-w/2,y=H/2-h/2,st=G.st;
 stBox={x,y,w,h};
-ctx.fillStyle='rgba(8,4,22,.84)';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='rgba(4,12,7,.84)';ctx.fillRect(0,0,W,H);
 panel(x,y,w,h,'#8fe8ff');
-ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 22px '+F;ctx.fillText('Run details',W/2,y+40);
+ctx.textAlign='center';title('Run details',y+40,26);
 const tot=sum(st.dmg),hl=sum(st.heal);
-ctx.fillStyle='#8f84bd';ctx.font='13px '+F;
+ctx.fillStyle='#A6B58C';ctx.font='13px '+F;
 ctx.fillText(grp(Math.round(tot))+' damage dealt over '+fmt(G.t),W/2,y+62);
 const lx=x+18,ly=y+78,lw=w-36,lh=h-78-56;
 ctx.save();ctx.beginPath();ctx.rect(lx,ly,lw,lh);ctx.clip();
 let cy=ly-stScroll;
 cy=statHead(lx,cy,ly,lh,'Damage by spell');
 const ks=Object.keys(st.dmg).sort((a,b)=>st.dmg[b]-st.dmg[a]);
-if(!ks.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing dealt','0','#8f84bd',null);
+if(!ks.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing dealt','0','#A6B58C',null);
 for(const k of ks){const b=G.p.br&&G.p.br[k]&&BR[k]&&BR[k].find(o=>o[0]===G.p.br[k]);
 cy=statRow(lx,cy,lw,ly,lh,srcName(k),grp(Math.round(st.dmg[k])),srcCol(k),tot?st.dmg[k]/tot:0,b?b[2]+' '+b[1]:0)}
 cy+=10;cy=statHead(lx,cy,ly,lh,'Survival');
@@ -442,7 +446,7 @@ cy=statRow(lx,cy,lw,ly,lh,'Blocked by Arcane Shield',grp(Math.round(st.blkS))+' 
 cy=statRow(lx,cy,lw,ly,lh,'Turned by Armor',grp(Math.round(st.blkA)),'#cfd6e2',null);
 cy+=10;cy=statHead(lx,cy,ly,lh,'Healing — '+grp(Math.round(hl))+' recovered');
 const hk=Object.keys(st.heal).sort((a,b)=>st.heal[b]-st.heal[a]);
-if(!hk.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing recovered','0','#8f84bd',null);
+if(!hk.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing recovered','0','#A6B58C',null);
 for(const k of hk)cy=statRow(lx,cy,lw,ly,lh,HLN[k]||k,grp(Math.round(st.heal[k])),'#7dff8a',hl?st.heal[k]/hl:0);
 cy+=10;cy=statHead(lx,cy,ly,lh,'Collected');
 cy=statRow(lx,cy,lw,ly,lh,'Experience',grp(st.xp),'#59f0ff',null);
@@ -462,20 +466,20 @@ function dvChip(x,y,w,h,label,on,col,act){dvBits.push({x,y,w,h,a:act});const hv=
 ctx.fillStyle=on?'rgba(60,34,120,.95)':hv?'rgba(255,255,255,.1)':'rgba(255,255,255,.04)';
 ctx.strokeStyle=on?col:'rgba(255,255,255,.2)';ctx.lineWidth=on?2.2:1.2;
 ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();
-ctx.textAlign='center';ctx.fillStyle=on?col:'#bfb2e8';ctx.font=(on?'700 ':'')+'12px '+F;
+ctx.textAlign='center';ctx.fillStyle=on?col:'#CFCB9E';ctx.font=(on?'700 ':'')+'12px '+F;
 ctx.fillText(label,x+w/2,y+h/2+4)}
 function dvRow(lx,cy,lw,ly,lh,k,lvl,cap,kind){
 const paths=kind==='sp'&&lvl>=5&&BR[k],rh=paths?70:42;
 if(cy<ly+lh&&cy+rh>ly){
-const col=kind==='sp'?SP[k].c:kind==='ar'?'#C8203C':'#bfb2e8',
+const col=kind==='sp'?SP[k].c:kind==='ar'?'#C8203C':'#CFCB9E',
 nm=kind==='sp'?SP[k].n:kind==='ps'?PS[k][0]:ART[k][0],
 ic=kind==='sp'?SP[k].ic:kind==='ps'?PS[k][2]:ART[k][2];
 ctx.fillStyle=lvl?'rgba(255,255,255,.055)':'rgba(255,255,255,.02)';
 ctx.strokeStyle=lvl?col:'rgba(255,255,255,.12)';ctx.lineWidth=lvl?1.6:1;
 ctx.beginPath();ctx.roundRect(lx,cy,lw-16,rh-6,8);ctx.fill();ctx.stroke();
 ctx.textAlign='left';ctx.font='17px '+F;ctx.fillStyle='#fff';ctx.fillText(ic,lx+11,cy+24);
-ctx.font='700 14px '+F;ctx.fillStyle=lvl?col:'#8f84bd';ctx.fillText(nm,lx+38,cy+23);
-ctx.textAlign='right';ctx.font='700 13px '+F;ctx.fillStyle='#fff';
+ctx.font='700 14px '+F;ctx.fillStyle=lvl?col:'#A6B58C';ctx.fillText(nm,lx+38,cy+23);
+ctx.textAlign='right';ctx.font='700 13px '+FN;ctx.fillStyle='#fff';
 ctx.fillText(lvl?String(lvl):'—',lx+lw-96,cy+23);
 dvChip(lx+lw-84,cy+6,26,24,'\u2212',0,'#ff8da1',{t:kind,k,d:-1});
 dvChip(lx+lw-54,cy+6,26,24,'+',0,'#7dff8a',{t:kind,k,d:1});
@@ -484,10 +488,10 @@ dvChip(lx+11+i*(bw+6),cy+36,bw,26,o[2]+'  '+o[1],(dvBr[k]||BR[k][0][0])===o[0],c
 return cy+rh}
 function dvPanel(){const w=Math.min(660,W-24),h=Math.min(620,H-24),x=W/2-w/2,y=H/2-h/2;
 dvBox={x,y,w,h};dvBits=[];
-ctx.fillStyle='rgba(8,4,22,.88)';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='rgba(4,12,7,.88)';ctx.fillRect(0,0,W,H);
 panel(x,y,w,h,'#ff8da1');
-ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 21px '+F;ctx.fillText('Developer',W/2,y+34);
-ctx.fillStyle='#8f84bd';ctx.font='12px '+F;
+ctx.textAlign='center';title('Developer',y+34,26);
+ctx.fillStyle='#A6B58C';ctx.font='12px '+F;
 ctx.fillText('Drop into a run at any point with a loadout of your choosing. Not scored.',W/2,y+54);
 const cw2=(w-44-6*6)/7;
 DVT.forEach((m,i)=>dvChip(x+22+i*(cw2+6),y+66,cw2,28,m+' min',dvT===m*60,'#8fe8ff',{t:'time',v:m*60}));
@@ -1225,7 +1229,7 @@ ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(bx,by,bw,7);
 ctx.fillStyle=ac;ctx.fillRect(bx,by,bw*Math.max(0,e.hp/e.mhp),7);
 ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;ctx.beginPath();
 for(let i=1;i<4;i++){ctx.moveTo(bx+bw*i/4,by);ctx.lineTo(bx+bw*i/4,by+7)}ctx.stroke();
-if(e.af){ctx.textAlign='center';ctx.font='700 11px '+F;
+if(e.af){ctx.textAlign='center';ctx.font='700 11px '+FN;
 ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillText(AFF[e.af][1]+' '+AFF[e.af][0],e.x+1,by-4);
 ctx.fillStyle=ac;ctx.fillText(AFF[e.af][1]+' '+AFF[e.af][0],e.x,by-5)}}}
 // --- Player character: the Runed Warlock. ---
@@ -1475,21 +1479,20 @@ ctx.fillStyle=p.glass?'#9ef1ff':'#ff6b8a';
 ctx.fillRect(14,42,180*(p.glass?1:Math.max(0,p.hp/p.mhp)),14);
 if(p.glass){ctx.fillStyle='rgba(255,255,255,.5)';
  for(let i=1;i<8;i++)ctx.fillRect(14+i*22.5,42,2,14)}
-ctx.fillStyle=p.glass?'#06323c':'#fff';ctx.font=(p.glass?'700 12px ':'12px ')+F;
+ctx.fillStyle=p.glass?'#06323c':'#fff';ctx.font=(p.glass?'700 12px ':'12px ')+FN;
 // A number would be a lie under Crystal Edge: any hit takes all of it.
 ctx.fillText(p.glass?'CRYSTAL \u2014 ONE HIT':Math.ceil(Math.max(0,p.hp))+' / '+p.mhp,20,53);
-ctx.textAlign='center';ctx.font='800 26px '+F;ctx.fillText(fmt(G.t),W/2,36);
-ctx.font='700 11px '+F;ctx.fillStyle=DIFFS[diff].c;ctx.fillText(DIFFS[diff].n,W/2,52);
+ctx.textAlign='center';ctx.font='800 26px '+FN;ctx.fillText(fmt(G.t),W/2,36);
+ctx.font='700 11px '+FN;ctx.fillStyle=DIFFS[diff].c;ctx.fillText(DIFFS[diff].n,W/2,52);
 ctx.textAlign='right';ctx.font='700 16px '+F;ctx.fillText('Defeated '+G.kills,W-14,32);
 muteBtn={x:W-40,y:H-44,w:30,h:30};const mh=hit(muteBtn);
-ctx.globalAlpha=mh?1:.55;ctx.fillStyle='rgba(16,10,40,.7)';ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1.5;
+ctx.globalAlpha=mh?1:.55;ctx.fillStyle='rgba(22,15,8,.72)';ctx.strokeStyle='rgba(255,255,255,.3)';ctx.lineWidth=1.5;
 ctx.beginPath();ctx.roundRect(muteBtn.x,muteBtn.y,30,30,8);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='15px '+F;ctx.fillStyle='#fff';ctx.fillText(muted?'🔇':'🔊',muteBtn.x+15,muteBtn.y+21);ctx.globalAlpha=1;
-if(G.bs){const b=G.bs,bw=Math.min(W-380,660),bx=(W-bw)/2,by0=118;
+if(G.bs){const b=G.bs,bw=Math.min(W-380,660),bx=(W-bw)/2,by0=124;
  const fr=Math.max(0,b.hp/b.mhp);
  b.gh=b.gh==null?fr:(fr<b.gh?Math.max(fr,b.gh-.006):fr);
- ctx.fillStyle='rgba(8,4,20,.72)';ctx.beginPath();ctx.roundRect(bx-6,by0-26,bw+12,46,9);ctx.fill();
- ctx.strokeStyle='rgba(168,255,77,.55)';ctx.lineWidth=2;ctx.stroke();
+ plaque(bx-6,by0-26,bw+12,46,{seed:77,acc:'#A8FF4D',ring:1,thorn:6,spine:1,grain:.1,top:'#3A2A1A',bot:'#22170C'});
  ctx.textAlign='center';ctx.fillStyle='#CFF59A';ctx.font='800 15px '+F;
  ctx.fillText('BRAMBLEWRATH'+(G.enraged>1?'  \u2014  FURY':G.enraged?'  \u2014  ENRAGED':''),W/2,by0-10);
  ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(bx,by0,bw,14);
@@ -1497,22 +1500,23 @@ if(G.bs){const b=G.bs,bw=Math.min(W-380,660),bx=(W-bw)/2,by0=118;
  ctx.fillStyle=G.enraged>1?'#ff3b2e':G.enraged?'#ff7a3d':'#A8FF4D';ctx.fillRect(bx,by0,bw*fr,14);
  ctx.fillStyle='rgba(0,0,0,.35)';
  for(let i=1;i<10;i++)ctx.fillRect(bx+bw*i/10,by0,1.5,14);
- ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='700 11px '+F;
+ ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='700 11px '+FN;
  ctx.fillText(Math.ceil(b.hp).toLocaleString()+' / '+b.mhp.toLocaleString(),bx+bw-4,by0+11);
- if(b.core>0){ctx.textAlign='left';ctx.fillStyle='#ECFFC9';ctx.font='700 11px '+F;
+ if(b.core>0){ctx.textAlign='left';ctx.fillStyle='#ECFFC9';ctx.font='700 11px '+FN;
   ctx.fillText('CORE OPEN \u2014 strike it up close',bx+4,by0+11)}
  ctx.textAlign='center'}
 if(G.msg&&G.msg.t>0){ctx.textAlign='center';ctx.globalAlpha=Math.min(1,G.msg.t);
-ctx.fillStyle='#ffd36e';ctx.font='800 22px '+F;
-let ix=0;
-if(G.msg.k&&ET[G.msg.k]){const T=ET[G.msg.k],tw=ctx.measureText(G.msg.s).width,
- ir=Math.min(15,T.r),gap=ir*1.9+16;
- ix=gap/2;
- // The real sprite, facing right, so what the words name is what you then see.
- drawEnemy({k:G.msg.k,x:W/2-tw/2-gap/2,y:69,r:ir,col:T.c,fa:0,
-  fl:0,el:0,af:0,ls:'stalk',as:'',at:0,wt:0,wa:0})}
-ctx.fillStyle='#ffd36e';ctx.font='800 22px '+F;ctx.textAlign='center';
-ctx.shadowColor='#000';ctx.shadowBlur=6;ctx.fillText(G.msg.s,W/2+ix,76);
+ctx.font='700 21px '+F;
+const mw=ctx.measureText(G.msg.s).width,hasT=G.msg.k&&ET[G.msg.k],
+ ir=hasT?Math.min(15,ET[G.msg.k].r):0,gap=hasT?ir*1.9+16:0,ix=gap/2,
+ cL=hasT?W/2-mw/2-gap/2-ir:W/2-mw/2,cR=W/2+ix+mw/2;
+// Sized to its contents, sprite included, and kept above the boss banner at y=92.
+plaque(cL-26,52,cR-cL+52,38,{seed:9,acc:'#E8C766',ring:1,grain:.1,spine:1,top:'#4A3622',bot:'#2E2012',bot2:'#241809'});
+// The real sprite, facing right, so what the words name is what you then see.
+if(hasT)drawEnemy({k:G.msg.k,x:W/2-mw/2-gap/2,y:71,r:ir,col:ET[G.msg.k].c,fa:0,
+ fl:0,el:0,af:0,ls:'stalk',as:'',at:0,wt:0,wa:0});
+ctx.fillStyle='#FFE6A1';ctx.font='700 21px '+F;ctx.textAlign='center';
+ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=5;ctx.fillText(G.msg.s,W/2+ix,78);
 ctx.shadowBlur=0;ctx.globalAlpha=1}
 drawBar()}
 const ACTS={shield:1,blink:1,mirror:1};
@@ -1545,22 +1549,22 @@ if(it.k==='blink')return Math.max(0,Math.min(1,p.blT/3));
 if(it.k==='mirror')return Math.max(0,Math.min(1,p.miT/(18-2*L)));
 if(it.k==='shield'&&!p.sh)return Math.max(0,Math.min(1,p.shT/(35-5*L)));return 0}
 function drawSlot(it){const x=it.x,y=it.y,col=icol(it);
-ctx.fillStyle='rgba(20,10,60,.85)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
+ctx.fillStyle='rgba(34,24,14,.85)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='24px '+F;ctx.fillStyle='#fff';ctx.fillText(iicon(it),x+23,y+29);
-ctx.font='700 11px '+F;ctx.fillStyle=col;ctx.fillText(ilab(it),x+23,y+43);
+ctx.font='700 11px '+FN;ctx.fillStyle=col;ctx.fillText(ilab(it),x+23,y+43);
 const cd=slotCD(it);if(cd>0){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x,y,46,46*cd)}
-if(KB[it.k]){ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='700 10px '+F;ctx.fillText(keyName(KB[it.k]),x+23,y-5)}}
+if(KB[it.k]){ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='700 10px '+FN;ctx.fillText(keyName(KB[it.k]),x+23,y-5)}}
 function drawGroup(g,label,col){const x=g.x,y=g.y;
-ctx.fillStyle='rgba(20,10,60,.5)';ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1.5;
+ctx.fillStyle='rgba(34,24,14,.5)';ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1.5;
 for(const o of[6,3]){ctx.beginPath();ctx.roundRect(x+o,y-o,46,46,10);ctx.fill();ctx.stroke()}
-ctx.fillStyle='rgba(20,10,60,.92)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
+ctx.fillStyle='rgba(34,24,14,.92)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='21px '+F;ctx.fillStyle='#fff';ctx.fillText(iicon(g.items[0]),x+23,y+27);
 // Shrink rather than overflow, so a longer group name stays inside the tile.
-let lf=9;ctx.font='700 9px '+F;
-while(ctx.measureText(label).width>41&&lf>7){lf-=.5;ctx.font='700 '+lf+'px '+F}
+let lf=9;ctx.font='700 9px '+FN;
+while(ctx.measureText(label).width>41&&lf>7){lf-=.5;ctx.font='700 '+lf+'px '+FN}
 ctx.fillStyle=col;ctx.fillText(label,x+23,y+41);
 ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+45,y+1,9,0,TAU);ctx.fill();
-ctx.fillStyle='#160a36';ctx.font='700 11px '+F;ctx.fillText(g.items.length,x+45,y+5)}
+ctx.fillStyle='#160a36';ctx.font='700 11px '+FN;ctx.fillText(g.items.length,x+45,y+5)}
 function drawBar(){const p=G.p,act=[],spl=[],pas=[],art=[];
 for(const k in p.sp)(ACTS[k]?act:spl).push({k,t:'sp',L:p.sp[k]});
 for(const k in p.ps)pas.push({k,t:'ps',L:p.ps[k]});
@@ -1572,7 +1576,10 @@ for(const it of act){it.x=14+i*52;it.y=H-60;G.bar.push(it);drawSlot(it);i++}
 if(spl.length){const g={items:spl,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Spells','#ffffff');i++}
 if(pas.length){const g={items:pas,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Passives','#9be063');i++}
 if(art.length){const g={items:art,x:14+i*52,y:H-60};G.grp.push(g);drawGroup(g,'Artifacts','#C8203C');i++}}
-function panel(x,y,w,h,col){ctx.fillStyle='rgba(16,10,40,.97)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,w,h,12);ctx.fill();ctx.stroke()}
+function panel(x,y,w,h,col){const hx=/^#[0-9a-f]{6}$/i.test(col)?col:'#C9A36A';
+// Dark timber, calm grain: this sits behind paragraphs, so it must not compete with them.
+plaque(x,y,w,h,{seed:(w*3+h)|0,acc:hx,ring:1,grain:.07,thorn:h>180?8:0,spine:h>180,
+ top:'#33241A',bot:'#21170E',bot2:'#1A1109'})}
 function flyout(){const g=(G.grp||[]).find(o=>mx>=o.x&&mx<=o.x+46&&my>=o.y&&my<=o.y+46);
 if(!g)return tip();
 const its=g.items,w=340,rh=42,h=16+its.length*rh,x=Math.min(g.x,W-w-14),y=g.y-h-10;
@@ -1580,17 +1587,17 @@ panel(x,y,w,h,'rgba(255,255,255,.35)');
 its.forEach((it,i)=>{const ry=y+12+i*rh,col=icol(it);
 ctx.textAlign='left';ctx.font='20px '+F;ctx.fillStyle='#fff';ctx.fillText(iicon(it),x+14,ry+22);
 ctx.font='700 14px '+F;ctx.fillStyle=col;ctx.fillText(iname(it),x+46,ry+17);
-ctx.font='11px '+F;ctx.fillStyle='#9b90c4';const d=idesc(it);ctx.fillText(d.length>54?d.slice(0,52)+'…':d,x+46,ry+32);
+ctx.font='11px '+FN;ctx.fillStyle='#9FAE86';const d=idesc(it);ctx.fillText(d.length>54?d.slice(0,52)+'…':d,x+46,ry+32);
 ctx.textAlign='right';ctx.font='700 12px '+F;ctx.fillStyle=col;ctx.fillText(ilab(it),x+w-14,ry+17)})}
 function tip(){const b=(G.bar||[]).find(o=>mx>=o.x&&mx<=o.x+46&&my>=o.y&&my<=o.y+46);if(!b)return;
 const w=270,h=92,x=Math.min(b.x,W-w-14),y=b.y-h-12;panel(x,y,w,h,RC[RAR[b.k]][0]);
 ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='800 16px '+F;ctx.fillText(iname(b)+'  ·  '+ilab(b),x+14,y+28);
 ctx.textAlign='right';ctx.font='700 12px '+F;ctx.fillStyle=RC[RAR[b.k]][0];ctx.fillText(KB[b.k]?keyName(KB[b.k]):RC[RAR[b.k]][1],x+w-14,y+28);
-ctx.textAlign='left';ctx.fillStyle='#cfc4f5';ctx.font='13px '+F;wrap(idesc(b),x+14,y+52,w-28,17)}
+ctx.textAlign='left';ctx.fillStyle='#E3D8B8';ctx.font='13px '+F;wrap(idesc(b),x+14,y+52,w-28,17)}
 function minimap(){const p=G.p,Z=130,x=W-Z-26,y=60,c=Z/2,k=(c-6)/1000;ctx.save();ctx.translate(x+c,y+c);
 ctx.fillStyle='rgba(15,40,25,.65)';ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-c,-c,Z,Z,6);ctx.fill();ctx.stroke();
 ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<3;i++){const o=-c+Z*i/3;ctx.moveTo(o,-c);ctx.lineTo(o,c);ctx.moveTo(-c,o);ctx.lineTo(c,o)}ctx.stroke();
-ctx.fillStyle='#fff';ctx.font='700 11px '+F;ctx.textAlign='center';ctx.fillText('N',0,-c-4);ctx.fillText('S',0,c+13);ctx.fillText('E',c+10,4);ctx.fillText('W',-c-10,4);
+ctx.fillStyle='#fff';ctx.font='700 11px '+FN;ctx.textAlign='center';ctx.fillText('N',0,-c-4);ctx.fillText('S',0,c+13);ctx.fillText('E',c+10,4);ctx.fillText('W',-c-10,4);
 const dot=(wx,wy,col,arrow)=>{let dx=(wx-p.x)*k,dy=(wy-p.y)*k;const lim=c-8,m=Math.max(Math.abs(dx),Math.abs(dy));
 if(m>lim){if(arrow){const s=(c-9)/m,a=Math.atan2(dy,dx);ctx.save();ctx.translate(dx*s,dy*s);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-5,-7);ctx.lineTo(-5,7);ctx.fill();ctx.restore();return}dx*=lim/m;dy*=lim/m}
 ctx.fillStyle=col;ctx.beginPath();ctx.arc(dx,dy,4,0,TAU);ctx.fill()};
@@ -1608,19 +1615,25 @@ desc=fk?'Unlocks a choice of two permanent paths':dtext(c.k,L)}
 else{const s=PS[c.k];col='#9be063';ic=s[2];name=s[0];sub='Passive · Lv '+((p.ps[c.k]||0)+1);desc=s[1]}
 ctx.save();ctx.translate(x+w/2,y+h/2);const sc=hov?1.06:1;ctx.scale(sc,sc);ctx.translate(-w/2,-h/2);
 const br=c.t==='br',ar=RAR[c.k]==='a'&&!br,rc=br?SP[c.k].c:RC[RAR[c.k]][0],rn=br?'':RC[RAR[c.k]][1];sub=ar||br?sub:rn+' · '+sub;
-ctx.fillStyle=ar?'rgba(42,12,26,.97)':'rgba(28,16,70,.96)';
-ctx.strokeStyle=ar?artStroke(0,w):rc;ctx.lineWidth=hov?5:3;ctx.shadowColor=rc;ctx.shadowBlur=hov?30:12;ctx.beginPath();ctx.roundRect(0,0,w,h,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
-ctx.textAlign='center';ctx.font='54px '+F;ctx.fillStyle='#fff';ctx.fillText(ic,w/2,82);
-ctx.fillStyle=ar?'#FFF3F4':rc;ctx.font='700 13px '+F;ctx.fillText(sub,w/2,114);
-ctx.fillStyle='#fff';ctx.font='800 19px '+F;ctx.fillText(name,w/2,142);
-ctx.fillStyle='#cfc4f5';ctx.font='13px '+F;wrap(desc,w/2,170,w-26,17);
-ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(w/2-15,h-44,30,30,9);ctx.fill();ctx.stroke();
-ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 17px '+F;ctx.fillText(String(i+1),w/2,h-23);ctx.restore()}
+const acc=ar?'#E8384F':rc;
+// Rarity has to read from across the screen: the glow and the inner ring carry it.
+ctx.save();ctx.shadowColor=acc;ctx.shadowBlur=hov?30:11;
+plaque(0,0,w,h,{seed:40+i*17,acc,lit:hov,ring:1,thorn:hov?9:7,spine:1,moss:!ar,grain:.12,
+ top:ar?'#4B1D22':'#5A4229',bot:ar?'#2B1014':'#3A2817',bot2:ar?'#200B0E':'#2C1E10',frame:ar?'#7A2F36':null});
+ctx.restore();
+ctx.fillStyle='rgba(0,0,0,.32)';ctx.beginPath();ctx.arc(w/2,66,37,0,TAU);ctx.fill();
+ctx.strokeStyle=rgba(acc,.6);ctx.lineWidth=1.6;ctx.stroke();
+ctx.textAlign='center';ctx.font='50px '+F;ctx.fillStyle='#fff';ctx.fillText(ic,w/2,83);
+ctx.fillStyle=ar?'#FFD9DD':rc;ctx.font='700 13px '+F;ctx.fillText(sub,w/2,118);
+let nf=19;ctx.font='800 '+nf+'px '+F;while(ctx.measureText(name).width>w-26&&nf>13){nf-=.5;ctx.font='800 '+nf+'px '+F}
+ctx.fillStyle='#FFF1CC';ctx.fillText(name,w/2,146);
+ctx.fillStyle='#E3D8B8';ctx.font='13px '+F;wrap(desc,w/2,168,w-28,17);
+ctx.fillStyle='rgba(0,0,0,.34)';ctx.strokeStyle='rgba(232,223,192,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(w/2-15,h-44,30,30,8);ctx.fill();ctx.stroke();
+ctx.fillStyle='#EFE6CC';ctx.font='700 17px '+FN;ctx.fillText(String(i+1),w/2,h-23);ctx.restore()}
 // --- Title-screen woodwork -------------------------------------------------
 // Everything on the title is carved timber wrapped in thorned branches, so the
 // menu belongs to the forest the run happens in instead of floating above it.
 // All of it is procedural: the game still ships one file and three sounds.
-const FS='Georgia,"Iowan Old Style","Palatino Linotype",serif';
 const TW={bk:'#43301F',bkL:'#6E5134',bkH:'#9A7445',bkD:'#241709',
  moss:'#4E7B2E',moss2:'#7FB345',leaf:'#8CC24E',gild:'#E8DFC0'};
 // Deterministic per-index noise, so nothing on the title jitters per frame.
@@ -1663,7 +1676,7 @@ function plaque(x,y,w,h,o){o=o||{};const r=Math.min(13,h*.34),cx=x+w/2,cy=y+h/2;
  if(o.lit){ctx.save();ctx.globalCompositeOperation='lighter';
   // The gradient must reach zero INSIDE the rect it fills, or the rect edge
   // crops the falloff and the glow shows up as a pale box. It did. D61.
-  const R=Math.max(w,h)*.62;ctx.translate(cx,cy);ctx.scale(1,Math.max(.42,h/w*2.1));
+  const R=Math.max(w,h)*.62;ctx.translate(cx,cy);ctx.scale(1,Math.min(1.15,Math.max(.42,h/w*2.1)));
   const g=ctx.createRadialGradient(0,0,h*.2,0,0,R);
   g.addColorStop(0,rgba(acc,.30));g.addColorStop(.55,rgba(acc,.10));g.addColorStop(1,rgba(acc,0));
   ctx.fillStyle=g;ctx.fillRect(-R,-R,R*2,R*2);ctx.restore()}
@@ -1682,7 +1695,7 @@ function plaque(x,y,w,h,o){o=o||{};const r=Math.min(13,h*.34),cx=x+w/2,cy=y+h/2;
  g2.addColorStop(0,o.top||'#5A4229');g2.addColorStop(.55,o.bot||'#3A2817');g2.addColorStop(1,o.bot2||o.bot||'#2C1E10');
  rr(x,y,w,h,r);ctx.fillStyle=g2;ctx.fill();
  // Grain, clipped to the plank.
- ctx.save();rr(x,y,w,h,r);ctx.clip();ctx.strokeStyle='rgba(0,0,0,.20)';ctx.lineWidth=1.4;
+ ctx.save();rr(x,y,w,h,r);ctx.clip();ctx.strokeStyle='rgba(0,0,0,'+(o.grain!=null?o.grain:.2)+')';ctx.lineWidth=1.4;
  for(let i=0;i<4;i++){const gy=y+h*(i+.6)/4.6+nz(sd+i*17)*3;
   ctx.beginPath();ctx.moveTo(x,gy);ctx.bezierCurveTo(x+w*.3,gy-3,x+w*.65,gy+3,x+w,gy-1);ctx.stroke()}
  ctx.restore();
@@ -1706,6 +1719,7 @@ function plaque(x,y,w,h,o){o=o||{};const r=Math.min(13,h*.34),cx=x+w/2,cy=y+h/2;
  if(o.lit){rr(x+2,y+2,w-4,h-4,r);ctx.strokeStyle=rgba(acc,.75);ctx.lineWidth=2;ctx.stroke()}
  // An unlit plank sits back into the shade, so a green one does not keep
  // reading as selected next to the chosen option.
+ else if(o.ring){rr(x+2,y+2,w-4,h-4,r);ctx.strokeStyle=rgba(acc,.55);ctx.lineWidth=1.8;ctx.stroke()}
  else{rr(x,y,w,h,r);ctx.fillStyle='rgba(5,13,7,.30)';ctx.fill()}}
 // The wordmark: thorned bark letterforms with the spell-light caught inside.
 // The thorns, moss and roots are placed on the real glyph contour, sampled
@@ -1715,10 +1729,10 @@ let wmC=null;
 function wmShape(sz){const key='Thornfall|'+sz;
  if(wmC&&wmC.key===key)return wmC;
  const oc=document.createElement('canvas'),pad=Math.ceil(sz*.5);
- const probe=ctx.font;ctx.font='700 '+sz+'px '+FS;
+ const probe=ctx.font;ctx.font='700 '+sz+'px '+F;
  const wd=ctx.measureText('Thornfall').width;ctx.font=probe;
  oc.width=Math.ceil(wd)+pad*2;oc.height=Math.ceil(sz*1.6);
- const o2=oc.getContext('2d');o2.font='700 '+sz+'px '+FS;
+ const o2=oc.getContext('2d');o2.font='700 '+sz+'px '+F;
  o2.textAlign='center';o2.textBaseline='alphabetic';o2.fillStyle='#fff';
  o2.fillText('Thornfall',oc.width/2,sz*1.05);
  const d=o2.getImageData(0,0,oc.width,oc.height).data,top=[],bot=[];
@@ -1731,7 +1745,7 @@ function wordmark(cx,by,sz){const txt='Thornfall',S=wmShape(sz);
  // Canvas x,y for a sample taken in the offscreen probe.
  const PX=x=>cx-S.w/2+x, PY=y=>by-S.base+y;
  ctx.save();ctx.textAlign='center';ctx.textBaseline='alphabetic';
- ctx.font='700 '+sz+'px '+FS;
+ ctx.font='700 '+sz+'px '+F;
  // Roots, dropping from the underside of the letters.
  for(let i=0;i<12;i++){const k=Math.floor(S.bot.length*(i+.5)/12),p0=S.bot[k];
   if(!p0)continue;const q=nz(i*3+1),rx=PX(p0[0]),ry=PY(p0[1])-sz*.03;
@@ -1799,13 +1813,18 @@ function forestVeil(t){
   ctx.beginPath();ctx.arc(mx2,(my2+H)%H,1+q2*1.8,0,TAU);ctx.fill()}
  ctx.restore()}
 // A heading in gilt serif with a sprig either side.
-function heading(txt,y,sz,col){ctx.textAlign='center';ctx.font=(sz>16?'600 ':'')+sz+'px '+FS;
+function heading(txt,y,sz,col){ctx.textAlign='center';ctx.font=(sz>16?'600 ':'')+sz+'px '+F;
  ctx.fillStyle=col||TW.gild;ctx.fillText(txt,W/2,y);
  const hw=ctx.measureText(txt).width/2+14;
  sprig(W/2-hw,y-sz*.3,-1,sz/15,rgba(TW.moss2,.9));
  sprig(W/2+hw,y-sz*.3,1,sz/15,rgba(TW.moss2,.9))}
-function dim(a=.7){ctx.fillStyle='rgba(10,5,30,'+a+')';ctx.fillRect(0,0,W,H);ctx.textAlign='center'}
-function title(t,y,sz=44){ctx.font='800 '+sz+'px '+F;const g=ctx.createLinearGradient(W/2-200,0,W/2+200,0);g.addColorStop(0,'#ff9de2');g.addColorStop(.5,'#ffe9a0');g.addColorStop(1,'#8fe8ff');ctx.fillStyle=g;ctx.shadowColor='#9a6bff';ctx.shadowBlur=24;ctx.fillText(t,W/2,y);ctx.shadowBlur=0}
+function dim(a=.78){ctx.fillStyle='rgba(4,12,7,'+a+')';ctx.fillRect(0,0,W,H);ctx.textAlign='center'}
+// Gilt serif with a sprig either side, the same heading the title screen uses.
+function title(t,y,sz=44){ctx.textAlign='center';ctx.font='700 '+sz+'px '+F;
+const hw=ctx.measureText(t).width/2+16,g=ctx.createLinearGradient(0,y-sz*.8,0,y+sz*.15);
+g.addColorStop(0,'#FFF6D6');g.addColorStop(.55,'#F3D78F');g.addColorStop(1,'#C99B47');
+ctx.shadowColor='rgba(110,255,160,.38)';ctx.shadowBlur=sz>30?22:12;ctx.fillStyle=g;ctx.fillText(t,W/2,y);ctx.shadowBlur=0;
+sprig(W/2-hw,y-sz*.3,-1,sz/22,rgba(TW.moss2,.9));sprig(W/2+hw,y-sz*.3,1,sz/22,rgba(TW.moss2,.9))}
 function render(){const tt=performance.now()/1000;
 if(S==='title'){forestVeil(tt);
 const S0=Math.min(1,W/1280),cx=W/2;
@@ -1816,12 +1835,12 @@ heading('Your name',by-16,Math.round(16*S0),'#CFE3B8');
 nameBox={x:bx,y:by,w:bw,h:bh};
 plaque(bx,by,bw,bh,{seed:2,thorn:11,spine:1,acc:'#E8DFC0',lit:nameF||hit(nameBox),
  top:'#6B4E31',bot:'#4A3420',bot2:'#3A2816'});
-ctx.textAlign='center';ctx.font='700 '+Math.round(25*S0)+'px '+FS;
+ctx.textAlign='center';ctx.font='700 '+Math.round(25*S0)+'px '+F;
 const nm=pname||'Wanderer';ctx.fillStyle='#FFF6DF';ctx.globalAlpha=pname?1:.45;
 ctx.fillText(nm,cx,by+bh*.66);ctx.globalAlpha=1;
 if(nameF&&((tt*2)|0)%2){const hw=ctx.measureText(nm).width/2;
  ctx.fillStyle='#CFE3B8';ctx.fillRect(pname?cx+hw+5:cx-hw-7,by+bh*.26,2,bh*.5)}
-if(!nameF){ctx.fillStyle='rgba(190,206,170,.6)';ctx.font=Math.round(12*S0)+'px '+FS;
+if(!nameF){ctx.fillStyle='rgba(190,206,170,.6)';ctx.font=Math.round(12*S0)+'px '+F;
  ctx.fillText('click to rename',cx,by+bh+20)}
 const dy=by+bh+Math.round(60*S0);
 heading('Difficulty',dy-14,Math.round(16*S0),'#CFE3B8');
@@ -1832,11 +1851,11 @@ DIFFS.forEach((o,i)=>{const px=cx-(3*pw+2*gp)/2+i*(pw+gp),on=i===diff,hv=hit({x:
   :i===1?{top:'#6B4E31',bot:'#422D1A',thorn:10,spine:1}
   :{top:'#4A2320',bot:'#24100F',frame:'#5E2A22',thorn:16};
  plaque(px,py,pw,ph,Object.assign({seed:20+i*40,acc:o.c,lit:on||hv},st));
- ctx.textAlign='center';ctx.font=(on?'700 ':'600 ')+Math.round((i===2?20:21)*S0)+'px '+FS;
+ ctx.textAlign='center';ctx.font=(on?'700 ':'600 ')+Math.round((i===2?20:21)*S0)+'px '+F;
  ctx.fillStyle=on?'#FFF6DF':'rgba(255,246,223,.72)';
  if(on){ctx.shadowColor=o.c;ctx.shadowBlur=14}
  ctx.fillText(o.n,px+pw/2,py+ph*.66);ctx.shadowBlur=0});
-ctx.textAlign='center';ctx.fillStyle='#BFD3A8';ctx.font=Math.round(15*S0)+'px '+FS;
+ctx.textAlign='center';ctx.fillStyle='#BFD3A8';ctx.font=Math.round(15*S0)+'px '+F;
 ctx.fillText(DIFFS[diff].d,cx,py+ph+Math.round(30*S0));
 const row=[['Key bindings','#8FE8FF',b=>kbBtn=b],['Glossary','#FFD36E',b=>glBtn=b],
  ['Controls','#9BE07A',b=>ctBtn=b]];
@@ -1846,15 +1865,15 @@ row.forEach(([lab,col,set],i)=>{const qx=cx-(n*qw+(n-1)*qg)/2+i*(qw+qg),b={x:qx,
  set(b);const hv=hit(b);
  plaque(qx,qy,qw,qh,{seed:300+i*50,acc:col,lit:hv,thorn:10,spine:i===1||i===2,
   top:'#5A4229',bot:'#33230f'});
- ctx.textAlign='center';ctx.font='700 '+Math.round(19*S0)+'px '+FS;ctx.fillStyle=col;
+ ctx.textAlign='center';ctx.font='700 '+Math.round(19*S0)+'px '+F;ctx.fillStyle=col;
  if(hv){ctx.shadowColor=col;ctx.shadowBlur=12}
  ctx.fillText(lab,qx+qw/2,qy+qh*.65);ctx.shadowBlur=0});
 muteButton();
-ctx.textAlign='center';ctx.fillStyle='#FFF6DF';ctx.font='600 '+Math.round(21*S0)+'px '+FS;
+ctx.textAlign='center';ctx.fillStyle='#FFF6DF';ctx.font='600 '+Math.round(21*S0)+'px '+F;
 ctx.globalAlpha=.55+.45*Math.sin(tt*4);
 ctx.fillText(nameF?'Type your name, then press Enter to begin':'Press Enter to begin',cx,qy+qh+Math.round(44*S0));
 ctx.globalAlpha=1;
-if(best){ctx.font=Math.round(14*S0)+'px '+FS;ctx.fillStyle='#E8C97A';
+if(best){ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#E8C97A';
  ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,qy+qh+Math.round(72*S0))}
 if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();return}
 const p=G.p;world(p.x-W/2,p.y-H/2);hud();minimap();if(S==='play')flyout();
@@ -1863,34 +1882,35 @@ else if(S==='pause'){dim(.72);title('Paused',H/2-142,42);
 kbButton(H/2-96);
 restartBtn=btn(H/2-48,'Restart run','#7dff8a');
 retireBtn=btn(H/2,'Retire run','#ff8da1');
-ctx.textAlign='center';ctx.fillStyle='#8f84bd';ctx.font='13px '+F;
+ctx.textAlign='center';ctx.fillStyle='#A6B58C';ctx.font='13px '+F;
 ctx.fillText('Restart keeps '+DIFFS[diff].n+' and deals three fresh spells',W/2,H/2+60);
-ctx.fillStyle='#bfb2e8';ctx.font='15px '+F;ctx.fillText('Hover a skill at the bottom to see what you have',W/2,H/2+88);
+ctx.fillStyle='#CFCB9E';ctx.font='15px '+F;ctx.fillText('Hover a skill at the bottom to see what you have',W/2,H/2+88);
 ctx.fillStyle='#fff';ctx.font='700 17px '+F;ctx.fillText('Press P to resume',W/2,H/2+118);
-ctx.fillStyle='#8f84bd';ctx.font='13px '+F;ctx.fillText('M mutes the music',W/2,H/2+142);
+ctx.fillStyle='#A6B58C';ctx.font='13px '+F;ctx.fillText('M mutes the music',W/2,H/2+142);
 drawBar();if(kbOpen)keyPanel();else if(glOpen)glPanel();else flyout()}
 else if(S==='over'){dim(.8);const top=H/2-210;
 title(won?'You outlasted the horde':devRun?'Developer run':newBest?'A new personal best':'The magic fades',top,42);
 ctx.textAlign='center';
-ctx.fillStyle=newBest?'#ffd36e':'#fff';ctx.font='800 40px '+F;ctx.fillText(grp(runScore_last),W/2,top+58);
-ctx.fillStyle='#8f84bd';ctx.font='700 12px '+F;ctx.fillText('SCORE',W/2,top+76);
-ctx.fillStyle='#cfc4f5';ctx.font='15px '+F;
+ctx.fillStyle=newBest?'#F3D78F':'#FFF1CC';ctx.font='800 40px '+FN;ctx.shadowColor='rgba(110,255,160,.30)';ctx.shadowBlur=16;ctx.fillText(grp(runScore_last),W/2,top+58);ctx.shadowBlur=0;
+ctx.fillStyle='#A6B58C';ctx.font='700 12px '+F;ctx.fillText('SCORE',W/2,top+76);
+ctx.fillStyle='#E3D8B8';ctx.font='15px '+F;
 ctx.fillText((pname||'Wanderer')+'  ·  '+fmt(G.t)+'  ·  Level '+p.lvl+'  ·  '+G.kills+' defeated  ·  '+DIFFS[diff].n+' ×'+DIFFS[diff].sc,W/2,top+102);
-ctx.font='14px '+F;ctx.fillStyle=devRun?'#ff8da1':newBest?'#ffd36e':'#8f84bd';
-ctx.fillText(devRun?'Started from the developer panel — not added to your best runs':won?'Thirty minutes survived — score raised by '+Math.round((WINB-1)*100)+'% for finishing':newBest?(prevBest?'Beat your previous best of '+grp(prevBest):'Your first run on the board'):'Best so far: '+grp(best)+' — '+grp(best-runScore_last)+' more to beat it',W/2,top+126);
-const tw=Math.min(560,W-40),tx=W/2-tw/2,ty=top+164;
-if(runs.length){ctx.textAlign='left';ctx.fillStyle='#8f84bd';ctx.font='700 12px '+F;
+ctx.font='14px '+F;ctx.fillStyle=devRun?'#ff8da1':newBest?'#ffd36e':'#A6B58C';
+ctx.fillText(devRun?'Started from the developer panel — not added to your best runs':won?'Bramblewrath felled — score raised by '+Math.round((WINB-1)*100)+'% for finishing':newBest?(prevBest?'Beat your previous best of '+grp(prevBest):'Your first run on the board'):'Best so far: '+grp(best)+' — '+grp(best-runScore_last)+' more to beat it',W/2,top+126);
+const tw=Math.min(560,W-40),tx=W/2-tw/2,ty=top+182,n5=Math.min(5,runs.length);
+if(n5)panel(tx-28,ty-32,tw+56,90+(n5-1)*26,'#E8C766');
+if(runs.length){ctx.textAlign='left';ctx.fillStyle='#A6B58C';ctx.font='700 12px '+F;
 ctx.fillText('YOUR BEST RUNS',tx,ty);
-ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(tx,ty+8);ctx.lineTo(tx+tw,ty+8);ctx.stroke()}
+ctx.strokeStyle='rgba(232,223,192,.28)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(tx,ty+8);ctx.lineTo(tx+tw,ty+8);ctx.stroke()}
 runs.slice(0,5).forEach((r,i)=>{const y=ty+34+i*26,me=r.d===curRun;
 if(me){ctx.fillStyle='rgba(255,211,110,.14)';ctx.beginPath();ctx.roundRect(tx-8,y-16,tw+16,24,6);ctx.fill()}
-ctx.fillStyle=me?'#ffd36e':'#cfc4f5';ctx.font=(me?'700 ':'')+'15px '+F;
-ctx.textAlign='left';ctx.fillText('#'+(i+1),tx,y);ctx.fillText((r.w?'\u2605 ':'')+r.n,tx+34,y);
+ctx.fillStyle=me?'#ffd36e':'#E3D8B8';ctx.font=(me?'700 ':'')+'15px '+F;
+ctx.textAlign='left';ctx.font=(me?'700 ':'')+'15px '+FN;ctx.fillText('#'+(i+1),tx,y);ctx.font=(me?'700 ':'')+'15px '+F;ctx.fillText((r.w?'\u2605 ':'')+r.n,tx+34,y);
 const dg=DIFFS.find(o=>o.k===r.g)||DIFFS[0];ctx.fillStyle=me?'#ffd36e':dg.c;ctx.font='13px '+F;ctx.fillText(dg.n,tx+tw*.36,y);
-ctx.fillStyle=me?'#ffd36e':'#cfc4f5';ctx.font=(me?'700 ':'')+'15px '+F;
+ctx.fillStyle=me?'#ffd36e':'#E3D8B8';ctx.font=(me?'700 ':'')+'15px '+FN;
 ctx.textAlign='right';ctx.fillText(fmt(r.t),tx+tw*.64,y);ctx.fillText(r.k+' kills',tx+tw*.82,y);
-ctx.font='700 15px '+F;ctx.fillText(grp(runScore(r)),tx+tw,y)});
-const by=ty+40+Math.min(5,runs.length)*26;
+ctx.font='700 15px '+FN;ctx.fillText(grp(runScore(r)),tx+tw,y)});
+const by=n5?ty+74+(n5-1)*26:ty+40;
 stBtn=btn(by,'Run details','#8fe8ff',170);
 ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 16px '+F;
 ctx.fillText('Press Space to return to the title',W/2,by+66);

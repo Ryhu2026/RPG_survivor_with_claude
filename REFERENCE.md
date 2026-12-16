@@ -16,6 +16,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | `ET` | Enemy base stats |
 | `TIERS` | When each enemy type unlocks, and its weight |
 | `AFF` | Elite affixes |
+| `F` / `FN` | `Georgia` serif stack / `system-ui` sans | `F` for words; `FN` for pure figures (timer, scores, HP, key numerals) and text of 11px or less, because Georgia's numerals are old-style (D62) |
 | `DIFFS` | Difficulty multipliers and score weights |
 | `BINDS` / `KB` / `RESERVED` | Rebindable actives, default keys, keys that cannot be bound |
 | `DMGSP` | The spells allowed as an opening choice |
