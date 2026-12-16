@@ -192,6 +192,13 @@ check('the shield still blocks it',src.indexOf('if(p.sh){p.sh=0')<src.indexOf('i
 // The source writes the dash as an escape; the document writes the character.
 check('the health bar says so',/CRYSTAL[^']*ONE HIT/.test(src)&&/CRYSTAL \u2014 ONE HIT/.test(docs['SPELLS.md']));
 check('Crystal Edge documented as x3',/\*\*\u00d73 damage\*\*/.test(docs['SPELLS.md']));
+// Aegis Nova must scale with what it hits, or it is a dead rank-5 fork again.
+const NP=num(/NOVAP=([\d.]+)/),NB=num(/NOVAB=([\d.]+)/),NR=num(/NOVAR=(\d+)/);
+check('Nova takes 30% of maximum health',NP==='.30',NP);
+check('the boss is capped at 1.2%',NB==='.012',NB);
+check('Nova radius 150, under Bulwark 185',NR==='150'&&/const R=185/.test(src),NR);
+check('the flat value is a floor, not the damage',/Math\.max\(fl,e\.mhp\*NOVAP\)/.test(src));
+check('Nova scaling is documented',/30% of maximum health/.test(docs['SPELLS.md']));
 // A capped passive must leave the offer pool, or it is a dead card competing
 // for one of three slots. The cut-offs are derived from the caps themselves.
 const CDRB=parseFloat(num(/CDRB=([\d.]+)/)),CDRF=parseFloat(num(/CDRF=([\d.]+)/));

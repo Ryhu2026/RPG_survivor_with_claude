@@ -57,6 +57,8 @@ const M=[
  ['root shards removed', s=>s.replace('root:1,','')],
  ['eyes stop reddening', s=>s.replace('ctx.fillStyle=eyeCol();','ctx.fillStyle=BKC.eye;')],
  ['surge telegraph no longer shortens', s=>s.replace('BOSS.bloom*(1-.05*E)','BOSS.bloom')],
+ ['Nova back to a flat number', s=>s.replace('Math.max(fl,e.mhp*NOVAP)','fl')],
+ ['Nova boss cap removed', s=>s.replace('NOVAB=.012','NOVAB=.3')],
 ];
 let caught=0;
 for(const [name,fn] of M){

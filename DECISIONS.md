@@ -569,3 +569,24 @@ Two small additions, both about making the state legible rather than only lethal
 **The root surge gives 15% less warning**, 1.20s down to 1.02s at full enrage, ramping with it. This is the one enrage change that makes an existing attack harder to answer rather than simply bigger: everything else scales a number, while this takes away reaction time. It is deliberately small — a telegraph is the difference between difficulty and unfairness, and a surge that blooms in a second is still readable.
 
 Worth noting what these two have in common. [D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier) fixed an enrage that was secretly helping the player; the fix made it genuinely dangerous but no more visible. A difficulty state the player cannot see is indistinguishable from bad luck.
+
+
+### D50. Aegis Nova scaled with nothing
+
+Reported as doing almost nothing by the time you can take it. Measured over whole runs on Hard with a build carrying it, it was worse than that: **1% of all damage dealt**, from a permanent rank-5 fork.
+
+| dropped in at | Nova's share | per enemy | troll health |
+|---|---|---|---|
+| 12:00 | 1.0% | 83 | 2,271 |
+| 20:00 | 1.3% | 83 | 3,250 |
+| 28:00 | 0.3% | 83 | 3,250 |
+
+The cause is that `40 * p.dmg` scaled only with Arcane Power, while enemy health scales ×5 with time on top of its own difficulty multiplier. Eighty-three damage is 110% of a goblin and 2.6% of a troll, and the same node has to serve both.
+
+**No flat number can fix that**, which is why it was not simply raised. To matter against a late troll it would need roughly 650, which would one-shot everything in the first ten minutes. A node offered once, permanently, at a fixed point in the run has to be judged across the whole rest of the run.
+
+So it takes a **share of maximum health** — 30% — with the old flat value kept as a floor so it is never a nerf against the weak, and a flat 1.2% against the boss so a ten-second cycle cannot out-damage an entire build. Measured after: 3–8% of total damage, and 975 against the same troll that previously took 83.
+
+Percentage of **maximum**, not current, deliberately. [D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool) records what percentage-of-current does: it decays as the pool shrinks, which suits a burn and would be wrong for an instantaneous burst that should hit equally hard whenever it lands.
+
+Bulwark needed no change. It buys space rather than dealing damage, and displacement does not age.

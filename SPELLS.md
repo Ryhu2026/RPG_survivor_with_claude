@@ -128,10 +128,21 @@ Rank 5 forks on what happens when the shield goes:
 
 | Path | Effect |
 |---|---|
-| ☀️ **Aegis Nova** | The break deals **40 damage** in a 130 radius |
+| ☀️ **Aegis Nova** | The break takes **30% of maximum health** from every foe within 150, or 40 × spell damage if that is more. The boss takes a flat 1.2% |
 | 🌊 **Bulwark** | The break deals no damage but **hurls every foe within 185 outward**, clearing the ground around you for about a third of a second |
 
 Bulwark reaches further than Nova and is the only way to buy space rather than trade for it. Ironhide elites shrug off the push, as they do every other pull.
+
+**Nova scales with what it hits, and that is the whole point of it.** It used to deal a flat 40 × spell damage, which was 83 against a troll holding 3,250 health by minute 20 — 2.6% of one enemy, from a permanent rank-5 choice. Measured across whole runs it accounted for **1% of all damage dealt**. A share of maximum health instead means it is worth the same at minute 5 and minute 30:
+
+| at 20:00 | max health | before | now |
+|---|---|---|---|
+| Goblin | 75 | 83 | 83 — the flat floor still kills it outright |
+| Orc | 594 | 83 | 178 |
+| Troll | 3,250 | 83 | **975** |
+| Bramblewrath | 237,500 | 83 | 2,850 |
+
+The old flat number is kept as a floor so the change is never a nerf against weak enemies, and the boss is capped so a ten-second cycle cannot out-damage a whole build. See [D50](DECISIONS.md#d50-aegis-nova-scaled-with-nothing).
 
 ### Blink — Uncommon
 Default `Shift`. Evolves into **Phase Strike**.
