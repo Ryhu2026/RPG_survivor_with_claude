@@ -828,3 +828,23 @@ Range is unaffected. Lifetime is `shardReach / shardSpd`, so the shards still st
 **A negative result worth keeping.** The first attempt to measure this used the free-kiting bot and reported 2 shard hits at 300 against **0** at 400 — i.e. that the change made things worse. It was worthless: the bot runs directly away, and a player at 170 leaves a boss at 62 behind entirely, so the shards were never in range. The horde was also hitting the bot constantly, and every one of those hits granted i-frames that a shard then passed through harmlessly. **A bot that plays badly measures nothing**, and the failure is quiet — it returns a confident small number rather than an error. The pinned orbit exists because of this.
 
 That second point is a real design observation hiding in a broken test: **contact damage from the horde protects the player from the boss**, because one i-frame window serves against everything. Worth its own investigation, not pursued here.
+
+---
+
+## D61: The title screen is drawn, not decorated
+
+The title screen was the last place still wearing the purple-and-cyan panel style the rest of the game grew out of: a rounded rectangle for the name, three flat pills for difficulty, and a line of control hints across the bottom. Two reference images set the target — a thorned-bark wordmark, and a menu built out of carved planks in branch frames.
+
+All of it is procedural. The game still ships one HTML file and three audio files, so a wordmark image was never an option; the letterforms are a serif face wearing four stroked passes of bark, with the green fill laid over the top.
+
+**The thorns are placed on the real glyph contour.** The first attempt scattered them along the text's bounding box, and they read as a row of spikes floating above the word rather than growth coming out of it. `wmShape` now renders the word once into an offscreen canvas, walks every third column for the topmost and bottom-most opaque pixel, and caches the result keyed by size. Thorns, moss and roots are placed on those samples. It is one `getImageData` per size change, on a screen that is not running a game.
+
+Three things that only showed up on screen:
+
+- **Thorn bases were buried.** They were anchored on the contour and immediately covered by the bark stroke, which extends outward from it. They are now based a stroke-width out, so they protrude.
+- **A lit plaque drew a pale rectangle.** The glow is a radial gradient composited with `lighter`, filled into a rect sized to the plaque. The gradient's radius was larger than the rect was tall, so the rect edge cropped the falloff mid-way and left two hard horizontal seams. It fills a square of `2R` now. This is [D21](#d21-additive-glow-goes-down-before-solid-bodies)'s neighbour: that one is about *when* additive light is drawn, this one about *how far it has room to fade*.
+- **Easy always looked selected.** Its plank is mossy green by identity, so it read as chosen even with Impossible lit. Unlit plaques now take a dark wash on top.
+
+**Controls moved into their own panel**, which is what the fourth plaque is for. A line of key hints across the bottom of the art was the thing stopping the title screen from being a picture. The panel itself keeps the existing overlay style shared with Key bindings and Glossary rather than the new woodwork, so the three siblings still look like siblings.
+
+The audit gained ten checks here, including one that the wordmark still samples the contour and one that the glow fills a rect its gradient can fade inside, plus six mutations. **A menu is the one screen every player reads, and nothing else in the gate asserted a word of it** — the tagline could have reverted to the old one, or the Controls panel could have become impossible to close, and 364 passing checks would have said nothing.

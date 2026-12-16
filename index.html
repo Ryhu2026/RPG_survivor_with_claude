@@ -79,6 +79,7 @@ let muted=0,muteBtn=null;
 // Everything the player has been offered at least once. The glossary shows
 // only these, so meeting a power for the first time stays a discovery.
 let seen={},glOpen=0,glScroll=0,glMax=0,glBtn=null,glClose=null,glBox=null;
+let ctOpen=0,ctBtn=null,ctClose=null,ctBox=null;
 let won=0,stOpen=0,stScroll=0,stMax=0,stBtn=null,stClose=null,stBox=null;
 // Developer mode: compose a loadout and a clock, then drop into a run with it.
 // Runs started this way are flagged and kept off the score board.
@@ -353,6 +354,27 @@ if(!sub&&got){ctx.textAlign='right';ctx.font='700 10.5px '+F;ctx.fillStyle=col;
 ctx.fillText(RC[r][1].toUpperCase(),lx+lw-26,cy+21)}
 ctx.globalAlpha=1}
 return cy+rh}
+// Controls live in their own panel now, so the title screen is not carrying a
+// line of instructions across the bottom of the art.
+const CTRLS=[['Move','WASD or the arrow keys'],['Aim','Move the mouse — spells fire toward the cursor'],
+ ['Cast','Automatic. Every spell you own fires on its own cooldown'],
+ ['Actives','Blink, Mirror Image, Soul Harvest, Eviscerate'],
+ ['Pause','P, or Escape'],['Mute','M'],['Begin','Enter']];
+function ctrlPanel(){const w=Math.min(560,W-40),rh=46,h=92+CTRLS.length*rh+58,x=W/2-w/2,y=H/2-h/2;
+ctBox={x,y,w,h};
+ctx.fillStyle='rgba(8,18,10,.82)';ctx.fillRect(0,0,W,H);
+panel(x,y,w,h,'#9BE07A');
+ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='800 22px '+F;ctx.fillText('Controls',W/2,y+40);
+ctx.fillStyle='#8f84bd';ctx.font='13px '+F;
+ctx.fillText('All on the keyboard and mouse. Actives rebind under Key bindings.',W/2,y+62);
+let cy=y+92;
+for(const[k,v]of CTRLS){
+ ctx.textAlign='right';ctx.fillStyle='#9BE07A';ctx.font='700 15px '+F;ctx.fillText(k,x+150,cy+6);
+ ctx.textAlign='left';ctx.fillStyle='#e8defc';ctx.font='14px '+F;ctx.fillText(v,x+168,cy+6);
+ ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(x+24,cy+rh-20);ctx.lineTo(x+w-24,cy+rh-20);ctx.stroke();
+ cy+=rh}
+ctClose=btn(y+h-50,'Close','#9BE07A',150);}
 function glPanel(){const w=Math.min(640,W-32),h=Math.min(580,H-40),x=W/2-w/2,y=H/2-h/2;
 glBox={x,y,w,h};
 ctx.fillStyle='rgba(8,4,22,.82)';ctx.fillRect(0,0,W,H);
@@ -960,6 +982,7 @@ function start(){devRun=0;musicPlay();try{localStorage.setItem('arcaneName',pnam
 addEventListener('keydown',e=>{K[e.code]=1;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
 if(listen){e.preventDefault();if(e.code==='Escape'){listen=null;kbMsg=''}else setBind(listen,e.code);return}
 if(kbOpen){e.preventDefault();if(e.code==='Escape'||e.code==='Enter')kbOpen=0;return}
+if(ctOpen){e.preventDefault();if(e.code==='Escape'||e.code==='Enter')ctOpen=0;return}
 if(glOpen||stOpen||dvOpen){e.preventDefault();
 const sc=glOpen?'gl':stOpen?'st':'dv',mv=d=>{if(sc==='gl')glScroll=Math.max(0,Math.min(glMax,glScroll+d));
 else if(sc==='st')stScroll=Math.max(0,Math.min(stMax,stScroll+d));
@@ -991,7 +1014,8 @@ cv.addEventListener('wheel',e=>{if(!glOpen&&!stOpen&&!dvOpen)return;e.preventDef
 if(glOpen)glScroll=Math.max(0,Math.min(glMax,glScroll+e.deltaY));
 else if(stOpen)stScroll=Math.max(0,Math.min(stMax,stScroll+e.deltaY));
 else dvScroll=Math.max(0,Math.min(dvMax,dvScroll+e.deltaY))},{passive:false});
-cv.addEventListener('click',()=>{if(glOpen){if(hit(glClose)||!hit(glBox))glOpen=0;return}
+cv.addEventListener('click',()=>{if(ctOpen){if(hit(ctClose)||!hit(ctBox))ctOpen=0;return}
+if(glOpen){if(hit(glClose)||!hit(glBox))glOpen=0;return}
 if(stOpen){if(hit(stClose)||!hit(stBox))stOpen=0;return}
 if(dvOpen){const a=dvHit();if(a)dvAct(a);else if(hit(dvGo))devStart();
 else if(hit(dvClose)||!hit(dvBox))dvOpen=0;return}
@@ -999,7 +1023,7 @@ if(S==='level'){for(let i=0;i<choices.length;i++){const[x,y,w,h]=cr(i);if(mx>=x&
 if(kb){listen=kb.k;kbMsg=''}
 else if(hit(closeBtn)||!hit(panelBox)){kbOpen=0;listen=null;kbMsg=''}
 else if(listen){listen=null;kbMsg=''}}
-else if(S==='title'){if(hit(nameBox))nameF=1;else if((nameF=0,hit(muteBtn)))toggleMute();else if(hit(kbBtn))kbOpen=1;else if(hit(glBtn)){glOpen=1;glScroll=0}else if(hit(dvBtn)){dvOpen=1;dvScroll=0}else{const b=dbox.find(hit);if(b)diff=b.i;else start()}}
+else if(S==='title'){if(hit(nameBox))nameF=1;else if((nameF=0,hit(muteBtn)))toggleMute();else if(hit(kbBtn))kbOpen=1;else if(hit(glBtn)){glOpen=1;glScroll=0}else if(hit(ctBtn))ctOpen=1;else if(hit(dvBtn)){dvOpen=1;dvScroll=0}else{const b=dbox.find(hit);if(b)diff=b.i;else start()}}
 else if(S==='over'){if(hit(stBtn)){stOpen=1;stScroll=0}else{S='title';nameF=pname?0:1}}
 else if(S==='play'){if(hit(muteBtn))toggleMute()}
 else if(S==='pause'){if(hit(muteBtn))toggleMute();
@@ -1592,31 +1616,247 @@ ctx.fillStyle='#fff';ctx.font='800 19px '+F;ctx.fillText(name,w/2,142);
 ctx.fillStyle='#cfc4f5';ctx.font='13px '+F;wrap(desc,w/2,170,w-26,17);
 ctx.fillStyle='rgba(255,255,255,.1)';ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(w/2-15,h-44,30,30,9);ctx.fill();ctx.stroke();
 ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='700 17px '+F;ctx.fillText(String(i+1),w/2,h-23);ctx.restore()}
+// --- Title-screen woodwork -------------------------------------------------
+// Everything on the title is carved timber wrapped in thorned branches, so the
+// menu belongs to the forest the run happens in instead of floating above it.
+// All of it is procedural: the game still ships one file and three sounds.
+const FS='Georgia,"Iowan Old Style","Palatino Linotype",serif';
+const TW={bk:'#43301F',bkL:'#6E5134',bkH:'#9A7445',bkD:'#241709',
+ moss:'#4E7B2E',moss2:'#7FB345',leaf:'#8CC24E',gild:'#E8DFC0'};
+// Deterministic per-index noise, so nothing on the title jitters per frame.
+const nz=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const rgba=(h,a)=>'rgba('+parseInt(h.slice(1,3),16)+','+parseInt(h.slice(3,5),16)+','+parseInt(h.slice(5,7),16)+','+a+')';
+// A hooked thorn: a curved spike growing out of whatever edge it sits on.
+function thornAt(x,y,a,len,wid,col){const c=Math.cos(a),si=Math.sin(a),px=-si,py=c,hook=len*.34;
+ ctx.fillStyle=col;ctx.beginPath();
+ ctx.moveTo(x+px*wid,y+py*wid);
+ ctx.quadraticCurveTo(x+c*len*.55+px*wid*.9+px*hook*.5,y+si*len*.55+py*wid*.9+py*hook*.5,x+c*len+px*hook,y+si*len+py*hook);
+ ctx.quadraticCurveTo(x+c*len*.5-px*wid*.2,y+si*len*.5-py*wid*.2,x-px*wid,y-py*wid);
+ ctx.closePath();ctx.fill()}
+// A clump of moss with a drip or two, for the top edge of anything old.
+function mossAt(x,y,w,seed){const n=nz(seed);
+ ctx.fillStyle=TW.moss;ctx.beginPath();
+ for(let i=0;i<5;i++){const t=i/4,q=nz(seed+i*7);
+  ctx.ellipse(x+(t-.5)*w,y+q*2-.5,w*(.22+q*.12),2.4+q*2.2,0,0,TAU)}
+ ctx.fill();
+ ctx.fillStyle=TW.moss2;ctx.beginPath();
+ for(let i=0;i<4;i++){const t=i/3,q=nz(seed+i*13+3);
+  ctx.ellipse(x+(t-.5)*w*.82,y-1+q*1.4,w*(.15+q*.08),1.8+q*1.4,0,0,TAU)}
+ ctx.fill();
+ if(n>.45){const dx=x+(n-.5)*w*.7,dl=6+n*12;ctx.fillStyle=TW.moss;ctx.beginPath();
+  ctx.moveTo(dx-3,y);ctx.quadraticCurveTo(dx-2,y+dl,dx,y+dl+3);
+  ctx.quadraticCurveTo(dx+2,y+dl,dx+3,y);ctx.closePath();ctx.fill()}}
+// The little leaf flourish that sits either side of a heading.
+function sprig(x,y,dir,sc,col){ctx.save();ctx.translate(x,y);ctx.scale(dir*sc,sc);
+ ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(10,-1,22,-4);ctx.stroke();
+ ctx.fillStyle=col;
+ for(const[lx,ly,r]of[[7,-1,-.7],[14,-2.5,-.5],[19,-4,-.35]]){
+  ctx.save();ctx.translate(lx,ly);ctx.rotate(r);
+  ctx.beginPath();ctx.ellipse(0,-3.4,2.4,4.2,0,0,TAU);ctx.fill();ctx.restore()}
+ ctx.restore()}
+// A carved plank inside a thorned branch frame. Every box on the title is one.
+// o: {top,bot,acc,lit,thorn,moss,spine}
+function plaque(x,y,w,h,o){o=o||{};const r=Math.min(13,h*.34),cx=x+w/2,cy=y+h/2;
+ const acc=o.acc||'#C9A36A',sd=o.seed||0;
+ // Additive glow goes down BEFORE anything solid, or it bleaches the wood. D21.
+ if(o.lit){ctx.save();ctx.globalCompositeOperation='lighter';
+  // The gradient must reach zero INSIDE the rect it fills, or the rect edge
+  // crops the falloff and the glow shows up as a pale box. It did. D61.
+  const R=Math.max(w,h)*.62;ctx.translate(cx,cy);ctx.scale(1,Math.max(.42,h/w*2.1));
+  const g=ctx.createRadialGradient(0,0,h*.2,0,0,R);
+  g.addColorStop(0,rgba(acc,.30));g.addColorStop(.55,rgba(acc,.10));g.addColorStop(1,rgba(acc,0));
+  ctx.fillStyle=g;ctx.fillRect(-R,-R,R*2,R*2);ctx.restore()}
+ const rr=(a,b,c,d,rad)=>{ctx.beginPath();ctx.roundRect(a,b,c,d,rad)};
+ // Thorns first so the frame overlaps their roots.
+ if(o.thorn){const per=Math.max(3,Math.round(w/34));
+  for(let i=0;i<per;i++){const t=(i+.5)/per,tx=x+w*t,q=nz(sd+i*5);
+   thornAt(tx,y+2,-Math.PI/2+(q-.5)*.9,o.thorn*(.75+q*.7),o.thorn*.3,TW.bkD);
+   const q2=nz(sd+i*5+99);
+   thornAt(x+w*(1-t),y+h-2,Math.PI/2+(q2-.5)*.9,o.thorn*(.7+q2*.7),o.thorn*.28,TW.bkD)}
+  for(let i=0;i<2;i++){const t=(i+.5)/2,q=nz(sd+i*31+7);
+   thornAt(x+1,y+h*t,Math.PI+(q-.5)*.8,o.thorn*(.7+q*.6),o.thorn*.28,TW.bkD);
+   thornAt(x+w-1,y+h*t,(q-.5)*.8,o.thorn*(.7+q*.6),o.thorn*.28,TW.bkD)}}
+ // Plank.
+ const g2=ctx.createLinearGradient(0,y,0,y+h);
+ g2.addColorStop(0,o.top||'#5A4229');g2.addColorStop(.55,o.bot||'#3A2817');g2.addColorStop(1,o.bot2||o.bot||'#2C1E10');
+ rr(x,y,w,h,r);ctx.fillStyle=g2;ctx.fill();
+ // Grain, clipped to the plank.
+ ctx.save();rr(x,y,w,h,r);ctx.clip();ctx.strokeStyle='rgba(0,0,0,.20)';ctx.lineWidth=1.4;
+ for(let i=0;i<4;i++){const gy=y+h*(i+.6)/4.6+nz(sd+i*17)*3;
+  ctx.beginPath();ctx.moveTo(x,gy);ctx.bezierCurveTo(x+w*.3,gy-3,x+w*.65,gy+3,x+w,gy-1);ctx.stroke()}
+ ctx.restore();
+ // Branch frame: dark body, lit top edge.
+ ctx.lineJoin='round';
+ rr(x,y,w,h,r);ctx.strokeStyle=TW.bkD;ctx.lineWidth=9;ctx.stroke();
+ rr(x,y,w,h,r);ctx.strokeStyle=o.frame||TW.bkL;ctx.lineWidth=5.5;ctx.stroke();
+ rr(x+.5,y+.5,w-1,h-1,r);ctx.strokeStyle=rgba(TW.bkH,.55);ctx.lineWidth=1.6;ctx.stroke();
+ // Knots at the corners, where real branches would be lashed.
+ for(const[kx,ky]of[[x+r*.7,y+r*.7],[x+w-r*.7,y+r*.7],[x+r*.7,y+h-r*.7],[x+w-r*.7,y+h-r*.7]]){
+  ctx.fillStyle=TW.bkL;ctx.beginPath();ctx.ellipse(kx,ky,5,4.2,.4,0,TAU);ctx.fill();
+  ctx.fillStyle=TW.bkD;ctx.beginPath();ctx.ellipse(kx,ky,2.2,1.8,.4,0,TAU);ctx.fill()}
+ // A vine creeping along the frame, and moss where it has sat longest.
+ if(o.spine){ctx.strokeStyle=rgba(TW.moss,.85);ctx.lineWidth=2.2;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x+w*.12,y+1);
+  ctx.bezierCurveTo(x+w*.3,y-4,x+w*.52,y+7,x+w*.74,y+1);ctx.stroke();
+  for(const t of[.22,.38,.62]){const lx=x+w*t,ly=y+2+Math.sin(t*9)*3;
+   ctx.fillStyle=TW.leaf;ctx.save();ctx.translate(lx,ly);ctx.rotate(-.6+t);
+   ctx.beginPath();ctx.ellipse(0,-4,2.6,4.6,0,0,TAU);ctx.fill();ctx.restore()}}
+ if(o.moss){mossAt(x+w*.22,y+2,w*.26,sd+3);mossAt(x+w*.78,y+h-2,w*.2,sd+11)}
+ if(o.lit){rr(x+2,y+2,w-4,h-4,r);ctx.strokeStyle=rgba(acc,.75);ctx.lineWidth=2;ctx.stroke()}
+ // An unlit plank sits back into the shade, so a green one does not keep
+ // reading as selected next to the chosen option.
+ else{rr(x,y,w,h,r);ctx.fillStyle='rgba(5,13,7,.30)';ctx.fill()}}
+// The wordmark: thorned bark letterforms with the spell-light caught inside.
+// The thorns, moss and roots are placed on the real glyph contour, sampled
+// once into a cache, so they grow out of the letters instead of floating in a
+// row above them. Recomputed only when the size changes.
+let wmC=null;
+function wmShape(sz){const key='Thornfall|'+sz;
+ if(wmC&&wmC.key===key)return wmC;
+ const oc=document.createElement('canvas'),pad=Math.ceil(sz*.5);
+ const probe=ctx.font;ctx.font='700 '+sz+'px '+FS;
+ const wd=ctx.measureText('Thornfall').width;ctx.font=probe;
+ oc.width=Math.ceil(wd)+pad*2;oc.height=Math.ceil(sz*1.6);
+ const o2=oc.getContext('2d');o2.font='700 '+sz+'px '+FS;
+ o2.textAlign='center';o2.textBaseline='alphabetic';o2.fillStyle='#fff';
+ o2.fillText('Thornfall',oc.width/2,sz*1.05);
+ const d=o2.getImageData(0,0,oc.width,oc.height).data,top=[],bot=[];
+ for(let x=0;x<oc.width;x+=3){let t=-1,bm=-1;
+  for(let y=0;y<oc.height;y++)if(d[(y*oc.width+x)*4+3]>140){if(t<0)t=y;bm=y}
+  if(t>=0){top.push([x,t]);bot.push([x,bm])}}
+ wmC={key,top,bot,w:oc.width,base:sz*1.05,wd};
+ return wmC}
+function wordmark(cx,by,sz){const txt='Thornfall',S=wmShape(sz);
+ // Canvas x,y for a sample taken in the offscreen probe.
+ const PX=x=>cx-S.w/2+x, PY=y=>by-S.base+y;
+ ctx.save();ctx.textAlign='center';ctx.textBaseline='alphabetic';
+ ctx.font='700 '+sz+'px '+FS;
+ // Roots, dropping from the underside of the letters.
+ for(let i=0;i<12;i++){const k=Math.floor(S.bot.length*(i+.5)/12),p0=S.bot[k];
+  if(!p0)continue;const q=nz(i*3+1),rx=PX(p0[0]),ry=PY(p0[1])-sz*.03;
+  bRoot(rx,ry,rx+(q-.5)*sz*.6,ry+sz*(.16+q*.28),sz*.085,sz*.014,TW.bk,i*2.3);
+  if(q>.5)bRoot(rx,ry,rx+(q-.5)*sz*1.2,ry+sz*(.12+q*.16),sz*.055,sz*.011,TW.bkL,i*1.7)}
+ // Light behind the letters.
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ const R=S.wd*.58,gl=ctx.createRadialGradient(cx,by-sz*.34,sz*.1,cx,by-sz*.34,R);
+ gl.addColorStop(0,'rgba(104,255,150,.26)');gl.addColorStop(.5,'rgba(70,220,120,.10)');
+ gl.addColorStop(1,'rgba(104,255,150,0)');
+ ctx.fillStyle=gl;ctx.fillRect(cx-R,by-sz*.34-R,R*2,R*2);ctx.restore();
+ // Thorns on the contour, before the bark so their bases are buried.
+ for(let i=0;i<26;i++){const k=Math.floor(S.top.length*(i+.5)/26),p0=S.top[k];
+  if(!p0)continue;const q=nz(i*9+5);
+  thornAt(PX(p0[0]),PY(p0[1])-sz*.07,-Math.PI/2+(q-.5)*1.25,sz*(.17+q*.15),sz*.05,TW.bkD)}
+ for(let i=0;i<11;i++){const k=Math.floor(S.bot.length*(i+.5)/11),p0=S.bot[k];
+  if(!p0)continue;const q=nz(i*13+2);
+  thornAt(PX(p0[0]),PY(p0[1])+sz*.07,Math.PI/2+(q-.5)*1.25,sz*(.12+q*.11),sz*.04,TW.bkD)}
+ // Bark: three strokes from dark rim to lit edge.
+ ctx.lineJoin='round';ctx.lineCap='round';
+ ctx.strokeStyle=TW.bkD;ctx.lineWidth=sz*.20;ctx.strokeText(txt,cx,by);
+ ctx.strokeStyle=TW.bk;ctx.lineWidth=sz*.135;ctx.strokeText(txt,cx,by);
+ ctx.strokeStyle=TW.bkL;ctx.lineWidth=sz*.075;ctx.strokeText(txt,cx,by);
+ ctx.strokeStyle=TW.bkH;ctx.lineWidth=sz*.028;ctx.strokeText(txt,cx,by);
+ // The spell-light held inside the carving.
+ const f=ctx.createLinearGradient(0,by-sz*.78,0,by+sz*.1);
+ f.addColorStop(0,'#2A9E55');f.addColorStop(.18,'#6BE495');f.addColorStop(.38,'#8FF3B4');
+ f.addColorStop(.58,'#4CDC85');f.addColorStop(.82,'#1C9B4C');f.addColorStop(1,'#0B6B31');
+ ctx.fillStyle=f;ctx.fillText(txt,cx,by);
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ const hi=ctx.createLinearGradient(0,by-sz*.62,0,by-sz*.18);
+ hi.addColorStop(0,'rgba(190,255,214,0)');hi.addColorStop(.4,'rgba(188,255,214,.16)');
+ hi.addColorStop(1,'rgba(190,255,214,0)');
+ ctx.fillStyle=hi;ctx.fillText(txt,cx,by);ctx.restore();
+ // Moss where the bark meets the light.
+ ctx.globalAlpha=.78;
+ for(let i=0;i<6;i++){const k=Math.floor(S.top.length*(i+.55)/6),p0=S.top[k];
+  if(!p0)continue;mossAt(PX(p0[0]),PY(p0[1])+sz*.055,sz*.145,i*4+1)}
+ ctx.globalAlpha=1;
+ ctx.restore()}
+// Depth behind the menu: trunks, a vignette and a few drifting motes.
+function forestVeil(t){
+ const bgg=ctx.createLinearGradient(0,0,0,H);
+ bgg.addColorStop(0,'#13301C');bgg.addColorStop(.45,'#1B4026');bgg.addColorStop(1,'#0C2113');
+ ctx.fillStyle=bgg;ctx.fillRect(0,0,W,H);
+ // Canopy: soft masses of leaf, darkest at the edges.
+ for(let i=0;i<26;i++){const q=nz(i*11+3),q2=nz(i*11+5);
+  ctx.fillStyle='rgba(26,'+(72+q*34|0)+',40,'+(.1+q2*.14)+')';
+  ctx.beginPath();ctx.ellipse(q*W,q2*H*.55,90+q*180,52+q2*90,q*3,0,TAU);ctx.fill()}
+ // Soft-edged trunks: a hard vertical fill reads as a stripe, so each one is
+ // a horizontal gradient that fades out before it meets the next.
+ for(let i=0;i<7;i++){const q=nz(i*17+4),x=W*((i+.5)/7)+(q-.5)*W*.13,tw=(50+q*78)*1.9;
+  const a=.30+q*.22,tg=ctx.createLinearGradient(x-tw,0,x+tw,0);
+  tg.addColorStop(0,'rgba(8,22,12,0)');tg.addColorStop(.32,'rgba(8,22,12,'+a+')');
+  tg.addColorStop(.5,'rgba(6,18,10,'+(a*1.25)+')');tg.addColorStop(.68,'rgba(8,22,12,'+a+')');
+  tg.addColorStop(1,'rgba(8,22,12,0)');
+  ctx.fillStyle=tg;ctx.fillRect(x-tw,0,tw*2,H)}
+ const v=ctx.createRadialGradient(W/2,H*.46,H*.16,W/2,H*.46,Math.max(W,H)*.74);
+ v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.6,'rgba(4,16,8,.42)');v.addColorStop(1,'rgba(2,10,5,.93)');
+ ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(let i=0;i<34;i++){const q=nz(i*7+1),q2=nz(i*7+2);
+  const mx2=(q*W+t*(6+q2*10))%W,my2=(q2*H-t*(8+q*12))%H;
+  ctx.fillStyle='rgba(150,255,170,'+(.12+q*.28)+')';
+  ctx.beginPath();ctx.arc(mx2,(my2+H)%H,1+q2*1.8,0,TAU);ctx.fill()}
+ ctx.restore()}
+// A heading in gilt serif with a sprig either side.
+function heading(txt,y,sz,col){ctx.textAlign='center';ctx.font=(sz>16?'600 ':'')+sz+'px '+FS;
+ ctx.fillStyle=col||TW.gild;ctx.fillText(txt,W/2,y);
+ const hw=ctx.measureText(txt).width/2+14;
+ sprig(W/2-hw,y-sz*.3,-1,sz/15,rgba(TW.moss2,.9));
+ sprig(W/2+hw,y-sz*.3,1,sz/15,rgba(TW.moss2,.9))}
 function dim(a=.7){ctx.fillStyle='rgba(10,5,30,'+a+')';ctx.fillRect(0,0,W,H);ctx.textAlign='center'}
 function title(t,y,sz=44){ctx.font='800 '+sz+'px '+F;const g=ctx.createLinearGradient(W/2-200,0,W/2+200,0);g.addColorStop(0,'#ff9de2');g.addColorStop(.5,'#ffe9a0');g.addColorStop(1,'#8fe8ff');ctx.fillStyle=g;ctx.shadowColor='#9a6bff';ctx.shadowBlur=24;ctx.fillText(t,W/2,y);ctx.shadowBlur=0}
 function render(){const tt=performance.now()/1000;
-if(S==='title'){bg(tt*30,tt*18);
-dim(.35);title('Thornfall',H/2-194,Math.min(72,W/7));ctx.fillStyle='#e8defc';ctx.font='18px '+F;ctx.fillText('Hold your ground. Outlast the horde.',W/2,H/2-146);
-const bw=Math.min(340,W-60),bx=W/2-bw/2,by=H/2-96;
-ctx.fillStyle='#bfb2e8';ctx.font='13px '+F;ctx.fillText('Your name',W/2,by-12);
-nameBox={x:bx,y:by,w:bw,h:44};
-ctx.fillStyle='rgba(20,10,60,.85)';ctx.strokeStyle=nameF?'#8fe8ff':(hit(nameBox)?'#8fe8ff':'rgba(143,232,255,.4)');ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by,bw,44,10);ctx.fill();ctx.stroke();
-ctx.font='700 20px '+F;const nm=pname||'Wanderer';ctx.fillStyle='#fff';ctx.globalAlpha=pname?1:.4;ctx.fillText(nm,W/2,by+29);ctx.globalAlpha=1;
+if(S==='title'){forestVeil(tt);
+const S0=Math.min(1,W/1280),cx=W/2;
+wordmark(cx,H*.205,Math.min(86,W/9.6));
+heading('Rooted in shadow. Survive the wild.',H*.285,Math.round(23*S0));
+const bw=Math.min(430,W-80),bx=cx-bw/2,bh=Math.round(56*S0),by=Math.round(H*.345);
+heading('Your name',by-16,Math.round(16*S0),'#CFE3B8');
+nameBox={x:bx,y:by,w:bw,h:bh};
+plaque(bx,by,bw,bh,{seed:2,thorn:11,spine:1,acc:'#E8DFC0',lit:nameF||hit(nameBox),
+ top:'#6B4E31',bot:'#4A3420',bot2:'#3A2816'});
+ctx.textAlign='center';ctx.font='700 '+Math.round(25*S0)+'px '+FS;
+const nm=pname||'Wanderer';ctx.fillStyle='#FFF6DF';ctx.globalAlpha=pname?1:.45;
+ctx.fillText(nm,cx,by+bh*.66);ctx.globalAlpha=1;
 if(nameF&&((tt*2)|0)%2){const hw=ctx.measureText(nm).width/2;
-ctx.fillStyle='#8fe8ff';ctx.fillRect(pname?W/2+hw+5:W/2-hw-7,by+11,2,22)}
-if(!nameF){ctx.fillStyle='rgba(191,178,232,.55)';ctx.font='11px '+F;ctx.fillText('click to rename',W/2,by+58)}
-ctx.fillStyle='#bfb2e8';ctx.font='13px '+F;ctx.fillText('Difficulty',W/2,by+76);
-const pw=Math.min(150,(bw+60)/3-8),py=by+88;dbox=[];
-DIFFS.forEach((o,i)=>{const px=W/2-(3*(pw+8)-8)/2+i*(pw+8),on=i===diff;dbox.push({x:px,y:py,w:pw,h:38,i});
-ctx.fillStyle=on?'rgba(40,24,86,.95)':'rgba(20,10,60,.6)';ctx.strokeStyle=on?o.c:'rgba(255,255,255,.22)';ctx.lineWidth=on?3:1.5;
-ctx.beginPath();ctx.roundRect(px,py,pw,38,9);ctx.fill();ctx.stroke();
-ctx.fillStyle=on?o.c:'#9b90c4';ctx.font=(on?'800 ':'600 ')+'15px '+F;ctx.fillText(o.n,px+pw/2,py+24)});
-ctx.fillStyle='#9b90c4';ctx.font='13px '+F;ctx.fillText(DIFFS[diff].d,W/2,py+62);
-kbButton(py+88,1);muteButton();
-ctx.textAlign='center';ctx.font='15px '+F;ctx.fillStyle='#bfb2e8';ctx.fillText('WASD or arrows to move · mouse to aim · P pauses · M mutes',W/2,py+160);
-ctx.fillStyle='#fff';ctx.font='700 20px '+F;ctx.globalAlpha=.6+.4*Math.sin(tt*4);ctx.fillText(nameF?'Type your name, then press Enter to begin':'Press Enter to begin',W/2,py+192);ctx.globalAlpha=1;
-if(best){ctx.font='14px '+F;ctx.fillStyle='#ffd36e';ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),W/2,py+220)}
-if(kbOpen)keyPanel();if(glOpen)glPanel();if(dvOpen)dvPanel();return}
+ ctx.fillStyle='#CFE3B8';ctx.fillRect(pname?cx+hw+5:cx-hw-7,by+bh*.26,2,bh*.5)}
+if(!nameF){ctx.fillStyle='rgba(190,206,170,.6)';ctx.font=Math.round(12*S0)+'px '+FS;
+ ctx.fillText('click to rename',cx,by+bh+20)}
+const dy=by+bh+Math.round(60*S0);
+heading('Difficulty',dy-14,Math.round(16*S0),'#CFE3B8');
+const pw=Math.min(168,(bw+56)/3-10),ph=Math.round(48*S0),py=dy+6,gp=(bw+56-3*pw)/2;dbox=[];
+DIFFS.forEach((o,i)=>{const px=cx-(3*pw+2*gp)/2+i*(pw+gp),on=i===diff,hv=hit({x:px,y:py,w:pw,h:ph});
+ dbox.push({x:px,y:py,w:pw,h:ph,i});
+ const st=i===0?{top:'#5E8438',bot:'#36541F',frame:'#5F7A3A',moss:1,thorn:9}
+  :i===1?{top:'#6B4E31',bot:'#422D1A',thorn:10,spine:1}
+  :{top:'#4A2320',bot:'#24100F',frame:'#5E2A22',thorn:16};
+ plaque(px,py,pw,ph,Object.assign({seed:20+i*40,acc:o.c,lit:on||hv},st));
+ ctx.textAlign='center';ctx.font=(on?'700 ':'600 ')+Math.round((i===2?20:21)*S0)+'px '+FS;
+ ctx.fillStyle=on?'#FFF6DF':'rgba(255,246,223,.72)';
+ if(on){ctx.shadowColor=o.c;ctx.shadowBlur=14}
+ ctx.fillText(o.n,px+pw/2,py+ph*.66);ctx.shadowBlur=0});
+ctx.textAlign='center';ctx.fillStyle='#BFD3A8';ctx.font=Math.round(15*S0)+'px '+FS;
+ctx.fillText(DIFFS[diff].d,cx,py+ph+Math.round(30*S0));
+const row=[['Key bindings','#8FE8FF',b=>kbBtn=b],['Glossary','#FFD36E',b=>glBtn=b],
+ ['Controls','#9BE07A',b=>ctBtn=b]];
+if(1)row.push(['Developer','#FF8DA1',b=>dvBtn=b]);else dvBtn=null;
+const n=row.length,qw=Math.min(228,(W-70)/n-10),qh=Math.round(50*S0),qy=py+ph+Math.round(52*S0),qg=10;
+row.forEach(([lab,col,set],i)=>{const qx=cx-(n*qw+(n-1)*qg)/2+i*(qw+qg),b={x:qx,y:qy,w:qw,h:qh};
+ set(b);const hv=hit(b);
+ plaque(qx,qy,qw,qh,{seed:300+i*50,acc:col,lit:hv,thorn:10,spine:i===1||i===2,
+  top:'#5A4229',bot:'#33230f'});
+ ctx.textAlign='center';ctx.font='700 '+Math.round(19*S0)+'px '+FS;ctx.fillStyle=col;
+ if(hv){ctx.shadowColor=col;ctx.shadowBlur=12}
+ ctx.fillText(lab,qx+qw/2,qy+qh*.65);ctx.shadowBlur=0});
+muteButton();
+ctx.textAlign='center';ctx.fillStyle='#FFF6DF';ctx.font='600 '+Math.round(21*S0)+'px '+FS;
+ctx.globalAlpha=.55+.45*Math.sin(tt*4);
+ctx.fillText(nameF?'Type your name, then press Enter to begin':'Press Enter to begin',cx,qy+qh+Math.round(44*S0));
+ctx.globalAlpha=1;
+if(best){ctx.font=Math.round(14*S0)+'px '+FS;ctx.fillStyle='#E8C97A';
+ ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,qy+qh+Math.round(72*S0))}
+if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();return}
 const p=G.p;world(p.x-W/2,p.y-H/2);hud();minimap();if(S==='play')flyout();
 if(S==='level'){dim();ctx.fillStyle='#fff';title(G.brFor?SP[G.brFor].n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
 else if(S==='pause'){dim(.72);title('Paused',H/2-142,42);

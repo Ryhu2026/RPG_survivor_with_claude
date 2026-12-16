@@ -332,6 +332,28 @@ check('ENEMIES no longer promises a 150s ramp',!/ramping over 150s/.test(docs['E
 check('the attribution split is in SPELLS',
  /credited to Mirror Image/.test(docs['SPELLS.md'])&&/D54/.test(docs['SPELLS.md']));
 check('BOSSENR2 is in REFERENCE',/BOSSENR2/.test(docs['REFERENCE.md'])&&/1845/.test(docs['REFERENCE.md']));
+// The title screen. Its wording and its woodwork are both checked, because a
+// menu is the one screen every player reads and nothing else asserts it.
+check('the tagline is the current one',/Rooted in shadow\. Survive the wild\./.test(src));
+check('the old tagline is gone',!/Hold your ground\. Outlast the horde\./.test(src));
+check('controls left the title screen for their own panel',
+ !/WASD or arrows to move \u00b7 mouse to aim/.test(src)&&/function ctrlPanel\(\)/.test(src));
+check('the Controls plaque is on the title row',/\['Controls','#9BE07A'/.test(src));
+check('the Controls panel opens and closes',
+ /hit\(ctBtn\)\)ctOpen=1/.test(src)&&/hit\(ctClose\)\|\|!hit\(ctBox\)\)ctOpen=0/.test(src)
+ &&/if\(ctOpen\)\{e\.preventDefault\(\);if\(e\.code==='Escape'\|\|e\.code==='Enter'\)ctOpen=0/.test(src));
+check('every control the panel lists is really bound',(()=>{
+ const m=/const CTRLS=\[([\s\S]*?)\];/.exec(src);if(!m)return false;
+ return /'Move'/.test(m[1])&&/'Aim'/.test(m[1])&&/'Pause'/.test(m[1])&&/'Mute'/.test(m[1])
+  &&/KeyM/.test(src)&&/KeyP/.test(src)})());
+check('the woodwork is drawn, not an asset',
+ /function plaque\(/.test(src)&&/function wordmark\(/.test(src)&&/function thornAt\(/.test(src));
+check('the wordmark places thorns on the real glyph contour',
+ /function wmShape\(/.test(src)&&/getImageData/.test(src)&&/wmC&&wmC\.key===key/.test(src));
+check('a lit plaque fills a rect its gradient fades inside',
+ /ctx\.fillRect\(-R,-R,R\*2,R\*2\)/.test(src));
+check('an unlit plaque is shaded back',/else\{rr\(x,y,w,h,r\);ctx\.fillStyle='rgba\(5,13,7,\.30\)'/.test(src));
+check('controls are documented',/## Controls/.test(docs['README.md'])&&/Controls/.test(docs['README.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])
  check('no '+why+' icon in the game',!src.includes(g));
