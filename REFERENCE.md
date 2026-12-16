@@ -82,7 +82,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Armor icon | 🧿 | Was 🪖, a military helmet, which belonged to a different game |
 | `p.glass` | 0 / 1 | Crystal Edge. Set by `applyArt`, read in `playerHit`, where it replaces the damage with the player's whole remaining health |
 | Crystal Edge | `#9ef1ff` | The crystal health bar, the character's glow and the turning shards |
-| `BOSST` / `BOSSENR` | 1680 / 1800 | Bramblewrath arrives at 28:00; enrage begins at 30:00 |
+| `BOSST` / `BOSSENR` / `BOSSENR2` | 1680 / 1800 / 1845 | Bramblewrath arrives at 28:00; enrages at 30:00 and reaches full fury at 30:45 |
+| `enr()` | 0, 1.5 or 3 | Two discrete steps, never a ramp. Scales speed, contact damage, surge rate, shard count and telegraph length |
 | `BOSSHP` | 190000 | Before `DIFFS.hp`. Set directly, not through the usual time scaling |
 | `BOSS` | surge 6.5, bloom 1.2, surgeR 78, surgeD 34, novaR 135, novaHold 1.9, novaCD 4.5, novaD 46, coreEvery 12, coreFor 4.2, coreR 150, coreMul 3 | The whole fight in one table |
 | `enr()` | 0 to 3 | Enrage ramp, `(t-1800)/50` clamped, so full at 32:30. Scales speed (×1.9), contact damage (×2.35), surge rate and count, shard count and damage. **Not** the core cadence |

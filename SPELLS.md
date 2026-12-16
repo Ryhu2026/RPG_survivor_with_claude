@@ -215,6 +215,8 @@ So the choice is two bodies covering two places against one body hitting harder 
 
 A literal full-power copy was tried first and was not a choice at all — see [D51](DECISIONS.md#d51-mirror-image-forks-and-a-literal-copy-was-not-a-choice).
 
+**An image's damage is credited to Mirror Image**, not to the spell it copied. This matters for reading the end-of-run panel: because the image calls the same `cast()` the player does, its damage was originally tagged with the spell's own name and disappeared into the Fireball, Chain Lightning, Gravity Well and Arcane Missile rows. The fork's whole contribution showed as a few dozen points of leftover rank-4 bolt, and the four spells it fed were each reading high. A Gravity Well carries the tag with it, since it keeps dealing damage long after the cast that made it. See [D54](DECISIONS.md#d54-mirror-images-damage-was-being-credited-to-four-other-spells).
+
 ### Gravity Well — Uncommon
 Forks at rank 5.
 

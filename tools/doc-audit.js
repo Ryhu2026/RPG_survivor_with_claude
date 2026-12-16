@@ -133,7 +133,7 @@ check('arrow damage 1.15x its contact damage',
  /d:e\.dmg\*1\.15/.test(src)&&docs['ENEMIES.md'].includes('1.15'));
 const USED=['SPDCAP','ELITEI','IFRAME','WARD_R','CHIEF_R','ARMPR','ARMCAP','WINB',
  'ARCT','ARCR','NOVAR','NOVAF','NOVAP','NOVAB','ECHOP','TWINP','PARAC','BLKI','BLKR','BLKZ',
- 'BOSST','BOSSENR','BOSSHP','CDRB','CDRF','PSMAX','ARC','WLF','BOSS','DSC'];
+ 'BOSST','BOSSENR','BOSSENR2','BOSSHP','CDRB','CDRF','PSMAX','ARC','WLF','BOSS','DSC'];
 for(const n of USED){const uses=(src.match(new RegExp('\\b'+n+'\\b','g'))||[]).length;
  check('constant '+n+' is read somewhere, not just declared',uses>=2,uses+' mention(s)')}
 for(const [n,re,want,phrase,file] of C){const got=num(re);
@@ -258,7 +258,7 @@ check('Quick Cast caps at rank 12',Math.ceil(Math.log(CDRF)/Math.log(CDRB))===12
 check('the ceilings are documented',/Regeneration at rank 5, Armor at rank 12, Quick Cast at rank 12/.test(docs['SPELLS.md']));
 // Bramblewrath. The boss is the win condition, so the things that could
 // silently undo it are each checked rather than trusted.
-const BT=num(/BOSST=(\d+)/),BE=num(/BOSSENR=(\d+)/),BH=num(/BOSSHP=(\d+)/);
+const BT=num(/BOSST=(\d+)/),BE=num(/BOSSENR=(\d+)/),BE2=num(/BOSSENR2=(\d+)/),BH=num(/BOSSHP=(\d+)/);
 check('boss arrives at 28:00',BT==='1680',BT);
 check('enrage begins at 30:00',BE==='1800',BE);
 check('boss health 190000 before difficulty',BH==='190000',BH);
@@ -279,9 +279,32 @@ check('the fight is documented',/## Bramblewrath, the end boss/.test(docs['ENEMI
 // their triple-damage window and made the boss easier the angrier it got.
 check('enrage does not shorten the core cadence',
  /if\(e\.core<=0\)e\.cw=BOSS\.coreEvery\}/.test(src)&&!/coreEvery\/\(1\+E/.test(src));
-check('enrage reaches full inside the run',/G\.t-BOSSENR\)\/50/.test(src));
+check('enrage is two steps, not a ramp',
+ /const enr=\(\)=>!G\.bs\?0:G\.t>=BOSSENR2\?3:G\.t>=BOSSENR\?1\.5:0;/.test(src)
+ &&!/G\.t-BOSSENR\)\/50/.test(src));
+check('full fury at 30:45',BE2==='1845',BE2);
+// A run that ends on target is over by ~32:00. Full fury has to land before
+// that or the stage is decoration the player never meets.
+check('full fury lands inside a run that ends on target',+BE2-+BT<=180,+BE2-+BT);
+check('the second step is after the first',+BE2>+BE);
+check('both stages are announced',
+ /G\.enraged=2;G\.msg=\{s:'Bramblewrath is consumed by fury'/.test(src)
+ &&/G\.enraged=1;G\.msg=\{s:'Bramblewrath is enraged'/.test(src));
+check('the banner shows which stage',/G\.enraged>1\?'  \\u2014  FURY'/.test(src));
 check('enrage scales contact damage and speed',
  /e\.spd=BOSS\.spd\*\(1\+E\*\.3\)/.test(src)&&/e\.dmg=BOSS\.dmg\*\(1\+E\*\.45\)/.test(src));
+// An echo's damage is credited to Mirror Image. Before this the fork's whole
+// contribution was invisible, folded into the four spells it copied. D54.
+check('a phantom cast is credited to Mirror Image',/const SRC=o\?'mirror':k;/.test(src));
+check('every echoed emitter uses it',
+ /c:'#9B111E',l:1\.6,src:SRC,cm:1/.test(src)&&/c:'#E8384F',src:SRC\}/.test(src)
+ &&/pi,src:SRC,/.test(src)&&/hurt\(cur,\(10\+4\*L\)\*D,'#8FC3FF',SRC\)/.test(src));
+check('a gravity well remembers who cast it',
+ /nx:\.4,sr:SRC\}/.test(src)&&/hurt\(e,g\.dmg,'#9b5bff',g\.sr\|\|'grav'\)/.test(src));
+// The root surge deals no damage; tagging it opened an unnamed 'boss' row in
+// the player's own damage panel.
+check('the root surge opens no damage row',
+ /boom\(r\.x,r\.y,BOSS\.surgeR,0,'#A8FF4D',0,0\);/.test(src));
 check('the boss has a ranged attack',/root:1/.test(src)&&/BOSS\.shardSpd/.test(src));
 check('the boss does not collide with scenery',/if\(!e\.boss&&collide\(e,e\.r\*\.8\)\)/.test(src));
 check('it flattens what it touches',/function smash\(e\)/.test(src)&&/HC\.delete\(i\*100003\+j\)/.test(src));
@@ -293,6 +316,14 @@ check('the eyes redden on enrage',/const eyeCol=/.test(src)&&/EYE_MAD=\[255,59,4
 check('the surge telegraph shortens 15% at full enrage',
  /BOSS\.bloom\*\(1-\.05\*E\)/.test(src)&&Math.abs(1.2*(1-.05*3)-1.02)<1e-9);
 check('both stated in ENEMIES',/1\.02s/.test(docs['ENEMIES.md'])&&/#FF3B2E/.test(docs['ENEMIES.md']));
+// Prose is where the drift hides, so the stages are checked as words too.
+check('the two stages are in ENEMIES',/two steps, not a ramp/.test(docs['ENEMIES.md'])
+ &&/30:45/.test(docs['ENEMIES.md'])&&/#DB9D43/.test(docs['ENEMIES.md']));
+check('ENEMIES no longer promises a 150s ramp',!/ramping over 150s/.test(docs['ENEMIES.md'])
+ &&!/reaching full strength at \*\*32:30\*\*/.test(docs['ENEMIES.md']));
+check('the attribution split is in SPELLS',
+ /credited to Mirror Image/.test(docs['SPELLS.md'])&&/D54/.test(docs['SPELLS.md']));
+check('BOSSENR2 is in REFERENCE',/BOSSENR2/.test(docs['REFERENCE.md'])&&/1845/.test(docs['REFERENCE.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])
  check('no '+why+' icon in the game',!src.includes(g));

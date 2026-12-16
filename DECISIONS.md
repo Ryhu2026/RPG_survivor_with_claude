@@ -640,3 +640,79 @@ Fixed two ways. Each of the nine now has an assertion on the line that applies i
 **That net immediately found a dead constant.** `ENDT=1800` had been validated against the documents all along, and nothing has read it since Bramblewrath took over the clock — the audit was carefully checking that a number nobody used still equalled 1800. Removed.
 
 The lasting point is about what a passing count means. The gate reports 345 checks; before this sweep, nine of them were decorative. [D40](DECISIONS.md#d40-the-audit-was-measured-and-it-caught-1-of-19) made the same discovery at a larger scale and the response was the mutation tool itself. **The tool only helps if it is pointed at the checks as deliberately as at the code**, and a check written in the same commit as the feature it guards is exactly the one most likely to assert the easy half.
+
+---
+
+## D54: Mirror Image's damage was being credited to four other spells
+
+A winning Impossible run reported **Mirror Image: 84 damage, 0%** on a build running Echo of the Caster for most of the game. The player read the panel as showing four well-balanced spells at 32/25/18/17 and one dead fork.
+
+The panel was wrong. Since D51 both Mirror Image paths cast through the player's own `cast(k,L,o)`, and every emitter inside it tagged its damage with the spell's name — `src:'fire'`, `src:'missile'`, `hurt(...,'bolt')`. So an echo's Fireball was counted as Fireball. The 84 was leftover from before rank 5, when an image still had its own weak bolt and that bolt was the only thing tagged `mirror`.
+
+Two consequences, and the second is the one that matters:
+
+1. The fork looked worthless. Nothing in the panel showed what it was worth.
+2. **The four spells it copied were each reading high**, by an amount nobody could see. The "evenly balanced" conclusion was drawn from an instrument with a systematic bias in it.
+
+Fixed with a single source override at the top of `cast`:
+
+```js
+const SRC = o ? 'mirror' : k;
+```
+
+Every emitter in `cast` now uses `SRC`. A Gravity Well carries it as `sr`, because the well keeps damaging for three seconds after the cast that made it and the tick loop has no idea who cast it by then.
+
+Measured after the change on a four-spell Echo build, 200 seconds: fire 167,021 / missile 22,604 / grav 5,737 / bolt 3,663 / **mirror 5,891**. That 5,891 was previously spread across the other four.
+
+This is the third time a damage source has been mis-attributed or missing — the elite XP ×6/×10 drift and the two sources absent from the statistics entirely were the first two. The pattern is the same each time: the game is correct, the instrument that measures it is not, and the error is invisible precisely because the total still adds up.
+
+**The lesson is narrower than "check the stats".** All three errors were introduced by a change that was right about behaviour and silent about accounting. A change that alters *who deals damage* has to say so in the panel in the same commit, exactly as it has to say so in the documents.
+
+---
+
+## D55: The enrage ramp finished after the run did
+
+Enrage was a continuous ramp: `E = min(3, (t - 1800) / 50)`, reaching full strength 150 seconds after it began, at **32:30**.
+
+A run that ends on target does not get there. The first Impossible clear killed Bramblewrath at **30:17**, seventeen seconds into a ramp that needed a hundred and fifty. At that moment `E` was 0.34 of 3 — the eyes were still `#b6ff57` green, the shards were still a fan of three, and the player reported, correctly, that the boss never enraged.
+
+So the entire back half of the mechanic was written for a part of the run that is explicitly out of scope. ENEMIES.md documented a "full enrage" column that described a state essentially nobody would see, and D47's whole investigation into core uptime at full enrage was about a condition that only exists past 32:30.
+
+Replaced with two discrete steps:
+
+```js
+const enr = () => !G.bs ? 0 : G.t >= BOSSENR2 ? 3 : G.t >= BOSSENR ? 1.5 : 0;
+```
+
+- **30:00** — `E = 1.5`. Amber eyes, banner reads `ENRAGED`, five shards per fan.
+- **30:45** — `E = 3`. Red eyes, banner reads `FURY`, six shards.
+
+Nothing about what `E` scales changed; only when it arrives. Both stages now land inside the 30:00–32:00 window the fight was designed around, and 35:00 is where it was always meant to be: unsurvivable.
+
+A step is also more legible than a ramp. A value that creeps 2% per second is not a thing a player can perceive; a jump that recolours the eyes and renames the banner is.
+
+**Reversal note on D47.** D47 measured core uptime "at full enrage" and fixed a cadence bug there. The fix stands and the measurement stands — but the condition it was measured under was one almost no run reached. Full enrage is now a real part of the fight, which makes D47 more important than it was when it was written, not less.
+
+---
+
+## D56: A mutation that no longer applies is a failure, not a note
+
+Changing the enrage curve orphaned a mutation that targeted the old one. `audit-mutate.js` printed:
+
+```
+SKIP (pattern not found)  enrage ramp back to 7.5 minutes
+```
+
+and carried on, exiting 0, reporting `84 of 85 caught`.
+
+That is the exact defect the mutation tool exists to catch, occurring in the mutation tool. A mutation whose target text has changed stops testing anything at all, says so in a line that reads like housekeeping, and leaves a summary that still looks healthy. The pre-commit hook would have passed.
+
+`SKIP` is now `DEAD`, it is counted, and it fails the run:
+
+```js
+if (dead || caught + dead !== M.length) process.exit(1);
+```
+
+The tool now holds itself to the rule it holds the audit to. The audit had to be measured before anyone knew it caught 1 of 19 ([D40](DECISIONS.md#d40-the-audit-was-measured-and-it-caught-1-of-19)); this is the same point one level up. **Every tool in a chain of guarantees needs something checking that it still runs**, and the check has to fail loudly, because a tool that degrades quietly is worse than no tool — it supplies confidence without supplying cover.
+
+Current state: 359 audit checks, 84 mutations, 84 caught, 0 dead.

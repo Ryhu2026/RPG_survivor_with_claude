@@ -192,7 +192,7 @@ A root-and-bramble colossus, and the only enemy in the game that is not made of 
 | Speed | 62 |
 | Radius | 72, more than double a troll's |
 | Arrives | 28:00, with a 25-second warning |
-| Enrage | from 30:00, ramping over 150s |
+| Enrage | two steps: 30:00, then 30:45 |
 
 Its health is set directly rather than run through the usual time scaling, and the number comes from measurement rather than taste: single-target damage at 30:00 is around 3,600 for a strong Meteor build, so 237,500 is a fight of roughly a minute for a player who has built well, and considerably longer for one who has not. See [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it).
 
@@ -209,7 +209,7 @@ This exists because of a measurement: against a target held at range, Thorn Wrea
 | **Root surge** | Every 6.5s, five to eight circles bloom on the ground for 1.2s and then erupt for 34 damage. They are placed ahead of your heading, so running in a straight line is punished. The bloom shortens as it enrages, to 1.02s at full — 15% less warning |
 | **Contact** | 52, so standing in it is never free |
 | **Thorn nova** | Linger within 135px for 1.9s and it detonates for 46, then waits 4.5s. This is the counterweight to the open core |
-| **Root shards** | Every 3.4s, a fan of three wooden spears at 300 px/s for 30 each. One more shard per point of enrage. This is the only attack that reaches a player kiting at range |
+| **Root shards** | Every 3.4s, a fan of three wooden spears at 300 px/s for 30 each. Five when enraged, six at full fury. This is the only attack that reaches a player kiting at range |
 
 ### It walks through the forest, not around it
 
@@ -229,19 +229,23 @@ Slows, pulls, roots and knockback do nothing to it — the same treatment the Ir
 
 ### Enrage, instead of a timer
 
-At 30:00 it enrages rather than the run ending, reaching full strength at **32:30**. A run is meant to finish around 30:00; a minute or two over is fine, and past 35:00 is out of scope, so the pressure has to arrive inside that window.
+At 30:00 it enrages rather than the run ending. It does so in **two steps, not a ramp**: half strength at **30:00**, full fury at **30:45**. A run is meant to finish around 30:00; a minute or two over is fine, and past 35:00 is out of scope, so the pressure has to arrive inside that window.
 
-| | at 30:00 | at full enrage |
-|---|---|---|
-| Speed | 62 | 118 |
-| Contact damage | 52 | 122 |
-| Root shards per fan | 3 | 6 |
-| Surges per 2 minutes | 22 | 44 |
-| Root surge warning | 1.20s | 1.02s |
-| Eyes | green `#B6FF57` | red `#FF3B2E` |
-| **Core uptime** | **24.6%** | **24.6%** |
+| | normal | enraged, 30:00 | fury, 30:45 |
+|---|---|---|---|
+| Enrage value `E` | 0 | 1.5 | 3 |
+| Speed | 62 | 90 | 118 |
+| Contact damage | 52 | 87 | 122 |
+| Root shards per fan | 3 | 5 | 6 |
+| Surges per 2 minutes | 22 | 33 | 44 |
+| Root surge warning | 1.20s | 1.11s | 1.02s |
+| Eyes | green `#B6FF57` | amber `#DB9D43` | red `#FF3B2E` |
+| Banner | `BRAMBLEWRATH` | `— ENRAGED` | `— FURY` |
+| **Core uptime** | **24.6%** | **24.6%** | **24.6%** |
 
-Its eyes burn from green through amber to red as the ramp climbs, and nothing else about it changes colour, so the eyes alone carry the state at a glance — alongside the banner, which turns orange and says so.
+Its eyes burn green, then amber, then red, and nothing else about it changes colour, so the eyes alone carry the state at a glance — alongside the banner, which changes colour and names the stage.
+
+The steps replaced a continuous ramp that took 150 seconds to reach full strength. On paper that was gentler; in practice it meant full fury arrived at **32:30**, after the end of any run that finished on target, so a player who killed the boss at 30:17 saw green eyes and never met the last stage at all. Two discrete jumps inside the first 45 seconds put the whole mechanic inside the window it was written for: [D55](DECISIONS.md#d55-the-enrage-ramp-finished-after-the-run-did).
 
 That last row is the point. The core cadence used to *shorten* under enrage, so enrage handed the player a third more of their triple-damage window — measured at 26.8% uptime rising to 35.1%, which is why it felt weaker than not being enraged at all. It is now constant: [D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier).
 

@@ -51,9 +51,15 @@ const M=[
  ['armor cap typed instead of derived', s=>s.replace('armor:Math.round(ARMCAP/ARMPR)','armor:20')],
  ['cooldown floor inlined again', s=>s.replace('Math.max(CDRF,Math.pow(CDRB,p.cdr))','Math.max(.3,Math.pow(.9,p.cdr))')],
  ['enrage shortens the core cadence again', s=>s.replace('if(e.core<=0)e.cw=BOSS.coreEvery}','if(e.core<=0)e.cw=BOSS.coreEvery/(1+E*.25)}')],
- ['enrage ramp back to 7.5 minutes', s=>s.replace('(G.t-BOSSENR)/50','(G.t-BOSSENR)/150')],
  ['boss collides with scenery again', s=>s.replace('if(!e.boss&&collide(e,e.r*.8))','if(collide(e,e.r*.8))')],
  ['forest no longer grows back', s=>s.replace('function reset(){OC.clear();HC.clear();','function reset(){')],
+ ['phantom damage credited to the spell again', s=>s.replace("const SRC=o?'mirror':k;","const SRC=k;")],
+ ['fireball hardcodes its own source again', s=>s.replace("l:1.6,src:SRC,cm:1","l:1.6,src:'fire',cm:1")],
+ ['gravity well forgets who cast it', s=>s.replace("g.sr||'grav'","'grav'")],
+ ['the root surge tags a damage row again', s=>s.replace("BOSS.surgeR,0,'#A8FF4D',0,0)","BOSS.surgeR,0,'#A8FF4D',0,'boss')")],
+ ['enrage goes back to a 150s ramp', s=>s.replace("const enr=()=>!G.bs?0:G.t>=BOSSENR2?3:G.t>=BOSSENR?1.5:0;","const enr=()=>G.bs?Math.min(3,Math.max(0,(G.t-BOSSENR)/50)):0;")],
+ ['full fury pushed out of the run', s=>s.replace("BOSSENR2=1845","BOSSENR2=2000")],
+ ['the second enrage step never announces', s=>s.replace("G.enraged=2;G.msg={s:'Bramblewrath is consumed by fury',t:5}","G.enraged=2")],
  ['root shards removed', s=>s.replace('root:1,','')],
  ['eyes stop reddening', s=>s.replace('ctx.fillStyle=eyeCol();','ctx.fillStyle=BKC.eye;')],
  ['surge telegraph no longer shortens', s=>s.replace('BOSS.bloom*(1-.05*E)','BOSS.bloom')],
@@ -89,10 +95,13 @@ const M=[
  ['apply: Riftlock radius ignored', s=>s.replace('BLKR*BLKR','1e9')],
  ['apply: a constant left unread', s=>s.replace('const PARAC=.25;','const PARAC=.25;const DEADC=7;').replace("Math.random()<PARAC",'Math.random()<.25')],
 ];
-let caught=0;
+let caught=0,dead=0;
 for(const [name,fn] of M){
  const mutated=fn(base);
- if(mutated===base){console.log('SKIP (pattern not found)  '+name);continue}
+ // A mutation whose target text no longer exists has stopped testing
+ // anything, silently. That is the same defect the audit itself guards
+ // against, so it is a failure here, not a note. D56.
+ if(mutated===base){dead++;console.log('DEAD (pattern not found)  '+name);continue}
  fs.writeFileSync('index.html',mutated);
  let out='',code=0;
  try{out=cp.execSync('node tools/doc-audit.js 2>&1',{encoding:'utf8'})}
@@ -101,4 +110,5 @@ for(const [name,fn] of M){
  else console.log('MISSED   '+name);
 }
 fs.writeFileSync('index.html',base);
-console.log('\n'+caught+' of '+M.length+' caught');
+console.log('\n'+caught+' of '+M.length+' caught'+(dead?', '+dead+' DEAD':''));
+if(dead||caught+dead!==M.length)process.exit(1);
