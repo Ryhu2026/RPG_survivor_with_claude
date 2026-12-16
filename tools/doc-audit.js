@@ -141,9 +141,9 @@ for(const [n,re,want,phrase,file] of C){const got=num(re);
  check(n+' stated as "'+phrase+'" in '+file,docs[file].includes(phrase),phrase)}
 // Difficulty multipliers, read from DIFFS rather than trusted. Each tier's row in
 // ENEMIES.md must carry every value, so retuning a tier cannot leave the table behind.
-const DM={easy:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1,elite:1,wspent:.9,arch:2},
- hard:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9,arch:3},
- imp:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:5}};
+const DM={easy:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1,elite:1,wspent:.9,arch:2,as:1,ad:1},
+ hard:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9,arch:3,as:1.1,ad:.9},
+ imp:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:6,as:1.15,ad:.85}};
 for(const d of DIFFS){const want=DM[d.k];
  check('difficulty "'+d.k+'" known to the audit',!!want);
  if(!want)continue;
@@ -154,8 +154,12 @@ for(const d of DIFFS){const want=DM[d.k];
  check(d.k+' elite cadence '+el+' in ENEMIES',docs['ENEMIES.md'].includes(el),el);
  const ws=d.m.wspent.toFixed(2)+'s';
  check(d.k+' wolf recovery '+ws+' in ENEMIES',docs['ENEMIES.md'].includes(ws),ws);
+ const asp=+(330*d.m.as).toFixed(1)+' px/s',dr=(.75*d.m.ad).toFixed(2)+'s';
+ check(d.k+' arrow speed '+asp+' and draw '+dr+' in ENEMIES',docs['ENEMIES.md'].includes(asp)&&docs['ENEMIES.md'].includes(dr),asp+' '+dr);
  check(d.k+' archer cap '+d.m.arch+' in ENEMIES',
   new RegExp('\\b'+d.m.arch+' on '+{easy:'Easy',hard:'Hard',imp:'Impossible'}[d.k]).test(docs['ENEMIES.md']),d.m.arch)}
+check('archer arrow speed and draw are applied, not just declared',
+ /ARC\.speed\*DF\(\)\.as,vy:Math\.sin\(a\)\*ARC\.speed\*DF\(\)\.as/.test(src)&&/l:ARC\.reach\/\(ARC\.speed\*DF\(\)\.as\)/.test(src)&&/e\.at=ARC\.draw\*DF\(\)\.ad/.test(src)&&/1-e\.at\/\(ARC\.draw\*DF\(\)\.ad\)/.test(src));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);

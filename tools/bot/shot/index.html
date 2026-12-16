@@ -65,9 +65,9 @@ let pname='',nameF=0,nameBox=null,runs=[],newBest=0,prevBest=0,curRun=0,runScore
 // so every tier currently plays the baseline. Tuning a tier means editing its
 // multipliers here and nothing else; the baseline numbers themselves live in
 // ET, TIERS and the spawn curve and should not be edited to change difficulty.
-const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1,elite:1,wspent:.9,arch:2}},
-{k:'hard',n:'Hard',c:'#ffb347',sc:1.8,d:'Sturdier foes, arriving thicker',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9,arch:3}},
-{k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Thicker, faster, and far less forgiving of a hit',m:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:5}}];
+const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1,elite:1,wspent:.9,arch:2,as:1,ad:1}},
+{k:'hard',n:'Hard',c:'#ffb347',sc:1.8,d:'Sturdier foes, arriving thicker',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9,arch:3,as:1.1,ad:.9}},
+{k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Thicker, faster, and far less forgiving of a hit',m:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:6,as:1.15,ad:.85}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
 const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️']];
@@ -714,13 +714,13 @@ function archerAI(e,dt,tx,ty){
 const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy)||1;
 if(e.as==='draw'){e.at-=dt;
  if(e.at<=0){e.as='';e.ac=ARC.cool;const a=Math.atan2(dy,dx);
-  G.ab.push({x:e.x+Math.cos(a)*e.r,y:e.y+Math.sin(a)*e.r,vx:Math.cos(a)*ARC.speed,vy:Math.sin(a)*ARC.speed,
-   a,d:e.dmg*1.15*(e.bf?1.2:1),l:ARC.reach/ARC.speed});
+  G.ab.push({x:e.x+Math.cos(a)*e.r,y:e.y+Math.sin(a)*e.r,vx:Math.cos(a)*ARC.speed*DF().as,vy:Math.sin(a)*ARC.speed*DF().as,
+   a,d:e.dmg*1.15*(e.bf?1.2:1),l:ARC.reach/(ARC.speed*DF().as)});
   burst(e.x,e.y,'#e8503a',5,120)}
  return 1}
 e.ac-=dt;
 // It will not draw point blank; walk in on it and it backs off instead.
-if(e.ac<=0&&d<ARC.stand*1.2&&d>ARC.back*.6&&e.pz<=0){e.as='draw';e.at=ARC.draw;return 1}
+if(e.ac<=0&&d<ARC.stand*1.2&&d>ARC.back*.6&&e.pz<=0){e.as='draw';e.at=ARC.draw*DF().ad;return 1}
 if(d<ARC.back)return 3;
 if(d>ARC.stand)return 0;
 return 2}
@@ -1265,7 +1265,7 @@ if(e.k==='hobgoblin'){ctx.fillStyle='#5a5f6e';ctx.beginPath();ctx.arc(e.x,e.y-e.
 if(e.k==='orc'||e.k==='ogre'||e.k==='troll'){ctx.fillStyle='#fff6d6';for(const s of[-1,1]){ctx.beginPath();ctx.moveTo(e.x+s*e.r*.3,e.y+e.r*.35);ctx.lineTo(e.x+s*e.r*.6,e.y+e.r*.35);ctx.lineTo(e.x+s*e.r*.5,e.y+e.r*.95);ctx.fill()}}
 if(e.k==='ogre'){ctx.strokeStyle='#6b4423';ctx.lineWidth=e.r*.3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(e.x+e.r*1.1,e.y+e.r*.9);ctx.lineTo(e.x+e.r*1.6,e.y-e.r*.8);ctx.stroke();ctx.lineCap='butt'}
 if(e.k==='troll'){ctx.fillStyle='#5dbb4a';for(const[a,b]of[[-.5,-.7],[.1,-.85],[.55,-.6]]){ctx.beginPath();ctx.arc(e.x+a*e.r,e.y+b*e.r,e.r*.22,0,TAU);ctx.fill()}}
-if(e.k==='archer'){const aa=fac(e),k=e.as==='draw'?1-e.at/ARC.draw:0;
+if(e.k==='archer'){const aa=fac(e),k=e.as==='draw'?1-e.at/(ARC.draw*DF().ad):0;
 ctx.fillStyle=e.fl>0?'#fff':'#7a3528';ctx.strokeStyle='rgba(20,5,50,.55)';ctx.lineWidth=2.5;
 ctx.beginPath();ctx.moveTo(e.x+Math.cos(aa)*e.r*1.38,e.y+Math.sin(aa)*e.r*1.38);
 ctx.lineTo(e.x+Math.cos(aa+.75)*e.r*.72,e.y+Math.sin(aa+.75)*e.r*.72);

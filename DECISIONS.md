@@ -890,3 +890,13 @@ The Lance fork showed a bow (🏹) and Barrage a firework (🎇); neither said "
 Three glyphs do not fit where one did, so every icon is now drawn through `icon()`, which overlaps and shrinks multi-glyph strings to the room available. Wiring it exposed a bug I introduced and caught on a screenshot: the helper left `textAlign` set to left, which pushed the following name and description off-centre on the card. It now leaves the alignment the caller asked for. The bow is on the audit's rejected-icon list.
 
 Checked: reward card, skill bar. Not looked at in this change: the Developer panel rows and the glossary at the new size (they use the same helper).
+
+## D67: Quillbacks harder on Hard and Impossible
+
+Asked for by the user from play: Quillbacks are too easy to read and dodge on the upper tiers. Three changes, **Easy untouched**, all in the `DIFFS` rows as D1 requires, never in the `ARC` baseline:
+
+- **Arrow speed** `as`: ×1 / **×1.1** / **×1.15** (330 → 363 → 379.5 px/s). Reach stays 780px, so an arrow's lifetime shortens with its speed; otherwise a faster arrow would travel further, a second change nobody asked for. Impossible stays below the root shards' 400 px/s, which the audit already requires of the baseline.
+- **Draw time** `ad`: ×1 / **×0.9** / **×0.85** (0.75s → 0.68s → 0.64s). This is the time the aim line is shown, so it is the player's warning; the cut is small on purpose, since the line is what makes the arrows fair.
+- **Impossible cap** `arch`: 5 → **6**.
+
+**Not measured.** I did not run the bot sweeps that D38 and D60 rest on, so how much more damage these cost a Hard or Impossible run is unknown; the numbers are small steps chosen from "slightly", not from data. If a run feels worse than intended, `as` and `ad` are one row each to walk back.

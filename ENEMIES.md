@@ -165,8 +165,8 @@ That distance is chosen, not arbitrary. Frost Cone reaches 195 at rank 5 and Tho
 | | |
 |---|---|
 | Holds at | 300px; backs away inside 235px |
-| Draw | 0.75s, with a dashed aim line and the bowstring hauled back |
-| Arrow | 330 px/s, no homing, aimed where you stood when it loosed |
+| Draw | 0.75s on Easy, **0.68s** on Hard, **0.64s** on Impossible, with a dashed aim line and the bowstring hauled back |
+| Arrow | 330 px/s on Easy, **363 px/s** on Hard, **379.5 px/s** on Impossible; no homing, aimed where you stood when it loosed |
 | Arrow damage | 1.15× its contact damage |
 | Between shots | 2.1s |
 | Reach | 780px, then the arrow falls |
@@ -175,7 +175,7 @@ That distance is chosen, not arbitrary. Frost Cone reaches 195 at rank 5 and Tho
 
 ### Why it has its own spawn budget
 
-Quillbacks are **capped per difficulty** — 2 on Easy, 3 on Hard, 5 on Impossible — and spawned by their own timer, one every 2.5s while under the cap, from 2:15.
+Quillbacks are **capped per difficulty** — 2 on Easy, 3 on Hard, 6 on Impossible — and spawned by their own timer, one every 2.5s while under the cap, from 2:15.
 
 The first build drew them from the shared tier weight like every other enemy, and that made them a *substitute* for the horde rather than an addition. Measured on Impossible, trading heavy bodies for something that deliberately stands off made runs **53% longer** at 20:00 — the opposite of the intent. A capped enemy must have a budget of its own, or the cap quietly becomes a discount on everything else. See [D38](DECISIONS.md#d38-the-quillback-and-why-a-capped-enemy-needs-its-own-budget).
 
@@ -263,6 +263,9 @@ Easy softens enemy health and contact damage. Hard and Impossible raise health, 
 | Invulnerability after a hit | 0.60s | 0.60s | **0.45s** |
 | Seconds between elites | 150s | 150s | **120s** |
 | Dire wolf recovery after a lunge | 0.90s | 0.90s | **0.80s** |
+| Quillback arrow speed | 330 px/s | **363 px/s** | **379.5 px/s** |
+| Quillback draw (the aim line) | 0.75s | **0.68s** | **0.64s** |
+| Quillbacks alive at once | 2 | 3 | **6** |
 
 Impossible's health multiplier came down from 1.6, which was lengthening time-to-kill without making anything more dangerous ([D34](DECISIONS.md#d34-impossibles-health-multiplier-bought-tedium-not-difficulty)). Its shorter invulnerability window is the one tier-specific change aimed at the moment a run actually ends ([D33](DECISIONS.md#d33-a-shorter-invulnerability-window-is-real-and-still-invisible)).
 

@@ -75,8 +75,9 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
 | `ARC` | stand 300, back 235, draw 0.75, cool 2.1, speed 330, reach 780 | Quillback standoff behaviour and its arrows |
+| `DIFFS.as` / `DIFFS.ad` | arrow speed ×1 / 1.1 / 1.15; draw time ×1 / 0.9 / 0.85 | Quillback arrow speed (reach stays 780px, so the arrow's life shortens) and its draw time, by tier. `ARC` stays the Easy baseline (D67) |
 | `ARCT` / `ARCR` | 135 / 2.5 | First Quillback at 2:15, then one more every 2.5s while under the cap |
-| `DIFFS.arch` | 2 / 3 / 5 | How many Quillbacks may be alive at once, by tier |
+| `DIFFS.arch` | 2 / 3 / 6 | How many Quillbacks may be alive at once, by tier |
 | `G.ab` | — | Arrows in flight. Enemy projectiles are a separate list from `G.pr`, the player's |
 | `fac(e)` | — | Which way an enemy faces: `e.fa` when set, otherwise towards the player. Set `fa` to reuse `drawEnemy` outside the world, as the new-foe toast does |
 | `G.msg.k` | — | Optional enemy key on a toast; the HUD draws that enemy's sprite beside the text |
