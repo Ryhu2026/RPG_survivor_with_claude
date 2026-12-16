@@ -78,6 +78,7 @@ const M=[
  ['dead trees stop being drawn bare', s=>s.replace('if(o.dead)return drawDeadTree(o);','')],
  ['the splintered end returns', s=>s.replace('// bark body','// splintered break at the far end, behind the body\nctx.fillStyle=\'#8A6238\';ctx.fillRect(-hl-8,-R*.8,8,R*1.6);\n// bark body')],
  ['hollow logs are drawn as plain logs again', s=>s.replace("o.t==='hollow'?drawHollowLog:",'')],
+ ['Echo card text reverts', s=>s.replace("'Mirrors caster spells'","'One image, and it casts every spell you do'")],
  ['root shards removed', s=>s.replace('root:1,','')],
  ['eyes stop reddening', s=>s.replace('ctx.fillStyle=eyeCol();','ctx.fillStyle=BKC.eye;')],
  ['surge telegraph no longer shortens', s=>s.replace('BOSS.bloom*(1-.05*E)','BOSS.bloom')],

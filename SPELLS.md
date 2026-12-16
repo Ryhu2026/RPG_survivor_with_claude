@@ -201,7 +201,7 @@ Rank 5 forks on what the images are:
 | Path | Effect |
 |---|---|
 | 👥 **Twin Phantoms** | **Two** images, each casting your spells at **20%** of your power |
-| 🪞 **Echo of the Caster** | **One** image, casting your spells at **50%** |
+| 🪞 **Echo of the Caster** | **One** image, casting your spells at **50%**. The card says only "Mirrors caster spells"; the image count and the 50% live here |
 
 An image on either path casts whatever you cast, the moment you cast it — Fireball, Chain Lightning, Gravity Well, Arcane Missile — from where it stands, aimed at whatever is nearest **to it** rather than at your cursor. Your forks carry over, so an echo of an Immolation build sets fires of its own. Below rank 5 an image keeps its old weak bolt.
 

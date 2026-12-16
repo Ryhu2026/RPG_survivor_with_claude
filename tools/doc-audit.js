@@ -368,6 +368,7 @@ check('the field keeps the title hue, not the old bright grass',/addColorStop\(0
 check('dead trees: 30% of trees, drawn bare, own hash so nothing else moves',
  /dead:H_\(16\)<\.3/.test(src)&&/function drawDeadTree\(/.test(src)&&/if\(o\.dead\)return drawDeadTree\(o\)/.test(src)&&docs['REFERENCE.md'].includes('drawDeadTree'));
 check('hollow logs are their own entity: 40% of logs, own type and drawing',/hollow=H_\(17\)<\.4/.test(src)&&/t:hollow\?'hollow':'log'/.test(src)&&/o\.t==='hollow'\?drawHollowLog/.test(src)&&/function drawHollowLog\(/.test(src)&&!/splintered break/.test(src)&&!/if\(o\.hollow\)/.test(src)&&docs['REFERENCE.md'].includes('drawHollowLog'));
+check('Echo of the Caster card reads "Mirrors caster spells" and SPELLS.md says so',/'Echo of the Caster','🪞','Mirrors caster spells'/.test(src)&&docs['SPELLS.md'].includes('Mirrors caster spells'));
 check('controls are documented',/## Controls/.test(docs['README.md'])&&/Controls/.test(docs['README.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])
