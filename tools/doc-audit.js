@@ -365,6 +365,9 @@ check('a plaque glow cannot stretch into a column',/Math\.min\(1\.15,Math\.max\(
 check('the retired violet palette is gone',!/#8f84bd|#bfb2e8|#cfc4f5|#e8defc|#9b90c4|rgba\(8,4,22,|rgba\(16,10,40/i.test(src));
 check('the win line does not claim thirty minutes',!/Thirty minutes survived/.test(src)&&/Bramblewrath felled/.test(src));
 check('the field keeps the title hue, not the old bright grass',/addColorStop\(0,'#2D6032'\)/.test(src)&&!/#6cbf50|#3b8a3c/i.test(src)&&docs['REFERENCE.md'].includes('#2D6032'));
+check('dead trees: 30% of trees, drawn bare, own hash so nothing else moves',
+ /dead:H_\(16\)<\.3/.test(src)&&/function drawDeadTree\(/.test(src)&&/if\(o\.dead\)return drawDeadTree\(o\)/.test(src)&&docs['REFERENCE.md'].includes('drawDeadTree'));
+check('hollow logs: 40% of logs, bore drawn',/hollow=H_\(17\)<\.4/.test(src)&&/if\(o\.hollow\)\{/.test(src)&&docs['REFERENCE.md'].includes('hollow'));
 check('controls are documented',/## Controls/.test(docs['README.md'])&&/Controls/.test(docs['README.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])

@@ -866,3 +866,11 @@ Eight checks and six mutations added; each mutation deletes behaviour rather tha
 The ground was a bright `#6cbf50`→`#3b8a3c` meadow while the title and every menu are dark forest; going from one to the other was a jolt, and a bright field suits a stroll, not a survival game. Ground, grass tufts, flowers and tree canopies were all pulled into the title's palette. The centre stays a little lighter than the title (`#2D6032` against `#1B4026`) so enemies, gems and spell effects still read against it, and a dark edge vignette closes the field in the way the menu does.
 
 Checked on screenshots at 10:12 on Hard and in a boss frame: foes, gems and the player stay legible. Not measured: whether the darker field hurts readability of dark enemies over a long session; that needs a human playtest. Rocks, logs and the player were left alone.
+
+## D64: Dead trees and hollow logs
+
+The forest was all leaf. 30% of trees now stand dead: grey bark, forked bare limbs, snapped stubs, a knothole, no foliage. 40% of fallen logs are hollow: a dark bore along the top, lit rims, an open end. Purely visual: collision circles are unchanged, so no balance effect.
+
+**Why separate hashes:** the flags come from their own `hr` slots (16 and 17). Reusing `vr` or shifting the existing slots would have moved every tree and log in every seed, silently changing what players had learnt about the map. A dead tree keeps the footprint of the living variant it replaces.
+
+Checked on one screenshot of a chunk holding both (limbs thin but legible, bore reads as a bore). Not checked: dead trees against enemies at density. Whether hollow logs should *mean* something (cover, a spawn point) was not specified and nothing was built; the request's last words were cut off.

@@ -16,6 +16,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | `ET` | Enemy base stats |
 | `TIERS` | When each enemy type unlocks, and its weight |
 | `AFF` | Elite affixes |
+| `dead` / `hollow` flags | 30% of trees (`H_(16)`), 40% of logs (`H_(17)`) | Set on the obstacle in `chunk()`. A dead tree is drawn by `drawDeadTree` (bare limbs, stubs, knothole); a hollow log gets a dark bore and open end in `drawLog`. Same collision as before; their own hashes, so no existing placement moved (D64) |
 | Field ground | `#2D6032` centre to `#16381F` edge, plus a dark edge vignette | The title's forest hue (`#1B4026`) kept slightly lighter so foes read. Tufts `#1C4A27` / `#5F9A48`, flowers muted, tree canopies `#143F22`–`#4C9150` (D63) |
 | `F` / `FN` | `Georgia` serif stack / `system-ui` sans | `F` for words; `FN` for pure figures (timer, scores, HP, key numerals) and text of 11px or less, because Georgia's numerals are old-style (D62) |
 | `DIFFS` | Difficulty multipliers and score weights |
