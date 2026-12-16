@@ -74,6 +74,7 @@ const M=[
  ['the stale win line returns', s=>s.replace('Bramblewrath felled','Thirty minutes survived')],
  ['headings lose their sprigs', s=>s.replace('sprig(W/2-hw,y-sz*.3,-1,sz/22','void(W/2-hw,y-sz*.3,-1,sz/22').replace('sprig(W/2+hw,y-sz*.3,1,sz/22','void(W/2+hw,y-sz*.3,1,sz/22')],
  ['reward cards stop being plaques', s=>s.replace(/(function card\(i,c\)\{[\s\S]*?)plaque\(/,'$1void(')],
+ ['the bright grass returns', s=>s.replace("g.addColorStop(0,'#2D6032');g.addColorStop(1,'#16381F')","g.addColorStop(0,'#6cbf50');g.addColorStop(1,'#3b8a3c')")],
  ['root shards removed', s=>s.replace('root:1,','')],
  ['eyes stop reddening', s=>s.replace('ctx.fillStyle=eyeCol();','ctx.fillStyle=BKC.eye;')],
  ['surge telegraph no longer shortens', s=>s.replace('BOSS.bloom*(1-.05*E)','BOSS.bloom')],

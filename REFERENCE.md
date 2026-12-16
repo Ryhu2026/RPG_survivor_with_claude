@@ -16,6 +16,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | `ET` | Enemy base stats |
 | `TIERS` | When each enemy type unlocks, and its weight |
 | `AFF` | Elite affixes |
+| Field ground | `#2D6032` centre to `#16381F` edge, plus a dark edge vignette | The title's forest hue (`#1B4026`) kept slightly lighter so foes read. Tufts `#1C4A27` / `#5F9A48`, flowers muted, tree canopies `#143F22`–`#4C9150` (D63) |
 | `F` / `FN` | `Georgia` serif stack / `system-ui` sans | `F` for words; `FN` for pure figures (timer, scores, HP, key numerals) and text of 11px or less, because Georgia's numerals are old-style (D62) |
 | `DIFFS` | Difficulty multipliers and score weights |
 | `BINDS` / `KB` / `RESERVED` | Rebindable actives, default keys, keys that cannot be bound |

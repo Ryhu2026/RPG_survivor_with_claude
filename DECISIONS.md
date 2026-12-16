@@ -860,3 +860,9 @@ The title screen was carved timber; the end screen, reward cards, toast, boss ba
 **A stale claim, found on the way:** the win line said "Thirty minutes survived", which is false: `end(1)` runs when the boss dies, and he spawns at 28:00. It now reads "Bramblewrath felled — score raised by N% for finishing".
 
 Eight checks and six mutations added; each mutation deletes behaviour rather than changing a number.
+
+## D63: The field takes the title's hue
+
+The ground was a bright `#6cbf50`→`#3b8a3c` meadow while the title and every menu are dark forest; going from one to the other was a jolt, and a bright field suits a stroll, not a survival game. Ground, grass tufts, flowers and tree canopies were all pulled into the title's palette. The centre stays a little lighter than the title (`#2D6032` against `#1B4026`) so enemies, gems and spell effects still read against it, and a dark edge vignette closes the field in the way the menu does.
+
+Checked on screenshots at 10:12 on Hard and in a boss frame: foes, gems and the player stay legible. Not measured: whether the darker field hurts readability of dark enemies over a long session; that needs a human playtest. Rocks, logs and the player were left alone.

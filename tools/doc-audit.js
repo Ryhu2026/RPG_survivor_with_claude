@@ -364,6 +364,7 @@ check('headings carry sprigs',/sprig\(/.test(body(/function title\(t,y,sz/,600).
 check('a plaque glow cannot stretch into a column',/Math\.min\(1\.15,Math\.max\(\.42,h\/w\*2\.1\)\)/.test(src));
 check('the retired violet palette is gone',!/#8f84bd|#bfb2e8|#cfc4f5|#e8defc|#9b90c4|rgba\(8,4,22,|rgba\(16,10,40/i.test(src));
 check('the win line does not claim thirty minutes',!/Thirty minutes survived/.test(src)&&/Bramblewrath felled/.test(src));
+check('the field keeps the title hue, not the old bright grass',/addColorStop\(0,'#2D6032'\)/.test(src)&&!/#6cbf50|#3b8a3c/i.test(src)&&docs['REFERENCE.md'].includes('#2D6032'));
 check('controls are documented',/## Controls/.test(docs['README.md'])&&/Controls/.test(docs['README.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])
