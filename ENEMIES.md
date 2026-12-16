@@ -189,10 +189,10 @@ A root-and-bramble colossus, and the only enemy in the game that is not made of 
 |---|---|
 | Health | 190,000 before difficulty — 152,000 on Easy, 237,500 on Hard, 256,500 on Impossible |
 | Contact damage | 52 |
-| Speed | 62 |
+| Speed | 90 (62 before D68), capped at 158 once enraged |
 | Radius | 72, more than double a troll's |
 | Arrives | 28:00, with a 25-second warning |
-| Enrage | two steps: 30:00, then 30:45 |
+| Enrage | two steps: 29:00, then 30:00 |
 
 Its health is set directly rather than run through the usual time scaling, and the number comes from measurement rather than taste: single-target damage at 30:00 is around 3,600 for a strong Meteor build, so 237,500 is a fight of roughly a minute for a player who has built well, and considerably longer for one who has not. See [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it).
 
@@ -229,12 +229,12 @@ Slows, pulls, roots and knockback do nothing to it — the same treatment the Ir
 
 ### Enrage, instead of a timer
 
-At 30:00 it enrages rather than the run ending. It does so in **two steps, not a ramp**: half strength at **30:00**, full fury at **30:45**. A run is meant to finish around 30:00; a minute or two over is fine, and past 35:00 is out of scope, so the pressure has to arrive inside that window.
+One minute after it arrives, at 29:00, it enrages; the run does not end at 30:00. It does so in **two steps, not a ramp**: half strength at **29:00**, full fury at **30:00**, a minute apart, so the stronger step lands while the fight is still on. A run is meant to finish around 30:00; a minute or two over is fine, and past 35:00 is out of scope, so the pressure has to arrive inside that window. Speed is capped at 158 like every other enemy ([D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap)), so even in fury it cannot outrun a moving player ([D68](DECISIONS.md#d68-the-death-event-right-click-and-a-boss-that-can-be-caught)).
 
-| | normal | enraged, 30:00 | fury, 30:45 |
+| | normal | enraged, 29:00 | fury, 30:00 |
 |---|---|---|---|
 | Enrage value `E` | 0 | 1.5 | 3 |
-| Speed | 62 | 90 | 118 |
+| Speed | 90 | 130.5 | 158 (170.9 uncapped) |
 | Contact damage | 52 | 87 | 122 |
 | Root shards per fan | 3 | 5 | 6 |
 | Surges per 2 minutes | 22 | 33 | 44 |

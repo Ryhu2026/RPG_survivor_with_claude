@@ -17,6 +17,8 @@ Open `index.html` in a browser and play. No build step, no dependencies. The onl
 | `M` | Mute all sound |
 | `P` / `Esc` | Pause |
 
+Right-click is disabled inside the game: the browser's context menu used to open, swallowed the key-up of whatever was held, and the wizard kept walking ([D68](DECISIONS.md#d68-the-death-event-right-click-and-a-boss-that-can-be-caught)).
+
 **Controls**, on the title screen, shows this table in the game. It exists so the title screen is art rather than a list of instructions, which is where these used to live.
 
 The four ability keys are rebindable from **Key bindings**, on both the title and pause screens. Pause also offers **Restart run**, which keeps your difficulty and deals three fresh opening spells, and **Retire run**, which scores and ends it.
@@ -31,7 +33,7 @@ At the end of a run, **Run details** breaks down damage by spell, what was taken
 
 Pick one of three damage spells and survive. Level-ups and treasure chests offer upgrades, and a slain elite drops a chest of its own; every 5 minutes an **artifact** surfaces instead, from a stronger tier that appears nowhere else.
 
-At **28 minutes** the horde thins and **Bramblewrath** arrives — a root colossus that flattens the forest as it walks. **Killing it is the win**, worth a 30% score bonus and a ★ on the board. The clock does not end the run: at 30 minutes the boss enrages instead, so a build strong enough finishes the fight and one too weak loses it.
+At **28 minutes** the horde thins and **Bramblewrath** arrives — a root colossus that flattens the forest as it walks. **Killing it is the win**, worth a 30% score bonus and a ★ on the board. The clock does not end the run: from 29 minutes the boss enrages instead, and at 30 it reaches full fury, so a build strong enough finishes the fight and one too weak loses it.
 
 Spells rank up to 5. All nine fork there into a choice of two permanent paths.
 

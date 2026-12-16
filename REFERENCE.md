@@ -74,6 +74,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170 |
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
+| `BOSS.spd` | 90 | Bramblewrath's walking speed before enrage; `min(SPDCAP, 90×(1+0.3E))` after (D68) |
+| `G.death` / `thornfall:death` | `{by,t,lvl,hit,diff}` | The killing blow, set by `die()`; also a DOM event on `window`; the run record keeps `by` (D68) |
 | `ARC` | stand 300, back 235, draw 0.75, cool 2.1, speed 330, reach 780 | Quillback standoff behaviour and its arrows. These are the **Easy** values; Hard and Impossible scale speed and draw through `DIFFS.as` / `DIFFS.ad` |
 | `DIFFS.as` / `DIFFS.ad` | arrow speed ×1 / 1.1 / 1.15; draw time ×1 / 0.9 / 0.85 | Quillback arrow speed (reach stays 780px, so the arrow's life shortens) and its draw time, by tier. `ARC` stays the Easy baseline (D67) |
 | `ARCT` / `ARCR` | 135 / 2.5 | First Quillback at 2:15, then one more every 2.5s while under the cap |
@@ -87,11 +89,11 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Armor icon | 🧿 | Was 🪖, a military helmet, which belonged to a different game |
 | `p.glass` | 0 / 1 | Crystal Edge. Set by `applyArt`, read in `playerHit`, where it replaces the damage with the player's whole remaining health |
 | Crystal Edge | `#9ef1ff` | The crystal health bar, the character's glow and the turning shards |
-| `BOSST` / `BOSSENR` / `BOSSENR2` | 1680 / 1800 / 1845 | Bramblewrath arrives at 28:00; enrages at 30:00 and reaches full fury at 30:45 |
+| `BOSST` / `BOSSENR` / `BOSSENR2` | 1680 / 1740 / 1800 | Bramblewrath arrives at 28:00; enrages at 29:00 and reaches full fury at 30:00 |
 | `enr()` | 0, 1.5 or 3 | Two discrete steps, never a ramp. Scales speed, contact damage, surge rate, shard count and telegraph length |
 | `BOSSHP` | 190000 | Before `DIFFS.hp`. Set directly, not through the usual time scaling |
 | `BOSS` | surge 6.5, bloom 1.2, surgeR 78, surgeD 34, novaR 135, novaHold 1.9, novaCD 4.5, novaD 46, coreEvery 12, coreFor 4.2, coreR 150, coreMul 3 | The whole fight in one table |
-| `enr()` | 0 to 3 | Enrage ramp, `(t-1800)/50` clamped, so full at 32:30. Scales speed (×1.9), contact damage (×2.35), surge rate and count, shard count and damage. **Not** the core cadence |
+| `enr()` | 0 to 3 | Enrage stage: 1.5 from `BOSSENR` (29:00), 3 from `BOSSENR2` (30:00), a step not a ramp. Scales speed (×1.9, then capped at `SPDCAP`), contact damage (×2.35), surge rate and count, shard count and damage. **Not** the core cadence |
 | `eyeCol()` | `#B6FF57` → `#FF3B2E` | Bramblewrath's eye colour, lerped on `enr()/3`. Pass an alpha for an rgba string |
 | `BOSS.volley` etc. | volley 3.4, shards 3, shardSpd **400**, shardD 30, shardReach 900 | Root shards. They ride `G.ab` with `root:1`, so terrain stops them like a Quillback arrow. Lifetime is `shardReach/shardSpd`, so speed changes the flight time and never the range |
 | `o.sm` | — | An obstacle Bramblewrath has flattened. Its `cs` is emptied and the `HC` entries that can see it are dropped |

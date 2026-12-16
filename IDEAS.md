@@ -20,7 +20,7 @@ Everything that was ahead of these — elites as events, the Quillback, Bramblew
 
 ## The mega boss — built
 
-Shipped as **Bramblewrath**: arrives at 28:00, killing it is the win, enrage from 30:00 replaces the clock. The heart-core, the root surge and the thorn nova are all in. See `ENEMIES.md` for the fight and [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it) for why each number is what it is.
+Shipped as **Bramblewrath**: arrives at 28:00, killing it is the win, enrage from 29:00, full fury at 30:00, replaces the clock. The heart-core, the root surge and the thorn nova are all in. See `ENEMIES.md` for the fight and [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it) for why each number is what it is.
 
 ### Open on Bramblewrath
 
@@ -168,3 +168,16 @@ Untested options, in rough order of how much they change:
 - **A throw telegraph.** He has none; every other attack of his does.
 
 Visibility is a separate axis from delivery and may not need solving if delivery improves — a shard that arrives is a shard you noticed.
+
+## A thorn patch under the player
+
+*Not built. Recorded on request; no code for it exists.*
+
+Bramblewrath would occasionally spawn a patch of thorns under the player that slows them for a while. It answers a measured weakness of the fight: a kiting player is almost never in contact, so the boss's close-range threats (the surge, the nova) are easy to stay out of; a slow takes away the one thing kiting relies on, speed, without adding damage.
+
+Open questions before anyone builds it:
+
+- **Where it lands.** *Under* the player is unavoidable unless it is telegraphed like the root surge (a growing circle for `BOSS.bloom`), in which case it is dodgeable and the slow only punishes standing still. Without a telegraph it is a tax you cannot play around.
+- **How much slow.** Enemies are capped at 158 against the player's 170 (D5); a slow of 30-40% makes the boss catchable for a few seconds. Needs the D58 orbiting bot to measure how much contact damage it actually adds.
+- **Interaction with Blink.** Blink is the escape; a patch that also roots would delete it, so slow only.
+- **Whether the faster boss (D68) makes it unnecessary.** Try that first and see how kiting feels.

@@ -160,6 +160,13 @@ for(const d of DIFFS){const want=DM[d.k];
   new RegExp('\\b'+d.m.arch+' on '+{easy:'Easy',hard:'Hard',imp:'Impossible'}[d.k]).test(docs['ENEMIES.md']),d.m.arch)}
 check('archer arrow speed and draw are applied, not just declared',
  /ARC\.speed\*DF\(\)\.as,vy:Math\.sin\(a\)\*ARC\.speed\*DF\(\)\.as/.test(src)&&/l:ARC\.reach\/\(ARC\.speed\*DF\(\)\.as\)/.test(src)&&/e\.at=ARC\.draw\*DF\(\)\.ad/.test(src)&&/1-e\.at\/\(ARC\.draw\*DF\(\)\.ad\)/.test(src));
+check('the boss is no longer a 62px/s walk, and is capped when enraged',
+ /const BOSS=\{spd:90,/.test(src)&&/\| Speed \| 90 \(62 before D68\)/.test(docs['ENEMIES.md'])&&/\| Speed \| 90 \| 130\.5 \| 158/.test(docs['ENEMIES.md']));
+check('the death event: named by every caller, kept, announced, saved and shown',
+ /function die\(src,hd\)/.test(src)&&/thornfall:death/.test(src)&&/else\{die\(src,hd\);end\(\);return 1\}/.test(src)
+ &&/thorn nova'\)/.test(src)&&/a root shard'/.test(src)&&/'a root surge'\)/.test(src)&&/playerHit\(hd,e\.boss\?'Bramblewrath'/.test(src)&&/else if\(G\.death\)r\.by=G\.death\.by/.test(src)&&/'Slain by '\+G\.death\.by/.test(src)
+ &&docs['REFERENCE.md'].includes('thornfall:death'));
+check('right-click is refused and held keys dropped',/addEventListener\('contextmenu',e=>\{e\.preventDefault\(\);K=\{\}\}\)/.test(src)&&/e\.button===2/.test(src)&&/Right-click/.test(docs['README.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
@@ -264,7 +271,7 @@ check('the ceilings are documented',/Regeneration at rank 5, Armor at rank 12, Q
 // silently undo it are each checked rather than trusted.
 const BT=num(/BOSST=(\d+)/),BE=num(/BOSSENR=(\d+)/),BE2=num(/BOSSENR2=(\d+)/),BH=num(/BOSSHP=(\d+)/);
 check('boss arrives at 28:00',BT==='1680',BT);
-check('enrage begins at 30:00',BE==='1800',BE);
+check('enrage begins at 29:00',BE==='1740',BE);
 check('boss health 190000 before difficulty',BH==='190000',BH);
 for(const d of DIFFS)check(d.k+' boss health in ENEMIES',
  docs['ENEMIES.md'].includes(Math.round(190000*d.m.hp).toLocaleString('en-US')));
@@ -286,7 +293,7 @@ check('enrage does not shorten the core cadence',
 check('enrage is two steps, not a ramp',
  /const enr=\(\)=>!G\.bs\?0:G\.t>=BOSSENR2\?3:G\.t>=BOSSENR\?1\.5:0;/.test(src)
  &&!/G\.t-BOSSENR\)\/50/.test(src));
-check('full fury at 30:45',BE2==='1845',BE2);
+check('full fury at 30:00',BE2==='1800',BE2);
 // A run that ends on target is over by ~32:00. Full fury has to land before
 // that or the stage is decoration the player never meets.
 check('full fury lands inside a run that ends on target',+BE2-+BT<=180,+BE2-+BT);
@@ -296,7 +303,7 @@ check('both stages are announced',
  &&/G\.enraged=1;G\.msg=\{s:'Bramblewrath is enraged'/.test(src));
 check('the banner shows which stage',/G\.enraged>1\?'  \\u2014  FURY'/.test(src));
 check('enrage scales contact damage and speed',
- /e\.spd=BOSS\.spd\*\(1\+E\*\.3\)/.test(src)&&/e\.dmg=BOSS\.dmg\*\(1\+E\*\.45\)/.test(src));
+ /e\.spd=Math\.min\(SPDCAP,BOSS\.spd\*\(1\+E\*\.3\)\)/.test(src)&&/e\.dmg=BOSS\.dmg\*\(1\+E\*\.45\)/.test(src));
 // An echo's damage is credited to Mirror Image. Before this the fork's whole
 // contribution was invisible, folded into the four spells it copied. D54.
 check('a phantom cast is credited to Mirror Image',/const SRC=o\?'mirror':k;/.test(src));
@@ -330,12 +337,12 @@ check('the surge telegraph shortens 15% at full enrage',
 check('both stated in ENEMIES',/1\.02s/.test(docs['ENEMIES.md'])&&/#FF3B2E/.test(docs['ENEMIES.md']));
 // Prose is where the drift hides, so the stages are checked as words too.
 check('the two stages are in ENEMIES',/two steps, not a ramp/.test(docs['ENEMIES.md'])
- &&/30:45/.test(docs['ENEMIES.md'])&&/#DB9D43/.test(docs['ENEMIES.md']));
+ &&/29:00/.test(docs['ENEMIES.md'])&&!/30:45/.test(docs['ENEMIES.md'])&&/#DB9D43/.test(docs['ENEMIES.md']));
 check('ENEMIES no longer promises a 150s ramp',!/ramping over 150s/.test(docs['ENEMIES.md'])
  &&!/reaching full strength at \*\*32:30\*\*/.test(docs['ENEMIES.md']));
 check('the attribution split is in SPELLS',
  /credited to Mirror Image/.test(docs['SPELLS.md'])&&/D54/.test(docs['SPELLS.md']));
-check('BOSSENR2 is in REFERENCE',/BOSSENR2/.test(docs['REFERENCE.md'])&&/1845/.test(docs['REFERENCE.md']));
+check('BOSSENR2 is in REFERENCE',/BOSSENR2/.test(docs['REFERENCE.md'])&&/1680 \/ 1740 \/ 1800/.test(docs['REFERENCE.md']));
 // The title screen. Its wording and its woodwork are both checked, because a
 // menu is the one screen every player reads and nothing else asserts it.
 check('the tagline is the current one',/Rooted in shadow\. Survive the wild\./.test(src));

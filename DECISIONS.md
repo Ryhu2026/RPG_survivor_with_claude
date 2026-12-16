@@ -902,3 +902,19 @@ Asked for by the user from play: Quillbacks are too easy to read and dodge on th
 - **Impossible cap** `arch`: 5 → **6**.
 
 **Not measured.** I did not run the bot sweeps that D38 and D60 rest on, so how much more damage these cost a Hard or Impossible run is unknown; the numbers are small steps chosen from "slightly", not from data. If a run feels worse than intended, `as` and `ad` are one row each to walk back.
+
+## D68: The death event, right-click, and a boss that can be caught
+
+Four requests from one playtest.
+
+**The death event.** Nothing recorded *what* killed a run, only that it ended. `playerHit(hd,src)` now takes a name from every caller (contact names the enemy, with "an elite" where it is one; arrows and root shards are told apart by the shard's `root` flag; the surge and the nova are named), and the one place a run ends calls `die(src,hd)`. That sets `G.death = {by,t,lvl,hit,diff}`, dispatches a `thornfall:death` event on `window` so anything outside the game can listen, saves `by` on the run record, and the end screen prints "Slain by …". A Second Heart revival is deliberately not a death. A won run has none. Verified headless: a Hard run killed by a Dire Wolf and another by a Quillback arrow both reported correctly and the event carried the same detail.
+
+**Right-click.** The context menu swallows the key-up for a held key, so the key stays "down" and the wizard walks on. The game now cancels `contextmenu` on the window, ignores a right `mousedown` and `auxclick` on the canvas, and clears held keys in each. Checked that the event is `defaultPrevented`; **not tested in a real browser with a real right-click**, which is the only true test of a swallowed key-up.
+
+**The boss was a 62 px/s walk, 36% of the player's speed.** That is now **90** (53%). Enrage multiplies it by `1+0.3E`, which would have put full fury at 171, *faster than the player* and a reversal of D5's rule that nothing outruns a moving player, so the boss's speed is now capped at `SPDCAP` (158) like every other enemy: 90, then 130.5, then 158. Fury is therefore only 8% faster than the old plan's cap allows, a deliberate consequence of keeping D5. **Not measured** against a kiting bot (D58's orbit harness); the numbers come from "much easier to kite than it should be", not from a sweep. If it is still too easy, raise `BOSS.spd` before touching the cap.
+
+**Enrage timing.** First step at **29:00** (`BOSSENR` 1740, a minute after he arrives), full fury at **30:00** (`BOSSENR2` 1800), replacing 30:00 and 30:45 (D55). The two steps keep their strengths (E = 1.5 then 3); "even stronger at 30" is read as the second step, and the faster base speed makes both steps harder than before. If it should be stronger still, raise the E values rather than moving the times.
+
+**Doc staleness found on the way:** `REFERENCE.md` still described `enr()` as a ramp over 50 seconds reaching full at 32:30, left over from before D55. Corrected.
+
+The thorn patch under the player was recorded in `IDEAS.md` only, as asked.
