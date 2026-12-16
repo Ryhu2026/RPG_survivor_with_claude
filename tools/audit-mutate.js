@@ -55,6 +55,8 @@ const M=[
  ['boss collides with scenery again', s=>s.replace('if(!e.boss&&collide(e,e.r*.8))','if(collide(e,e.r*.8))')],
  ['forest no longer grows back', s=>s.replace('function reset(){OC.clear();HC.clear();','function reset(){')],
  ['root shards removed', s=>s.replace('root:1,','')],
+ ['eyes stop reddening', s=>s.replace('ctx.fillStyle=eyeCol();','ctx.fillStyle=BKC.eye;')],
+ ['surge telegraph no longer shortens', s=>s.replace('BOSS.bloom*(1-.05*E)','BOSS.bloom')],
 ];
 let caught=0;
 for(const [name,fn] of M){

@@ -573,7 +573,9 @@ function bossAI(e,dt,tx,ty){const E=enr();smash(e);
   const n=5+((Math.random()*3)|0)+Math.round(E);
   const lead=(G.p.mv!=null?G.p.mv:rnd(0,TAU));
   for(let i=0;i<n;i++){const a=lead+rnd(-1.1,1.1),d=rnd(40,300);
-   G.sg.push({x:tx+Math.cos(a)*d,y:ty+Math.sin(a)*d,t:BOSS.bloom,m:BOSS.bloom})}}
+   // Less warning the angrier it is: -15% at full enrage.
+   const bl=BOSS.bloom*(1-.05*E);
+   G.sg.push({x:tx+Math.cos(a)*d,y:ty+Math.sin(a)*d,t:bl,m:bl})}}
  // Thorn nova: the counterweight to the open core.
  const dx=tx-e.x,dy=ty-e.y,d2=dx*dx+dy*dy;
  e.nvcd-=dt;
@@ -978,6 +980,12 @@ ctx.beginPath();ctx.arc(e.x,e.y,e.r+5,0,TAU);ctx.stroke();ctx.setLineDash([]);ct
 // Which way an enemy faces. Normally at the player; an icon sets e.fa instead.
 const fac=e=>e.fa!=null?e.fa:Math.atan2(G.p.y-e.y,G.p.x-e.x);
 const BKC={d:'#2E2015',m:'#5A3F26',l:'#8A6436',hl:'#B08A52',moss:'#5E8C3A',moss2:'#7BAE44',eye:'#B6FF57'};
+// Bramblewrath's eyes burn from green to red as it enrages. Everything else
+// about it stays green, so the eyes alone carry the state.
+const EYE_CALM=[182,255,87],EYE_MAD=[255,59,46];
+const eyeCol=(a)=>{const k=Math.min(1,enr()/3);
+ const c=EYE_CALM.map((v,i)=>Math.round(v+(EYE_MAD[i]-v)*k));
+ return a==null?'#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''):'rgba('+c.join(',')+','+a+')'};
 // A tapering, slightly wavy root drawn as a filled ribbon. Everything
 // Bramblewrath is made of is one of these.
 function bRoot(x1,y1,x2,y2,w1,w2,col,seed){const n=8,dx=x2-x1,dy=y2-y1,
@@ -1040,9 +1048,9 @@ function drawBoss(e,t){const cx=e.x,cy=e.y,S=e.r/72,g=v=>v*S,open=e.core>0;
    bRoot(px,py,px+Math.cos(a2)*L2,py+Math.sin(a2)*L2,g(6),g(2),Lc,k*9)}}
  ctx.fillStyle=D;ctx.beginPath();ctx.ellipse(cx,hy-g(4),g(34),g(13),0,0,TAU);ctx.fill();
  ctx.globalCompositeOperation='lighter';
- for(const s of[-1,1])gl(cx+s*g(15),hy-g(2),g(17),'#B6FF57',.8);
+ for(const s of[-1,1])gl(cx+s*g(15),hy-g(2),g(17),eyeCol(),.8);
  ctx.globalCompositeOperation='source-over';
- for(const s of[-1,1]){ctx.fillStyle=BKC.eye;ctx.beginPath();
+ for(const s of[-1,1]){ctx.fillStyle=eyeCol();ctx.beginPath();
   ctx.ellipse(cx+s*g(15),hy-g(2),g(7),g(5.5),s*.25,0,TAU);ctx.fill()}
  ctx.fillStyle='#140E08';ctx.beginPath();ctx.ellipse(cx,hy+g(17),g(19),g(13),0,0,TAU);ctx.fill();
  for(let i=0;i<7;i++){const fx2=cx-g(15)+i*g(5);

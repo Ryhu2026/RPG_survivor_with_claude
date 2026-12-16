@@ -558,3 +558,14 @@ The obstacle tables come from a deterministic hash with no stored state, cached 
 **That exposed a bug that was already there.** `OC` and `HC` were never cleared, by anything, ever. Without the boss nothing mutated them so it never mattered; with him, a flattened forest would have persisted into every later run of the session. `reset()` now clears both. The world is generated from a seedless hash, so it comes back identical.
 
 A consequence worth keeping: arrows and root shards are stopped by scenery, and the boss spends the fight destroying it. **The arena you finish in is barer than the one you started in**, and cover is a resource that runs down.
+
+
+### D49. Enrage says so before it hits you
+
+Two small additions, both about making the state legible rather than only lethal.
+
+**The eyes burn green to red** across the enrage ramp, lerped on `enr()/3` through amber. Nothing else about Bramblewrath changes colour — the core, veins and telegraphs stay green — so the eyes alone carry the state. It pairs with the banner, which already turns orange and adds "ENRAGED", and the pair means the player can read it both from the boss and from the HUD without looking away from the fight.
+
+**The root surge gives 15% less warning**, 1.20s down to 1.02s at full enrage, ramping with it. This is the one enrage change that makes an existing attack harder to answer rather than simply bigger: everything else scales a number, while this takes away reaction time. It is deliberately small — a telegraph is the difference between difficulty and unfairness, and a surge that blooms in a second is still readable.
+
+Worth noting what these two have in common. [D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier) fixed an enrage that was secretly helping the player; the fix made it genuinely dangerous but no more visible. A difficulty state the player cannot see is indistinguishable from bad luck.

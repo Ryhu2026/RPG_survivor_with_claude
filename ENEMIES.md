@@ -205,7 +205,7 @@ This exists because of a measurement: against a target held at range, Thorn Wrea
 
 | | |
 |---|---|
-| **Root surge** | Every 6.5s, five to eight circles bloom on the ground for 1.2s and then erupt for 34 damage. They are placed ahead of your heading, so running in a straight line is punished |
+| **Root surge** | Every 6.5s, five to eight circles bloom on the ground for 1.2s and then erupt for 34 damage. They are placed ahead of your heading, so running in a straight line is punished. The bloom shortens as it enrages, to 1.02s at full — 15% less warning |
 | **Contact** | 52, so standing in it is never free |
 | **Thorn nova** | Linger within 135px for 1.9s and it detonates for 46, then waits 4.5s. This is the counterweight to the open core |
 | **Root shards** | Every 3.4s, a fan of three wooden spears at 300 px/s for 30 each. One more shard per point of enrage. This is the only attack that reaches a player kiting at range |
@@ -236,7 +236,11 @@ At 30:00 it enrages rather than the run ending, reaching full strength at **32:3
 | Contact damage | 52 | 122 |
 | Root shards per fan | 3 | 6 |
 | Surges per 2 minutes | 22 | 44 |
+| Root surge warning | 1.20s | 1.02s |
+| Eyes | green `#B6FF57` | red `#FF3B2E` |
 | **Core uptime** | **24.6%** | **24.6%** |
+
+Its eyes burn from green through amber to red as the ramp climbs, and nothing else about it changes colour, so the eyes alone carry the state at a glance — alongside the banner, which turns orange and says so.
 
 That last row is the point. The core cadence used to *shorten* under enrage, so enrage handed the player a third more of their triple-damage window — measured at 26.8% uptime rising to 35.1%, which is why it felt weaker than not being enraged at all. It is now constant: [D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier).
 

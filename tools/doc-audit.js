@@ -235,6 +235,11 @@ check('it flattens what it touches',/function smash\(e\)/.test(src)&&/HC\.delete
 check('the forest grows back between runs',/function reset\(\)\{OC\.clear\(\);HC\.clear\(\)/.test(src));
 check('smashed obstacles are drawn as wreckage',/o\.sm\?drawSmashed\(o\)/.test(src));
 check('the flattening is documented',/flattens them, permanently/.test(docs['ENEMIES.md']));
+check('the eyes redden on enrage',/const eyeCol=/.test(src)&&/EYE_MAD=\[255,59,46\]/.test(src)
+ &&!/ctx\.fillStyle=BKC\.eye/.test(src));
+check('the surge telegraph shortens 15% at full enrage',
+ /BOSS\.bloom\*\(1-\.05\*E\)/.test(src)&&Math.abs(1.2*(1-.05*3)-1.02)<1e-9);
+check('both stated in ENEMIES',/1\.02s/.test(docs['ENEMIES.md'])&&/#FF3B2E/.test(docs['ENEMIES.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])
  check('no '+why+' icon in the game',!src.includes(g));
