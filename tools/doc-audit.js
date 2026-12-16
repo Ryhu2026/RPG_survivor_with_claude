@@ -100,7 +100,6 @@ const C=[['SPDCAP',/SPDCAP=(\d+)/,'158','capped at 158','ENEMIES.md'],
  ['elite hp mult',/sc=S0\*\(el\?(\d+):1\)/,'8','**\u00d78**','ENEMIES.md'],
  ['elite xp mult',/T\.xp\*S0\*\(el\?(\d+):1\)/,'10','**\u00d710**','ENEMIES.md'],
  ['elite radius',/r:T\.r\*\(el\?([\d.]+):1\)/,'1.7','**\u00d71.7**','ENEMIES.md'],
- ['ENDT',/ENDT=(\d+)/,'1800','30 minutes','ENEMIES.md'],
  ['WINB',/WINB=([\d.]+)/,'1.3','1.3','ENEMIES.md'],
  ['WARD_R',/WARD_R=(\d+)/,'220','radius 220','ENEMIES.md'],
  ['CHIEF_R',/CHIEF_R=(\d+)/,'200','radius 200','ENEMIES.md'],
@@ -132,6 +131,11 @@ check('Quillback refill 2.5s',ARCR==='2.5',ARCR);
 check('both stated in ENEMIES',docs['ENEMIES.md'].includes('2:15')&&docs['ENEMIES.md'].includes('2.5s'));
 check('arrow damage 1.15x its contact damage',
  /d:e\.dmg\*1\.15/.test(src)&&docs['ENEMIES.md'].includes('1.15'));
+const USED=['SPDCAP','ELITEI','IFRAME','WARD_R','CHIEF_R','ARMPR','ARMCAP','WINB',
+ 'ARCT','ARCR','NOVAR','NOVAF','NOVAP','NOVAB','ECHOP','TWINP','PARAC','BLKI','BLKR','BLKZ',
+ 'BOSST','BOSSENR','BOSSHP','CDRB','CDRF','PSMAX','ARC','WLF','BOSS','DSC'];
+for(const n of USED){const uses=(src.match(new RegExp('\\b'+n+'\\b','g'))||[]).length;
+ check('constant '+n+' is read somewhere, not just declared',uses>=2,uses+' mention(s)')}
 for(const [n,re,want,phrase,file] of C){const got=num(re);
  check(n+' = '+want+' in code',got===want,got);
  check(n+' stated as "'+phrase+'" in '+file,docs[file].includes(phrase),phrase)}
@@ -228,6 +232,19 @@ check('Riftlock actually applies the hold',
 check('neither Blink path deals damage',!/src:'blink'/.test(src)&&!/'#c9a3ff',0,'blink'/.test(src));
 check('Overload roots 25% of the time',PC==='.25'&&/br==='para'&&Math\.random\(\)<PARAC/.test(src),PC);
 check('Overload 25% stated in SPELLS',/\*\*25%\*\* chance to be rooted/.test(docs['SPELLS.md']));
+// Each of these was MISSED by a mutation that left the constant alone and
+// deleted the line applying it. Assert the application, not the number.
+for(const [what,re] of [
+ ['the elite clock uses ELITEI',/G\.elite\+=ELITEI\*DF\(\)\.elite/],
+ ['the win bonus is applied',/won\?WINB:1/],
+ ['the Warder aura uses its radius',/WARD_R\*WARD_R/],
+ ['the Warchief aura uses its radius',/CHIEF_R\*CHIEF_R/],
+ ['Armor reduces the hit',/Math\.min\(ARMCAP,\(p\.ps\.armor\|\|0\)\*ARMPR\)/],
+ ['a hit grants i-frames',/p\.inv=IFRAME\*DF\(\)\.iv/],
+ ['the Quillback holds its standoff',/d<ARC\.stand\*1\.2/],
+ ['the wolf lunges at its range',/WLF\.range\*WLF\.range/],
+ ['Riftlock uses its radius',/BLKR\*BLKR/]])
+ check(what,re.test(src));
 // A capped passive must leave the offer pool, or it is a dead card competing
 // for one of three slots. The cut-offs are derived from the caps themselves.
 const CDRB=parseFloat(num(/CDRB=([\d.]+)/)),CDRF=parseFloat(num(/CDRF=([\d.]+)/));

@@ -94,7 +94,6 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Bramblewrath | `#A8FF4D` core, `#6B4A2E` bark | Core, veins, eyes and telegraphs all share the core green |
 | `G.chT` | 40s | Between timed chests, capped at three on the ground. Elite drops ignore both |
 | `DIFFS.wspent` | 0.9 / 0.8 | Dire wolf recovery after a lunge, in **seconds, not a multiplier** — 0.9 to 0.8 is not a ratio worth reading, so the tier carries the value itself. It was removed from `WLF` rather than left there as a second copy to drift |
-| `ENDT` | 1800 | Seconds at which the run ends as a win |
 | `WINB` | 1.3 | Score multiplier for finishing |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
 | `PARAC` | 0.25 | Overload's chance to root an enemy it strikes. Was 0.40 |

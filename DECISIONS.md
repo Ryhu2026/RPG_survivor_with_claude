@@ -621,3 +621,18 @@ Measured on Hard against the same build without Blink, survival at 12:00 and 20:
 **0.2s was expected to be negligible and is not.** It was specified as a small number and I assumed it would measure as noise; instead Riftlock lifts 12:00 survival by half as much again. The reason is that the hold stops contact damage, not just movement, and contact damage is what actually ends runs.
 
 Noted the same day: **Overload's root chance drops from 40% to 25%**, reported from human play as landing so often that Thunderhead had no room beside it. The two effects share the same 0.2s hold, which is now a deliberate piece of shared vocabulary rather than a coincidence.
+
+
+### D53. Nine more checks were reading numbers instead of verifying behaviour
+
+Having been caught twice by the same thing — `TWINP` and `BLKZ`, checks that read a constant and passed while the line applying it was deleted — the sensible move was to stop waiting for it to surface a third time and go looking.
+
+The method: for **every** constant the audit validates by value, mutate `index.html` to remove the code that *applies* it while leaving the constant untouched. Anything the audit fails to notice is a check guarding nothing.
+
+Of twenty such mutations, **nine slipped through**: the elite interval, the win bonus, the Warder and Warchief aura radii, Armor's reduction, the invulnerability window granted on a hit, the Quillback's standoff, the wolf's lunge range and Riftlock's radius. Each had a check confirming the number was correct and nothing confirming it was used. Armor and i-frames are the two that matter most — the audit would have certified a game where **taking damage granted no invulnerability at all**.
+
+Fixed two ways. Each of the nine now has an assertion on the line that applies it. And there is a general net: every constant the audit names must appear at least twice in the source, so one that nothing reads fails outright.
+
+**That net immediately found a dead constant.** `ENDT=1800` had been validated against the documents all along, and nothing has read it since Bramblewrath took over the clock — the audit was carefully checking that a number nobody used still equalled 1800. Removed.
+
+The lasting point is about what a passing count means. The gate reports 345 checks; before this sweep, nine of them were decorative. [D40](DECISIONS.md#d40-the-audit-was-measured-and-it-caught-1-of-19) made the same discovery at a larger scale and the response was the mutation tool itself. **The tool only helps if it is pointed at the checks as deliberately as at the code**, and a check written in the same commit as the feature it guards is exactly the one most likely to assert the easy half.

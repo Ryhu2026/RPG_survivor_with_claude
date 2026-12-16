@@ -67,6 +67,27 @@ const M=[
  ['Phase Walk invulnerability cut', s=>s.replace('BLKI=1,','BLKI=.3,')],
  ['Riftlock stops holding', s=>s.replace('e.pz=Math.max(e.pz,BLKZ)','e.pz=e.pz')],
  ['Overload back to 40%', s=>s.replace('PARAC=.25','PARAC=.4')],
+ // --- sweep: constant left intact, its application removed ---
+ ['apply: speed cap not enforced', s=>s.split(',SPDCAP)').join(',1e9)')],
+ ['apply: elite interval ignored', s=>s.replace('G.elite+=ELITEI*DF().elite','G.elite+=150')],
+ ['apply: elite hp multiplier gone', s=>s.replace('sc=S0*(el?8:1)','sc=S0')],
+ ['apply: elite xp multiplier gone', s=>s.replace('el?10:1','1')],
+ ['apply: elite radius gone', s=>s.replace('el?1.7:1','1')],
+ ['apply: win bonus never applied', s=>s.replace('won?WINB:1','1')],
+ ['apply: Warder aura radius ignored', s=>s.replace('WARD_R*WARD_R','1e9')],
+ ['apply: Warchief aura radius ignored', s=>s.replace('CHIEF_R*CHIEF_R','1e9')],
+ ['apply: Armor reduction removed', s=>s.replace('Math.min(ARMCAP,(p.ps.armor||0)*ARMPR)','0')],
+ ['apply: i-frames not granted on hit', s=>s.replace('p.inv=IFRAME*DF().iv;','')],
+ ['apply: artifact boon never rearms', s=>s.replace('G.boon+=300','G.boon+=1e9')],
+ ['apply: chest pickup radius ignored', s=>s.replace('<34*34){c.got=1','<900*900){c.got=1')],
+ ['apply: timed chests never respawn', s=>s.replace('G.chT=40','G.chT=1e9')],
+ ['apply: chest cap removed', s=>s.replace('G.ch.length<3','G.ch.length<99')],
+ ['apply: archer standoff ignored', s=>s.split('ARC.stand').join('40')],
+ ['apply: wolf lunge range ignored', s=>s.replace('WLF.range*WLF.range','1e9')],
+ ['apply: core multiplier not applied', s=>s.replace('d*=BOSS.coreMul','d*=1')],
+ ['apply: Nova share not applied', s=>s.replace('e.mhp*NOVAP','0')],
+ ['apply: Riftlock radius ignored', s=>s.replace('BLKR*BLKR','1e9')],
+ ['apply: a constant left unread', s=>s.replace('const PARAC=.25;','const PARAC=.25;const DEADC=7;').replace("Math.random()<PARAC",'Math.random()<.25')],
 ];
 let caught=0;
 for(const [name,fn] of M){
