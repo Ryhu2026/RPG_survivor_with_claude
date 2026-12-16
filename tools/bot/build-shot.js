@@ -1,0 +1,26 @@
+// A build that still RENDERS. tools/bot/build.js parks every rAF callback in
+// an array nobody drains, which is right for measurement and useless for
+// looking at the game. Here the clock is still virtual, but __step(dt) runs
+// one real frame -- update and render -- so a screenshot shows what a player
+// would see.
+const fs=require('fs');
+const SRC=require('path').resolve(__dirname,'../..');
+let h=fs.readFileSync(SRC+'/index.html','utf8');
+const shim=`<script>(()=>{let T=0;window.__RA=[];performance.now=()=>T;
+window.requestAnimationFrame=f=>{window.__RA.push(f);return window.__RA.length};
+window.__adv=(ms)=>{T+=ms};window.__now=()=>T;})()<\/script>`;
+h=h.replace('<script>',shim+'\n<script>');
+h=h.replace('rs();reset();requestAnimationFrame(loop);',
+`window.__g=()=>({get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
+ update,render,pick,blink,mirror,harvest,eviscerate,start,offer,applyArt,applyPs,
+ set mx(v){mx=v},set my(v){my=v},get K(){return K},
+ get diff(){return diff},set diff(v){diff=v},DIFFS,SP,PS,ART,BR,AFF,ET,ARC,BOSS,
+ chunkProbe:chunk,collideProbe:collide,eyeProbe:()=>eyeCol(),
+ get W(){return W},get H(){return H}});
+// One real frame at a fixed step: advance the virtual clock, update, render.
+window.__step=(dt)=>{window.__adv(dt*1000);if(S==='play')update(dt);render()};
+rs();reset();`);
+fs.mkdirSync(__dirname+'/shot',{recursive:true});
+fs.writeFileSync(__dirname+'/shot/index.html',h);
+fs.cpSync(SRC+'/assets',__dirname+'/shot/assets',{recursive:true});
+console.log('built (rendering)');

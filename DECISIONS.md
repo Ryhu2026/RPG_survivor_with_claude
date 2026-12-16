@@ -716,3 +716,53 @@ if (dead || caught + dead !== M.length) process.exit(1);
 The tool now holds itself to the rule it holds the audit to. The audit had to be measured before anyone knew it caught 1 of 19 ([D40](DECISIONS.md#d40-the-audit-was-measured-and-it-caught-1-of-19)); this is the same point one level up. **Every tool in a chain of guarantees needs something checking that it still runs**, and the check has to fail loudly, because a tool that degrades quietly is worse than no tool — it supplies confidence without supplying cover.
 
 Current state: 359 audit checks, 84 mutations, 84 caught, 0 dead.
+
+---
+
+## D57: The root shards draw correctly and are invisible anyway
+
+Reported after the first Impossible clear: the boss never appeared to throw anything, though an earlier build had clearly shown "3 brown log-shaped arrow vectors".
+
+Both halves are true, and neither is a drawing bug. The draw block for `q.root` has not been touched since [5bad0e9](#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it), the commit that introduced it, and a rendered frame 0.37s after a volley shows three shards in flight exactly as described.
+
+What the measurement found instead, tracking all 80 shards of a 90-second fight from birth to death:
+
+| | |
+|---|---|
+| Fired | 80 (26 volleys of 3 — the cadence is right) |
+| **Stopped by scenery** | **38 (48%)** |
+| Expired at full 900px range | 42 |
+| Median travel before dying | 905px |
+| **25th percentile travel** | **130px** |
+| Average in flight at any moment | **1.58** |
+
+Nearly half die after roughly 130px. They are born at `e.r * 0.8` = 58px from his centre, so those die about 190px out — **less than a body-and-a-half from a creature with a 72px radius.** They appear and vanish next to his own silhouette, in his own colours.
+
+The cause is a two-line interaction neither line is wrong about on its own:
+
+```js
+const R = e.r * .92;                      // smash(): he flattens 66px
+if (collide(b, 3)) { b.dead = 1; ... }    // arrows are stopped by scenery
+```
+
+**He flattens a radius smaller than his own body.** 66 against a radius of 72, so the trees immediately beside him are untouched — and they eat his shards the moment those leave his footprint. The arrow-stopping rule arrived with the Quillback in `4db8e30`, *before* the shards existed, so this was never a regression; the shards have been swallowed since the day they shipped. The earlier sighting was almost certainly a developer-panel test, which starts at the origin — an area kept free of obstacles by design, and the same thing that made `regrow.js` report 0 smashed trees in [D48](#d48-bramblewrath-flattens-the-forest).
+
+The core mechanic compounds it. Tripling damage inside 150px is an instruction to fight him in melee, and from melee a 300px/s shard crosses the gap in about a fifth of a second.
+
+So the attack built to "put pressure on a player kiting at range" is, in practice, half-swallowed by the forest and invisible to the player it was aimed at. **Not fixed in this commit** — the available moves (lifting the shards over scenery, widening `smash` past his own radius, spawning them further out, telegraphing the throw) all change either the flattening rule or the art direction, and the art direction was set deliberately.
+
+The general lesson is about what "verified" covered. The audit asserts `root:1` and `BOSS.shardSpd` are present; a harness confirmed 94 shards fired in 110 seconds. Both passed throughout. **Neither asks whether the thing reaches the player, and that was the only property anyone cared about.** A check that an attack *exists* is not a check that it *works*.
+
+---
+
+## D58: Two harness traps, both of which CLAUDE.md already warned about
+
+Finding D57 took three failed measurements, each one a textbook case from the "suspect the test" list.
+
+**Stale `G` across `reset()`.** `const g = window.__g(), G = g.G; g.start();` captures `G` before `start()` calls `reset()`, which builds a new one. Every write went into a dead object and every read came back out of it. The symptom was a clock frozen at exactly the value it was set to, and a fight in which the boss never spawned — reported as `0 shards in 5400 frames`, flatly contradicting an earlier probe that had found 94.
+
+**An offer screen freezing `update()`.** `loop()` runs `update` only while `S === 'play'`. Jumping the clock to 28:00 puts it past `G.boon`, so the artifact offer fires on the first frame, `S` leaves `play`, and a driver that steps through `loop` stops advancing time without saying so.
+
+Both are named in `CLAUDE.md` under *when a test disagrees with the game, suspect the test* — and both were walked straight into anyway, because the failure presents as a confident, plausible, precisely-wrong number rather than as an error.
+
+So the warning has been turned into something load-bearing: `tools/bot/README.md` now carries both traps with the correct and incorrect spelling side by side, and `build-shot.js` ships the working driver rather than leaving each new script to rediscover it. **A hazard documented as prose gets read once; a hazard documented as a copyable snippet gets used.**
