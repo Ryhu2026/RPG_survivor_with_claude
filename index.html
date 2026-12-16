@@ -222,13 +222,13 @@ else{const a=(H_(7)-.5)*2.6,L=(68+H_(8)*98)*s,th=(9+H_(9)*7)*s,
 br=H_(10)<.6,brA=(H_(11)-.5)*1.8+(H_(11)<.5?-.5:.5),brP=.18+H_(12)*.5,brL=L*(.26+H_(13)*.24),
 moss=H_(14)<.45,split=H_(15)<.42,hollow=H_(17)<.4,nc=Math.max(3,Math.round(L/32)),cs=[];
 for(let q=0;q<nc;q++){const f=-.5+q/(nc-1);cs.push({x:x+Math.cos(a)*L*f,y:y+Math.sin(a)*L*f,r:th+2})}
-c.push({t:'log',x,y,s,a,L,th,br,brA,brP,brL,moss,split,hollow,cs})}}
+c.push({t:hollow?'hollow':'log',x,y,s,a,L,th,br,brA,brP,brL,moss,split,cs})}}
 OC.set(key,c);return c}
 function near(x,y){const i=Math.floor(x/CH),j=Math.floor(y/CH),key=i*100003+j;let c=HC.get(key);if(c)return c;c=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const o of chunk(i+a,j+b))c.push(...o.cs);HC.set(key,c);return c}
 function collide(o,r){let hit=false;for(const c of near(o.x,o.y)){const dx=o.x-c.x,dy=o.y-c.y,m=r+c.r,d2=dx*dx+dy*dy;if(d2<m*m){const d=Math.sqrt(d2)||1;o.x=c.x+dx/d*m;o.y=c.y+dy/d*m;hit=true}}return hit}
 function drawObs(cx,cy){const i0=Math.floor(cx/CH)-1,i1=Math.floor((cx+W)/CH)+1,j0=Math.floor(cy/CH)-1,j1=Math.floor((cy+H)/CH)+1;
 for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const o of chunk(i,j))
- o.sm?drawSmashed(o):(o.t==='tree'?drawTree:o.t==='rock'?drawRock:drawLog)(o)}
+ o.sm?drawSmashed(o):(o.t==='tree'?drawTree:o.t==='rock'?drawRock:o.t==='hollow'?drawHollowLog:drawLog)(o)}
 // What Bramblewrath leaves behind: a flattened scar and a few splinters.
 function drawSmashed(o){const sc=o.s||1,rk=o.t==='rock';
  ctx.fillStyle='rgba(28,52,22,.38)';ctx.beginPath();
@@ -312,6 +312,49 @@ ctx.fillStyle='#9ca4b6';ctx.beginPath();for(const[dx,dy]of[[-19,-11],[-3,-23],[5
 else{shad(x+6*s,y+8*s,28*s,12*s);
 ctx.fillStyle='#7d8597';ctx.strokeStyle='#4a5063';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,y-4*s,26*s,20*s,0,0,TAU);ctx.fill();ctx.stroke();
 ctx.fillStyle='#a9b1c4';ctx.beginPath();ctx.ellipse(x-7*s,y-11*s,12*s,7*s,-.3,0,TAU);ctx.fill()}}
+// A hollow log is its own thing, not a log with a hole painted in. A fat, rotted
+// trunk: split open along the top so the dark interior shows, an open mouth at
+// one end, a splintered break at the other, shelf fungi on the bark and a few
+// pale lights glowing inside. Drawn in local space along its own axis (D64).
+function drawHollowLog(o){const{x,y,a,L,th}=o,R=th*1.3,sd=Math.round(x)*13+Math.round(y)*7,q=(k)=>hr(sd,k,5);
+shad(x+4,y+R*.8,L*.58,R+3,a);
+ctx.save();ctx.translate(x,y);ctx.rotate(a);
+const hl=L/2,rr=(a,b,c,d,e)=>{ctx.beginPath();ctx.roundRect(a,b,c,d,e)};
+// splintered break at the far end, behind the body
+ctx.fillStyle='#8A6238';ctx.beginPath();ctx.moveTo(-hl,-R*.8);
+for(let k=0;k<6;k++){const f=k/5;ctx.lineTo(-hl-R*(.18+q(k)*.5),-R*.8+f*R*1.6)}
+ctx.lineTo(-hl,R*.8);ctx.closePath();ctx.fill();
+// bark body
+const bg2=ctx.createLinearGradient(0,-R,0,R);bg2.addColorStop(0,'#2E2015');bg2.addColorStop(.35,'#6A4A2B');bg2.addColorStop(.7,'#563B22');bg2.addColorStop(1,'#2A1C11');
+rr(-hl,-R,L,R*2,R*.55);ctx.fillStyle=bg2;ctx.fill();ctx.strokeStyle='#1E140B';ctx.lineWidth=2;ctx.stroke();
+// bark furrows, wandering along the grain
+ctx.strokeStyle='rgba(18,11,6,.5)';ctx.lineWidth=Math.max(1,R*.08);ctx.beginPath();
+for(let k=0;k<5;k++){const yy=(-.8+k*.4)*R;ctx.moveTo(-hl*.92,yy);
+ for(let u=1;u<=6;u++)ctx.lineTo(-hl*.92+u*L*.153,yy+(q(k*7+u)-.5)*R*.16)}ctx.stroke();
+// the open top: a long rotted gash, rim lit, floor catching light
+const gx=-hl*.55,gw=L*.62;
+rr(gx,-R*.5,gw,R*1.0,R*.42);ctx.fillStyle='#0C0703';ctx.fill();
+const fl=ctx.createLinearGradient(0,-R*.5,0,R*.5);fl.addColorStop(0,'rgba(0,0,0,0)');fl.addColorStop(1,'rgba(120,84,46,.5)');
+rr(gx+2,-R*.5,gw-4,R*1.0,R*.4);ctx.fillStyle=fl;ctx.fill();
+ctx.strokeStyle='#A67C47';ctx.lineWidth=Math.max(1.5,R*.11);rr(gx,-R*.5,gw,R*1.0,R*.42);ctx.stroke();
+// the mouth at the near end: a thick wall with growth rings around a dark bore
+const mx=hl-R*.12;
+ctx.fillStyle='#B98E58';ctx.beginPath();ctx.ellipse(mx,0,R*.5,R*.95,0,0,TAU);ctx.fill();
+ctx.strokeStyle='rgba(98,64,32,.8)';ctx.lineWidth=1.2;for(const f of[.86,.72]){ctx.beginPath();ctx.ellipse(mx,0,R*.5*f,R*.95*f,0,0,TAU);ctx.stroke()}
+ctx.fillStyle='#090503';ctx.beginPath();ctx.ellipse(mx,0,R*.3,R*.58,0,0,TAU);ctx.fill();
+ctx.strokeStyle='#6E4A26';ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(mx,0,R*.5,R*.95,0,0,TAU);ctx.stroke();
+// shelf fungi on the bark
+for(let k=0;k<3;k++){const fx=-hl*.7+k*L*.34+q(k+20)*8,fy=(k%2?-1:1)*R*.9;
+ ctx.fillStyle='#D2B27A';ctx.beginPath();ctx.ellipse(fx,fy,R*.3,R*.14,0,0,TAU);ctx.fill();
+ ctx.strokeStyle='#8A6A3A';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(fx,fy,R*.2,R*.08,0,0,TAU);ctx.stroke()}
+// moss, muted to the field
+ctx.fillStyle='rgba(70,120,60,.45)';for(let k=0;k<2;k++){ctx.beginPath();ctx.ellipse(-hl*.1+k*L*.3,-R*.78,R*.7,R*.22,0,0,TAU);ctx.fill()}
+// pale lights inside the gash: a faint glow, then a bright core
+ctx.save();ctx.globalCompositeOperation='lighter';
+for(let k=0;k<3;k++){const px=gx+gw*(.2+k*.3),py=R*(.05+q(k+30)*.2);gl(px,py,R*.55,'#7CFFB0',.28)}
+ctx.restore();
+ctx.fillStyle='#CFFFE0';for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(gx+gw*(.2+k*.3),R*(.05+q(k+30)*.2),1.6,0,TAU);ctx.fill()}
+ctx.restore()}
 function drawLog(o){const{x,y,a,L,th,br,brA,brP,brL,moss,split}=o,ca=Math.cos(a),sa=Math.sin(a),
 x1=x-ca*L/2,y1=y-sa*L/2,x2=x+ca*L/2,y2=y+sa*L/2;
 shad(x+4,y+th*.8,L*.55,th+3,a);ctx.lineCap='round';
@@ -330,13 +373,6 @@ else{ctx.fillStyle='#d9a066';ctx.beginPath();ctx.arc(x2,y2,th*.92,0,TAU);ctx.fil
 ctx.strokeStyle='#a56a35';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x2,y2,th*.46,0,TAU);ctx.stroke()}
 if(moss){ctx.fillStyle='rgba(96,196,86,.5)';for(const f of[-.28,.06,.3]){
 ctx.beginPath();ctx.ellipse(x+ca*L*f,y+sa*L*f-th*.45,th*.72,th*.34,a,0,TAU);ctx.fill()}}
-if(o.hollow){// a split-open trunk: dark bore along the top, lit rim, open end
- ctx.strokeStyle='#150E08';ctx.lineWidth=th*1.05;ctx.beginPath();ctx.moveTo(x1+ca*L*.12,y1+sa*L*.12);ctx.lineTo(x2-ca*L*.12,y2-sa*L*.12);ctx.stroke();
- ctx.strokeStyle='#0A0604';ctx.lineWidth=th*.55;ctx.beginPath();ctx.moveTo(x1+ca*L*.16,y1+sa*L*.16);ctx.lineTo(x2-ca*L*.16,y2-sa*L*.16);ctx.stroke();
- for(const sg of[-1,1]){ctx.strokeStyle='#9A6C3C';ctx.lineWidth=Math.max(1.2,th*.16);ctx.beginPath();
-  ctx.moveTo(x1+ca*L*.1-sa*th*.62*sg,y1+sa*L*.1+ca*th*.62*sg);ctx.lineTo(x2-ca*L*.1-sa*th*.62*sg,y2-sa*L*.1+ca*th*.62*sg);ctx.stroke()}
- ctx.fillStyle='#0A0604';ctx.beginPath();ctx.ellipse(x2,y2,th*.95,th*.8,a+Math.PI/2,0,TAU);ctx.fill();
- ctx.strokeStyle='#B07C48';ctx.lineWidth=2;ctx.stroke()}
 ctx.lineCap='butt'}
 const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1};
 // Rank 5 is a fork, not an automatic evolution. A spell listed here stops

@@ -76,7 +76,7 @@ const M=[
  ['reward cards stop being plaques', s=>s.replace(/(function card\(i,c\)\{[\s\S]*?)plaque\(/,'$1void(')],
  ['the bright grass returns', s=>s.replace("g.addColorStop(0,'#2D6032');g.addColorStop(1,'#16381F')","g.addColorStop(0,'#6cbf50');g.addColorStop(1,'#3b8a3c')")],
  ['dead trees stop being drawn bare', s=>s.replace('if(o.dead)return drawDeadTree(o);','')],
- ['hollow logs lose their bore', s=>s.replace('if(o.hollow){','if(0){')],
+ ['hollow logs are drawn as plain logs again', s=>s.replace("o.t==='hollow'?drawHollowLog:",'')],
  ['root shards removed', s=>s.replace('root:1,','')],
  ['eyes stop reddening', s=>s.replace('ctx.fillStyle=eyeCol();','ctx.fillStyle=BKC.eye;')],
  ['surge telegraph no longer shortens', s=>s.replace('BOSS.bloom*(1-.05*E)','BOSS.bloom')],
