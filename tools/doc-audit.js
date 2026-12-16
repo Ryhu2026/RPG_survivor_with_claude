@@ -222,6 +222,19 @@ for(const [k,v] of [['coreMul',3],['coreR',150],['novaR',135],['surgeR',78]])
  check('BOSS.'+k+' = '+v,new RegExp(k+':'+v+'\\b').test(src));
 check('the fight is documented',/## Bramblewrath, the end boss/.test(docs['ENEMIES.md'])
  &&/heart-core/i.test(docs['ENEMIES.md']));
+// Enrage must never shorten the core cadence: that hands the player more of
+// their triple-damage window and made the boss easier the angrier it got.
+check('enrage does not shorten the core cadence',
+ /if\(e\.core<=0\)e\.cw=BOSS\.coreEvery\}/.test(src)&&!/coreEvery\/\(1\+E/.test(src));
+check('enrage reaches full inside the run',/G\.t-BOSSENR\)\/50/.test(src));
+check('enrage scales contact damage and speed',
+ /e\.spd=BOSS\.spd\*\(1\+E\*\.3\)/.test(src)&&/e\.dmg=BOSS\.dmg\*\(1\+E\*\.45\)/.test(src));
+check('the boss has a ranged attack',/root:1/.test(src)&&/BOSS\.shardSpd/.test(src));
+check('the boss does not collide with scenery',/if\(!e\.boss&&collide\(e,e\.r\*\.8\)\)/.test(src));
+check('it flattens what it touches',/function smash\(e\)/.test(src)&&/HC\.delete\(i\*100003\+j\)/.test(src));
+check('the forest grows back between runs',/function reset\(\)\{OC\.clear\(\);HC\.clear\(\)/.test(src));
+check('smashed obstacles are drawn as wreckage',/o\.sm\?drawSmashed\(o\)/.test(src));
+check('the flattening is documented',/flattens them, permanently/.test(docs['ENEMIES.md']));
 // Icons the theme has already rejected.
 for(const [g,why] of [['\u{1FA96}','military helmet']])
  check('no '+why+' icon in the game',!src.includes(g));

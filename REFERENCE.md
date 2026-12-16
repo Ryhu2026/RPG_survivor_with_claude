@@ -76,6 +76,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `G.ab` | — | Arrows in flight. Enemy projectiles are a separate list from `G.pr`, the player's |
 | `fac(e)` | — | Which way an enemy faces: `e.fa` when set, otherwise towards the player. Set `fa` to reuse `drawEnemy` outside the world, as the new-foe toast does |
 | `G.msg.k` | — | Optional enemy key on a toast; the HUD draws that enemy's sprite beside the text |
+| `OC` / `HC` | — | Obstacle and collision caches, keyed `i*100003+j`. **Cleared by `reset()`** so a smashed forest grows back between runs; before the boss they were never cleared |
 | chest pickup | 34px | How close you must be to open a chest |
 | readiness pips | `p.y+36` | Under the character, 2.6px dots spaced 10px, lit when an active is ready. Second Heart draws a heart instead of a dot and reads `p.rev` rather than `slotCD` |
 | Armor icon | 🧿 | Was 🪖, a military helmet, which belonged to a different game |
@@ -84,7 +85,9 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `BOSST` / `BOSSENR` | 1680 / 1800 | Bramblewrath arrives at 28:00; enrage begins at 30:00 |
 | `BOSSHP` | 190000 | Before `DIFFS.hp`. Set directly, not through the usual time scaling |
 | `BOSS` | surge 6.5, bloom 1.2, surgeR 78, surgeD 34, novaR 135, novaHold 1.9, novaCD 4.5, novaD 46, coreEvery 12, coreFor 4.2, coreR 150, coreMul 3 | The whole fight in one table |
-| `enr()` | 0 to 3 | Enrage ramp, `(t-1800)/150` clamped. Scales surge rate, surge count, damage and speed |
+| `enr()` | 0 to 3 | Enrage ramp, `(t-1800)/50` clamped, so full at 32:30. Scales speed (×1.9), contact damage (×2.35), surge rate and count, shard count and damage. **Not** the core cadence |
+| `BOSS.volley` etc. | volley 3.4, shards 3, shardSpd 300, shardD 30, shardReach 900 | Root shards. They ride `G.ab` with `root:1`, so terrain stops them like a Quillback arrow |
+| `o.sm` | — | An obstacle Bramblewrath has flattened. Its `cs` is emptied and the `HC` entries that can see it are dropped |
 | `G.bs` / `G.bsDead` | — | The live boss, and whether it has been killed |
 | `G.sg` | — | Blooming root-surge circles waiting to erupt |
 | Bramblewrath | `#A8FF4D` core, `#6B4A2E` bark | Core, veins, eyes and telegraphs all share the core green |

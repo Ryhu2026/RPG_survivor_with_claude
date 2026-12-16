@@ -218,7 +218,17 @@ OC.set(key,c);return c}
 function near(x,y){const i=Math.floor(x/CH),j=Math.floor(y/CH),key=i*100003+j;let c=HC.get(key);if(c)return c;c=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const o of chunk(i+a,j+b))c.push(...o.cs);HC.set(key,c);return c}
 function collide(o,r){let hit=false;for(const c of near(o.x,o.y)){const dx=o.x-c.x,dy=o.y-c.y,m=r+c.r,d2=dx*dx+dy*dy;if(d2<m*m){const d=Math.sqrt(d2)||1;o.x=c.x+dx/d*m;o.y=c.y+dy/d*m;hit=true}}return hit}
 function drawObs(cx,cy){const i0=Math.floor(cx/CH)-1,i1=Math.floor((cx+W)/CH)+1,j0=Math.floor(cy/CH)-1,j1=Math.floor((cy+H)/CH)+1;
-for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const o of chunk(i,j))(o.t==='tree'?drawTree:o.t==='rock'?drawRock:drawLog)(o)}
+for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const o of chunk(i,j))
+ o.sm?drawSmashed(o):(o.t==='tree'?drawTree:o.t==='rock'?drawRock:drawLog)(o)}
+// What Bramblewrath leaves behind: a flattened scar and a few splinters.
+function drawSmashed(o){const sc=o.s||1,rk=o.t==='rock';
+ ctx.fillStyle='rgba(28,52,22,.38)';ctx.beginPath();
+ ctx.ellipse(o.x,o.y+4,26*sc,11*sc,0,0,TAU);ctx.fill();
+ ctx.fillStyle=rk?'#8d96a4':'#6B4A2E';
+ for(let q=0;q<5;q++){const a=hr(Math.round(o.x),Math.round(o.y),q)*TAU,
+  d=(6+hr(Math.round(o.x),Math.round(o.y),q+9)*17)*sc,L=(5+hr(Math.round(o.x),Math.round(o.y),q+20)*9)*sc;
+  ctx.save();ctx.translate(o.x+Math.cos(a)*d,o.y+Math.sin(a)*d);ctx.rotate(a);
+  ctx.fillRect(-L/2,-1.6*sc,L,3.2*sc);ctx.restore()}}
 // Barrel-lidded chest: vertical staves, black iron bands, brass clasp, side ring.
 function drawChest(x,y,tm){const Wc=58,L=x-Wc/2,R=x+Wc/2,by=y+21,ly=y-1,dome=ly-20;
 // halo under the chest, so it reads as glowing without bleaching the woodwork
@@ -498,7 +508,8 @@ p.hp=p.mhp;p.god=dvGod?1:0;
 const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
-function reset(){won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+function reset(){OC.clear();HC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
+won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -522,16 +533,37 @@ const ARCT=135,ARCR=2.5; // first Quillback at 2:15; one more every 2.5s while u
 const BOSST=1680,BOSSHP=190000,BOSSENR=1800;
 const BOSS={spd:62,r:72,dmg:52,
  surge:6.5, bloom:1.2, surgeR:78, surgeD:34,
+ volley:3.4, shards:3, shardSpd:300, shardD:30, shardReach:900,
  novaR:135, novaHold:1.9, novaCD:4.5, novaD:46,
  coreEvery:12, coreFor:4.2, coreR:150, coreMul:3};
 // Enrage ramps from 30:00: faster attacks, harder hits, quicker feet.
-const enr=()=>G.bs?Math.min(3,Math.max(0,(G.t-BOSSENR)/150)):0;
+// Full enrage 2.5 minutes after it starts, not seven and a half. A run is
+// meant to finish around 30:00, a minute or two over is fine, past 35:00 is
+// out of scope - so the pressure has to arrive inside that window.
+const enr=()=>G.bs?Math.min(3,Math.max(0,(G.t-BOSSENR)/50)):0;
 // Bramblewrath. Three things on three clocks, all telegraphed: roots that
 // bloom on the ground before they erupt, a nova that punishes standing in its
 // lap, and the heart-core that invites you there anyway.
-function bossAI(e,dt,tx,ty){const E=enr();
+// Everything Bramblewrath touches is flattened for the rest of the run. The
+// obstacle tables come from a deterministic hash and are cached per chunk, so
+// a smashed piece is marked on the cached object and the collision cache for
+// every chunk that can see it is dropped. reset() clears both caches, so the
+// forest is whole again next run.
+function smash(e){const R=e.r*.92,
+ i0=Math.floor((e.x-R)/CH),i1=Math.floor((e.x+R)/CH),
+ j0=Math.floor((e.y-R)/CH),j1=Math.floor((e.y+R)/CH);
+ let any=0;
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const o of chunk(i,j)){
+  if(o.sm)continue;
+  for(const c of o.cs){const dx=c.x-e.x,dy=c.y-e.y,m=R+c.r;
+   if(dx*dx+dy*dy<m*m){o.sm=1;o.cs=[];any=1;
+    burst(c.x,c.y,o.t==='rock'?'#cfd6e2':'#8A6436',16,240);
+    G.fx.push({k:'ring',x:c.x,y:c.y,r:38,l:.3,m:.3,c:'#8A6436'});
+    break}}}
+ if(any)for(let i=i0-1;i<=i1+1;i++)for(let j=j0-1;j<=j1+1;j++)HC.delete(i*100003+j)}
+function bossAI(e,dt,tx,ty){const E=enr();smash(e);
  e.cw-=dt;
- if(e.core>0){e.core-=dt;if(e.core<=0)e.cw=BOSS.coreEvery/(1+E*.25)}
+ if(e.core>0){e.core-=dt;if(e.core<=0)e.cw=BOSS.coreEvery}
  else if(e.cw<=0){e.core=BOSS.coreFor;
   G.msg={s:'The heart-core opens',t:2};
   G.fx.push({k:'ring',x:e.x,y:e.y,r:BOSS.coreR,l:.5,m:.5,c:'#A8FF4D'})}
@@ -552,7 +584,18 @@ function bossAI(e,dt,tx,ty){const E=enr();
    for(let i=0;i<3;i++)G.fx.push({k:'ring',x:e.x,y:e.y,r:R*(.5+i*.3),l:.4,m:.4,c:'#A8FF4D'});
    burst(e.x,e.y,'#A8FF4D',26,420)}}
  else if(d2>=BOSS.novaR*BOSS.novaR)e.nv=0;
- e.spd=BOSS.spd*(1+E*.18);
+ e.spd=BOSS.spd*(1+E*.3);
+ e.dmg=BOSS.dmg*(1+E*.45);
+ // Root shards: the one attack that reaches a player kiting at range and
+ // ignoring the core. Same flight as a Quillback arrow, brown and heavier.
+ e.vl-=dt*(1+E*.5);
+ if(e.vl<=0){e.vl=BOSS.volley;
+  const base=Math.atan2(dy,dx),n=BOSS.shards+Math.round(E);
+  for(let i=0;i<n;i++){const a=base+(i-(n-1)/2)*.17;
+   G.ab.push({x:e.x+Math.cos(a)*e.r*.8,y:e.y+Math.sin(a)*e.r*.8,
+    vx:Math.cos(a)*BOSS.shardSpd,vy:Math.sin(a)*BOSS.shardSpd,a,root:1,
+    d:BOSS.shardD*(1+E*.45)*DF().dmg,l:BOSS.shardReach/BOSS.shardSpd})}
+  burst(e.x,e.y,'#8A6436',12,200)}
  return 0}
 function archerAI(e,dt,tx,ty){
 const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy)||1;
@@ -746,7 +789,7 @@ if(!G.bs&&!G.bsDead&&G.t>=BOSST){
  const e=spawnE('troll');
  e.k='boss';e.boss=1;e.r=BOSS.r;e.spd=BOSS.spd;e.dmg=BOSS.dmg;e.col='#6B4A2E';
  e.hp=e.mhp=Math.round(BOSSHP*DF().hp);e.xp=0;e.af=0;e.el=0;
- e.sg=2.4;e.cw=BOSS.coreEvery;e.core=0;e.nv=0;e.nvcd=0;
+ e.sg=2.4;e.cw=BOSS.coreEvery;e.core=0;e.nv=0;e.nvcd=0;e.vl=2.8;
  G.bs=e;G.msg={s:'BRAMBLEWRATH — the forest itself stands up',t:6};
  for(let i=0;i<3;i++)G.fx.push({k:'ring',x:e.x,y:e.y,r:140+i*120,l:.7+i*.15,m:.7+i*.15,c:'#A8FF4D'})}
 G.as-=dt;
@@ -797,7 +840,7 @@ const dir=ar===3?-1:1;
 e.x+=Math.cos(a)*s*dt*dir;e.y+=Math.sin(a)*s*dt*dir}
 e.gt-=dt;
 if(wf===3)continue;
-const hd=(wf===1?e.dmg*WLF.bite:e.dmg)*(e.bf?1.2:1);e.ct-=dt;e.sl-=dt;e.fl-=dt;e.lt-=dt;e.bl-=dt;if(collide(e,e.r*.8))e.bl=.5;
+const hd=(wf===1?e.dmg*WLF.bite:e.dmg)*(e.bf?1.2:1);e.ct-=dt;e.sl-=dt;e.fl-=dt;e.lt-=dt;e.bl-=dt;if(!e.boss&&collide(e,e.r*.8))e.bl=.5;
 if(!e.dead&&p.inv<=0&&(e.x-p.x)**2+(e.y-p.y)**2<(e.r+14)**2){if(playerHit(hd))return}}
 G.en=G.en.filter(e=>!e.dead);
 const mr=90*p.mag;for(const g of G.gm){const d=Math.hypot(p.x-g.x,p.y-g.y);if(d<mr)g.pull=1;if(g.pull&&d>1){g.x+=(p.x-g.x)/d*380*dt;g.y+=(p.y-g.y)/d*380*dt}if(d<16){const v=Math.max(1,Math.round(g.v*p.xpm));p.xp+=v;G.st.xp+=v;G.st.gems++;g.got=1}}
@@ -1278,6 +1321,20 @@ ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(b.x-b.r*.25,b.y-b.r
 // Enemy arrows: a solid wooden shaft, not a glow, so they never read as the
 // player's own spellwork.
 for(const q of G.ab){const cx=Math.cos(q.a),sy=Math.sin(q.a);
+if(q.root){const L=22,Wd=5.5;
+ ctx.strokeStyle='rgba(20,5,50,.5)';ctx.lineWidth=Wd+3;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(q.x-cx*L*.6,q.y-sy*L*.6);ctx.lineTo(q.x+cx*L*.4,q.y+sy*L*.4);ctx.stroke();
+ ctx.strokeStyle='#6B4A2E';ctx.lineWidth=Wd;
+ ctx.beginPath();ctx.moveTo(q.x-cx*L*.6,q.y-sy*L*.6);ctx.lineTo(q.x+cx*L*.4,q.y+sy*L*.4);ctx.stroke();
+ ctx.fillStyle='#8A6436';ctx.beginPath();
+ ctx.moveTo(q.x+cx*L*.72,q.y+sy*L*.72);
+ ctx.lineTo(q.x+cx*L*.2-Math.cos(q.a+1.57)*5,q.y+sy*L*.2-Math.sin(q.a+1.57)*5);
+ ctx.lineTo(q.x+cx*L*.2+Math.cos(q.a+1.57)*5,q.y+sy*L*.2+Math.sin(q.a+1.57)*5);
+ ctx.closePath();ctx.fill();
+ for(const sg of[-1,1]){ctx.strokeStyle='#5E8C3A';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(q.x-cx*L*.3,q.y-sy*L*.3);
+  ctx.lineTo(q.x-cx*L*.3+Math.cos(q.a+sg*1.1)*7,q.y-sy*L*.3+Math.sin(q.a+sg*1.1)*7);ctx.stroke()}
+ continue}
 ctx.strokeStyle='rgba(20,5,50,.5)';ctx.lineWidth=4.5;ctx.lineCap='round';
 ctx.beginPath();ctx.moveTo(q.x-cx*15,q.y-sy*15);ctx.lineTo(q.x+cx*8,q.y+sy*8);ctx.stroke();
 ctx.strokeStyle='#c9a66b';ctx.lineWidth=2.4;

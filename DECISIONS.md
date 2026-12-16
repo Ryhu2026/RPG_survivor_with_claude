@@ -529,3 +529,32 @@ Retuning `ARMCAP` or the cooldown floor now moves the cut-off with it. The coold
 Verified at three points: at rank 12/12/5 none of the three appears in 3,000 offers; at 11/11/4 all three do, so the last useful rank is still obtainable; far past the cap they stay gone.
 
 The general shape is worth remembering: **a cap on an effect is only half a cap.** The other half is the offer pool, and nothing connects them unless someone writes it down.
+
+
+### D47. Enrage was making the boss easier
+
+Reported from play as "enrage is not more powerful than the non-enraged version". It was not a feel problem. One line did it:
+
+```js
+e.cw = BOSS.coreEvery/(1+E*.25)
+```
+
+Enrage shortened the gap between heart-core openings, and the core is where the player deals **triple** damage. Measured over two-minute windows, core uptime rose from 26.8% at no enrage to 35.1% at full — enrage was handing the player a third more of their largest multiplier. Everything else did scale, so the mistake was not that enrage did nothing; it was that one of the knobs I turned points at the player, and I turned them all the same way.
+
+The cadence is now constant, measured at 24.6% at every enrage level. The alternative — lengthening it under enrage — was rejected because it would make the fight progressively unwinnable for a short-range build, which is the one the core exists to serve.
+
+**The ramp was also far too slow to notice.** `(t-1800)/150` reached full enrage at **37:30**, seven and a half minutes after it began; across the two minutes a player actually survives it reached 0.8. So the effect was both pointing the wrong way and mostly absent. Now `/50`, full at 32:30, inside the window where a run is meant to end.
+
+With the inversion gone, enrage needed to actually do something, so contact damage — which had never scaled at all — now rises with it, and speed rises by 90% rather than 54%.
+
+### D48. Bramblewrath flattens the forest
+
+Reported as getting stuck, and the measurement was worse than the report: walking him toward a target 600px away, he **moved less than 0.2px in 83% of frames**. He used the same `collide(e, e.r*.8)` as every other enemy, which at radius 72 is a 58px body shouldering through woodland. After: 9,666px travelled in two minutes, **zero** stuck frames.
+
+Walking through would have been one line. Flattening was chosen instead because the two look identical in code and completely different on screen, and because a root colossus stopped by a sapling is absurd.
+
+The obstacle tables come from a deterministic hash with no stored state, cached per chunk in `OC`, with a flattened collision list per 3×3 neighbourhood in `HC`. So a smashed piece is marked on the cached object, its collision shapes are emptied, and the `HC` entries that can see it are dropped — nine keys around the chunk, since `near()` reads a 3×3 block.
+
+**That exposed a bug that was already there.** `OC` and `HC` were never cleared, by anything, ever. Without the boss nothing mutated them so it never mattered; with him, a flattened forest would have persisted into every later run of the session. `reset()` now clears both. The world is generated from a seedless hash, so it comes back identical.
+
+A consequence worth keeping: arrows and root shards are stopped by scenery, and the boss spends the fight destroying it. **The arena you finish in is barer than the one you started in**, and cover is a resource that runs down.

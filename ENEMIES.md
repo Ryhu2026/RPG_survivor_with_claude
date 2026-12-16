@@ -201,13 +201,24 @@ Every 12 seconds the chest opens for 4.2s. While it is open, **damage dealt from
 
 This exists because of a measurement: against a target held at range, Thorn Wreath and Frost Cone contribute essentially nothing. Without the core, thirty minutes invested in a short-range build is worthless at the one moment it should pay off. The core is the invitation to come in, and the thorn nova below is the reason not to stay.
 
-### Its three attacks
+### Its four attacks
 
 | | |
 |---|---|
 | **Root surge** | Every 6.5s, five to eight circles bloom on the ground for 1.2s and then erupt for 34 damage. They are placed ahead of your heading, so running in a straight line is punished |
 | **Contact** | 52, so standing in it is never free |
 | **Thorn nova** | Linger within 135px for 1.9s and it detonates for 46, then waits 4.5s. This is the counterweight to the open core |
+| **Root shards** | Every 3.4s, a fan of three wooden spears at 300 px/s for 30 each. One more shard per point of enrage. This is the only attack that reaches a player kiting at range |
+
+### It walks through the forest, not around it
+
+Bramblewrath does not collide with trees, rocks or logs — **it flattens them, permanently, for the rest of the run**, leaving a scar and splinters where they stood.
+
+This is not decoration. Before it, the boss used the same `collide(e, e.r*.8)` as everything else, which at a radius of 72 is a 58px body shouldering through woodland: measured walking it toward a target 600px away, it **moved less than 0.2px in 83% of frames**. It spent the fight wedged. It now travels 9,666px in two minutes with **zero** stuck frames.
+
+It also changes the fight over its course. Quillback arrows and the boss's own root shards are stopped by scenery, so cover is real — and the boss is steadily destroying it. The arena you finish in is barer than the one you started in.
+
+The forest is whole again next run: `reset()` clears the obstacle and collision caches, which are generated from a deterministic hash and were previously never cleared at all.
 
 ### What it ignores
 
@@ -217,7 +228,17 @@ Slows, pulls, roots and knockback do nothing to it — the same treatment the Ir
 
 ### Enrage, instead of a timer
 
-At 30:00 it enrages rather than the run ending. Surges come faster and in greater number, its hits grow by up to half again, and it speeds up — ramping over 150 seconds. A build strong enough to kill it wins; a build too weak loses the fight, instead of being handed a trophy by the clock.
+At 30:00 it enrages rather than the run ending, reaching full strength at **32:30**. A run is meant to finish around 30:00; a minute or two over is fine, and past 35:00 is out of scope, so the pressure has to arrive inside that window.
+
+| | at 30:00 | at full enrage |
+|---|---|---|
+| Speed | 62 | 118 |
+| Contact damage | 52 | 122 |
+| Root shards per fan | 3 | 6 |
+| Surges per 2 minutes | 22 | 44 |
+| **Core uptime** | **24.6%** | **24.6%** |
+
+That last row is the point. The core cadence used to *shorten* under enrage, so enrage handed the player a third more of their triple-damage window — measured at 26.8% uptime rising to 35.1%, which is why it felt weaker than not being enraged at all. It is now constant: [D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier).
 
 ## Difficulty multipliers
 

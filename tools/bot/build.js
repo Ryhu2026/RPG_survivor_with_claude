@@ -10,7 +10,7 @@ h=h.replace('rs();reset();requestAnimationFrame(loop);',
 `window.__g=()=>({get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
  update,pick,blink,mirror,harvest,eviscerate,start,offer,applyArt,applyPs,__hurtProbe:(e,d)=>hurt(e,d,'#fff','probe'),
  set mx(v){mx=v},set my(v){my=v},get K(){return K},
- get diff(){return diff},set diff(v){diff=v},DIFFS,SP,PS,ART,BR,AFF,ET,
+ get diff(){return diff},set diff(v){diff=v},DIFFS,SP,PS,ART,BR,AFF,ET,chunkProbe:chunk,
  get W(){return W},get H(){return H},get runs(){return runs}});rs();reset();`);
 fs.mkdirSync(__dirname+'/run',{recursive:true});
 fs.writeFileSync(__dirname+'/run/index.html',h);

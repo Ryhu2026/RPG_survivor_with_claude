@@ -50,6 +50,11 @@ const M=[
  ['capped passives offered again', s=>s.replace('if(!PSMAX[k]||(p.ps[k]||0)<PSMAX[k])','if(1)')],
  ['armor cap typed instead of derived', s=>s.replace('armor:Math.round(ARMCAP/ARMPR)','armor:20')],
  ['cooldown floor inlined again', s=>s.replace('Math.max(CDRF,Math.pow(CDRB,p.cdr))','Math.max(.3,Math.pow(.9,p.cdr))')],
+ ['enrage shortens the core cadence again', s=>s.replace('if(e.core<=0)e.cw=BOSS.coreEvery}','if(e.core<=0)e.cw=BOSS.coreEvery/(1+E*.25)}')],
+ ['enrage ramp back to 7.5 minutes', s=>s.replace('(G.t-BOSSENR)/50','(G.t-BOSSENR)/150')],
+ ['boss collides with scenery again', s=>s.replace('if(!e.boss&&collide(e,e.r*.8))','if(collide(e,e.r*.8))')],
+ ['forest no longer grows back', s=>s.replace('function reset(){OC.clear();HC.clear();','function reset(){')],
+ ['root shards removed', s=>s.replace('root:1,','')],
 ];
 let caught=0;
 for(const [name,fn] of M){
