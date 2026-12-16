@@ -155,3 +155,16 @@ Still worth trying if Impossible ever needs more: giving ordinary Impossible ene
 Custom keybinds · background music · skill-bar flyouts · run statistics · developer mode · elites as events and their chests · the dire wolf lunge and speed cap · percentage Armor · the glossary · the Quillback · **Bramblewrath and the ending** · Crystal Edge · forks for all nine spells · Aegis Nova's rework · the mutation test.
 
 The reasoning for each is in [DECISIONS.md](DECISIONS.md).
+
+## Root shards that actually threaten a kiting player
+
+[D57](DECISIONS.md#d57-the-root-shards-draw-correctly-and-are-invisible-anyway) found the attack half-swallowed by the forest and invisible; [D59](DECISIONS.md#d59-widening-the-smash-radius-would-deliver-more-shards-and-barely-more-threat) found that clearing the forest does not help, because 58% already arrive near the player and miss. The binding constraint is flight time, not survival.
+
+Untested options, in rough order of how much they change:
+
+- **Faster shards.** `shardSpd` 300 to 450-500 cuts a 350px flight from 1.17s to around 0.75s. Smallest change, no new behaviour, and it also makes them read as a threat rather than as drifting scenery.
+- **Lead the target.** Aim where the player will be, not where they are. The Quillback deliberately does *not* do this ([D33](DECISIONS.md#d33-the-quillback)), so giving it to the boss alone would make him feel distinctly smarter than the horde — which is arguably the point of a boss.
+- **Spawn them clear of his body.** Currently `e.r * 0.8`, inside his own silhouette. Pushing to 1.3 would let them read as leaving him.
+- **A throw telegraph.** He has none; every other attack of his does.
+
+Visibility is a separate axis from delivery and may not need solving if delivery improves — a shard that arrives is a shard you noticed.

@@ -766,3 +766,28 @@ Finding D57 took three failed measurements, each one a textbook case from the "s
 Both are named in `CLAUDE.md` under *when a test disagrees with the game, suspect the test* — and both were walked straight into anyway, because the failure presents as a confident, plausible, precisely-wrong number rather than as an error.
 
 So the warning has been turned into something load-bearing: `tools/bot/README.md` now carries both traps with the correct and incorrect spelling side by side, and `build-shot.js` ships the working driver rather than leaving each new script to rediscover it. **A hazard documented as prose gets read once; a hazard documented as a copyable snippet gets used.**
+
+---
+
+## D59: Widening the smash radius would deliver more shards and barely more threat
+
+Follow-up to [D57](#d57-the-root-shards-draw-correctly-and-are-invisible-anyway). If half the shards die on trees standing right next to him, does flattening a wider circle get them through?
+
+Four arms, each 120 seconds of boss fight on Impossible, with the player pinned to a 350px orbit so every arm presents the same geometry and only the forest differs. The last arm removes scenery collision from root shards entirely — not a candidate, just the ceiling on what any amount of clearing could buy.
+
+| smash radius | shards stopped | reached the player | arrived within 120px |
+|---|---|---|---|
+| **66px (shipped)** | **51%** | **2%** | **58%** |
+| 200px | 35% | 3% | 64% |
+| 400px | 22% | 4% | 64% |
+| *scenery stops nothing* | *0%* | *6%* | *64%* |
+
+The first column confirms the mechanism exactly as D57 described it: clearing more ground does stop the trees eating his own attack, 51% down to 22%.
+
+The last two columns are the answer. **Arrivals barely move — 58% to 64%, and 64% is also the ceiling.** Destroying the forest outright, which is not on the table, buys four percentage points of hits.
+
+So survival was never the binding constraint. **58% of shards already arrive within 120px of the player and miss anyway**, because they are loosed along the boss's facing at the moment of firing, with no leading, and 300px/s over 350px is 1.17 seconds of flight — more than enough for anyone moving to not be there. The forest was removing shards that were going to miss.
+
+This reframes the fix. If the shards are meant to pressure a player kiting at range, the lever is **flight time or aim** — `shardSpd`, or leading the target the way an archer does not — and not the flattening rule. Clearing ground was a plausible, mechanically correct, almost entirely useless idea.
+
+**A second effect, suggestive but not established.** An earlier version of this experiment let the bot kite freely instead of holding range, and the player escaped to 2,202px from the boss at smash 200 against 77px at baseline — flattened ground removes the obstacles that slow *the player*, and the boss at 62 speed cannot follow someone at 170 across open terrain. That arm also makes the boss trivially kitable. It is one run per arm and non-monotonic (400px gave 668), so it is an observation needing its own test, not a finding. But it points the same way: **widening the smash radius looks more likely to make the fight easier than harder.**
