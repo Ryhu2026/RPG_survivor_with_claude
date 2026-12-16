@@ -88,7 +88,7 @@ A flat +0.2 on a multiplier starting at 1.0 is worth +20% on the first pick but 
 
 ### D10. Rank 5 forks instead of evolving
 
-Spells used to evolve automatically into one fixed form at rank 5. Seven of the nine now offer a choice of two permanent paths instead. The automatic evolutions were removed in the process, which weakened the player in the short term — accepted deliberately, because a choice the player makes is worth more than a reward they receive.
+Spells used to evolve automatically into one fixed form at rank 5. Eight of the nine now offer a choice of two permanent paths instead. The automatic evolutions were removed in the process, which weakened the player in the short term — accepted deliberately, because a choice the player makes is worth more than a reward they receive.
 
 Arcane Shield, Blink and Mirror Image still evolve automatically; their paths are not designed yet.
 
@@ -590,3 +590,18 @@ So it takes a **share of maximum health** — 30% — with the old flat value ke
 Percentage of **maximum**, not current, deliberately. [D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool) records what percentage-of-current does: it decays as the pool shrinks, which suits a burn and would be wrong for an instantaneous burst that should hit equally hard whenever it lands.
 
 Bulwark needed no change. It buys space rather than dealing damage, and displacement does not age.
+
+
+### D51. Mirror Image forks, and a literal copy was not a choice
+
+The eighth fork. One path keeps the old automatic evolution's shape, two images; the other is a single image that fights as you do.
+
+Making an image fight as you do needed `cast(k,L,o)` to accept an origin, since all four timed spells read the player's position and the mouse directly. An image aims at whatever is nearest **to it**, never at the cursor, so it fights its own fight. The player's own damage was measured before and after the refactor to be sure nothing moved: 2,136/s against 2,160/s at 12:00, inside the noise.
+
+**A literal copy was built first, exactly as described, and it was not a choice.** Measured against Twin Phantoms it dealt 46% more damage and survived 124 seconds against 40. Nothing would ever take the other path.
+
+Dampening the echo to half power was not enough either — it still led on both counts. The real problem was the other side: **Twin Phantoms' images fire a flat `13.5 × spell damage` bolt**, which is the same defect [D50](DECISIONS.md#d50-aegis-nova-scaled-with-nothing) had just been fixed for in Aegis Nova. Their contribution was measured at 1–2% of a run's damage. The fork was not "strong versus weak", it was "a real option versus a dead one".
+
+So both paths now cast what you cast, and differ in how much and how many: two images at 20%, or one at 50%. That is 40% of your output spread across two places against 50% concentrated in one, plus a second body to pull aggro. Measured, the two land within 2% of each other on damage and within about 12% on survival, both far ahead of not taking the spell.
+
+Worth carrying forward: **when one side of a fork looks overpowered, check whether the other side is simply broken.** Two of the last three balance problems in this project have been the same flat-number-against-scaling-health defect, and it will keep appearing in anything that deals a fixed amount.

@@ -59,6 +59,10 @@ const M=[
  ['surge telegraph no longer shortens', s=>s.replace('BOSS.bloom*(1-.05*E)','BOSS.bloom')],
  ['Nova back to a flat number', s=>s.replace('Math.max(fl,e.mhp*NOVAP)','fl')],
  ['Nova boss cap removed', s=>s.replace('NOVAB=.012','NOVAB=.3')],
+ ['Echo back to a full-power copy', s=>s.replace('ECHOP=.5','ECHOP=1')],
+ ['Twin images stop casting', s=>s.replace("b==='twin'?TWINP:0",'0')],
+ ['images aim at the cursor instead', s=>s.replace('oe=o?nearest(o.x,o.y,700):null','oe=null')],
+ ['the mirror fork removed', s=>s.replace(/mirror:\[\['twin'[\s\S]*?\]\],\n/,'')],
 ];
 let caught=0;
 for(const [name,fn] of M){

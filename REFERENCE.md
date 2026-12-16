@@ -97,6 +97,9 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `ENDT` | 1800 | Seconds at which the run ends as a win |
 | `WINB` | 1.3 | Score multiplier for finishing |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
+| `ECHOP` / `TWINP` | 0.5 / 0.2 | The share of your spell damage an image casts at, by Mirror Image path |
+| `cast(k,L,o)` | — | `o` is an echoing image, or undefined for the player. It supplies the origin, aims at what is nearest to **it**, and scales damage by `o.ec` |
+| `c.ec` | 0 / 0.2 / 0.5 | An image's casting power. 0 means the pre-rank-5 bolt instead |
 | `NOVAR` / `NOVAF` / `NOVAP` / `NOVAB` | 150 / 40 / 0.30 / 0.012 | Aegis Nova: radius, the flat floor (× spell damage), the share of maximum health it takes, and the boss's capped share |
 | `CDRB` / `CDRF` | 0.9 / 0.3 | Quick Cast multiplies each cooldown by `CDRB` per rank, floored at `CDRF` of base |
 | `PSMAX` | regen 5, armor 12, cdr 12 | Last rank of each capped passive that still changes anything. **Derived** from `ARMCAP/ARMPR` and `log(CDRF)/log(CDRB)`, so the offer pool follows the caps automatically |

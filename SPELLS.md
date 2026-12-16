@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. Seven of the nine now **fork**: Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Arcane Shield, Gravity Well and Arcane Missile. Taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. Blink and Mirror Image still evolve automatically into a single fixed form; they will be converted to forks as their paths are designed.
+What rank 5 *does* depends on the spell. Eight of the nine now **fork**: Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Arcane Shield, Gravity Well, Arcane Missile and Mirror Image. Taking their fifth rank opens a choice of two paths, and the one you pick is permanent for that run. Only Blink still evolves automatically into a single fixed form; it will be converted to a fork as its paths are designed.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -160,9 +160,9 @@ A short teleport toward the cursor with a 3s cooldown at every rank, plus a brie
 At rank 5 it deals 30 damage where you left and 40 where you land.
 
 ### Mirror Image — Rare
-Default `Space`. Evolves into **Twin Phantoms**.
+Default `Space`. Forks at rank 5.
 
-Summons a decoy that enemies chase instead of you when it is meaningfully closer to them, and that fires at nearby enemies for 45% of your damage.
+Summons a decoy that enemies chase instead of you when it is meaningfully closer to them, and that fires at nearby enemies for 45% of your Fireball damage until rank 5 changes what it is.
 
 | Rank | Duration | Decoy health | Cooldown |
 |---|---|---|---|
@@ -172,7 +172,24 @@ Summons a decoy that enemies chase instead of you when it is meaningfully closer
 | 4 | 9s | 70 | 10s |
 | 5 | 10s | 80 | 8s |
 
-Rank 5 summons two decoys at once.
+Rank 5 forks on what the images are:
+
+| Path | Effect |
+|---|---|
+| 👥 **Twin Phantoms** | **Two** images, each casting your spells at **20%** of your power |
+| 🪞 **Echo of the Caster** | **One** image, casting your spells at **50%** |
+
+An image on either path casts whatever you cast, the moment you cast it — Fireball, Chain Lightning, Gravity Well, Arcane Missile — from where it stands, aimed at whatever is nearest **to it** rather than at your cursor. Your forks carry over, so an echo of an Immolation build sets fires of its own. Below rank 5 an image keeps its old weak bolt.
+
+So the choice is two bodies covering two places against one body hitting harder from one. Measured on Hard against the same build without the spell, both land within 2% of each other on damage:
+
+| | damage/sec at 12:00 | survived | at 20:00 | survived |
+|---|---|---|---|---|
+| No Mirror Image | 2,210 | 40s | 2,761 | 27s |
+| Twin Phantoms | 2,840 | 60s | 3,310 | 41s |
+| Echo of the Caster | 2,789 | 69s | 3,387 | 46s |
+
+A literal full-power copy was tried first and was not a choice at all — see [D51](DECISIONS.md#d51-mirror-image-forks-and-a-literal-copy-was-not-a-choice).
 
 ### Gravity Well — Uncommon
 Forks at rank 5.
@@ -244,7 +261,7 @@ Arcane Power compounds, and Armor is a percentage rather than a flat subtraction
 
 ## Paths still to design
 
-Blink and Mirror Image still evolve automatically into a single fixed form. Each needs two paths defined; adding them is a `BR` entry plus the branch behaviour.
+Only Blink still evolves automatically into a single fixed form. It needs two paths defined; adding them is a `BR` entry plus the branch behaviour.
 
 ## Artifacts
 

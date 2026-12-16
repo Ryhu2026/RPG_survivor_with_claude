@@ -158,8 +158,9 @@ check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
 check('6 artifacts',Object.keys(ART).length===6,Object.keys(ART).length);
 check('docs say three of the six',/[Tt]hree of the six/.test(all));
 check('5 affixes',Object.keys(AFF).length===5,Object.keys(AFF).length);
-check('7 forks, 14 paths',Object.keys(BR).length===7&&paths===14,Object.keys(BR).length+'/'+paths);
-check('docs say seven fork',/[Ss]even of the nine/.test(all));
+check('8 forks, 16 paths',Object.keys(BR).length===8&&paths===16,Object.keys(BR).length+'/'+paths);
+// The prose count drifted from the code once before, through a passing audit.
+check('docs say eight fork',/[Ee]ight of the nine/.test(all)&&!/[Ss]even of the nine fork/.test(all));
 check('M mutes on the title screen',/!nameF&&e\.code==='KeyM'/.test(src));
 check('Quillback has its own spawn budget, not tier weight',
  TIERS.some(x=>x[1]==='archer'&&x[2]===0)&&/G\.as<=0&&G\.t>=ARCT/.test(src));
@@ -199,6 +200,18 @@ check('the boss is capped at 1.2%',NB==='.012',NB);
 check('Nova radius 150, under Bulwark 185',NR==='150'&&/const R=185/.test(src),NR);
 check('the flat value is a floor, not the damage',/Math\.max\(fl,e\.mhp\*NOVAP\)/.test(src));
 check('Nova scaling is documented',/30% of maximum health/.test(docs['SPELLS.md']));
+// Mirror Image: both paths cast what the player casts, at different shares.
+const EP=num(/ECHOP=([\d.]+)/),TP=num(/TWINP=([\d.]+)/);
+check('Echo casts at 50%',EP==='.5',EP);
+check('Twin images cast at 20%',TP==='.2',TP);
+// The constant existing is not the same as it being used: a mutation that
+// zeroed the Twin share slipped past a check that only read the constant.
+check('both shares are actually applied',
+ /pw=b==='echo'\?ECHOP:b==='twin'\?TWINP:0/.test(src));
+check('an image casts from its own position',/function cast\(k,L,o\)/.test(src)&&/D=p\.dmg\*\(o\?o\.ec:1\)/.test(src));
+check('an image aims at what is nearest to it',/oe=o\?nearest\(o\.x,o\.y,700\):null/.test(src));
+check('the player casts echo to every image',/for\(const c of G\.cls\)if\(c\.ec\)cast\(k,L,c\)/.test(src));
+check('Twin gives two images, Echo one',/n=b==='twin'\?2:1/.test(src));
 // A capped passive must leave the offer pool, or it is a dead card competing
 // for one of three slots. The cut-offs are derived from the caps themselves.
 const CDRB=parseFloat(num(/CDRB=([\d.]+)/)),CDRF=parseFloat(num(/CDRF=([\d.]+)/));
