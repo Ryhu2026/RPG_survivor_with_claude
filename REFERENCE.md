@@ -87,7 +87,11 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `BOSS.spd` | 90 | Bramblewrath's walking speed before enrage; `min(SPDCAP, 90×(1+0.3E))` after (D68) |
 | `G.tl` / `mark(k,n,ic)` | `[{t,k,n,ic}]` | The run's timeline: one entry per spell first taken, rank-5 evolution of a skill with no fork, path, artifact, shrine bargain, boss arrival, and the end (D70). `k` is one of the keys of `TLC` |
 | `TLC` | `sp ev br ar sh bs death win` | Timeline marker colours: spell `#8FE8FF`, evolution `#FF9B5E`, path `#E8C766`, artifact `#FFB347`, shrine `#FF8FB0`, boss `#A8FF4D`, death `#FF6B7A`, victory `#7DFF8A` |
-| `tlLayout(w,cp)` / `tlFit(w)` | `{items,up,dn,h,over}` | Greedy lane placement for the timeline; `cp` is the compact (icon-only) mode `tlFit` falls back to when four lanes are not enough |
+| `tlLayout(w,m)` / `tlFit(w)` | `{items,up,dn,h,over}` | Greedy lane placement for the timeline; `m` is 0 full pills, 1 compact (icon-only), 2 compact with moments closer than 28 px merged into one numbered pill (`items[].es` holds the moments). `tlFit` takes the first mode that fits four lanes |
+| `G.ts` / `G.nts` / `sample()` | `[{t,l,h,m,k,n,x,d}]` | A snapshot every 30 s of play: time, level, HP, max HP, kills, enemies alive, damage taken, cumulative damage per source. Feeds the run export |
+| `G.hl` | `[[t,by,raw,took,shield,hpleft]]` | The last 40 hits on the player, written in `playerHit` |
+| `G.pk` | `[[t,type,key]]` | Every pick, passives included (the timeline leaves passives out); written at the top of `pick()` |
+| `runExport()` / `copyRun()` / `exShow(s)` / `window.thornfallRun` | one JSON line | The run as a string (format `thornfall-run`, `v:1`): header, death, boss, build, picks, timeline, totals, `ts` series, hits, enemies alive, name table. The end screen's **Copy run** writes it to the clipboard from the click; `exShow` is the select-and-copy box when the browser refuses |
 | `G.death` / `thornfall:death` | `{by,t,lvl,hit,diff}` | The killing blow, set by `die()`; also a DOM event on `window`; the run record keeps `by` (D68) |
 | `ARC` | stand 300, back 235, draw 0.75, cool 2.1, speed 330, reach 780 | Quillback standoff behaviour and its arrows. These are the **Easy** values; Hard and Impossible scale speed and draw through `DIFFS.as` / `DIFFS.ad` |
 | `DIFFS.as` / `DIFFS.ad` | arrow speed ×1 / 1.1 / 1.15; draw time ×1 / 0.9 / 0.85 | Quillback arrow speed (reach stays 780px, so the arrow's life shortens) and its draw time, by tier. `ARC` stays the Easy baseline (D67) |

@@ -1001,3 +1001,27 @@ Asked for as a quick headless check: take paths, look at the bottom-left bar for
 **Fixed twice, since the loop was one of two causes.** The click makes one pick and stops (`break`). And a choice screen now ignores mouse and keys for 350 ms after it opens (`lvOpen`, used by `showChoices` and the shrine touch), because a screen that opens under the cursor can still be answered by a fast double-click, or by a held key repeating. The second-path cards now also go through `showChoices`, so their paths are marked as discovered in the Glossary, which they were not before.
 
 **Verified:** for 1, 3, 4 and 5 qualifying skills, a click inside the lock is ignored; after it, one click takes the bargain and shows one card per qualifying skill; an immediate second click is ignored; after the lock, one click chooses exactly one second path. **Not changed, deliberately:** with only one qualifying skill there is one card, so there is nothing to choose between; the player still has to click it, and can no longer have it clicked for them. **Not tested:** touch and a gamepad, neither of which the game supports.
+
+## D76: The timeline groups what cannot fit
+
+**Reported:** on a real 30-minute run the timeline was unreadable between about 22:00 and 23:06: pills overlapped and a stem ran through another pill. The player's reading was that the rest of the timeline, though uneven, was fine; its unevenness was luck and is not a defect.
+
+**Cause.** Compact mode had three lanes a side. When a run held more moments in a stretch than three lanes could take, the search gave up and drew the pill in the last lane anyway, on top of whatever was there, and the stem rule was not applied. The earlier verification used 36 evenly spaced picks and a hand-built crowded run, neither of which had a real run's clusters (seven moments in a minute).
+
+**Chosen.** Three steps, each tried only if the one before does not fit four lanes: full pills, then icon-only pills, then icon-only pills where moments less than 28 px apart (about 50 s in a 30-minute run) merge into one pill with a count badge. The run's end (death or victory) and the boss's arrival never merge. A merged pill stands at the mean of its moments, every moment keeps its own node on the axis, and hovering it lists them all (twelve at most, then "and N more"). **Rejected:** more lanes (a dense run would make the panel taller than the screen, and a first attempt with six did exactly that on a 28-minute test with 37 picks at one instant); elbow connectors (a lot of drawing for a rare case); shrinking the pills further (they are already icon and time).
+
+**Verified headless:** the player's own run rebuilt from the screenshot (25 moments, three clusters) at 1280x800 and 1920x1080, with and without hover; the 36-pick evenly spaced run at 1280x720; and a 28-minute run with dozens of picks at one instant, which is what showed the six-lane version was too tall.
+
+## D77: The run as a string
+
+**Asked:** a way to hand a finished run to Claude without screenshots, not for people to read.
+
+**Built.** A **Copy run** button beside Run details puts `runExport()` on the clipboard: one line of JSON, format `thornfall-run` version 1. It holds the difficulty, result, time, level, kills and score; the death record and, if Bramblewrath is alive, his HP and enrage step; the build (spell ranks, both paths, passives, artifacts, shrine curses); every pick with its time (`G.pk`, passives included, which the on-screen timeline deliberately leaves out); the timeline; the run totals; a 30-second series (level, HP, kills, enemies alive, damage taken, and cumulative damage per spell); the last 40 hits taken (when, by what, raw, taken, whether the shield absorbed it, HP left); the enemies alive at the end with elite affixes; and a table of display names for every id used.
+
+**Why these.** The question the two screenshots could not answer was how the run ended: the last hits show it. The series answers when each spell did its damage, which the totals hide ([D28](DECISIONS.md#d28-totals-hide-timing-and-that-produced-a-wrong-conclusion)). A 15-minute test run produced about 6 KB, so a 30-minute run should be about 10 KB, a few thousand tokens to paste.
+
+**Clipboard.** The artifact page may refuse a clipboard write; the write is made inside the click and, if it fails, `exShow` opens a box with the string selected and a Close button. The box stops key events so typing in it cannot send the game back to the title. `window.thornfallRun()` returns the string, for the headless harness and the console.
+
+**Not done.** Nothing is stored with the run record, so only the run just finished can be copied. The 30-second series is not drawn in the game ([IDEAS](IDEAS.md#damage-over-the-run-not-only-in-total)). Enemy counts are only the last moment; a series of them would say more about what killed a run.
+
+**Verified headless:** a 15-minute run to death on Hard (string parses; 30 samples; 34 picks; 40 hits; the killing hit last); a run through the boss's arrival (boss HP present); a real click on Copy run, which with no clipboard permission opened the box; Space ignored while the box is open; Escape closes it. **Not verified:** a real clipboard write in the published artifact.

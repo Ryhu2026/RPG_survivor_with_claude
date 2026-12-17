@@ -570,13 +570,18 @@ ctx.font='700 11.5px '+F;ctx.fillText(t.toUpperCase(),lx+2,cy+14)}return cy+26}
 // A long run can hold more moments than pills fit: then every pill shrinks to
 // an icon and a time, and hovering one names it.
 let tlHits=[];
-function tlLayout(w,cp){
- const key=w+'|'+(cp?1:0)+'|'+G.tl.length+'|'+G.t;if(G.tlc&&G.tlc.key===key)return G.tlc.L;
- const TH=cp?38:34,TO=lv=>30+TH/2+(lv-1)*(TH+8),T=Math.max(60,G.t),x0=56,x1=w-56,X=t=>x0+(x1-x0)*Math.min(1,t/T),items=[],lanes=cp?[1,2,3]:[1,2,3,4];
+function tlLayout(w,m){
+ const cp=m>0,key=w+'|'+m+'|'+G.tl.length+'|'+G.t;if(G.tlc&&G.tlc.key===key)return G.tlc.L;
+ const TH=cp?38:34,TO=lv=>30+TH/2+(lv-1)*(TH+8),T=Math.max(60,G.t),x0=56,x1=w-56,X=t=>x0+(x1-x0)*Math.min(1,t/T),items=[],lanes=[1,2,3,4];
  ctx.font='700 12px '+F;
+ // grouped mode: moments closer than a pill merge into one numbered pill;
+ // the run's ends and the boss always stand alone
+ const solo=e=>e.k==='death'||e.k==='win'||e.k==='bs',groups=[];
+ for(const e of G.tl){const g=groups[groups.length-1];
+  if(m>1&&g&&!solo(e)&&!solo(g.es[0])&&X(e.t)-X(g.es[0].t)<28)g.es.push(e);else groups.push({es:[e]})}
  let last=1,over=0;
- for(const e of G.tl){
-  const pw=cp?40:Math.min(190,Math.ceil(ctx.measureText(e.n).width)+36),x=X(e.t);
+ for(const g of groups){
+  const e=g.es[0],pw=cp?40:Math.min(190,Math.ceil(ctx.measureText(e.n).width)+36),x=g.es.reduce((a,q)=>a+X(q.t),0)/g.es.length;
   let got=null;
   // lowest lane first, then the other side, then the pill slid sideways off
   // its node (the stem meets it near an end) before giving up a lane
@@ -591,10 +596,10 @@ function tlLayout(w,cp){
     if(o.sd===sd&&o.lv>lv&&o.x>r.left-3&&o.x<r.right+3)continue search}
    got={sd,lv,r};break search}
   if(!got){over=1;const sd=-last,lv=lanes[lanes.length-1],left=Math.max(6,Math.min(w-6-pw,x-pw/2)),y0=sd<0?-TO(lv)-TH/2:TO(lv)-TH/2;got={sd,lv,r:{left,right:left+pw,y0,y1:y0+TH}}}
-  last=got.sd;items.push({e,x,pw,sd:got.sd,lv:got.lv,r:got.r})}
+  last=got.sd;items.push({e,es:g.es,x,pw,sd:got.sd,lv:got.lv,r:got.r})}
  let up=0,dn=22;for(const o of items){if(o.sd<0)up=Math.max(up,-o.r.y0);else dn=Math.max(dn,o.r.y1)}
- const L={items,T,x0,x1,X,up,dn,th:TH,cp,over,h:44+up+dn+22};G.tlc={key,L};return L}
-const tlFit=w=>{const L=tlLayout(w,0);return L.over?tlLayout(w,1):L};
+ const L={items,T,x0,x1,X,up,dn,th:TH,cp,m,over,h:44+up+dn+22};G.tlc={key,L};return L}
+const tlFit=w=>{let L=tlLayout(w,0);for(let m=1;L.over&&m<3;m++)L=tlLayout(w,m);return L};
 function drawTimeline(px,py,w){
  const L=tlFit(w),TH=L.th;tlHits=[];
  panel(px-28,py,w+56,L.h,'#8fe8ff');
@@ -608,19 +613,20 @@ function drawTimeline(px,py,w){
  for(const o of L.items){const c=TLC[o.e.k]||'#E8C766',y=o.sd<0?o.r.y1:o.r.y0;
   ctx.strokeStyle=rgba(c,.7);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(o.x,0);ctx.lineTo(o.x,y);ctx.stroke()}
  for(const o of L.items){const c=TLC[o.e.k]||'#E8C766',r=o.r,end=o.e.k==='death'||o.e.k==='win',tm=fmt(o.e.t).replace(/^0/,'');
-  ctx.fillStyle='#10180F';ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();ctx.arc(o.x,0,5,0,TAU);ctx.fill();ctx.stroke();
+  for(const q of o.es){ctx.fillStyle='#10180F';ctx.strokeStyle=TLC[q.k]||c;ctx.lineWidth=2;ctx.beginPath();ctx.arc(L.X(q.t),0,5,0,TAU);ctx.fill();ctx.stroke()}
   ctx.fillStyle=end?rgba(c,.22):'rgba(16,24,15,.94)';ctx.strokeStyle=rgba(c,end?.95:.7);ctx.lineWidth=1.5;
   ctx.beginPath();ctx.roundRect(r.left,r.y0,r.right-r.left,TH,10);ctx.fill();ctx.stroke();
   if(L.cp){icon(o.e.ic,(r.left+r.right)/2,r.y0+17,15,'center',18);ctx.textAlign='center';ctx.font='10px '+FN;ctx.fillStyle=c;ctx.fillText(tm,(r.left+r.right)/2,r.y0+32);
-   tlHits.push({x0:px+r.left,x1:px+r.right,y0:ay+r.y0,y1:ay+r.y0+TH,e:o.e,tm,c})}
+   if(o.es.length>1){ctx.fillStyle=c;ctx.beginPath();ctx.arc(r.right-3,r.y0+3,8,0,TAU);ctx.fill();ctx.fillStyle='#10180F';ctx.font='700 10px '+FN;ctx.fillText(o.es.length,r.right-3,r.y0+6.5)}
+   tlHits.push({x0:px+r.left,x1:px+r.right,y0:ay+r.y0,y1:ay+r.y0+TH,es:o.es,c})}
   else{icon(o.e.ic,r.left+9,r.y0+TH/2+5,15,'left',17);
    ctx.textAlign='left';ctx.font='700 12px '+F;ctx.fillStyle='#F2EBD3';ctx.fillText(o.e.n,r.left+30,r.y0+14,r.right-r.left-36);
    ctx.font='11px '+FN;ctx.fillStyle=c;ctx.fillText(tm,r.left+30,r.y0+27)}}
  ctx.restore();
  for(const q of tlHits)if(mx>=q.x0&&mx<=q.x1&&my>=q.y0&&my<=q.y1){
-  ctx.font='700 13px '+F;const t=q.e.n+'  '+q.tm,tw=ctx.measureText(t).width+24,tx=Math.max(8,Math.min(W-8-tw,(q.x0+q.x1)/2-tw/2)),ty=q.y0-34;
-  ctx.fillStyle='rgba(10,16,10,.97)';ctx.strokeStyle=q.c;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(tx,ty,tw,26,8);ctx.fill();ctx.stroke();
-  ctx.textAlign='left';ctx.fillStyle='#F2EBD3';ctx.fillText(t,tx+12,ty+18);break}
+  ctx.font='700 13px '+F;const ls=q.es.slice(0,12).map(e=>e.n+'  '+fmt(e.t).replace(/^0/,''));if(q.es.length>12)ls.push('and '+(q.es.length-12)+' more');const tw=Math.max(...ls.map(t=>ctx.measureText(t).width))+24,th=ls.length*20+8,tx=Math.max(8,Math.min(W-8-tw,(q.x0+q.x1)/2-tw/2)),ty=Math.max(8,q.y0-th-8);
+  ctx.fillStyle='rgba(10,16,10,.97)';ctx.strokeStyle=q.c;ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(tx,ty,tw,th,8);ctx.fill();ctx.stroke();
+  ctx.textAlign='left';ctx.fillStyle='#F2EBD3';ls.forEach((t,i)=>ctx.fillText(t,tx+12,ty+22+i*20));break}
  return L.h}
 function stPanel(){const w=Math.min(620,W-32),h=Math.min(560,H-40),x=W/2-w/2,y=H/2-h/2,st=G.st;
 stBox={x,y,w,h};
@@ -742,7 +748,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -858,6 +864,7 @@ function die(src,hd){const s=src||'something unseen',d=G.death={by:s,t:+G.t.toFi
 // Second Heart. Returns 1 when the run has ended so the caller bails out.
 function playerHit(hd,src){const p=G.p;p.rgT=3;
 if(p.god){p.inv=IFRAME;return 0}
+const hp0=p.hp,sh0=p.sh;
 if(p.sh){p.sh=0;p.shT=35-5*p.sp.shield;G.st.blkS+=hd;G.st.blkN++;burst(p.x,p.y,'#FFC24D',18,240);if(p.sp.shield>=5)shieldBreak()}
 else{let tk=Math.max(1,hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR)));
 // Crystal Edge: whatever gets past the shield takes everything. Armor
@@ -865,6 +872,8 @@ else{let tk=Math.max(1,hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR)));
 if(p.glass){tk=p.hp;burst(p.x,p.y,'#9ef1ff',16,260)}
 G.st.taken+=tk;G.st.blkA+=Math.max(0,hd-tk);G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}
 p.inv=IFRAME*DF().iv;
+// The last hits taken, for the run export: when, by what, raw, taken, shield, hp left.
+G.hl.push([+G.t.toFixed(1),src||'?',Math.round(hd),Math.round(hp0-p.hp),sh0?1:0,Math.round(p.hp)]);if(G.hl.length>40)G.hl.shift();
 if(p.hp<=0){if(p.rev>0){p.rev--;G.st.heal.heart2=(G.st.heal.heart2||0)+(p.mhp*.5-p.hp);p.hp=p.mhp*.5;p.inv=2;p.sh=p.sp.shield?1:0;
 G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}
 else{die(src,hd);end();return 1}}
@@ -977,7 +986,7 @@ if(pts.length>1){const J=jag(pts),br=[];for(let i=2;i<J.length-2;i+=3){const q=J
 function spawnE(k,el,af){const a=rnd(0,TAU),d=Math.max(W,H)*.6+40,T=ET[k],S0=Math.min(5,1+G.t/300),sc=S0*(el?8:1);const ne={k,el,x:G.p.x+Math.cos(a)*d,y:G.p.y+Math.sin(a)*d,hp:T.hp*sc*DF().hp,mhp:T.hp*sc*DF().hp,r:T.r*(el?1.7:1),af:el?(af||AFFK[Math.floor(Math.random()*AFFK.length)]):0,af2:0,rg:0,spd:Math.min(T.spd*(1+Math.min(G.t/600,.6))*DF().spd,SPDCAP),ls:'stalk',wt:0,wc:1.4,wa:0,as:'',at:0,ac:rnd(.6,1.8),dmg:T.dmg*(el?1.3:1)*(1+G.t/900)*DF().dmg,xp:Math.max(1,Math.round(T.xp*S0*(el?10:1)*DF().xp)),col:T.c,kt:0,kx:0,ky:0,sl:0,fl:0,lt:0,bl:0,gs:1,gt:0,ct:0,bn:0,bt:0,pz:0,sd:Math.random()<.5?1:-1};// The shrine's curse: a second, different affix on every elite from here on (D69).
 if(el&&ne.af&&G.cs.twin){const o=AFFK.filter(q=>q!==ne.af);ne.af2=o[Math.floor(Math.random()*o.length)]}
 G.en.push(ne);return ne}
-function update(dt){const p=G.p;G.t+=dt;
+function update(dt){const p=G.p;G.t+=dt;if(G.t>=G.nts)sample();
 const dx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),dy=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0);
 if(dx||dy){const m=Math.hypot(dx,dy);p.x+=dx/m*p.spd*dt;p.y+=dy/m*p.spd*dt;if(dx)p.face=dx;p.mv=Math.atan2(dy,dx)}collide(p,12);
 p.inv-=dt;p.blT-=dt;if(p.sp.shield&&!p.sh){p.shT-=dt;if(p.shT<=0)p.sh=1}
@@ -1140,6 +1149,37 @@ if(devRun)return;
 runs.push(r);runs.sort((a,b)=>runScore(b)-runScore(a));runs=runs.slice(0,10);
 if(newBest)best=r.s;
 try{localStorage.setItem('arcaneRuns',JSON.stringify(runs))}catch(e){}}
+// --- The run as a string, for pasting to someone who cannot see the screen.
+// One line of JSON; not for people. A snapshot is taken every 30 s of play
+// (sample), every hit taken is logged (G.hl, last 40) and every pick (G.pk),
+// so the string holds the build, what it did over time, and how it ended.
+function sample(){G.nts+=30;const p=G.p,st=G.st;G.ts.push({t:Math.round(G.t),l:p.lvl,h:Math.round(p.hp),m:Math.round(p.mhp),k:G.kills,n:G.en.length,x:Math.round(st.taken),d:Object.assign({},st.dmg)})}
+function runExport(){const p=G.p,st=G.st,R=Math.round,nm={},rows=G.ts.slice();
+ for(const k in p.sp)nm[k]=SP[k].n;for(const k in p.ps)nm[k]=PS[k][0];for(const k in p.ar)nm[k]=ART[k][0];for(const k in st.dmg)nm[k]=srcName(k);
+ for(const q of [p.br,p.br2])for(const k in q){const o=BR[k]&&BR[k].find(z=>z[0]===q[k]);if(o)nm[o[0]]=o[1]}
+ if(!rows.length||G.t-rows[rows.length-1].t>3)rows.push({t:R(G.t),l:p.lvl,h:R(p.hp),m:R(p.mhp),k:G.kills,n:G.en.length,x:R(st.taken),d:Object.assign({},st.dmg)});
+ const dm={};for(const k in st.dmg)dm[k]=rows.map(r=>R(r.d[k]||0));
+ const en={},el=[];for(const e of G.en){if(e.dead)continue;const n=ET[e.k]?ET[e.k].n:e.k;en[(e.el?'elite ':'')+n]=(en[(e.el?'elite ':'')+n]||0)+1;if(e.el&&el.length<20)el.push([n,e.af||0,e.af2||0,R(100*e.hp/e.mhp)])}
+ const sr={};for(const k in st)sr[k]=typeof st[k]==='number'?R(st[k]):Object.fromEntries(Object.entries(st[k]).map(([a,b])=>[a,R(b)]));
+ return JSON.stringify({fmt:'thornfall-run',v:1,diff:DIFFS[diff].k,win:won?1:0,dev:devRun?1:0,t:+G.t.toFixed(1),lvl:p.lvl,kills:G.kills,score:S==='over'?runScore_last:null,
+  death:G.death||null,boss:G.bs?{hp:R(G.bs.hp),mhp:G.bs.mhp,enr:G.enraged||0}:G.bsDead?{dead:1}:null,
+  build:{sp:p.sp,br:p.br,br2:p.br2,ps:p.ps,ar:p.ar,cs:G.cs},
+  pl:{hp:R(p.hp),mhp:R(p.mhp),spd:R(p.spd),dmg:+p.dmg.toFixed(2),cdr:+(+p.cdr).toFixed(3)},
+  tl:G.tl.map(e=>[e.t,e.k,e.n]),pk:G.pk,st:sr,
+  ts:{cols:'t,lvl,hp,mhp,kills,alive,taken',rows:rows.map(r=>[r.t,r.l,r.h,r.m,r.k,r.n,R(r.x)]),dmg:dm},
+  hitcols:'t,by,raw,took,shield,hpleft',hits:G.hl,alive:en,elites:el,nm})}
+window.thornfallRun=runExport;
+let exMsg=0,exBtn=null;
+function copyRun(){const s=runExport(),ok=()=>{exMsg=performance.now()+2200};
+ try{navigator.clipboard.writeText(s).then(ok,()=>exShow(s))}catch(e){exShow(s)}}
+// Where the browser refuses to write to the clipboard, the string is shown in a
+// box to select and copy by hand. The box swallows keys so the game stays put.
+function exShow(s){let o=document.getElementById('exo');if(o)o.remove();
+ o=document.createElement('div');o.id='exo';o.style.cssText='position:fixed;inset:0;z-index:9;background:rgba(4,12,7,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:15px Georgia,serif;color:#F2EBD3';
+ const m=document.createElement('div');m.textContent='Your browser would not copy for you. Select all, copy it yourself (Ctrl+C), then close this.';
+ const t=document.createElement('textarea');t.readOnly=true;t.value=s;t.style.cssText='width:min(760px,90vw);height:min(320px,50vh);background:#10180F;color:#F2EBD3;border:2px solid #8fe8ff;border-radius:8px;padding:10px;font:12px monospace';
+ const b=document.createElement('button');b.textContent='Close';b.style.cssText='padding:8px 26px;font:700 15px Georgia,serif;background:#5A4229;color:#8fe8ff;border:2px solid #8fe8ff;border-radius:8px;cursor:pointer';b.onclick=()=>o.remove();
+ o.append(m,t,b);o.addEventListener('keydown',e=>{e.stopPropagation();if(e.code==='Escape')o.remove()});document.body.append(o);t.focus();t.select()}
 // The last rank of each passive that still changes anything. Derived, not
 // typed: Armor flattens once ARMCAP/ARMPR ranks are in, and Quick Cast once
 // CDRB^n reaches the CDRF floor. Offering either past that is a dead card.
@@ -1175,7 +1215,7 @@ choices=el.map(k=>({t:'br2',k,b:BR[k].find(o=>o[0]!==p.br[k])[0]}));G.twin=1;sho
 // purpose: dozens of them would bury the handful of moments that matter.
 const TLC={sp:'#8FE8FF',ev:'#FF9B5E',br:'#E8C766',ar:'#FFB347',sh:'#FF8FB0',bs:'#A8FF4D',death:'#FF6B7A',win:'#7DFF8A'};
 function mark(k,n,ic){G.tl.push({t:+G.t.toFixed(1),k,n,ic})}
-function pick(i){const c=choices[i];if(!c)return;const p=G.p;
+function pick(i){const c=choices[i];if(!c)return;const p=G.p;G.pk.push([+G.t.toFixed(1),c.t,c.k||c.b]);
 if(c.t==='shA'){G.cs[c.k]=1;mark('sh',SHR[c.k].n.replace('Shrine of ',''),SHR[c.k].ic);G.sh=G.sh.filter(q=>q!==G.shr);G.shr=null;
  G.msg={s:SHR[c.k].msg,t:4};burst(p.x,p.y,SHR[c.k].c,26,260);
  if(c.k==='twin'){twinOffer();return}}
@@ -1270,7 +1310,7 @@ if(kb){listen=kb.k;kbMsg=''}
 else if(hit(closeBtn)||!hit(panelBox)){kbOpen=0;listen=null;kbMsg=''}
 else if(listen){listen=null;kbMsg=''}}
 else if(S==='title'){if(hit(nameBox))nameF=1;else if((nameF=0,hit(muteBtn)))toggleMute();else if(hit(kbBtn))kbOpen=1;else if(hit(glBtn)){glOpen=1;glScroll=0}else if(hit(ctBtn))ctOpen=1;else if(hit(dvBtn)){dvOpen=1;dvScroll=0}else{const b=dbox.find(hit);if(b)diff=b.i;else start()}}
-else if(S==='over'){if(hit(stBtn)){stOpen=1;stScroll=0}else{S='title';nameF=pname?0:1}}
+else if(S==='over'){if(hit(stBtn)){stOpen=1;stScroll=0}else if(hit(exBtn))copyRun();else{S='title';nameF=pname?0:1}}
 else if(S==='play'){if(hit(muteBtn))toggleMute()}
 else if(S==='pause'){if(hit(muteBtn))toggleMute();
 else if(hit(kbBtn))kbOpen=1;
@@ -2179,7 +2219,7 @@ ctx.fillStyle=me?'#ffd36e':'#E3D8B8';ctx.font=(me?'700 ':'')+'15px '+FN;
 ctx.textAlign='right';ctx.fillText(fmt(r.t),tx+tw*.64,y);ctx.fillText(r.k+' kills',tx+tw*.82,y);
 ctx.font='700 15px '+FN;ctx.fillText(grp(runScore(r)),tx+tw,y)});
 const by=n5?ty+74+(n5-1)*26:ty+40;
-stBtn=btn(by,'Run details','#8fe8ff',170);
+stBtn=btn(by,'Run details','#8fe8ff',170,W/2-100);exBtn=btn(by,performance.now()<exMsg?'Copied':'Copy run','#FFE27A',170,W/2+100);
 ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 16px '+F;
 ctx.fillText('Press Space to return to the title',W/2,by+66);
 if(stOpen)stPanel()}}

@@ -27,7 +27,9 @@ The four ability keys are rebindable from **Key bindings**, on both the title an
 
 **Developer**, on the title screen, drops you into a run at 0, 5, 10, 15, 20, 25 or 30 minutes with a loadout you compose — any spell, rank, path, passive or artifact, and an optional god mode. Developer runs are never added to your best runs.
 
-The end screen opens with **Your run**: a timeline of the moments that shaped the build, each placed at the minute it happened (see [D70](DECISIONS.md#d70-the-end-screen-timeline)). Spells, paths, artifacts, the shrine's bargain, Bramblewrath's arrival and your death or victory are marked; passives are left out. A very long run shrinks the markers to icons, and hovering one names it.
+The end screen opens with **Your run**: a timeline of the moments that shaped the build, each placed at the minute it happened (see [D70](DECISIONS.md#d70-the-end-screen-timeline)). Spells, paths, artifacts, the shrine's bargain, Bramblewrath's arrival and your death or victory are marked; passives are left out. A very long run shrinks the markers to icons, and where even those cannot fit, moments close together merge into one numbered pill; hovering a pill names what it holds ([D76](DECISIONS.md#d76-the-timeline-groups-what-cannot-fit)).
+
+Beside **Run details** the end screen has **Copy run**: it puts the whole run on the clipboard as one line of JSON (build, picks, timeline, damage every 30 s, the last hits taken, how it ended) for pasting into a conversation. Where the browser refuses the clipboard, the line is shown in a box to select and copy by hand ([D77](DECISIONS.md#d77-the-run-as-a-string)).
 
 At the end of a run, **Run details** breaks down damage by spell, what was taken, blocked and healed, and what you collected.
 

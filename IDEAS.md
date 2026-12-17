@@ -49,6 +49,8 @@ Split the per-spell counters by time, by minute or in thirds, and show the shape
 
 Worth doing before any balance change that depends on reading those numbers.
 
+**Partly answered:** the run export ([D77](DECISIONS.md#d77-the-run-as-a-string)) samples cumulative damage per spell every 30 s, so the *data* now exists, and can be read from the string. What is still not built is showing it in the game (the stacked bar or sparkline).
+
 ---
 
 ## Biomes
