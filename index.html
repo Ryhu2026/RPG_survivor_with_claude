@@ -1774,9 +1774,15 @@ cdr:L=>pc(1-Math.pow(.9,L))+'% faster casting',
 hp:L=>'+'+25*L+' max health',
 regen:L=>'+'+(.2*L).toFixed(1)+' health per second',
 armor:L=>pc(Math.min(ARMCAP,L*ARMPR))+'% less damage per hit'+(L*ARMPR>=ARMCAP?' (capped)':'')};
-const idesc=it=>{if(it.t==='ar')return ART[it.k][1];
-if(it.t!=='sp')return(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':'');
-const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?b[3]+(b2?' '+b2[3]:''):dtext(it.k,it.L)};
+// One line per description: a skill holding two paths has two, and gluing them
+// into a single run-on sentence is what once clipped the tooltip and the flyout.
+const idescs=it=>{if(it.t==='ar')return[ART[it.k][1]];
+if(it.t!=='sp')return[(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':'')];
+const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?(b2?[b[3],b2[3]]:[b[3]]):[dtext(it.k,it.L)]};
+const idesc=it=>idescs(it).join(' ');
+// Text cut to a width, with an ellipsis, in whatever font is set.
+function fitT(t,w){if(ctx.measureText(t).width<=w)return t;while(t.length>1&&ctx.measureText(t+'\u2026').width>w)t=t.slice(0,-1);return t+'\u2026'}
+function wrapL(t,w){const o=[];let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){o.push(l);l=wd}else l=n}o.push(l);return o}
 const icol=it=>it.t==='sp'&&it.L>=5?'#ffd36e':RC[RAR[it.k]][0];
 const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.k==='heart2'?(G.p.rev>0?(G.p.rev>1?'×'+G.p.rev:'Artifact'):'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Artifact'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
 function slotCD(it){const p=G.p,L=it.L;
@@ -1788,7 +1794,7 @@ if(it.k==='shield'&&!p.sh)return Math.max(0,Math.min(1,p.shT/(35-5*L)));return 0
 function drawSlot(it){const x=it.x,y=it.y,col=icol(it);
 ctx.fillStyle='rgba(34,24,14,.85)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
 icon(iicon(it),x+23,y+29,24,'center',40);
-ctx.font='700 11px '+FN;ctx.fillStyle=col;ctx.fillText(ilab(it),x+23,y+43);
+{const lb=ilab(it);let sz=11;ctx.font='700 11px '+FN;while(ctx.measureText(lb).width>37&&sz>7){sz-=.5;ctx.font='700 '+sz+'px '+FN}ctx.fillStyle=col;ctx.fillText(lb,x+23,y+43)}
 const cd=slotCD(it);if(cd>0){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x,y,46,46*cd)}
 if(KB[it.k]){ctx.fillStyle='rgba(255,255,255,.6)';ctx.font='700 10px '+FN;ctx.fillText(keyName(KB[it.k]),x+23,y-5)}}
 function drawGroup(g,label,col){const x=g.x,y=g.y;
@@ -1798,7 +1804,7 @@ ctx.fillStyle='rgba(34,24,14,.92)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.begin
 icon(iicon(g.items[0]),x+23,y+27,21,'center',40);
 // Shrink rather than overflow, so a longer group name stays inside the tile.
 let lf=9;ctx.font='700 9px '+FN;
-while(ctx.measureText(label).width>41&&lf>7){lf-=.5;ctx.font='700 '+lf+'px '+FN}
+while(ctx.measureText(label).width>37&&lf>6.5){lf-=.5;ctx.font='700 '+lf+'px '+FN}
 ctx.fillStyle=col;ctx.fillText(label,x+23,y+41);
 ctx.fillStyle=col;ctx.beginPath();ctx.arc(x+45,y+1,9,0,TAU);ctx.fill();
 ctx.fillStyle='#160a36';ctx.font='700 11px '+FN;ctx.fillText(g.items.length,x+45,y+5)}
@@ -1819,18 +1825,26 @@ plaque(x,y,w,h,{seed:(w*3+h)|0,acc:hx,ring:1,grain:.07,thorn:h>180?8:0,spine:h>1
  top:'#33241A',bot:'#21170E',bot2:'#1A1109'})}
 function flyout(){const g=(G.grp||[]).find(o=>mx>=o.x&&mx<=o.x+46&&my>=o.y&&my<=o.y+46);
 if(!g)return tip();
-const its=g.items,w=340,rh=42,h=16+its.length*rh,x=Math.min(g.x,W-w-14),y=g.y-h-10;
+const its=g.items,w=340,rhs=its.map(it=>idescs(it).length>1?58:42),h=16+rhs.reduce((s,v)=>s+v,0),x=Math.min(g.x,W-w-14),y=g.y-h-10;
 panel(x,y,w,h,'rgba(255,255,255,.35)');
-its.forEach((it,i)=>{const ry=y+12+i*rh,col=icol(it);
+let ry=y+12;
+its.forEach((it,i)=>{const col=icol(it);
 icon(iicon(it),x+14,ry+22,20,'left',28);
-ctx.font='700 14px '+F;ctx.fillStyle=col;ctx.fillText(iname(it),x+46,ry+17);
-ctx.font='11px '+FN;ctx.fillStyle='#9FAE86';const d=idesc(it);ctx.fillText(d.length>54?d.slice(0,52)+'…':d,x+46,ry+32);
-ctx.textAlign='right';ctx.font='700 12px '+F;ctx.fillStyle=col;ctx.fillText(ilab(it),x+w-14,ry+17)})}
+ctx.textAlign='right';ctx.font='700 12px '+F;ctx.fillStyle=col;const lb=ilab(it),lw=ctx.measureText(lb).width;ctx.fillText(lb,x+w-14,ry+17);
+ctx.textAlign='left';ctx.font='700 14px '+F;ctx.fillStyle=col;ctx.fillText(fitT(iname(it),w-46-14-lw-10),x+46,ry+17);
+ctx.font='11px '+FN;ctx.fillStyle='#9FAE86';idescs(it).forEach((d,n)=>ctx.fillText(fitT(d,w-46-14),x+46,ry+32+n*16));
+ry+=rhs[i]})}
 function tip(){const b=(G.bar||[]).find(o=>mx>=o.x&&mx<=o.x+46&&my>=o.y&&my<=o.y+46);if(!b)return;
-const w=270,h=92,x=Math.min(b.x,W-w-14),y=b.y-h-12;panel(x,y,w,h,RC[RAR[b.k]][0]);
-ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='800 16px '+F;ctx.fillText(iname(b)+'  ·  '+ilab(b),x+14,y+28);
-ctx.textAlign='right';ctx.font='700 12px '+F;ctx.fillStyle=RC[RAR[b.k]][0];ctx.fillText(KB[b.k]?keyName(KB[b.k]):RC[RAR[b.k]][1],x+w-14,y+28);
-ctx.textAlign='left';ctx.fillStyle='#E3D8B8';ctx.font='13px '+F;wrap(idesc(b),x+14,y+52,w-28,17)}
+// The title and the key name share a line, so the box grows to hold both
+// instead of letting a two-path name run into the key.
+const ti=iname(b)+'  \u00B7  '+ilab(b),key=KB[b.k]?keyName(KB[b.k]):RC[RAR[b.k]][1];
+ctx.font='800 16px '+F;const tw=ctx.measureText(ti).width;ctx.font='700 12px '+F;const kw=ctx.measureText(key).width;
+const w=Math.min(W-28,Math.max(270,Math.ceil(tw+kw+28+14))),x=Math.min(b.x,W-w-14);
+ctx.font='13px '+F;const ls=idescs(b).flatMap(d=>wrapL(d,w-28)),h=Math.max(92,52+(ls.length-1)*17+23),y=b.y-h-12;
+panel(x,y,w,h,RC[RAR[b.k]][0]);
+ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='800 16px '+F;ctx.fillText(ti,x+14,y+28);
+ctx.textAlign='right';ctx.font='700 12px '+F;ctx.fillStyle=RC[RAR[b.k]][0];ctx.fillText(key,x+w-14,y+28);
+ctx.textAlign='left';ctx.fillStyle='#E3D8B8';ctx.font='13px '+F;ls.forEach((l,n)=>ctx.fillText(l,x+14,y+52+n*17))}
 function minimap(){const p=G.p,Z=130,x=W-Z-26,y=60,c=Z/2,k=(c-6)/1000;ctx.save();ctx.translate(x+c,y+c);
 ctx.fillStyle='rgba(15,40,25,.65)';ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-c,-c,Z,Z,6);ctx.fill();ctx.stroke();
 ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<3;i++){const o=-c+Z*i/3;ctx.moveTo(o,-c);ctx.lineTo(o,c);ctx.moveTo(-c,o);ctx.lineTo(c,o)}ctx.stroke();

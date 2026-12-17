@@ -198,6 +198,10 @@ check('critical hits: health-pegged hits never crit (execute, shield burst, burn
 check('critical hits: counted, with the extra damage they added, and shown in Run details',/G\.st\.crits\+\+;G\.st\.critX\+=Math\.min\(d,e\.hp\)\*\(1-1\/CRITM\)/.test(src)&&/if\(G\.cs\.crit\)cy=statRow\(lx,cy,lw,ly,lh,'Critical hits'/.test(src));
 check('Keen Edges curse: the 5-minute artifact no longer surfaces, the clock still runs',/G\.boon\+=300;if\(!G\.cs\.crit\)\{G\.msg=\{s:'An artifact surfaces',t:3\};offer\('art'\)\}/.test(src));
 check('Keen Edges and Twin Paths are in all the documents',/## Shrine of Keen Edges/.test(docs['SPELLS.md'])&&/\| `CRITC` \/ `CRITM` \|/.test(docs['REFERENCE.md'])&&/## D72: /.test(docs['DECISIONS.md'])&&/Keen Edges/.test(docs['README.md']));
+// --- The skill bar's text must fit (D74): a two-path skill has a long name and two descriptions.
+check('skill bar: the tooltip grows to hold its title and key name',/w=Math\.min\(W-28,Math\.max\(270,Math\.ceil\(tw\+kw\+28\+14\)\)\)/.test(src));
+check('skill bar: each description keeps its own line, in the tooltip and the flyout',/const idescs=it=>/.test(src)&&/idescs\(b\)\.flatMap\(d=>wrapL\(d,w-28\)\)/.test(src)&&/rhs=its\.map\(it=>idescs\(it\)\.length>1\?58:42\)/.test(src));
+check('skill bar: names and descriptions are cut to their width, slot and group labels shrink to fit',/fitT\(iname\(it\),w-46-14-lw-10\)/.test(src)&&/fitT\(d,w-46-14\)/.test(src)&&/while\(ctx\.measureText\(lb\)\.width>37&&sz>7\)/.test(src)&&/while\(ctx\.measureText\(label\)\.width>37&&lf>6\.5\)/.test(src));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);

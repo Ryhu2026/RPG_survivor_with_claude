@@ -981,3 +981,13 @@ Asked for after critical hits shipped. Every claim in the three files was checke
 - **The game** said on the pause screen "M mutes the music". `M` mutes music and sound effects; the line now says "M mutes all sound".
 
 Checked and correct: the audio files (three), the controls table, the four rebindable abilities, the Key bindings, Glossary, Controls and Developer buttons, Restart run and Retire run, the 0-30 minute drop-in steps, the 150 s elite interval (120 s on Impossible), the 30% win bonus, and every code identifier named in backticks in the three files.
+
+## D74: The skill bar's text had no room for a skill with two paths
+
+Asked for as a quick headless check: take paths, look at the bottom-left bar for text that clips. It did, and only once Twin Paths (D69) gave a skill two paths, because nothing in the bar had been written for a name like "Twin Phantoms + Echo of the Caster" or for two descriptions.
+
+**Found, by hovering every slot and group with every skill holding both paths:** the tooltip was a fixed 270 px, so the long title plus its "★ PATH" tag ran over the key name on its right (the key `Space` printed on top of "Caster"); the two path descriptions were joined into one run-on string, which in the Spells flyout was then cut at 54 characters mid-sentence ("...your cursor Fireballs set ..."); and in the widest font the "★ PATH", "Passives" and "Artifacts" labels touched the tile edges.
+
+**Fixed:** the tooltip measures its title and key name and widens to hold both; descriptions are kept as separate lines (`idescs`), a two-path row in the flyout is taller (58 against 42) and shows one description per line; names and descriptions are cut to their width with an ellipsis (`fitT`) as a last resort; slot and group labels shrink to 37 px or less. Checked on screenshots at 1280x800 and 900x640, in the normal font and in the widest one (DejaVu Serif), for the abilities, all three groups and a twin-path skill in each.
+
+**Not tested:** any window narrower than about 700 px, and a locale with longer path names; `fitT` is the guard for the latter.
