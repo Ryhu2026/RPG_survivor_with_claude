@@ -2128,7 +2128,7 @@ ctx.textAlign='center';ctx.fillStyle='#A6B58C';ctx.font='13px '+F;
 ctx.fillText('Restart keeps '+DIFFS[diff].n+' and deals three fresh spells',W/2,H/2+60);
 ctx.fillStyle='#CFCB9E';ctx.font='15px '+F;ctx.fillText('Hover a skill at the bottom to see what you have',W/2,H/2+88);
 ctx.fillStyle='#fff';ctx.font='700 17px '+F;ctx.fillText('Press P to resume',W/2,H/2+118);
-ctx.fillStyle='#A6B58C';ctx.font='13px '+F;ctx.fillText('M mutes the music',W/2,H/2+142);
+ctx.fillStyle='#A6B58C';ctx.font='13px '+F;ctx.fillText('M mutes all sound',W/2,H/2+142);
 drawBar();if(kbOpen)keyPanel();else if(glOpen)glPanel();else flyout()}
 else if(S==='over'){dim(.8);const tlW=Math.min(1000,W-72),hT=tlFit(tlW).h,n5=runs.length?Math.max(1,Math.min(5,runs.length,Math.floor((H-20-(358+hT+45))/26)+1)):0,top=Math.max(60,Math.round((H-(358+hT+(n5-1)*26+45))/2+45));
 title(won?'You outlasted the horde':devRun?'Developer run':newBest?'A new personal best':'The magic fades',top,42);

@@ -145,6 +145,8 @@ Not yet built. Thorn Wreath and Frost Cone tick many small hits a second, so a f
 
 Leave it alone unless it proves actively broken in testing.
 
+**Superseded by [D72](#d72-keen-edges-and-critical-hits).** Critical strikes were built, but not as this plan or the two Rare passives once sketched in `IDEAS.md`: a flat 20% for 50% more, granted by a shrine, with a price, and with three kinds of hit exempt. The flat-chance reasoning here still holds for the hits that do roll, many-tick spells included; the exemptions and the shrine are new.
+
 ### D16. Event Horizon pulls hardest at the core
 
 A uniform pull across the whole well was far too strong — it bunched the entire field into one point. The pull is now full strength within the visible dark core (42% of the radius) and 16% beyond it. The visible core is the promise; the falloff keeps it a setup tool rather than a win button.
@@ -492,7 +494,7 @@ The sketch's 40,000-health boss would have died in eleven seconds to a Meteor bu
 
 ### D45. Bramblewrath, and the systems that had to be told about it
 
-The end boss, built from the concept. It arrives at 28:00, killing it is the win, and from 30:00 it enrages instead of the clock ending the run — so a build strong enough finishes the fight and a build too weak loses it, rather than being handed a trophy by the timer.
+The end boss, built from the concept. It arrives at 28:00, killing it is the win, and from 30:00 it enrages instead of the clock ending the run (*revised: enrage is now a first step at 29:00 and full fury at 30:00, [D55](#d55-the-enrage-ramp-finished-after-the-run-did) and [D68](#d68-the-death-event-right-click-and-a-boss-that-can-be-caught); the boss is also faster, 90 not 62*) — so a build strong enough finishes the fight and a build too weak loses it, rather than being handed a trophy by the timer.
 
 **Its health came from measurement, not taste.** Single-target damage at 30:00 with all spells at rank 5 and eight Arcane Power is about 3,600 for a Meteor build, 2,420 for Immolation and 7,260 with Crystal Edge. At 190,000 before difficulty — 237,500 on Hard — that is roughly a minute for a player who has built well. The earlier sketch's 40,000 would have lasted eleven seconds. Health is assigned directly rather than run through the time scaling in `spawnE`, so the number in the table is the number in the fight.
 
@@ -931,6 +933,8 @@ Requested: a shrine that spawns like a chest, offers a boon and a curse together
 
 **The curse.** `spawnE` rolls a second affix, different from the first, whenever `G.cs.twin` is set. Every affix check had to learn about two affixes, so they all go through `AFH(e,k)`; `affix()` draws one mark per affix; the label shows both. Two bugs this surfaced and fixed in the same change: the Warchief branch was an `else if` after Warder's, which would have silently dropped the Warchief half of a Warder-Warchief; and the elite's mark and name assumed a single `af`. A Warder-Ironhide is not a deadlock, since a Warder never shields another elite (D-affix rule), and a split elite's children carry nothing.
 
+**Reversed in part by [D71](#d71-the-bargain-waits-for-a-path).** The token described above (accepting with no path, then both paths granted automatically at the next fork) no longer exists: a shrine now appears and answers only once a skill has a path. The curse mechanism, `HF`/`AFH` and the two fixed bugs stand. D72 later made shrines two kinds, so "the shrine" here means the Twin Paths one.
+
 **Verified headless:** a shrine spawns and touches into a two-card screen; accepting sets the curse and opens the second-path screen listing exactly the skills that had one path; picking grants the second path and `HF` reports both; an elite spawned afterwards carried two affixes (`chief` + `iron`); refusing returns to play with the shrine locked and still standing. **Not tested:** any balance, a real playthrough with the spawn timer, Twin Paths on a skill whose rank-5 offer arrives while a shrine token is waiting (covered in code, not exercised), the worst-case font on the new cards.
 
 ## D70: The end-screen timeline
@@ -966,3 +970,14 @@ Requested: a shrine that spawns like a chest, offers a boon and a curse together
 **Shrines became two kinds.** `SHR` has `twin` and `crit`; `shOk(k)` says whether a kind may stand or answer. Each spawn picks at random among kinds not taken, so with no path yet every shrine is Keen Edges. A side fix: the spawn timer used to reset even when the random spot was blocked and no shrine appeared, silently adding 150 s; it now resets only when one is placed.
 
 **Verified headless:** over 20,000 hits the crit rate was 19.8% and the mean 109.9 for a base of 100 (expected 110); the largest hit was exactly 150; hits with `nc` never crit; the counters agreed (4,070 crits and 203,500 extra damage for 4,070 hits of 50); with the curse the 5-minute offer did not open and without it did; spawns were all Keen Edges with no path, a mix with one, none after both were taken; the offer cards, the world sprite and the two stacked curse lines were reviewed on screenshots. **Settled by the user afterwards:** no floating damage numbers (a game this dense would draw far too many) and no crit sound; the gilt spark is the whole feedback. **Not measured:** how Keen Edges compares with the artifacts it replaces, and whether 150% on a many-tick spell like Frost Cone makes it a favourite.
+
+## D73: An accuracy pass over IDEAS, README and DECISIONS
+
+Asked for after critical hits shipped. Every claim in the three files was checked against `index.html` (constants, labels, key bindings, asset count, the developer time steps, the five affixes, the nine forks). What was wrong:
+
+- **IDEAS.md** still planned critical strikes as two Rare passives and still listed an Arcane Missile idea (a second missile at rank 3, Barrage at five) that D66 had overtaken: Barrage is three missiles and the spell's ranks are plain damage. Both sections removed; the build-order table renumbered. The Bramblewrath note still said enrage reaches full strength at 32:30, which D55 and D68 changed. The shard-speed option was listed as untried although D60 built it. The Done list lacked the death event, shrines, critical hits and the timeline.
+- **README.md** said Keen Edges applies to "every hit"; three kinds of hit never crit.
+- **DECISIONS.md** is append-only, so nothing was rewritten; reversal notes were added beneath D15 (critical strikes, now D72), D45 (boss timing and speed) and D69 (the token, removed by D71).
+- **The game** said on the pause screen "M mutes the music". `M` mutes music and sound effects; the line now says "M mutes all sound".
+
+Checked and correct: the audio files (three), the controls table, the four rebindable abilities, the Key bindings, Glossary, Controls and Developer buttons, Restart run and Retire run, the 0-30 minute drop-in steps, the 150 s elite interval (120 s on Impossible), the 30% win bonus, and every code identifier named in backticks in the three files.

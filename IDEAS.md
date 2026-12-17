@@ -10,12 +10,10 @@ Why the built things are the way they are lives in [DECISIONS.md](DECISIONS.md).
 |---|---|---|---|
 | 1 | [Potions](#potions) | S–M | Now judgeable: the Quillback changed how damage arrives |
 | 2 | [Damage over the run](#damage-over-the-run-not-only-in-total) | S | Small, and the instrument has already produced one wrong conclusion without it |
-| 3 | [Arcane Missile's second missile](#arcane-missile-a-second-missile-at-rank-3) | XS | Was half a balance correction, and there is no longer a balance problem. Slot it in as filler |
-| 4 | [Immolation's burn cap](#immolation-is-a-crowd-tool-and-may-still-need-a-cap) | XS | Only a crowd question now, and a smaller one than it looked |
-| 5 | [Critical strikes](#critical-strikes) | S code, L balance | Deliberately late. The single change most likely to break a balance that currently works |
-| 6 | [Biomes](#biomes) | XL | Largest, most splittable, least urgent |
+| 3 | [Immolation's burn cap](#immolation-is-a-crowd-tool-and-may-still-need-a-cap) | XS | Only a crowd question now, and a smaller one than it looked |
+| 4 | [Biomes](#biomes) | XL | Largest, most splittable, least urgent |
 
-Everything that was ahead of these — elites as events, the Quillback, Bramblewrath — is built. The two largest remaining items add things to **draw** rather than things to compute, and drawing is about 70% of a frame already, so each is a point to re-measure.
+Everything that was ahead of these — elites as events, the Quillback, Bramblewrath, shrines, critical hits and the end-screen timeline — is built. The two largest remaining items add things to **draw** rather than things to compute, and drawing is about 70% of a frame already, so each is a point to re-measure.
 ---
 
 ## The mega boss — built
@@ -24,7 +22,7 @@ Shipped as **Bramblewrath**: arrives at 28:00, killing it is the win, enrage fro
 
 ### Open on Bramblewrath
 
-The four reported after the first playtest are all done: he flattens trees instead of getting stuck ([D48](DECISIONS.md#d48-bramblewrath-flattens-the-forest)), enrage no longer opens his core more often and reaches full strength at 32:30 instead of 37:30 ([D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier)), and he throws root shards at anyone kiting him.
+The four reported after the first playtest are all done: he flattens trees instead of getting stuck ([D48](DECISIONS.md#d48-bramblewrath-flattens-the-forest)), enrage no longer opens his core more often ([D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier); its timing has since changed twice, and is now a first step at 29:00 and full fury at 30:00, [D55](DECISIONS.md#d55-the-enrage-ramp-finished-after-the-run-did) and [D68](DECISIONS.md#d68-the-death-event-right-click-and-a-boss-that-can-be-caught)), and he throws root shards at anyone kiting him.
 
 Still open: a dedicated boss sting or music, a death animation worth the build-up, whether killing him should offer a final upgrade, and whether the wreckage he leaves should be useful to the player rather than only cosmetic — cover is now a resource that runs down, and nothing yet plays off that.
 ## Potions
@@ -50,52 +48,6 @@ Run details reports what each spell dealt across a whole run, which hides *when*
 Split the per-spell counters by time, by minute or in thirds, and show the shape: a small stacked bar per segment, or a sparkline beside each spell. The counters exist; this is a bucket index on the existing increment plus some drawing.
 
 Worth doing before any balance change that depends on reading those numbers.
-
----
-
-## Arcane Missile: a second missile at rank 3
-
-It fires one missile at every rank and Barrage takes it to three. A second missile at rank 3 makes the spell visibly change before rank 5, and Barrage goes to five.
-
-| | Missiles | Per missile | Total |
-|---|---|---|---|
-| Rank 1–2 | 1 | 100% | 1.00× |
-| Rank 3–4 | 2 | 75% | 1.50× |
-| **Barrage** | 5 | 62% | 3.10× |
-| **Lance** | 1 | 130%, pierces 4 | up to 5.2× |
-
-Two missiles at 75% is a 50% increase rather than the 100% that full-strength pairs would give — a real upgrade that does not spike.
-
-Barrage at 62% lands on 3.10× against today's 3.00×. Better to start level with today and raise it on measurement than ship a 25% buff by accident. Lance at 130% looks weak beside that until the piercing counts; whether it is enough is what the per-spell statistics can answer.
-
-Barrage currently targets the three sturdiest separately — extend to five.
-
----
-
-## Critical strikes
-
-Two Rare passives: one raising chance, one raising damage.
-
-```js
-crit: ['Keen Edge',  '+5% critical chance',  '🎯']
-cdmg: ['Deep Cuts',  '+25% critical damage', '🗡️']
-```
-
-Base 0% chance, 150% damage. Chance caps at **60%** so no build reaches certainty, which would flatten the variance the stat exists to create. Damage is uncapped.
-
-The roll goes in `hurt`. Damage-over-time ticks roll individually, which follows from [D15](DECISIONS.md#d15-critical-strikes-will-use-a-flat-chance-across-every-spell).
-
-The multiplier on all damage is `1.2^(Arcane Power) × (1 + chance × (critDamage − 1))`:
-
-| Keen Edge | Deep Cuts | Crit multiplier |
-|---|---|---|
-| 5 (25%) | 3 (225%) | ×1.31 |
-| 8 (40%) | 4 (250%) | ×1.60 |
-| 12 (capped) | 6 (300%) | ×2.20 |
-
-The bottom row needs eighteen Rare picks and will not happen. The realistic range is ×1.3 to ×1.6.
-
-**No floating damage numbers.** At ten ticks a second from Thorn Wreath they are unreadable noise. A crit gets a longer, whiter flash and a small expanding ring.
 
 ---
 
@@ -152,7 +104,7 @@ Still worth trying if Impossible ever needs more: giving ordinary Impossible ene
 
 ## Done
 
-Custom keybinds · background music · skill-bar flyouts · run statistics · developer mode · elites as events and their chests · the dire wolf lunge and speed cap · percentage Armor · the glossary · the Quillback · **Bramblewrath and the ending** · Crystal Edge · forks for all nine spells · Aegis Nova's rework · the mutation test.
+Custom keybinds · background music · skill-bar flyouts · run statistics · developer mode · elites as events and their chests · the dire wolf lunge and speed cap · percentage Armor · the glossary · the Quillback · **Bramblewrath and the ending** · Crystal Edge · forks for all nine spells · Aegis Nova's rework · the mutation test · the death event · shrines (Twin Paths, Keen Edges) and critical hits · the end-screen timeline.
 
 The reasoning for each is in [DECISIONS.md](DECISIONS.md).
 
@@ -162,9 +114,9 @@ The reasoning for each is in [DECISIONS.md](DECISIONS.md).
 
 Untested options, in rough order of how much they change:
 
-- **Faster shards.** `shardSpd` 300 to 450-500 cuts a 350px flight from 1.17s to around 0.75s. Smallest change, no new behaviour, and it also makes them read as a threat rather than as drifting scenery.
+- **Faster again.** Done once: `shardSpd` went 300 to 400 ([D60](DECISIONS.md#d60-the-shards-were-too-slow-to-hit-anyone-and-400-is-the-whole-fix)). Anything past that is a second step, and D60 says why 400 was chosen.
 - **Lead the target.** Aim where the player will be, not where they are. The Quillback deliberately does *not* do this ([D33](DECISIONS.md#d33-the-quillback)), so giving it to the boss alone would make him feel distinctly smarter than the horde — which is arguably the point of a boss.
-- **Spawn them clear of his body.** Currently `e.r * 0.8`, inside his own silhouette. Pushing to 1.3 would let them read as leaving him.
+- **Spawn them clear of his body.** Still `e.r * 0.8`, inside his own silhouette. Pushing to 1.3 would let them read as leaving him.
 - **A throw telegraph.** He has none; every other attack of his does.
 
 Visibility is a separate axis from delivery and may not need solving if delivery improves — a shard that arrives is a shard you noticed.
@@ -180,12 +132,10 @@ The shrine system is a table (`SHR`) and one `shA` card, so a second kind is a r
 - **Shrines on the minimap with their name**, and a glossary entry once there are several.
 - **Twin Paths and Mirror Image** may need the restriction noted in `SPELLS.md` once a sweep is run.
 
-## Critical hits
-
-- Passives or artifacts that raise the chance (the shrine sets a flat 20%).
-- A crit-hungry artifact that gives something to the player who took the curse.
-
 ## Timeline extras
+
+The timeline is built ([D70](DECISIONS.md#d70-the-end-screen-timeline)); only these extras remain.
+
 
 - Mark each rank of a spell, not only the first, as small ticks on the stem.
 - Keep the timeline with the run record so the best-runs table can open any past run's story.
