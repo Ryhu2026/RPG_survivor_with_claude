@@ -114,7 +114,12 @@ let dvOpen=0,dvScroll=0,dvMax=0,dvBtn=null,dvClose=null,dvBox=null,dvGo=null,dvB
 dvT=0,dvGod=0,dvSp={},dvPs={},dvAr={},dvBr={},devRun=0;
 try{seen=JSON.parse(localStorage.getItem('arcaneSeen')||'{}')||{}}catch(e){seen={}}
 function see(k){if(k&&!seen[k]){seen[k]=1;try{localStorage.setItem('arcaneSeen',JSON.stringify(seen))}catch(e){}}}
-function showChoices(){for(const c of choices)if(c.t!=='shA'&&c.t!=='shR')see(c.t==='br'||c.t==='br2'?c.k+':'+c.b:c.k);S='level'}
+// A choice screen ignores input for a moment after it opens. The next screen of a
+// chain (the shrine's bargain, then its second-path cards) appears under the
+// cursor, so a fast double-click used to pick for the player (D75).
+const LVLOCK=350;let lvOK=0;
+const lvOpen=()=>{S='level';lvOK=performance.now()+LVLOCK};
+function showChoices(){for(const c of choices)if(c.t!=='shA'&&c.t!=='shR')see(c.t==='br'||c.t==='br2'?c.k+':'+c.b:c.k);lvOpen()}
 try{muted=localStorage.getItem('arcaneMute')==='1'?1:0}catch(e){}
 // Background music only. The synthesised strike was too grating in a browser;
 // sound effects come back when the game moves off the web build.
@@ -1073,7 +1078,7 @@ G.shT-=dt;if(G.shT<=0&&!G.sh.length){const ok=Object.keys(SHR).filter(shOk);if(o
  if(!collide({x,y},30)){G.shT=SHRT;G.sh.push({x,y,k:ok[Math.floor(Math.random()*ok.length)],sh:1,lock:0})}}}
 for(const q of G.sh){const d2=(q.x-p.x)**2+(q.y-p.y)**2;
  if(q.lock){if(d2>140*140)q.lock=0}
- else if(d2<40*40&&S==='play'&&shOk(q.k)){G.shr=q;G.tr=0;G.art=0;choices=[{t:'shA',k:q.k},{t:'shR',k:q.k}];S='level';break}}
+ else if(d2<40*40&&S==='play'&&shOk(q.k)){G.shr=q;G.tr=0;G.art=0;choices=[{t:'shA',k:q.k},{t:'shR',k:q.k}];lvOpen();break}}
 while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TIERS[G.ti][1]].n,t:3.5,k:TIERS[G.ti][1]};G.ti++}
 if(G.t>=G.elite){G.elite+=ELITEI*DF().elite;let ei=G.ti-1;while(ei>0&&TIERS[ei][1]==='archer')ei--;const ek=TIERS[ei][1],ea=AFFK[Math.floor(Math.random()*AFFK.length)];
 spawnE(ek,1,ea);G.msg={s:AFF[ea][1]+'  '+AFF[ea][0]+' '+ET[ek].n+' \u2014 '+AFF[ea][3],t:5}}
@@ -1161,7 +1166,7 @@ regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}},armor:()=>{}})[k]()}
 // always a choice among paths already taken, never a promise for later.
 const twinPool=()=>{const p=G.p;return Object.keys(BR).filter(k=>(p.sp[k]||0)>=5&&p.br[k]&&!p.br2[k])};
 function twinOffer(){const p=G.p,el=twinPool();
-choices=el.map(k=>({t:'br2',k,b:BR[k].find(o=>o[0]!==p.br[k])[0]}));G.twin=1;S='level';return 1}
+choices=el.map(k=>({t:'br2',k,b:BR[k].find(o=>o[0]!==p.br[k])[0]}));G.twin=1;showChoices();return 1}
 // The run's story: one entry per pick that changes how the build plays, with the
 // run-time it happened. Drawn on the end screen. Passives are left out on
 // purpose: dozens of them would bury the handful of moments that matter.
@@ -1229,7 +1234,7 @@ else if(nameF&&e.code==='Backspace')pname=pname.slice(0,-1);
 else if(nameF&&e.key&&e.key.length===1&&pname.length<14&&/[A-Za-z0-9 _.'-]/.test(e.key))pname+=e.key;
 else if(!nameF&&e.code==='KeyM')toggleMute()}
 else if(S==='over'){if(['Space','Enter','KeyR'].includes(e.code)){S='title';nameF=pname?0:1}else if(e.code==='KeyT'){stOpen=1;stScroll=0}}
-else if(S==='level'){const i=+e.key-1;if(i>=0&&i<choices.length)pick(i)}
+else if(S==='level'){const i=+e.key-1;if(performance.now()>=lvOK&&i>=0&&i<choices.length)pick(i)}
 else if(S==='play'&&kmatch(e.code,KB.harvest))harvest();
 else if(S==='play'&&kmatch(e.code,KB.evisc))eviscerate();
 else if(S==='play'&&kmatch(e.code,KB.mirror))mirror();
@@ -1255,7 +1260,9 @@ if(glOpen){if(hit(glClose)||!hit(glBox))glOpen=0;return}
 if(stOpen){if(hit(stClose)||!hit(stBox))stOpen=0;return}
 if(dvOpen){const a=dvHit();if(a)dvAct(a);else if(hit(dvGo))devStart();
 else if(hit(dvClose)||!hit(dvBox))dvOpen=0;return}
-if(S==='level'){for(let i=0;i<choices.length;i++){const[x,y,w,h]=cr(i);if(mx>=x&&mx<=x+w&&my>=y&&my<=y+h)pick(i)}}else if(kbOpen){const kb=hitKey();
+// One click, one pick: pick() can replace `choices` with the next screen's cards,
+// and looping on would click those under the same cursor.
+if(S==='level'){if(performance.now()>=lvOK)for(let i=0;i<choices.length;i++){const[x,y,w,h]=cr(i);if(mx>=x&&mx<=x+w&&my>=y&&my<=y+h){pick(i);break}}}else if(kbOpen){const kb=hitKey();
 if(kb){listen=kb.k;kbMsg=''}
 else if(hit(closeBtn)||!hit(panelBox)){kbOpen=0;listen=null;kbMsg=''}
 else if(listen){listen=null;kbMsg=''}}

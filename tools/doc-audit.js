@@ -202,6 +202,11 @@ check('Keen Edges and Twin Paths are in all the documents',/## Shrine of Keen Ed
 check('skill bar: the tooltip grows to hold its title and key name',/w=Math\.min\(W-28,Math\.max\(270,Math\.ceil\(tw\+kw\+28\+14\)\)\)/.test(src));
 check('skill bar: each description keeps its own line, in the tooltip and the flyout',/const idescs=it=>/.test(src)&&/idescs\(b\)\.flatMap\(d=>wrapL\(d,w-28\)\)/.test(src)&&/rhs=its\.map\(it=>idescs\(it\)\.length>1\?58:42\)/.test(src));
 check('skill bar: names and descriptions are cut to their width, slot and group labels shrink to fit',/fitT\(iname\(it\),w-46-14-lw-10\)/.test(src)&&/fitT\(d,w-46-14\)/.test(src)&&/while\(ctx\.measureText\(lb\)\.width>37&&sz>7\)/.test(src)&&/while\(ctx\.measureText\(label\)\.width>37&&lf>6\.5\)/.test(src));
+// --- One click is one pick (D75). The shrine's second screen opens under the cursor.
+check('choice screens: a click picks once, then stops looking at the new cards',/if\(mx>=x&&mx<=x\+w&&my>=y&&my<=y\+h\)\{pick\(i\);break\}/.test(src));
+check('choice screens: input is ignored for a moment after one opens, by mouse and by key',/const LVLOCK=350;let lvOK=0;/.test(src)&&/const lvOpen=\(\)=>\{S='level';lvOK=performance\.now\(\)\+LVLOCK\}/.test(src)&&/if\(performance\.now\(\)>=lvOK\)for\(let i=0;i<choices\.length/.test(src)&&/performance\.now\(\)>=lvOK&&i>=0&&i<choices\.length/.test(src));
+check('choice screens: every way of opening one goes through the lock',!/S='level'/.test(src.replace(/const lvOpen=\(\)=>\{S='level';/,'')),'a bare S=\'level\' bypasses lvOpen');
+check('choice screens: the second-path cards are shown through showChoices, so their paths are discovered',/G\.twin=1;showChoices\(\);return 1\}/.test(src)&&/LVLOCK/.test(docs['REFERENCE.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);

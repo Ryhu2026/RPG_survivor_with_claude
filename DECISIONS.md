@@ -991,3 +991,13 @@ Asked for as a quick headless check: take paths, look at the bottom-left bar for
 **Fixed:** the tooltip measures its title and key name and widens to hold both; descriptions are kept as separate lines (`idescs`), a two-path row in the flyout is taller (58 against 42) and shows one description per line; names and descriptions are cut to their width with an ellipsis (`fitT`) as a last resort; slot and group labels shrink to 37 px or less. Checked on screenshots at 1280x800 and 900x640, in the normal font and in the widest one (DejaVu Serif), for the abilities, all three groups and a twin-path skill in each.
 
 **Not tested:** any window narrower than about 700 px, and a locale with longer path names; `fitT` is the guard for the latter.
+
+## D75: The shrine picked the second path for you
+
+**Reported:** after taking the bargain, the game chose the second path itself and never let the player choose. **Confirmed, and reproduced headless before the fix** with real mouse clicks.
+
+**Cause.** The click handler on a choice screen looped over every card and called `pick(i)` on any under the cursor, with no `break`. `pick()` for the bargain replaces `choices` with the second-path cards, so the loop went on to test the *new* cards against the same cursor position. The new layout depends on how many skills qualify: with three or more, one of the new cards lands under the old click, and with four it is always so. Measured with three clicks at different points across the card: with 1 or 2 qualifying skills none auto-picked; with 3, one of the three did; with 4, all three; with 5, two. Every other multi-step choice shared the loop but could not show it, since the next screen's cards never overlapped.
+
+**Fixed twice, since the loop was one of two causes.** The click makes one pick and stops (`break`). And a choice screen now ignores mouse and keys for 350 ms after it opens (`lvOpen`, used by `showChoices` and the shrine touch), because a screen that opens under the cursor can still be answered by a fast double-click, or by a held key repeating. The second-path cards now also go through `showChoices`, so their paths are marked as discovered in the Glossary, which they were not before.
+
+**Verified:** for 1, 3, 4 and 5 qualifying skills, a click inside the lock is ignored; after it, one click takes the bargain and shows one card per qualifying skill; an immediate second click is ignored; after the lock, one click chooses exactly one second path. **Not changed, deliberately:** with only one qualifying skill there is one card, so there is nothing to choose between; the player still has to click it, and can no longer have it clicked for them. **Not tested:** touch and a gamepad, neither of which the game supports.
