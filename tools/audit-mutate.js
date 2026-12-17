@@ -114,7 +114,7 @@ const M=[
  ['a crowded run never goes compact', s=>s.replace("for(let m=1;L.over&&m<3;m++)L=tlLayout(w,m);return L}","return L}")],
  ['scenery may sit too close', s=>s.replace("&&!clearOf(o,q)){ok=0;break}","&&0){ok=0;break}")],
  ['scenery may be drawn over scenery', s=>s.replace("for(const p of a.vs)for(const q of b.vs)if(Math.hypot(p.x-q.x,p.y-q.y)-p.r-q.r<0)return 0;","")],
- ['a canopy is not part of the footprint', s=>s.replace("else vs.push({x:o.x,y:o.y-(o.v===1?50:o.v===2?48:46)*s,r:(o.v===1?38:o.v===2?28:40)*s})}","}")],
+ ['a canopy is not part of the footprint', s=>s.replace("else vs.push({x:o.x,y:o.y-(o.v===1?50:o.v===2?48:46)*s,r:(o.v===1?38:o.v===2?28:40)*s})}","else vs.length+=0}")],
  ['the gap is judged on survivors in build order', s=>s.replace("q!==o&&q.pr<o.pr&&","q!==o&&")],
  ['a smashed piece forgets its circles for placement', s=>s.replace("for(const p of a.c0)for(const q of b.c0)","for(const p of a.cs)for(const q of b.cs)")],
  ['a pinned enemy never detours', s=>s.replace("if(e.bc>STUCKT){e.bc=0;e.sd=-e.sd;e.dr=DETT*(1+.5*Math.min(e.dn++,4))}","if(0){}")],
