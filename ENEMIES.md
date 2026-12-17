@@ -42,7 +42,9 @@ Speed is pixels per second; the player moves at 170 before Swift Boots. Weight i
 
 Each tier's first arrival is announced across the top of the screen — **"New foe: Troll"**, with the enemy's own sprite drawn beside the words, facing right. It is the real `drawEnemy` call rather than a coloured dot, so the thing named is the thing you then meet: the Hobgoblin's helmet, the Ogre's club, the Quillback's quills and bow.
 
-Every enemy except the Dire Wolf walks straight at the player, or at a Mirror Image decoy when one is closer. Hitting an obstacle makes it veer sideways for 0.5s rather than grind against the collision circle. The Dire Wolf stalks and lunges instead — see below.
+Every enemy except the Dire Wolf walks straight at the player, or at a Mirror Image decoy when one is closer. Hitting an obstacle makes it veer sideways for 0.5s rather than grind against the collision circle. If it stays pressed against scenery for most of a second (`STUCKT`), it walks away from the wall for 1.4s (`DETT`, steering 109 degrees off the player, `DETA`), the other way each time and 0.7s longer each time up to four times, so a pocket does not hold it ([D78](DECISIONS.md#d78-scenery-keeps-its-distance-and-chasers-no-longer-stall-in-it)).
+
+**Scenery keeps its distance.** Obstacles are placed with a walkable gap of 60px (`OGAP`) between their collision circles, and no piece may be drawn over another (canopies and branches count). A slot too narrow for a Troll, or two pieces overlapping, cannot occur; the chunk keeps about four pieces on average, as before. The Dire Wolf stalks and lunges instead — see below.
 
 ## Time scaling
 

@@ -1025,3 +1025,19 @@ Asked for as a quick headless check: take paths, look at the bottom-left bar for
 **Not done.** Nothing is stored with the run record, so only the run just finished can be copied. The 30-second series is not drawn in the game ([IDEAS](IDEAS.md#damage-over-the-run-not-only-in-total)). Enemy counts are only the last moment; a series of them would say more about what killed a run.
 
 **Verified headless:** a 15-minute run to death on Hard (string parses; 30 samples; 34 picks; 40 hits; the killing hit last); a run through the boss's arrival (boss HP present); a real click on Copy run, which with no clipboard permission opened the box; Space ignored while the box is open; Escape closes it. **Not verified:** a real clipboard write in the published artifact.
+
+## D78: Scenery keeps its distance, and chasers no longer stall in it
+
+**Reported:** twice, with screenshots. Enemies get trapped between pieces of scenery and can be farmed without a chance to fight back; and trees and dead trees sometimes stand inside logs.
+
+**Measured first.** Obstacles were 6 to 8 hash-placed pieces per 480px chunk with no spacing. Over 2,500 chunks (about 10,000 pieces): **547 pairs overlapped** and about **1,500 pairs left a gap under 30px**. Then a chase simulation (1,500 enemies per type, straight at a stationary target 500px away, the game's own steering and collision, 45 s): **7 to 11% never arrived**, whatever the type. In the real game with a stationary, invulnerable player with no spells, 56% of the enemies that had lived at least six seconds were standing still away from the player; that figure is for the spot near the start, which is the same every run, so treat it as one bad neighbourhood, not the average.
+
+**Two causes, two changes.**
+1. *Placement.* A candidate is dropped if a candidate with a lower priority hash is within 60px (`OGAP`) of its collision circles, or overlaps its drawn footprint. The footprint (`o.vs`) is the collision circles plus canopies, dead-tree crowns and branch tips, because the reported overlaps were mostly canopies and branches, which are not solid and so were invisible to collision. The test uses the candidates, not the survivors, so the result does not depend on which chunk is built first. 60px is wider than a Troll's collision diameter (54px). Thinning removed a quarter of the pieces, so the candidate count rose from 3 to 5 (`n=3+...` became `n=6+...`) to keep about four per chunk (4.05, was 3.98). **Alone, this halved the stuck rate (4 to 6%).**
+2. *Behaviour.* The 0.5s sidestep cannot get an enemy out of a pocket or off a long log it meets at a glancing angle. An enemy pressed against scenery for a second now walks away from it for 1.4s, the other way each time, longer each time. **Alone, on the old world, it left 0.6 to 0.9% for small types and 2.5 to 3.7% for Ogres and Trolls; together with the gap: 0.0% for small types and at most 0.3% for Trolls** (simulation), and 0% in the real-game test, against 56% before.
+
+**Rejected:** pathfinding (a lot of machinery for the same result); a larger gap (fewer pieces, and 60px already clears the biggest regular enemy); only the unstick rule (leaves Ogres and Trolls trapped by narrow slots and leaves the overlaps).
+
+**Visible change.** The forest is laid out differently everywhere (the hash sequence changed), and pieces no longer touch. Enemies now reach a stationary player more often, which is the intent; no difficulty row was touched, and this is not a balance change to a tier. **Bug found on the way:** the new fields were first added to the wrong enemy object, so the rule did nothing in the real game and the real-game test caught it; the simulation alone had passed.
+
+**Not verified:** the Dire Wolf and Quillback, which steer in their own AI and use the generic step only some of the time; the Wolf was in the simulation, which treats it as a plain chaser. Bramblewrath ignores scenery.
