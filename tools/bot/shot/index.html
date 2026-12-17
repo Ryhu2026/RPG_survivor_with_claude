@@ -13,7 +13,7 @@ window.requestAnimationFrame=f=>{window.__RA.push(f);return window.__RA.length};
 window.__adv=(ms)=>{T+=ms};window.__now=()=>T;})()</script>
 <script>
 (()=>{
-const cv=document.getElementById('c'),ctx=cv.getContext('2d'),TAU=Math.PI*2,F='Georgia,"Iowan Old Style","Palatino Linotype",serif',
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),TAU=Math.PI*2,F='DejaVu Serif',
 // Georgia's numerals are old-style, so 3, 4, 5, 7 and 9 hang below the line. Fine in
 // a sentence, ragged in a score or a column of totals: pure figures and anything
 // under 12px stay in the sans face. D62.
@@ -55,6 +55,19 @@ split:['Splitter','\u{1F9EC}','#ff8ad9','Breaks into four when it falls'],
 chief:['Warchief','\u{1F451}','#ffd36e','Drives the foes around it harder'],
 iron:['Ironhide','\u{1FAA8}','#cfd6e2','Shrugs off slows, pulls and some damage']};
 const AFFK=Object.keys(AFF);
+// An elite can carry a second affix once a shrine's curse is taken (D69), so
+// every question about an affix goes through AFH, never e.af directly.
+const AFH=(e,k)=>e.af===k||e.af2===k;
+const AFN=e=>AFF[e.af][0]+(e.af2?' \u00B7 '+AFF[e.af2][0]:''),AFI=e=>AFF[e.af][1]+(e.af2?AFF[e.af2][1]:'');
+// A skill can hold both of its rank-5 paths once a shrine's boon is taken (D69).
+// p.br is the first path, p.br2 the second; HF asks about either.
+const HF=(k,b)=>{const q=G.p;return q.br[k]===b||(q.br2!==undefined&&q.br2[k]===b)};
+// --- Shrines (D69). A bargain: a boon now, a curse for the rest of the run.
+// They appear like chests, but taking one is a choice, and refusing leaves it standing.
+const SHR={twin:{n:'Shrine of Twin Paths',ic:'\u{1F5FF}',c:'#E8C766',
+ boon:'Both paths of a skill',curse:'Elites gain a second affix',
+ tag:'Twin Paths curse \u2014 elites bear a second affix'}};
+const SHRT=150,SHR1=120;   // seconds to the first shrine, and between shrines
 const WARD_R=220,CHIEF_R=200;
 const runScore=r=>r.s!=null?r.s:Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*(DSC[r.g]||1)*(r.w?WINB:1));
 const grp=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
@@ -94,7 +107,7 @@ let dvOpen=0,dvScroll=0,dvMax=0,dvBtn=null,dvClose=null,dvBox=null,dvGo=null,dvB
 dvT=0,dvGod=0,dvSp={},dvPs={},dvAr={},dvBr={},devRun=0;
 try{seen=JSON.parse(localStorage.getItem('arcaneSeen')||'{}')||{}}catch(e){seen={}}
 function see(k){if(k&&!seen[k]){seen[k]=1;try{localStorage.setItem('arcaneSeen',JSON.stringify(seen))}catch(e){}}}
-function showChoices(){for(const c of choices)see(c.t==='br'?c.k+':'+c.b:c.k);S='level'}
+function showChoices(){for(const c of choices)if(c.t!=='shA'&&c.t!=='shR')see(c.t==='br'||c.t==='br2'?c.k+':'+c.b:c.k);S='level'}
 try{muted=localStorage.getItem('arcaneMute')==='1'?1:0}catch(e){}
 // Background music only. The synthesised strike was too grating in a browser;
 // sound effects come back when the game moves off the web build.
@@ -254,6 +267,39 @@ function drawSmashed(o){const sc=o.s||1,rk=o.t==='rock';
   ctx.save();ctx.translate(o.x+Math.cos(a)*d,o.y+Math.sin(a)*d);ctx.rotate(a);
   ctx.fillRect(-L/2,-1.6*sc,L,3.2*sc);ctx.restore()}}
 // Barrel-lidded chest: vertical staves, black iron bands, brass clasp, side ring.
+// A standing stone wrapped in thorn, a gilt ring carved on its face with a
+// crimson heart: the boon outside, the curse within. A refused shrine goes dull.
+// The halo is drawn first and additive, so the stone itself stays solid (D21).
+function drawShrine(x,y,tm,lock){const pu=.6+.4*Math.sin(tm*2.4+x*.01),dim2=lock?.35:1;
+ctx.fillStyle='rgba(8,24,12,.42)';ctx.beginPath();ctx.ellipse(x+4,y+24,34,11,0,0,TAU);ctx.fill();
+ctx.save();ctx.globalAlpha=dim2;ctx.globalCompositeOperation='lighter';gl(x,y-8,92,'#E8C766',.22+.16*pu);ctx.restore();
+ctx.globalAlpha=1;
+// plinth, shaft, cap
+ctx.fillStyle='#3A3D38';ctx.beginPath();ctx.roundRect(x-30,y+10,60,15,5);ctx.fill();
+ctx.fillStyle='#565A53';ctx.beginPath();ctx.roundRect(x-30,y+10,60,6,5);ctx.fill();
+const sg=ctx.createLinearGradient(x-20,0,x+20,0);sg.addColorStop(0,'#3F433D');sg.addColorStop(.45,'#6F746A');sg.addColorStop(1,'#343731');
+ctx.fillStyle=sg;ctx.beginPath();ctx.moveTo(x-21,y+12);ctx.lineTo(x-16,y-40);ctx.lineTo(x+16,y-40);ctx.lineTo(x+21,y+12);ctx.closePath();ctx.fill();
+ctx.strokeStyle='#22241F';ctx.lineWidth=2;ctx.stroke();
+ctx.fillStyle='#585C54';ctx.beginPath();ctx.roundRect(x-24,y-50,48,13,5);ctx.fill();ctx.strokeStyle='#22241F';ctx.stroke();
+// cracks and moss
+ctx.strokeStyle='rgba(20,22,18,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-10,y-38);ctx.lineTo(x-13,y-20);ctx.lineTo(x-8,y-8);ctx.moveTo(x+12,y-30);ctx.lineTo(x+9,y-14);ctx.stroke();
+ctx.fillStyle='rgba(88,128,60,.62)';for(const[mx2,my2,mr]of[[-18,y+8,9],[14,y-34,6],[-12,y-38,5]]){ctx.beginPath();ctx.ellipse(x+(mx2>-30&&mx2<30?mx2:0),my2,mr,mr*.5,0,0,TAU);ctx.fill()}
+// the sigil: a gilt ring, a crimson heart, and three thorns
+ctx.globalAlpha=dim2*(.7+.3*pu);
+ctx.strokeStyle='#E8C766';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,y-18,12,0,TAU);ctx.stroke();
+ctx.strokeStyle='#C8203C';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-18,5.5,0,TAU);ctx.stroke();
+ctx.fillStyle='#E8C766';for(let i=0;i<3;i++){const a=-Math.PI/2+i*TAU/3;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);
+ ctx.lineTo(x+Math.cos(a+.2)*18,y-18+Math.sin(a+.2)*18);ctx.lineTo(x+Math.cos(a-.2)*18,y-18+Math.sin(a-.2)*18);ctx.closePath();ctx.fill()}
+ctx.globalAlpha=1;
+// thorn vines climbing both sides
+ctx.lineCap='round';for(const sd of[-1,1]){ctx.strokeStyle='#3E6B2A';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+sd*20,y+12);
+ ctx.bezierCurveTo(x+sd*28,y-4,x+sd*12,y-14,x+sd*20,y-34);ctx.stroke();
+ ctx.fillStyle='#8A5A3A';for(let i=0;i<4;i++){const ty=y+8-i*13,tx=x+sd*(22+(i%2)*4);ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx+sd*7,ty-4);ctx.lineTo(tx+sd*1,ty-7);ctx.closePath();ctx.fill()}}
+ctx.lineCap='butt';
+// motes rising off the cap
+if(!lock)for(let i=0;i<3;i++){const t2=(tm*.5+i/3)%1;ctx.globalAlpha=(1-t2)*.8;ctx.fillStyle=i%2?'#FF8FB0':'#E8C766';
+ ctx.beginPath();ctx.arc(x+Math.sin(tm*1.7+i*2)*14,y-52-t2*34,2.2,0,TAU);ctx.fill()}
+ctx.globalAlpha=1}
 function drawChest(x,y,tm){const Wc=58,L=x-Wc/2,R=x+Wc/2,by=y+21,ly=y-1,dome=ly-20;
 // halo under the chest, so it reads as glowing without bleaching the woodwork
 ctx.globalCompositeOperation='lighter';gl(x,y,60,'#ffc14d',.32+.12*Math.sin(tm*3.4));ctx.globalCompositeOperation='source-over';
@@ -513,8 +559,8 @@ let cy=ly-stScroll;
 cy=statHead(lx,cy,ly,lh,'Damage by spell');
 const ks=Object.keys(st.dmg).sort((a,b)=>st.dmg[b]-st.dmg[a]);
 if(!ks.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing dealt','0','#A6B58C',null);
-for(const k of ks){const b=G.p.br&&G.p.br[k]&&BR[k]&&BR[k].find(o=>o[0]===G.p.br[k]);
-cy=statRow(lx,cy,lw,ly,lh,srcName(k),grp(Math.round(st.dmg[k])),srcCol(k),tot?st.dmg[k]/tot:0,b?b[2]+' '+b[1]:0)}
+for(const k of ks){const b=G.p.br&&G.p.br[k]&&BR[k]&&BR[k].find(o=>o[0]===G.p.br[k]),b2=b&&G.p.br2&&G.p.br2[k]&&BR[k].find(o=>o[0]===G.p.br2[k]);
+cy=statRow(lx,cy,lw,ly,lh,srcName(k),grp(Math.round(st.dmg[k])),srcCol(k),tot?st.dmg[k]/tot:0,b?(b2?g1(b)+g1(b2)+' '+b[1]+' + '+b2[1]:b[2]+' '+b[1]):0)}
 cy+=10;cy=statHead(lx,cy,ly,lh,'Survival');
 cy=statRow(lx,cy,lw,ly,lh,'Damage taken',grp(Math.round(st.taken))+' over '+st.hits+' hits','#ff8da1',null);
 cy=statRow(lx,cy,lw,ly,lh,'Blocked by Arcane Shield',grp(Math.round(st.blkS))+' over '+st.blkN+' hits','#FFC24D',null);
@@ -618,7 +664,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{},br2:{},tw:0},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -761,14 +807,14 @@ if(e.wc<=0&&e.pz<=0&&dx*dx+dy*dy<WLF.range*WLF.range){e.ls='wind';e.wt=WLF.wind;
 return 0}
 // What the shield does when it goes. Aegis Nova sears; Bulwark throws the
 // crowd off you instead, trading the damage for the room to move.
-function shieldBreak(){const p=G.p,b=p.br.shield;
-if(b==='repel'){const R=185;
-for(const e of G.en){if(e.dead||e.af==='iron'||e.boss)continue;
+function shieldBreak(){const p=G.p,rp=HF('shield','repel'),nv=!rp||HF('shield','nova');
+if(rp){const R=185;
+for(const e of G.en){if(e.dead||AFH(e,'iron')||e.boss)continue;
 const dx=e.x-p.x,dy=e.y-p.y,d2=dx*dx+dy*dy;if(d2>R*R)continue;
 const d=Math.sqrt(d2)||1;e.kx=dx/d;e.ky=dy/d;e.kt=.38}
 for(let i=0;i<3;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:R*(.5+i*.3),l:.3+i*.08,m:.3+i*.08,c:'#FFC24D'});
 burst(p.x,p.y,'#ffe6a8',26,420)}
-else{const R=NOVAR,fl=NOVAF*p.dmg;
+if(nv){const R=NOVAR,fl=NOVAF*p.dmg;
 for(const e of G.en){if(e.dead)continue;
  const dx=e.x-p.x,dy=e.y-p.y;if(dx*dx+dy*dy>(R+e.r)**2)continue;
  hurt(e,e.boss?e.mhp*NOVAB:Math.max(fl,e.mhp*NOVAP),'#FFC24D','shield')}
@@ -780,8 +826,8 @@ function hurt(e,d,c,src){if(e.dead)return;
 // Wreath or Frost Cone build finally gets paid.
 if(e.boss&&e.core>0&&(G.p.x-e.x)**2+(G.p.y-e.y)**2<BOSS.coreR*BOSS.coreR)d*=BOSS.coreMul;
 if(e.wd){e.fl=.05;return}
-if(e.af==='iron')d*=.75;
-if(e.af==='regen')e.rg=1.5;
+if(AFH(e,'iron'))d*=.75;
+if(AFH(e,'regen'))e.rg=1.5;
 // Count damage applied, not damage dealt: overkill would flatter the spells
 // that tick many small hits, which is exactly what we are trying to measure.
 if(src)G.st.dmg[src]=(G.st.dmg[src]||0)+Math.min(d,e.hp);
@@ -790,13 +836,13 @@ if(e.af)eliteDown(e)}}
 // An elite is an encounter, so killing one pays like a chest. A Splitter also
 // leaves four of its own kind behind at a little over half size.
 function eliteDown(e){
-if(e.af==='split'){const T=ET[e.k];for(let i=0;i<4;i++){const a=i*TAU/4+rnd(0,1);
+if(AFH(e,'split')){const T=ET[e.k];for(let i=0;i<4;i++){const a=i*TAU/4+rnd(0,1);
 G.en.push({k:e.k,el:0,af:0,rg:0,x:e.x+Math.cos(a)*e.r,y:e.y+Math.sin(a)*e.r,
 hp:e.mhp*.08,mhp:e.mhp*.08,r:T.r*.95,spd:Math.min(T.spd*(1+Math.min(G.t/600,.6))*DF().spd,SPDCAP),
 dmg:e.dmg*.6,xp:Math.max(1,Math.round(e.xp*.1)),col:e.col,
 lt:0,ct:0,sl:0,fl:0,bl:0,gt:0,gs:1,bn:0,bt:0,pz:0,sd:1,ls:'stalk',wt:0,wc:1.4,wa:0,as:'',at:0,ac:rnd(.6,1.8),dead:0})}
 burst(e.x,e.y,AFF.split[2],22,260)}
-if(S==='play'){G.msg={s:AFF[e.af][0]+' felled \u2014 it leaves something behind',t:3};dropChest(e.x,e.y)}}
+if(S==='play'){G.msg={s:AFN(e)+' felled \u2014 it leaves something behind',t:3};dropChest(e.x,e.y)}}
 // An elite leaves its reward on the ground instead of stopping the run dead
 // with the upgrade screen. Taking it is the player's choice, and the chest is
 // worth walking back for. Never silently lost: if the spot is inside a tree
@@ -829,25 +875,27 @@ const AIM=()=>o?(oe?Math.atan2(oe.y-o.y,oe.x-o.x):aim()):aim();
 const PT=()=>o?(oe?{x:oe.x,y:oe.y}:{x:O.x+Math.cos(AIM())*180,y:O.y+Math.sin(AIM())*180})
             :(mx<0?{x:p.x+Math.cos(aim())*180,y:p.y+Math.sin(aim())*180}:mw());
 if(k==='fire'){const n=1+(L>=2)+(L>=4),a=AIM();
-for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*.25;G.pr.push({k:'fire',x:O.x,y:O.y,vx:Math.cos(q)*360,vy:Math.sin(q)*360,r:9,d:(14+4*L)*D,ex:48+7*L,c:'#9B111E',l:1.6,src:SRC,cm:1,ph:Math.random()*9,bn:ev&&p.br.fire==='burn'})}
-if(ev&&p.br.fire==='meteor')for(let i=0;i<4;i++){const m=PT();G.dl.push({t:.7+i*.18,x:m.x+rnd(-80,80),y:m.y+rnd(-80,80),r:95,d:45*D,c:'#E8384F',src:SRC})}}
-else if(k==='missile'){const b5=ev?p.br.missile:0,n2=b5==='multi'?3:1,pi=b5==='pierce'?4:1;
+for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*.25;G.pr.push({k:'fire',x:O.x,y:O.y,vx:Math.cos(q)*360,vy:Math.sin(q)*360,r:9,d:(14+4*L)*D,ex:48+7*L,c:'#9B111E',l:1.6,src:SRC,cm:1,ph:Math.random()*9,bn:ev&&HF('fire','burn')})}
+if(ev&&HF('fire','meteor'))for(let i=0;i<4;i++){const m=PT();G.dl.push({t:.7+i*.18,x:m.x+rnd(-80,80),y:m.y+rnd(-80,80),r:95,d:45*D,c:'#E8384F',src:SRC})}}
+else if(k==='missile'){const n2=ev&&HF('missile','multi')?3:1,pi=ev&&HF('missile','pierce')?4:1;
 const near=G.en.filter(e=>!e.dead&&(e.x-O.x)**2+(e.y-O.y)**2<640*640).sort((u,v)=>v.hp-u.hp);
 for(let i=0;i<n2;i++){const t=near[Math.min(i,near.length-1)]||null;
 const q=t?Math.atan2(t.y-O.y,t.x-O.x):AIM()+(i-(n2-1)/2)*.3;
 G.pr.push({k:'msl',x:O.x,y:O.y,vx:Math.cos(q)*300,vy:Math.sin(q)*300,r:8,d:(16+6*L)*D,pi,src:SRC,
 c:'#2BD9C4',l:2.4,h:new Set(),tgt:t})}}
-else if(k==='grav'){const m=PT(),b5=ev?p.br.grav:0;
+else if(k==='grav'){const m=PT();
 G.gw.push({x:m.x,y:m.y,r:90+18*L,t:3+.5*L,m:3+.5*L,sl:Math.max(.3,.72-.09*L),
-pull:b5==='pull'?95:0,dmg:b5==='crush'?(8+2.4*L)*D:0,nx:.4,sr:SRC})}
-else if(k==='bolt'){const br=ev?p.br.bolt:0,starts=1,jumps=2+L;
-if(br==='storm'&&G.cl.length<2){let best=null,bn=-1;
+pull:ev&&HF('grav','pull')?95:0,dmg:ev&&HF('grav','crush')?(8+2.4*L)*D:0,nx:.4,sr:SRC})}
+else if(k==='bolt'){const stm=ev&&HF('bolt','storm'),pr2=ev&&HF('bolt','para'),starts=1,jumps=2+L;
+if(stm&&G.cl.length<2){let best=null,bn=-1;
 for(const e of G.en){let c2=0;for(const o of G.en)if((o.x-e.x)**2+(o.y-e.y)**2<130*130)c2++;if(c2>bn){bn=c2;best=e}}
 if(best&&bn>2)G.cl.push({x:best.x,y:best.y,t:5,nx:.35})}
 for(let s=0;s<starts;s++){let cur=s?G.en[(Math.random()*G.en.length)|0]:(o?oe:(mx<0?nearest(p.x,p.y,420):nearest(mw().x,mw().y,150))),seen=new Set(),pts=[{x:O.x,y:O.y}];
-for(let j=0;j<jumps&&cur&&!cur.dead;j++){seen.add(cur);hurt(cur,(10+4*L)*D,'#8FC3FF',SRC);if(br==='para'&&Math.random()<PARAC){cur.pz=.2}pts.push({x:cur.x,y:cur.y});burst(cur.x,cur.y,'#D6E8FF',4,90);cur=nearest(cur.x,cur.y,170,seen)}
+for(let j=0;j<jumps&&cur&&!cur.dead;j++){seen.add(cur);hurt(cur,(10+4*L)*D,'#8FC3FF',SRC);if(pr2&&Math.random()<PARAC){cur.pz=.2}pts.push({x:cur.x,y:cur.y});burst(cur.x,cur.y,'#D6E8FF',4,90);cur=nearest(cur.x,cur.y,170,seen)}
 if(pts.length>1){const J=jag(pts),br=[];for(let i=2;i<J.length-2;i+=3){const q=J[i],a=rnd(0,TAU);br.push([q,{x:q.x+Math.cos(a)*30,y:q.y+Math.sin(a)*30},{x:q.x+Math.cos(a+.6)*65,y:q.y+Math.sin(a+.6)*65}])}G.fx.push({k:'bolt',pts:J,br,l:.3,m:.3})}}}}
-function spawnE(k,el,af){const a=rnd(0,TAU),d=Math.max(W,H)*.6+40,T=ET[k],S0=Math.min(5,1+G.t/300),sc=S0*(el?8:1);const ne={k,el,x:G.p.x+Math.cos(a)*d,y:G.p.y+Math.sin(a)*d,hp:T.hp*sc*DF().hp,mhp:T.hp*sc*DF().hp,r:T.r*(el?1.7:1),af:el?(af||AFFK[Math.floor(Math.random()*AFFK.length)]):0,rg:0,spd:Math.min(T.spd*(1+Math.min(G.t/600,.6))*DF().spd,SPDCAP),ls:'stalk',wt:0,wc:1.4,wa:0,as:'',at:0,ac:rnd(.6,1.8),dmg:T.dmg*(el?1.3:1)*(1+G.t/900)*DF().dmg,xp:Math.max(1,Math.round(T.xp*S0*(el?10:1)*DF().xp)),col:T.c,kt:0,kx:0,ky:0,sl:0,fl:0,lt:0,bl:0,gs:1,gt:0,ct:0,bn:0,bt:0,pz:0,sd:Math.random()<.5?1:-1};G.en.push(ne);return ne}
+function spawnE(k,el,af){const a=rnd(0,TAU),d=Math.max(W,H)*.6+40,T=ET[k],S0=Math.min(5,1+G.t/300),sc=S0*(el?8:1);const ne={k,el,x:G.p.x+Math.cos(a)*d,y:G.p.y+Math.sin(a)*d,hp:T.hp*sc*DF().hp,mhp:T.hp*sc*DF().hp,r:T.r*(el?1.7:1),af:el?(af||AFFK[Math.floor(Math.random()*AFFK.length)]):0,af2:0,rg:0,spd:Math.min(T.spd*(1+Math.min(G.t/600,.6))*DF().spd,SPDCAP),ls:'stalk',wt:0,wc:1.4,wa:0,as:'',at:0,ac:rnd(.6,1.8),dmg:T.dmg*(el?1.3:1)*(1+G.t/900)*DF().dmg,xp:Math.max(1,Math.round(T.xp*S0*(el?10:1)*DF().xp)),col:T.c,kt:0,kx:0,ky:0,sl:0,fl:0,lt:0,bl:0,gs:1,gt:0,ct:0,bn:0,bt:0,pz:0,sd:Math.random()<.5?1:-1};// The shrine's curse: a second, different affix on every elite from here on (D69).
+if(el&&ne.af&&G.cs.twin){const o=AFFK.filter(q=>q!==ne.af);ne.af2=o[Math.floor(Math.random()*o.length)]}
+G.en.push(ne);return ne}
 function update(dt){const p=G.p;G.t+=dt;
 const dx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),dy=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0);
 if(dx||dy){const m=Math.hypot(dx,dy);p.x+=dx/m*p.spd*dt;p.y+=dy/m*p.spd*dt;if(dx)p.face=dx;p.mv=Math.atan2(dy,dx)}collide(p,12);
@@ -872,7 +920,7 @@ if(G.ct[k]<=0){cast(k,L);
  for(const c of G.cls)if(c.ec)cast(k,L,c);
  G.ct[k]=BASE[k]*Math.max(CDRF,Math.pow(CDRB,p.cdr))*(L>=5?.85:1)}}
 const IL=p.sp.ice;
-if(IL){const ev5=IL>=5,full=ev5&&p.br.ice==='ring',chill=ev5&&p.br.ice==='slow',
+if(IL){const ev5=IL>=5,full=ev5&&HF('ice','ring'),chill=ev5&&HF('ice','slow'),
 half=full?Math.PI:.58,r=125+14*IL,a=full?0:aim(),dmg=(7+2.2*IL)*p.dmg,iv=.45*Math.max(CDRF,Math.pow(CDRB,p.cdr));
 G.cone={x:p.x,y:p.y,a,half,r};
 const want=full?224:88;
@@ -888,7 +936,7 @@ if(!full&&dd>1){const da=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI)
 hurt(e,dmg,'#1668D8','ice');e.ct=iv;if(chill)e.sl=1.2}}
 else G.cone=null;
 const LL=p.sp.leaf;G.lp=[];
-if(LL){const n=2+LL,fk=LL>=5?p.br.leaf:0;
+if(LL){const n=2+LL,ft=LL>=5&&HF('leaf','tithe'),ff=LL>=5&&HF('leaf','flare');
 // Thornburst: the ring is flung outwards and hauled back in, sweeping a wider
 // arc than it ever reaches at rest. lfc counts hits toward the next one.
 if(G.lfl>0)G.lfl=Math.max(0,G.lfl-dt);
@@ -896,9 +944,9 @@ const fl=G.lfl>0,fr=fl?1+1.3*Math.sin((1-G.lfl/.55)*Math.PI):1,R=(70+4*LL)*fr,hr
 G.leaf+=dt*3/Math.max(CDRF,Math.pow(CDRB,p.cdr));
 for(let i=0;i<n;i++){const a=G.leaf+i*TAU/n,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R;G.lp.push({x,y,a,f:fr>1.06});
 for(const e of G.en)if(!e.dead&&e.lt<=0&&(e.x-x)**2+(e.y-y)**2<(e.r+hr)**2){
-if(fk==='tithe')e.lb=1;
+if(ft)e.lb=1;
 hurt(e,(6+3*LL)*p.dmg,'#7dff8a','leaf');e.lt=(fl?.16:.4)*Math.max(CDRF,Math.pow(CDRB,p.cdr));
-if(fk==='flare'&&!fl&&++G.lfc>=10){G.lfc=0;G.lfl=.55;
+if(ff&&!fl&&++G.lfc>=10){G.lfc=0;G.lfl=.55;
 G.fx.push({k:'ring',x:p.x,y:p.y,r:R*2.3,l:.42,m:.42,c:'#7dff8a'})}}}}
 for(const b of G.pr){
 if(b.k==='msl'){let t=b.tgt;
@@ -947,6 +995,12 @@ if(G.t>=G.boon){G.boon+=300;G.msg={s:'An artifact surfaces',t:3};offer('art')}
 G.chT-=dt;if(G.chT<=0&&G.ch.length<3){G.chT=40;const a=rnd(0,TAU),d=rnd(550,900),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(!collide({x,y},26))G.ch.push({x,y})}
 for(const c of G.ch)if((c.x-p.x)**2+(c.y-p.y)**2<34*34){c.got=1;G.tr=1;G.msg={s:'Treasure! Choose an upgrade',t:2};offer()}
 G.ch=G.ch.filter(c=>!c.got);
+// Shrines (D69): one at a time, off-screen like a chest, and never again once its bargain is taken.
+G.shT-=dt;if(G.shT<=0&&!G.sh.length&&!G.cs.twin){G.shT=SHRT;const a=rnd(0,TAU),d=rnd(550,900),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;
+ if(!collide({x,y},30))G.sh.push({x,y,k:'twin',sh:1,lock:0})}
+for(const q of G.sh){const d2=(q.x-p.x)**2+(q.y-p.y)**2;
+ if(q.lock){if(d2>140*140)q.lock=0}
+ else if(d2<40*40&&S==='play'){G.shr=q;G.tr=0;G.art=0;choices=[{t:'shA',k:q.k},{t:'shR',k:q.k}];S='level';break}}
 while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TIERS[G.ti][1]].n,t:3.5,k:TIERS[G.ti][1]};G.ti++}
 if(G.t>=G.elite){G.elite+=ELITEI*DF().elite;let ei=G.ti-1;while(ei>0&&TIERS[ei][1]==='archer')ei--;const ek=TIERS[ei][1],ea=AFFK[Math.floor(Math.random()*AFFK.length)];
 spawnE(ek,1,ea);G.msg={s:AFF[ea][1]+'  '+AFF[ea][0]+' '+ET[ek].n+' \u2014 '+AFF[ea][3],t:5}}
@@ -964,14 +1018,14 @@ for(const w of G.en){if(w.dead||!w.af)continue;
 // together shield each other and neither can ever be hurt - and since every
 // elite walks toward the player, they always drift together. The same rule
 // stops Warder+Regenerative and Warder+Ironhide pairs being unkillable.
-if(w.af==='ward')for(const e of G.en){if(e===w||e.dead||e.af)continue;
+if(AFH(w,'ward'))for(const e of G.en){if(e===w||e.dead||e.af)continue;
 const dx=e.x-w.x,dy=e.y-w.y;if(dx*dx+dy*dy<WARD_R*WARD_R)e.wd=1}
-else if(w.af==='chief')for(const e of G.en){if(e===w||e.dead)continue;
+if(AFH(w,'chief'))for(const e of G.en){if(e===w||e.dead)continue;
 const dx=e.x-w.x,dy=e.y-w.y;if(dx*dx+dy*dy<CHIEF_R*CHIEF_R)e.bf=1}}
 for(const e of G.en){let tx=p.x,ty=p.y,td=(tx-e.x)**2+(ty-e.y)**2;
-if(e.af==='iron'){e.sl=0;e.gt=0;e.pz=0}
+if(AFH(e,'iron')){e.sl=0;e.gt=0;e.pz=0}
 if(e.boss){e.sl=0;e.gt=0;e.pz=0;e.kt=0;e.bn=0}
-if(e.af==='regen'){e.rg-=dt;if(e.rg<=0&&e.hp<e.mhp)e.hp=Math.min(e.mhp,e.hp+e.mhp*.02*dt)}for(const c of G.cls){const cd=(c.x-e.x)**2+(c.y-e.y)**2;if(cd<420*420&&cd<td*2.2){tx=c.x;ty=c.y;td=cd}}
+if(AFH(e,'regen')){e.rg-=dt;if(e.rg<=0&&e.hp<e.mhp)e.hp=Math.min(e.mhp,e.hp+e.mhp*.02*dt)}for(const c of G.cls){const cd=(c.x-e.x)**2+(c.y-e.y)**2;if(cd<420*420&&cd<td*2.2){tx=c.x;ty=c.y;td=cd}}
 if(e.bn>0){e.bn-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.5;hurt(e,e.hp*.04,'#ff7a3d','fire')}}
 if(e.pz>0){e.pz-=dt;e.fl=Math.max(e.fl,.05);continue}
 if(e.kt>0){e.kt-=dt;const ks=640*Math.max(0,e.kt/.38);
@@ -1027,9 +1081,20 @@ function applyPs(k){const p=G.p;p.ps[k]=(p.ps[k]||0)+1;
 ({dmg:()=>p.dmg*=1.2,spd:()=>p.spd*=1.08,mag:()=>p.mag+=.4,cdr:()=>p.cdr++,
 hp:()=>{p.mhp+=25;const h=Math.min(p.mhp-p.hp,25);p.hp+=h;G.st.heal.hp=(G.st.heal.hp||0)+h},
 regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}},armor:()=>{}})[k]()}
+// The boon half of Twin Paths. A skill that already has one path can take its
+// other now; if none has, the token waits and the next path choice takes both.
+function twinOffer(){const p=G.p,el=Object.keys(BR).filter(k=>(p.sp[k]||0)>=5&&p.br[k]&&!p.br2[k]);
+if(!el.length){G.msg={s:'Twin Paths waits \u2014 your next path choice takes both',t:4};return 0}
+choices=el.map(k=>({t:'br2',k,b:BR[k].find(o=>o[0]!==p.br[k])[0]}));G.twin=1;S='level';return 1}
 function pick(i){const c=choices[i];if(!c)return;const p=G.p;
-if(c.t==='ar'){p.ar[c.k]=(p.ar[c.k]||0)+1;applyArt(c.k)}
-else if(c.t==='br'){p.br[c.k]=c.b;G.brFor=null;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' chosen',t:3}}
+if(c.t==='shA'){G.cs[c.k]=1;G.sh=G.sh.filter(q=>q!==G.shr);G.shr=null;p.tw=1;
+ G.msg={s:'The shrine takes its price \u2014 elites now bear a second affix',t:4};burst(p.x,p.y,SHR[c.k].c,26,260);
+ if(twinOffer())return}
+else if(c.t==='shR'){if(G.shr)G.shr.lock=1;G.shr=null}
+else if(c.t==='br2'){p.br2[c.k]=c.b;p.tw=0;G.twin=0;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' \u2014 both paths of '+SP[c.k].n,t:4}}
+else if(c.t==='ar'){p.ar[c.k]=(p.ar[c.k]||0)+1;applyArt(c.k)}
+else if(c.t==='br'){p.br[c.k]=c.b;G.brFor=null;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' chosen',t:3};
+ if(p.tw){p.br2[c.k]=BR[c.k].find(o=>o[0]!==c.b)[0];p.tw=0;G.msg={s:'Twin Paths \u2014 both paths of '+SP[c.k].n,t:4}}}
 else if(c.t==='sp'){p.sp[c.k]=(p.sp[c.k]||0)+1;if(c.k==='shield'&&p.sp.shield===1)p.sh=1;
 if(p.sp[c.k]===5&&BR[c.k]&&!p.br[c.k]){p.inv=1;G.tr=0;G.art=0;G.brFor=c.k;
 choices=BR[c.k].map(o=>({t:'br',k:c.k,b:o[0]}));showChoices();return}}
@@ -1038,7 +1103,7 @@ p.inv=1;G.tr=0;G.art=0;S='play'}
 function mirror(){const p=G.p,L=p.sp.mirror;if(!L||p.miT>0)return;p.miT=18-2*L;
 // Two images at a fifth of your power, or one at half. Before rank 5 they
 // keep their own weak bolt, which is all they have ever had.
-const b=L>=5?p.br.mirror:0,n=b==='twin'?2:1,pw=b==='echo'?ECHOP:b==='twin'?TWINP:0;
+const tw=L>=5&&HF('mirror','twin'),ec=L>=5&&HF('mirror','echo'),n=tw?2:1,pw=ec?ECHOP:tw?TWINP:0;
 for(let i=0;i<n;i++){const a=aim()+(i?2.1:-.6),c={x:p.x+Math.cos(a)*60,y:p.y+Math.sin(a)*60,t:5+L,hp:30+10*L,cd:.3,ec:pw};collide(c,14);G.cls.push(c);burst(c.x,c.y,'#ffb3f0',14,180)}}
 function tickClones(dt){const p=G.p,L=p.sp.mirror||1;p.miT-=dt;
 for(const c of G.cls){c.t-=dt;c.cd-=dt;
@@ -1050,16 +1115,16 @@ for(const e of G.en)if(!e.dead&&(e.x-c.x)**2+(e.y-c.y)**2<(e.r+16)**2)c.hp-=e.dm
 if(c.t<=0||c.hp<=0){burst(c.x,c.y,'#ffb3f0',16,220);c.dead=1}}
 G.cls=G.cls.filter(c=>!c.dead)}
 function blink(){const p=G.p,L=p.sp.blink;if(!L||p.blT>0)return;p.blT=3;
-const a=aim(),d=90+50*L,ox=p.x,oy=p.y,b=L>=5?p.br.blink:0;
+const a=aim(),d=90+50*L,ox=p.x,oy=p.y,rl=L>=5&&HF('blink','riftlock'),ph=L>=5&&HF('blink','phase');
 burst(ox,oy,'#c9a3ff',14,200);
 // Riftlock: whatever you tore yourself away from is pinned where it stood.
-if(b==='riftlock'){for(const e of G.en){if(e.dead||e.af==='iron'||e.boss)continue;
+if(rl){for(const e of G.en){if(e.dead||AFH(e,'iron')||e.boss)continue;
  const qx=e.x-ox,qy=e.y-oy;if(qx*qx+qy*qy<BLKR*BLKR)e.pz=Math.max(e.pz,BLKZ)}
  G.fx.push({k:'ring',x:ox,y:oy,r:BLKR,l:.4,m:.4,c:'#8FC3FF'});
  G.fx.push({k:'ring',x:ox,y:oy,r:BLKR*.6,l:.3,m:.3,c:'#8FC3FF'})}
 p.x+=Math.cos(a)*d;p.y+=Math.sin(a)*d;collide(p,12);
 // Phase Walk: you arrive untouchable for long enough to read the field.
-p.inv=Math.max(p.inv,b==='phase'?BLKI:.3);
+p.inv=Math.max(p.inv,ph?BLKI:.3);
 burst(p.x,p.y,'#c9a3ff',14,200);
 G.fx.push({k:'ring',x:p.x,y:p.y,r:50,l:.3,m:.3,c:'#c9a3ff'})}
 function start(){devRun=0;musicPlay();try{localStorage.setItem('arcaneName',pname);localStorage.setItem('arcaneDiff',diff)}catch(e){}reset();offer('first')}
@@ -1134,20 +1199,20 @@ ctx.globalAlpha=1;
 const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.72);vg.addColorStop(0,'rgba(2,10,5,0)');vg.addColorStop(1,'rgba(2,10,5,.5)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}
 // Each affix gets a mark of its own, so the fight can be read at a glance
 // rather than deduced from behaviour.
-function affix(e,t){const A=AFF[e.af],c=A[2],pu=.6+.4*Math.sin(t*2.6+e.x*.01);
-if(e.af==='ward'){ctx.globalAlpha=.1+.06*pu;ctx.fillStyle=c;ctx.beginPath();ctx.arc(e.x,e.y,WARD_R,0,TAU);ctx.fill();ctx.globalAlpha=1;
+function affix(e,t,k){const A=AFF[k],c=A[2],pu=.6+.4*Math.sin(t*2.6+e.x*.01);
+if(k==='ward'){ctx.globalAlpha=.1+.06*pu;ctx.fillStyle=c;ctx.beginPath();ctx.arc(e.x,e.y,WARD_R,0,TAU);ctx.fill();ctx.globalAlpha=1;
 ctx.strokeStyle=c;ctx.globalAlpha=.3+.25*pu;ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,WARD_R,0,TAU);ctx.stroke();ctx.globalAlpha=1}
-else if(e.af==='chief'){ctx.strokeStyle=c;ctx.globalAlpha=.3+.3*pu;ctx.lineWidth=3;ctx.setLineDash([10,9]);
+else if(k==='chief'){ctx.strokeStyle=c;ctx.globalAlpha=.3+.3*pu;ctx.lineWidth=3;ctx.setLineDash([10,9]);
 ctx.beginPath();ctx.arc(e.x,e.y,CHIEF_R,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}
-else if(e.af==='regen'){ctx.globalCompositeOperation='lighter';
+else if(k==='regen'){ctx.globalCompositeOperation='lighter';
 for(let i=0;i<4;i++){const q=(t*.6+i*.25)%1,ry=e.y+e.r-q*(e.r*2.6);
 gl(e.x+Math.sin(t*2+i*2)*e.r*.7,ry,7,c,(1-q)*.55)}ctx.globalCompositeOperation='source-over'}
-else if(e.af==='iron'){ctx.strokeStyle=c;ctx.lineWidth=4;ctx.globalAlpha=.8;
+else if(k==='iron'){ctx.strokeStyle=c;ctx.lineWidth=4;ctx.globalAlpha=.8;
 ctx.beginPath();ctx.arc(e.x,e.y,e.r+2,0,TAU);ctx.stroke();ctx.globalAlpha=.5;ctx.lineWidth=2;
 for(let i=0;i<6;i++){const a=i*TAU/6+t*.2;ctx.beginPath();
 ctx.moveTo(e.x+Math.cos(a)*e.r*.45,e.y+Math.sin(a)*e.r*.45);
 ctx.lineTo(e.x+Math.cos(a)*e.r*.95,e.y+Math.sin(a)*e.r*.95);ctx.stroke()}ctx.globalAlpha=1}
-else if(e.af==='split'){ctx.strokeStyle=c;ctx.globalAlpha=.55+.3*pu;ctx.lineWidth=2.5;ctx.setLineDash([6,5]);
+else if(k==='split'){ctx.strokeStyle=c;ctx.globalAlpha=.55+.3*pu;ctx.lineWidth=2.5;ctx.setLineDash([6,5]);
 ctx.beginPath();ctx.arc(e.x,e.y,e.r+5,0,TAU);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}}
 // Which way an enemy faces. Normally at the player; an icon sets e.fa instead.
 const fac=e=>e.fa!=null?e.fa:Math.atan2(G.p.y-e.y,G.p.x-e.x);
@@ -1311,15 +1376,15 @@ if(e.bn>0){ctx.globalCompositeOperation='lighter';gl(e.x,e.y-e.r*.5,e.r*1.7,'#ff
 if(e.pz>0){ctx.strokeStyle='#8FC3FF';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,e.r+5,0,TAU);ctx.stroke()}
 if(e.wd){ctx.strokeStyle='rgba(143,232,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,e.r+4,0,TAU);ctx.stroke()}
 if(e.bf){ctx.strokeStyle='rgba(255,211,110,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,e.r+6,0,TAU);ctx.stroke()}
-if(e.af)affix(e,t);
+if(e.af){affix(e,t,e.af);if(e.af2)affix(e,t,e.af2)}
 if(e.el){const ac=e.af?AFF[e.af][2]:'#ffd36e';const bw=64,bx=e.x-bw/2,by=e.y-e.r-18;
 ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(bx,by,bw,7);
 ctx.fillStyle=ac;ctx.fillRect(bx,by,bw*Math.max(0,e.hp/e.mhp),7);
 ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;ctx.beginPath();
 for(let i=1;i<4;i++){ctx.moveTo(bx+bw*i/4,by);ctx.lineTo(bx+bw*i/4,by+7)}ctx.stroke();
 if(e.af){ctx.textAlign='center';ctx.font='700 11px '+FN;
-ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillText(AFF[e.af][1]+' '+AFF[e.af][0],e.x+1,by-4);
-ctx.fillStyle=ac;ctx.fillText(AFF[e.af][1]+' '+AFF[e.af][0],e.x,by-5)}}}
+ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillText(AFI(e)+' '+AFN(e),e.x+1,by-4);
+ctx.fillStyle=ac;ctx.fillText(AFI(e)+' '+AFN(e),e.x,by-5)}}}
 // --- Player character: the Runed Warlock. ---
 // Purple robe, hood empty but for two lit eyes, cyan runes along the hem and
 // cuff, dark staff topped with a magenta crystal. Drawn as vector shapes so it
@@ -1455,7 +1520,7 @@ for(const g of G.gm){const P=gemT(g.v);gl(g.x,g.y,P.r*2,P.h,.3)}
 ctx.globalCompositeOperation='source-over';
 {const gt=performance.now()/1000;
 for(const g of G.gm){const P=gemT(g.v);drawGem(g.x,g.y+Math.sin(gt*2+g.x*.05)*1.2,P.r,P)}}
-const tm=performance.now()/1000;for(const c of G.ch)drawChest(c.x,c.y,tm);
+const tm=performance.now()/1000;for(const c of G.ch)drawChest(c.x,c.y,tm);for(const q of G.sh)drawShrine(q.x,q.y,tm,q.lock);
 for(const c of G.cl){const k=Math.min(1,c.t/.8),cy=c.y-120;
 ctx.globalCompositeOperation='lighter';gl(c.x,cy,90,'#2348D8',.3*k);ctx.globalCompositeOperation='source-over';
 ctx.fillStyle='rgba(32,38,74,'+(.82*k)+')';
@@ -1478,11 +1543,11 @@ ctx.beginPath();ctx.arc(sx,sy,.9+f.s*1.4,0,TAU);ctx.fill()}}
 ctx.globalAlpha=1}
 for(const e of G.en)drawEnemy(e);
 drawPlayer();
-for(const c of (G.bs?G.ch.concat([G.bs]):G.ch)){const dx=c.x-G.p.x,dy=c.y-G.p.y;
+for(const c of (G.bs?G.ch.concat(G.sh,[G.bs]):G.ch.concat(G.sh))){const dx=c.x-G.p.x,dy=c.y-G.p.y;
 if(Math.abs(dx)<W/2-46&&Math.abs(dy)<H/2-46)continue;
 const a=Math.atan2(dy,dx),pz=.62+.22*Math.sin(tm*4);
 ctx.save();ctx.translate(G.p.x+Math.cos(a)*64,G.p.y+Math.sin(a)*64);ctx.rotate(a);
-ctx.globalAlpha=pz;ctx.fillStyle=c===G.bs?'#A8FF4D':'#ffd36e';ctx.strokeStyle='rgba(60,34,8,.5)';ctx.lineWidth=1.5;
+ctx.globalAlpha=pz;ctx.fillStyle=c===G.bs?'#A8FF4D':c.sh?'#FF8FB0':'#ffd36e';ctx.strokeStyle='rgba(60,34,8,.5)';ctx.lineWidth=1.5;
 ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-6,-7);ctx.lineTo(-2,0);ctx.lineTo(-6,7);ctx.closePath();
 ctx.fill();ctx.stroke();ctx.globalAlpha=1;ctx.restore()}
 for(const c of G.cls){ctx.globalAlpha=Math.min(1,c.t)*.75;ctx.globalCompositeOperation='lighter';gl(c.x,c.y,54,'#ffb3f0',.5);ctx.globalCompositeOperation='source-over';
@@ -1562,6 +1627,7 @@ ctx.restore();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
 function hud(){const p=G.p;ctx.textAlign='left';
 ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(0,0,W,10);ctx.fillStyle='#59f0ff';ctx.fillRect(0,0,W*Math.min(1,p.xp/p.need),10);
 ctx.fillStyle='#fff';ctx.font='700 16px '+F;ctx.fillText('Level '+p.lvl,14,32);
+for(const k in G.cs)if(G.cs[k]){ctx.fillStyle='#FF9AA6';ctx.font='12px '+F;ctx.fillText(SHR[k].ic+' '+SHR[k].tag,14,76)}
 ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(14,42,180,14);
 ctx.fillStyle=p.glass?'#9ef1ff':'#ff6b8a';
 ctx.fillRect(14,42,180*(p.glass?1:Math.max(0,p.hp/p.mhp)),14);
@@ -1609,10 +1675,12 @@ ctx.shadowBlur=0;ctx.globalAlpha=1}
 drawBar()}
 const ACTS={shield:1,blink:1,mirror:1};
 const bpath=k=>{const b=G.p.br[k];return b?BR[k].find(o=>o[0]===b):null};
+const bpath2=k=>{const b=G.p.br2&&G.p.br2[k];return b?BR[k].find(o=>o[0]===b):null};
+const g1=o=>(o[2].match(GLY)||[o[2]])[0];
 const iname=it=>{if(it.t==='ar')return ART[it.k][0];if(it.t!=='sp')return PS[it.k][0];
-if(it.L<5)return SP[it.k].n;const b=bpath(it.k);return b?b[1]:BR[it.k]?SP[it.k].n:SP[it.k].ev};
+if(it.L<5)return SP[it.k].n;const b=bpath(it.k);const b2=b&&bpath2(it.k);return b?b[1]+(b2?' + '+b2[1]:''):BR[it.k]?SP[it.k].n:SP[it.k].ev};
 const iicon=it=>{if(it.t==='ar')return ART[it.k][2];if(it.t!=='sp')return PS[it.k][2];
-const b=it.L>=5&&bpath(it.k);return b?b[2]:SP[it.k].ic};
+const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?(b2?g1(b)+g1(b2):b[2]):SP[it.k].ic};
 // A newly taken active names its key, which is rebindable, so build it live.
 function dtext(k,L){const d=DESC[k][Math.min(4,L-1)];
 return L===1&&KB[k]?'Press '+keyName(KB[k])+' — '+d[0].toLowerCase()+d.slice(1):d}
@@ -1627,7 +1695,7 @@ regen:L=>'+'+(.2*L).toFixed(1)+' health per second',
 armor:L=>pc(Math.min(ARMCAP,L*ARMPR))+'% less damage per hit'+(L*ARMPR>=ARMCAP?' (capped)':'')};
 const idesc=it=>{if(it.t==='ar')return ART[it.k][1];
 if(it.t!=='sp')return(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':'');
-const b=it.L>=5&&bpath(it.k);return b?b[3]:dtext(it.k,it.L)};
+const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?b[3]+(b2?' '+b2[3]:''):dtext(it.k,it.L)};
 const icol=it=>it.t==='sp'&&it.L>=5?'#ffd36e':RC[RAR[it.k]][0];
 const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.k==='heart2'?(G.p.rev>0?(G.p.rev>1?'×'+G.p.rev:'Artifact'):'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Artifact'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
 function slotCD(it){const p=G.p,L=it.L;
@@ -1690,11 +1758,14 @@ const dot=(wx,wy,col,arrow)=>{let dx=(wx-p.x)*k,dy=(wy-p.y)*k;const lim=c-8,m=Ma
 if(m>lim){if(arrow){const s=(c-9)/m,a=Math.atan2(dy,dx);ctx.save();ctx.translate(dx*s,dy*s);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-5,-7);ctx.lineTo(-5,7);ctx.fill();ctx.restore();return}dx*=lim/m;dy*=lim/m}
 ctx.fillStyle=col;ctx.beginPath();ctx.arc(dx,dy,4,0,TAU);ctx.fill()};
 for(const e of G.en)if(e.el)dot(e.x,e.y,e.af?AFF[e.af][2]:'#ff6b3d',0);
-if(G.bs)dot(G.bs.x,G.bs.y,'#A8FF4D',1);for(const h of G.ch)dot(h.x,h.y,'#ffd36e',1);
+if(G.bs)dot(G.bs.x,G.bs.y,'#A8FF4D',1);for(const h of G.ch)dot(h.x,h.y,'#ffd36e',1);for(const h of G.sh)dot(h.x,h.y,'#FF8FB0',1);
 ctx.fillStyle='#fff';ctx.strokeStyle='#8fe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,4,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}
-function wrap(t,x,y,w,lh){let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){ctx.fillText(l,x,y);y+=lh;l=wd}else l=n}ctx.fillText(l,x,y)}
+function wrap(t,x,y,w,lh){let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){ctx.fillText(l,x,y);y+=lh;l=wd}else l=n}ctx.fillText(l,x,y);return y+lh}
 function card(i,c){const[x,y,w,h]=cr(i),p=G.p,hov=mx>=x&&mx<=x+w&&my>=y&&my<=y+h;let col,ic,name,sub,desc;
 if(c.t==='br'){const o=BR[c.k].find(q=>q[0]===c.b);col=SP[c.k].c;ic=o[2];name=o[1];sub='Path';desc=o[3]}
+else if(c.t==='br2'){const o=BR[c.k].find(q=>q[0]===c.b);col=SP[c.k].c;ic=o[2];name=o[1];sub='Second path \u00B7 '+SP[c.k].n;desc=o[3]}
+else if(c.t==='shA'){const h=SHR[c.k];col=h.c;ic=h.ic;name='Take the bargain';sub='Boon & curse';desc=''}
+else if(c.t==='shR'){col='#9FAE86';ic='\u{1F6B6}';name='Leave it be';sub='Walk away';desc='The shrine stays where it is. You can come back to it.'}
 else if(c.t==='ar'){const a=ART[c.k];col='#C8203C';ic=a[2];name=a[0];sub=(p.ar[c.k]?'Again · ':'')+'Artifact';desc=a[1]}
 else if(c.t==='sp'){const L=(p.sp[c.k]||0)+1,s=SP[c.k],fk=L===5&&BR[c.k];col=s.c;ic=s.ic;
 name=fk?s.n:L===5?s.ev:s.n;
@@ -1702,7 +1773,7 @@ sub=L===1?'New spell':fk?'★ Choose a path':L===5?'★ Evolution':'Level '+L;
 desc=fk?'Unlocks a choice of two permanent paths':dtext(c.k,L)}
 else{const s=PS[c.k];col='#9be063';ic=s[2];name=s[0];sub='Passive · Lv '+((p.ps[c.k]||0)+1);desc=s[1]}
 ctx.save();ctx.translate(x+w/2,y+h/2);const sc=hov?1.06:1;ctx.scale(sc,sc);ctx.translate(-w/2,-h/2);
-const br=c.t==='br',ar=RAR[c.k]==='a'&&!br,rc=br?SP[c.k].c:RC[RAR[c.k]][0],rn=br?'':RC[RAR[c.k]][1];sub=ar||br?sub:rn+' · '+sub;
+const br=c.t==='br'||c.t==='br2'||c.t==='shA'||c.t==='shR',ar=RAR[c.k]==='a'&&!br,rc=br?col:RC[RAR[c.k]][0],rn=br?'':RC[RAR[c.k]][1];sub=ar||br?sub:rn+' · '+sub;
 const acc=ar?'#E8384F':rc;
 // Rarity has to read from across the screen: the glow and the inner ring carry it.
 ctx.save();ctx.shadowColor=acc;ctx.shadowBlur=hov?30:11;
@@ -1715,7 +1786,9 @@ icon(ic,w/2,83,50,'center',70);
 ctx.fillStyle=ar?'#FFD9DD':rc;ctx.font='700 13px '+F;ctx.fillText(sub,w/2,118);
 let nf=19;ctx.font='800 '+nf+'px '+F;while(ctx.measureText(name).width>w-26&&nf>13){nf-=.5;ctx.font='800 '+nf+'px '+F}
 ctx.fillStyle='#FFF1CC';ctx.fillText(name,w/2,146);
-ctx.fillStyle='#E3D8B8';ctx.font='13px '+F;wrap(desc,w/2,168,w-28,17);
+ctx.fillStyle='#E3D8B8';ctx.font='13px '+F;
+if(c.t==='shA'){const h=SHR[c.k];ctx.font='11.5px '+F;ctx.fillStyle='#A8E889';let yy=wrap('Boon: '+h.boon.toLowerCase(),w/2,165,w-20,14);ctx.fillStyle='#FF9AA6';wrap('Curse: '+h.curse.toLowerCase(),w/2,yy+5,w-20,14)}
+else wrap(desc,w/2,168,w-28,17);
 ctx.fillStyle='rgba(0,0,0,.34)';ctx.strokeStyle='rgba(232,223,192,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(w/2-15,h-44,30,30,8);ctx.fill();ctx.stroke();
 ctx.fillStyle='#EFE6CC';ctx.font='700 17px '+FN;ctx.fillText(String(i+1),w/2,h-23);ctx.restore()}
 // --- Title-screen woodwork -------------------------------------------------
@@ -1965,7 +2038,7 @@ if(best){ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#E8C97A';
  ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,qy+qh+Math.round(72*S0))}
 if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();return}
 const p=G.p;world(p.x-W/2,p.y-H/2);hud();minimap();if(S==='play')flyout();
-if(S==='level'){dim();ctx.fillStyle='#fff';title(G.brFor?SP[G.brFor].n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
+if(S==='level'){dim();ctx.fillStyle='#fff';title(G.shr?SHR[G.shr.k].n:G.twin?'Twin Paths — claim a second path':G.brFor?SP[G.brFor].n+(G.p.tw?' — choose a path, take both':' — choose a path'):G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
 else if(S==='pause'){dim(.72);title('Paused',H/2-142,42);
 kbButton(H/2-96);
 restartBtn=btn(H/2-48,'Restart run','#7dff8a');
@@ -2005,7 +2078,7 @@ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 16px '+F;
 ctx.fillText('Press Space to return to the title',W/2,by+66);
 if(stOpen)stPanel()}}
 function loop(n){const dt=Math.min((n-last)/1000,.05);last=n;if(S==='play')update(dt);render();requestAnimationFrame(loop)}
-window.__g=()=>({chunk,get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
+window.__g=()=>({chunk,pick,twinOffer,spawnE,HF,get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
  update,render,pick,blink,mirror,harvest,eviscerate,start,offer,applyArt,applyPs,
  set mx(v){mx=v},set my(v){my=v},get K(){return K},
  get diff(){return diff},set diff(v){diff=v},DIFFS,SP,PS,ART,BR,AFF,ET,ARC,BOSS,

@@ -329,6 +329,23 @@ Deliberately **not** in the pool: flat damage, move-speed and cooldown multiplie
 
 Every entry below is also in the game, on the **Glossary** screen reachable from the title and pause menus. It is gated by discovery: a spell, passive, artifact or path appears only once it has been offered on a card at least once, and until then its row shows a lock and a count. Discovery is stored per browser in `arcaneSeen` and carries across runs.
 
+## Shrines and Twin Paths
+
+A **Shrine of Twin Paths** stands somewhere on the map: the first appears **120 seconds** into a run, and while none is standing and its bargain has not been taken, another follows **150 seconds** after the last. It appears like a chest, 550 to 900 pixels away, shows on the minimap as a pink dot and at the screen edge as a pink arrow, and is claimed by walking onto it. Only one stands at a time, and once its bargain is taken no more appear.
+
+Touching it asks a question with two cards:
+
+| Card | What happens |
+|---|---|
+| **Take the bargain** | The **boon**: one skill takes **both** of its rank-5 paths. The **curse**: from now until the run ends, every elite arrives with a second affix ([`ENEMIES.md`](ENEMIES.md#the-shrines-curse)). A small line under the health bar reminds you the curse is on. |
+| **Leave it be** | Nothing changes. The shrine stays, and will not ask again until you have walked 140 pixels away from it and come back. |
+
+**How the boon lands.** Accepting opens a second screen, *Twin Paths — claim a second path*, with one card per skill that already has a path and lacks the other; pick the skill and it gains its other path. If **no** skill has a path yet, the boon waits as a token: the **next** time a skill reaches rank 5 and asks you to choose, the choice is both, and the screen says so. The token is used once.
+
+A skill holding two paths shows both names (`Barrage + Lance`) and both icons on its skill bar slot and tooltip, and its Run details row. Both paths take effect in full, at the same time: Barrage's three missiles each pierce four foes, Immolation's burning fireballs also call meteors, Aegis Nova's burst and Bulwark's shove happen together.
+
+**Not measured.** No sweep has been run with twin paths. The pair most likely to be too strong is **Mirror Image**, where Twin Phantoms and Echo of the Caster together give **two images each at 50%**, which is the full-power copy D51 measured as +46% damage and tripled survival. It is in on purpose, as the user's request was "both forks on a skill", and the curse is the price; if a bot sweep shows it dominates, restrict that pair rather than the shrine ([D69](DECISIONS.md#d69-the-shrine-a-boon-you-pay-for)).
+
 ## How upgrades are offered
 
 Upgrades come from level-ups, treasure chests — found in the world, or dropped by a slain elite where it fell — and a bonus power every 5 minutes. An elite's chest is an ordinary one: it waits on the ground, so claiming it is a second decision, taken on the most dangerous patch of the map ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)).

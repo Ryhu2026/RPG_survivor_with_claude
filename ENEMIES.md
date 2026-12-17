@@ -136,6 +136,14 @@ Two rules that look arbitrary and are not: **Warchief's speed buff is applied un
 
 At 10 minutes an elite Troll carries roughly 12,500 HP.
 
+### The shrine's curse
+
+Once a player takes a **Shrine of Twin Paths** bargain ([`SPELLS.md`](SPELLS.md#shrines-and-twin-paths)), every elite spawned afterwards rolls a **second affix**, always a different one from its first, so a Splitter can also be a Warchief and an Ironhide a Warder. Elites already on the field keep what they have. The label above its health bar names both (`🛡👑 Warder · Warchief`) and both marks are drawn.
+
+The two affixes are independent: each acts through the same rules as when alone, so an Ironhide Warder takes 25% less damage *and* shields the ordinary foes around it, and a Warder Warchief shields and drives at once. The rule that a Warder never shields another elite is unchanged, which is what stops two such elites making each other unkillable. Splitter's four spawn are ordinary foes and carry no affix.
+
+The curse is permanent for the run and stacks with difficulty: it multiplies nothing, it adds a second thing to fight. **Not measured**; it raises elite danger by an amount no bot has tried to find.
+
 ## Scoring
 
 A run is ranked by score, not by time survived. Time alone always put Easy on top, because softer enemies simply let you live longer.

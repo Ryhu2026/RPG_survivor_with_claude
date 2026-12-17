@@ -918,3 +918,17 @@ Four requests from one playtest.
 **Doc staleness found on the way:** `REFERENCE.md` still described `enr()` as a ramp over 50 seconds reaching full at 32:30, left over from before D55. Corrected.
 
 The thorn patch under the player was recorded in `IDEAS.md` only, as asked.
+
+## D69: The shrine, a boon you pay for
+
+Requested: a shrine that spawns like a chest, offers a boon and a curse together, and makes the player choose; the first one lets elites roll a second affix in exchange for taking **both** paths of a skill.
+
+**Shape.** A shrine is a world object like a chest (it spawns 550-900px away, shows on the minimap and compass, and is claimed by walking onto it) but it asks rather than gives: two cards, *Take the bargain* and *Leave it be*. Refusing leaves the shrine standing; it is locked until the player has walked 140px away, otherwise the next frame would open the same screen again. Only one stands at a time and, because there is one kind today, none appears after its bargain is taken. Timings (120s to the first, 150s between) were chosen to be rarer than a chest (40s) and are **not tuned**.
+
+**Both forks.** Every place that asked "which path does this skill have?" read a single string (`p.br[k]==='x'`, about twenty places, several through local variables). Rather than make the string an array, a second map `p.br2` holds the second path and all reads go through `HF(k,b)`; the audit now fails if a direct read returns. The paths were checked for what "both" means: Barrage and Lance both apply (three missiles, each piercing four), Nova and Bulwark both fire from one shield break (before, Nova was the `else` of Bulwark), the two Thunder paths, the two fire paths, the two Blink paths and the two Leaf paths all stack, and Mirror Image's pair sets two images at the Echo's 50% each. **That last one is the full-power copy D51 measured as +46% damage and tripled survival, and nobody has measured it with a curse attached.** It stays in as requested; it is recorded as the likeliest thing to need a restriction.
+
+**If no skill has a path yet,** accepting still takes the curse, so the boon cannot be wasted: it becomes a token and the next rank-5 path choice grants both. The alternative (refuse to let the player accept before they can use it) was rejected because it makes the shrine's offer depend on a hidden state.
+
+**The curse.** `spawnE` rolls a second affix, different from the first, whenever `G.cs.twin` is set. Every affix check had to learn about two affixes, so they all go through `AFH(e,k)`; `affix()` draws one mark per affix; the label shows both. Two bugs this surfaced and fixed in the same change: the Warchief branch was an `else if` after Warder's, which would have silently dropped the Warchief half of a Warder-Warchief; and the elite's mark and name assumed a single `af`. A Warder-Ironhide is not a deadlock, since a Warder never shields another elite (D-affix rule), and a split elite's children carry nothing.
+
+**Verified headless:** a shrine spawns and touches into a two-card screen; accepting sets the curse and opens the second-path screen listing exactly the skills that had one path; picking grants the second path and `HF` reports both; an elite spawned afterwards carried two affixes (`chief` + `iron`); refusing returns to play with the shrine locked and still standing. **Not tested:** any balance, a real playthrough with the spawn timer, Twin Paths on a skill whose rank-5 offer arrives while a shrine token is waiting (covered in code, not exercised), the worst-case font on the new cards.

@@ -167,6 +167,19 @@ check('the death event: named by every caller, kept, announced, saved and shown'
  &&/thorn nova'\)/.test(src)&&/a root shard'/.test(src)&&/'a root surge'\)/.test(src)&&/playerHit\(hd,e\.boss\?'Bramblewrath'/.test(src)&&/else if\(G\.death\)r\.by=G\.death\.by/.test(src)&&/'Slain by '\+G\.death\.by/.test(src)
  &&docs['REFERENCE.md'].includes('thornfall:death'));
 check('right-click is refused and held keys dropped',/addEventListener\('contextmenu',e=>\{e\.preventDefault\(\);K=\{\}\}\)/.test(src)&&/e\.button===2/.test(src)&&/Right-click/.test(docs['README.md']));
+// --- Shrines (D69). Each line is asserted where it is applied, not just declared.
+const SH1=num(/SHR1=(\d+)/),SHT=num(/SHRT=(\d+)/);
+check('shrines: 120s to the first, 150s between',SH1==='120'&&SHT==='150'&&/\*\*120 seconds\*\*/.test(docs['SPELLS.md'])&&/\*\*150 seconds\*\*/.test(docs['SPELLS.md']),SH1+' '+SHT);
+check('shrines spawn off-screen, one at a time, until the bargain is taken',/G\.shT-=dt;if\(G\.shT<=0&&!G\.sh\.length&&!G\.cs\.twin\)\{G\.shT=SHRT/.test(src)&&/G\.sh\.push\(\{x,y,k:'twin',sh:1,lock:0\}\)/.test(src));
+check('touching a shrine asks, and a refused one stays locked until you leave',/d2<40\*40&&S==='play'\)\{G\.shr=q/.test(src)&&/if\(q\.lock\)\{if\(d2>140\*140\)q\.lock=0\}/.test(src)&&/else if\(c\.t==='shR'\)\{if\(G\.shr\)G\.shr\.lock=1/.test(src));
+check('the price is charged: accepting sets the curse',/if\(c\.t==='shA'\)\{G\.cs\[c\.k\]=1;/.test(src));
+check('the boon is paid: both paths, now or at the next fork',/else if\(c\.t==='br2'\)\{p\.br2\[c\.k\]=c\.b/.test(src)&&/if\(p\.tw\)\{p\.br2\[c\.k\]=BR\[c\.k\]\.find\(o=>o\[0\]!==c\.b\)\[0\]/.test(src)&&/p\.tw=1;/.test(src));
+check('elites roll a different second affix under the curse',/if\(el&&ne\.af&&G\.cs\.twin\)\{const o=AFFK\.filter\(q=>q!==ne\.af\)/.test(src)&&/ne\.af2=o\[/.test(src));
+check('every fork read goes through HF, every affix read through AFH',!/\bp\.br\.\w+\s*===/.test(src)&&!/\b(e|w)\.af\s*===\s*'/.test(src)&&/const HF=/.test(src)&&/const AFH=/.test(src));
+check('Warchief is not an else-if behind Warder',!/else if\(AFH\(w,'chief'\)/.test(src)&&/if\(AFH\(w,'chief'\)\)for/.test(src));
+check('a second affix gets its own mark and its own name',/if\(e\.af2\)affix\(e,t,e\.af2\)/.test(src)&&/AFI\(e\)\+' '\+AFN\(e\)/.test(src));
+check('the curse is shown while it is on',/SHR\[k\]\.tag,14,76/.test(src));
+check('shrines are in all the documents',/## Shrines and Twin Paths/.test(docs['SPELLS.md'])&&/### The shrine's curse/.test(docs['ENEMIES.md'])&&/Shrine of Twin Paths/.test(docs['README.md'])&&/\| `SHR` \|/.test(docs['REFERENCE.md'])&&/## More shrines/.test(docs['IDEAS.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
@@ -226,11 +239,11 @@ check('Twin images cast at 20%',TP==='.2',TP);
 // The constant existing is not the same as it being used: a mutation that
 // zeroed the Twin share slipped past a check that only read the constant.
 check('both shares are actually applied',
- /pw=b==='echo'\?ECHOP:b==='twin'\?TWINP:0/.test(src));
+ /pw=ec\?ECHOP:tw\?TWINP:0/.test(src)&&/ec=L>=5&&HF\('mirror','echo'\)/.test(src));
 check('an image casts from its own position',/function cast\(k,L,o\)/.test(src)&&/D=p\.dmg\*\(o\?o\.ec:1\)/.test(src));
 check('an image aims at what is nearest to it',/oe=o\?nearest\(o\.x,o\.y,700\):null/.test(src));
 check('the player casts echo to every image',/for\(const c of G\.cls\)if\(c\.ec\)cast\(k,L,c\)/.test(src));
-check('Twin gives two images, Echo one',/n=b==='twin'\?2:1/.test(src));
+check('Twin gives two images, Echo one',/n=tw\?2:1/.test(src)&&/tw=L>=5&&HF\('mirror','twin'\)/.test(src));
 // Blink is a mobility tool: neither path may deal damage.
 const BI=num(/BLKI=(\d+)/),BZ=num(/BLKZ=([\d.]+)/),PC=num(/PARAC=([\d.]+)/);
 check('Phase Walk grants 1s of invulnerability',BI==='1',BI);
@@ -239,9 +252,9 @@ check('Riftlock holds for 0.2s',BZ==='.2',BZ);
 // mutation that left the constant alone and removed its application slipped
 // past a value-only check; prefer asserting the line that applies it.
 check('Riftlock actually applies the hold',
- /b==='riftlock'/.test(src)&&/e\.pz=Math\.max\(e\.pz,BLKZ\)/.test(src));
+ /rl=L>=5&&HF\('blink','riftlock'\)/.test(src)&&/if\(rl\)\{for/.test(src)&&/e\.pz=Math\.max\(e\.pz,BLKZ\)/.test(src));
 check('neither Blink path deals damage',!/src:'blink'/.test(src)&&!/'#c9a3ff',0,'blink'/.test(src));
-check('Overload roots 25% of the time',PC==='.25'&&/br==='para'&&Math\.random\(\)<PARAC/.test(src),PC);
+check('Overload roots 25% of the time',PC==='.25'&&/pr2&&Math\.random\(\)<PARAC/.test(src)&&/pr2=ev&&HF\('bolt','para'\)/.test(src),PC);
 check('Overload 25% stated in SPELLS',/\*\*25%\*\* chance to be rooted/.test(docs['SPELLS.md']));
 // Each of these was MISSED by a mutation that left the constant alone and
 // deleted the line applying it. Assert the application, not the number.
@@ -281,7 +294,7 @@ check('the core triples damage from close up',
  /e\.boss&&e\.core>0&&.*BOSS\.coreR\*BOSS\.coreR\)d\*=BOSS\.coreMul/.test(src));
 check('Eviscerate wounds the boss, never deletes it',/e\.boss\?e\.mhp\*\.08:e\.hp\+1/.test(src));
 check('crowd control does not hold it',/if\(e\.boss\)\{e\.sl=0;e\.gt=0;e\.pz=0;e\.kt=0/.test(src));
-check('it is never knocked back',/e\.dead\|\|e\.af==='iron'\|\|e\.boss\)continue/.test(src));
+check('it is never knocked back',/e\.dead\|\|AFH\(e,'iron'\)\|\|e\.boss\)continue/.test(src));
 for(const [k,v] of [['coreMul',3],['coreR',150],['novaR',135],['surgeR',78]])
  check('BOSS.'+k+' = '+v,new RegExp(k+':'+v+'\\b').test(src));
 check('the fight is documented',/## Bramblewrath, the end boss/.test(docs['ENEMIES.md'])
@@ -369,7 +382,7 @@ check('serif for words, sans for figures: F and FN both exist',
 check('the timer is drawn in the figure face',/ctx\.font='800 26px '\+FN/.test(src));
 check('shared panels and buttons are plaques',/function panel\([^\n]*\n[^\n]*\n\s*plaque\(/.test(src)&&/function btn\([^\n]*\n\s*plaque\(/.test(src));
 const body=(re,n)=>{const m=re.exec(src);return m?src.slice(m.index,m.index+n):''};
-check('reward cards are plaques',/plaque\(/.test(body(/function card\(i,c\)/,1500)));
+check('reward cards are plaques',/plaque\(/.test(body(/function card\(i,c\)/,3500)));
 check('the toast and boss banner are plaques',/plaque\(cL-26/.test(src)&&/plaque\(bx-6/.test(src));
 check('headings carry sprigs',/sprig\(/.test(body(/function title\(t,y,sz/,600).split('function render')[0]));
 check('a plaque glow cannot stretch into a column',/Math\.min\(1\.15,Math\.max\(\.42,h\/w\*2\.1\)\)/.test(src));

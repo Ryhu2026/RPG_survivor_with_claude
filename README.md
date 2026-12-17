@@ -31,7 +31,7 @@ At the end of a run, **Run details** breaks down damage by spell, what was taken
 
 ## A run
 
-Pick one of three damage spells and survive. Level-ups and treasure chests offer upgrades, and a slain elite drops a chest of its own; every 5 minutes an **artifact** surfaces instead, from a stronger tier that appears nowhere else.
+Pick one of three damage spells and survive. Level-ups and treasure chests offer upgrades, and a slain elite drops a chest of its own; every 5 minutes an **artifact** surfaces instead, from a stronger tier that appears nowhere else. Now and then a **shrine** appears too: it offers a bargain, a boon for a curse, and you may walk away from it. The first is the Shrine of Twin Paths, which lets one skill take both of its paths and makes every elite after it carry a second affix ([`SPELLS.md`](SPELLS.md#shrines-and-twin-paths)).
 
 At **28 minutes** the horde thins and **Bramblewrath** arrives — a root colossus that flattens the forest as it walks. **Killing it is the win**, worth a 30% score bonus and a ★ on the board. The clock does not end the run: from 29 minutes the boss enrages instead, and at 30 it reaches full fury, so a build strong enough finishes the fight and one too weak loses it.
 

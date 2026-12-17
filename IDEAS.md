@@ -169,6 +169,17 @@ Untested options, in rough order of how much they change:
 
 Visibility is a separate axis from delivery and may not need solving if delivery improves — a shard that arrives is a shard you noticed.
 
+## More shrines
+
+The shrine system is a table (`SHR`) and one `shA` card, so a second kind is a row and an effect. All follow the same shape: a boon now, a curse for the run, and a refuse card.
+
+- **Shrine of Haste:** +15% speed and casting; foes move 10% faster. Probably wants the 158 cap's interaction measured first, since enemy speed is capped and the curse would be absorbed on pinned tiers.
+- **Shrine of Glass:** a large damage bonus; your maximum health is cut. Overlaps Crystal Edge, which may be reason enough not to.
+- **Shrine of Plenty:** gems pay double; the horde spawns 20% faster. The cleanest trade, and a good first one to add.
+- **A curse that eases.** A curse for the whole run is harsh late; one that fades after a boss kill or after N minutes would let shrines be offered more often.
+- **Shrines on the minimap with their name**, and a glossary entry once there are several.
+- **Twin Paths and Mirror Image** may need the restriction noted in `SPELLS.md` once a sweep is run.
+
 ## A thorn patch under the player
 
 *Not built. Recorded on request; no code for it exists.*
