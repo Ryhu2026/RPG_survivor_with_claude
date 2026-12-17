@@ -170,10 +170,11 @@ check('right-click is refused and held keys dropped',/addEventListener\('context
 // --- Shrines (D69). Each line is asserted where it is applied, not just declared.
 const SH1=num(/SHR1=(\d+)/),SHT=num(/SHRT=(\d+)/);
 check('shrines: 120s to the first, 150s between',SH1==='120'&&SHT==='150'&&/\*\*120 seconds\*\*/.test(docs['SPELLS.md'])&&/\*\*150 seconds\*\*/.test(docs['SPELLS.md']),SH1+' '+SHT);
-check('shrines spawn off-screen, one at a time, until the bargain is taken',/G\.shT-=dt;if\(G\.shT<=0&&!G\.sh\.length&&!G\.cs\.twin\)\{G\.shT=SHRT/.test(src)&&/G\.sh\.push\(\{x,y,k:'twin',sh:1,lock:0\}\)/.test(src));
-check('touching a shrine asks, and a refused one stays locked until you leave',/d2<40\*40&&S==='play'\)\{G\.shr=q/.test(src)&&/if\(q\.lock\)\{if\(d2>140\*140\)q\.lock=0\}/.test(src)&&/else if\(c\.t==='shR'\)\{if\(G\.shr\)G\.shr\.lock=1/.test(src));
+check('shrines spawn off-screen, one at a time, until the bargain is taken',/G\.shT-=dt;if\(G\.shT<=0&&!G\.sh\.length&&!G\.cs\.twin&&twinPool\(\)\.length\)\{G\.shT=SHRT/.test(src)&&/G\.sh\.push\(\{x,y,k:'twin',sh:1,lock:0\}\)/.test(src));
+check('touching a shrine asks, and a refused one stays locked until you leave',/d2<40\*40&&S==='play'&&twinPool\(\)\.length\)\{G\.shr=q/.test(src)&&/if\(q\.lock\)\{if\(d2>140\*140\)q\.lock=0\}/.test(src)&&/else if\(c\.t==='shR'\)\{if\(G\.shr\)G\.shr\.lock=1/.test(src));
 check('the price is charged: accepting sets the curse',/if\(c\.t==='shA'\)\{G\.cs\[c\.k\]=1;/.test(src));
-check('the boon is paid: both paths, now or at the next fork',/else if\(c\.t==='br2'\)\{p\.br2\[c\.k\]=c\.b/.test(src)&&/if\(p\.tw\)\{p\.br2\[c\.k\]=BR\[c\.k\]\.find\(o=>o\[0\]!==c\.b\)\[0\]/.test(src)&&/p\.tw=1;/.test(src));
+check('the boon is paid at once, as a choice among paths already taken',/else if\(c\.t==='br2'\)\{p\.br2\[c\.k\]=c\.b/.test(src)&&/el=twinPool\(\)/.test(src)&&/choices=el\.map\(k=>\(\{t:'br2'/.test(src)&&/twinOffer\(\);return\}/.test(src)&&!/\bp\.tw\b/.test(src));
+check('a shrine neither appears nor answers until a skill has one path',/!G\.cs\.twin&&twinPool\(\)\.length\)\{G\.shT=SHRT/.test(src)&&/S==='play'&&twinPool\(\)\.length\)\{G\.shr=q/.test(src)&&/Object\.keys\(BR\)\.filter\(k=>\(p\.sp\[k\]\|\|0\)>=5&&p\.br\[k\]&&!p\.br2\[k\]\)/.test(src)&&/until at least one skill has taken a path/.test(docs['SPELLS.md']));
 check('elites roll a different second affix under the curse',/if\(el&&ne\.af&&G\.cs\.twin\)\{const o=AFFK\.filter\(q=>q!==ne\.af\)/.test(src)&&/ne\.af2=o\[/.test(src));
 check('every fork read goes through HF, every affix read through AFH',!/\bp\.br\.\w+\s*===/.test(src)&&!/\b(e|w)\.af\s*===\s*'/.test(src)&&/const HF=/.test(src)&&/const AFH=/.test(src));
 check('Warchief is not an else-if behind Warder',!/else if\(AFH\(w,'chief'\)/.test(src)&&/if\(AFH\(w,'chief'\)\)for/.test(src));
@@ -182,7 +183,7 @@ check('the curse is shown while it is on',/SHR\[k\]\.tag,14,76/.test(src));
 check('shrines are in all the documents',/## Shrines and Twin Paths/.test(docs['SPELLS.md'])&&/### The shrine's curse/.test(docs['ENEMIES.md'])&&/Shrine of Twin Paths/.test(docs['README.md'])&&/\| `SHR` \|/.test(docs['REFERENCE.md'])&&/## More shrines/.test(docs['IDEAS.md']));
 // --- The end-screen timeline (D70). Recording and drawing are asserted where they happen.
 check('timeline: a spell is marked when first taken, an evolution at rank 5 with no fork',/if\(!p\.sp\[c\.k\]\)mark\('sp',SP\[c\.k\]\.n,SP\[c\.k\]\.ic\)/.test(src)&&/if\(p\.sp\[c\.k\]===5&&!BR\[c\.k\]\)mark\('ev',SP\[c\.k\]\.ev/.test(src));
-check('timeline: paths, artifacts and the bargain are marked',(src.match(/mark\('br',o\[1\],o\[2\]\)/g)||[]).length===3&&/mark\('ar',ART\[c\.k\]\[0\],ART\[c\.k\]\[2\]\)/.test(src)&&/mark\('sh',SHR\[c\.k\]\.n/.test(src));
+check('timeline: paths, artifacts and the bargain are marked',(src.match(/mark\('br',o\[1\],o\[2\]\)/g)||[]).length===2&&/mark\('ar',ART\[c\.k\]\[0\],ART\[c\.k\]\[2\]\)/.test(src)&&/mark\('sh',SHR\[c\.k\]\.n/.test(src));
 check('timeline: the boss and the end are marked',/mark\('bs','Bramblewrath'/.test(src)&&/if\(win\)mark\('win','Victory'.*else mark\('death','Death'/.test(src));
 check('timeline: every marker kind has a colour',['sp','ev','br','ar','sh','bs','death','win'].every(k=>new RegExp("TLC=\\{[^}]*\\b"+k+":'#").test(src)));
 check('timeline: it is drawn on the end screen, above the best runs, and the table follows its height',/drawTimeline\(W\/2-tlW\/2,top\+172,tlW\)/.test(src)&&/ty=top\+172\+hT\+46/.test(src)&&/runs\.slice\(0,n5\)\.forEach/.test(src));

@@ -78,7 +78,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `SHR1` / `SHRT` | 120 / 150 | Seconds to the first shrine, and between shrines |
 | `HF(k,b)` | helper | Does the player hold path `b` of skill `k`, as first (`p.br`) or second (`p.br2`) path. Every fork check goes through it |
 | `AFH(e,k)` / `AFN` / `AFI` | helpers | Does elite `e` carry affix `k` as `af` or `af2`; its joined name; its joined icons. Every affix check goes through them |
-| `G.cs` / `G.sh` / `p.tw` / `p.br2` | state | Curses taken (`{twin:1}`), shrines standing, the waiting Twin Paths token, the second paths |
+| `G.cs` / `G.sh` / `p.br2` | state | Curses taken (`{twin:1}`), shrines standing, the second paths |
+| `twinPool()` | `[skill keys]` | Skills with one path and not two; a shrine spawns and answers only while this is non-empty (D71) |
 | `BOSS.spd` | 90 | Bramblewrath's walking speed before enrage; `min(SPDCAP, 90×(1+0.3E))` after (D68) |
 | `G.tl` / `mark(k,n,ic)` | `[{t,k,n,ic}]` | The run's timeline: one entry per spell first taken, rank-5 evolution of a skill with no fork, path, artifact, shrine bargain, boss arrival, and the end (D70). `k` is one of the keys of `TLC` |
 | `TLC` | `sp ev br ar sh bs death win` | Timeline marker colours: spell `#8FE8FF`, evolution `#FF9B5E`, path `#E8C766`, artifact `#FFB347`, shrine `#FF8FB0`, boss `#A8FF4D`, death `#FF6B7A`, victory `#7DFF8A` |

@@ -720,7 +720,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{},br2:{},tw:0},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -1052,11 +1052,11 @@ G.chT-=dt;if(G.chT<=0&&G.ch.length<3){G.chT=40;const a=rnd(0,TAU),d=rnd(550,900)
 for(const c of G.ch)if((c.x-p.x)**2+(c.y-p.y)**2<34*34){c.got=1;G.tr=1;G.msg={s:'Treasure! Choose an upgrade',t:2};offer()}
 G.ch=G.ch.filter(c=>!c.got);
 // Shrines (D69): one at a time, off-screen like a chest, and never again once its bargain is taken.
-G.shT-=dt;if(G.shT<=0&&!G.sh.length&&!G.cs.twin){G.shT=SHRT;const a=rnd(0,TAU),d=rnd(550,900),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;
+G.shT-=dt;if(G.shT<=0&&!G.sh.length&&!G.cs.twin&&twinPool().length){G.shT=SHRT;const a=rnd(0,TAU),d=rnd(550,900),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;
  if(!collide({x,y},30))G.sh.push({x,y,k:'twin',sh:1,lock:0})}
 for(const q of G.sh){const d2=(q.x-p.x)**2+(q.y-p.y)**2;
  if(q.lock){if(d2>140*140)q.lock=0}
- else if(d2<40*40&&S==='play'){G.shr=q;G.tr=0;G.art=0;choices=[{t:'shA',k:q.k},{t:'shR',k:q.k}];S='level';break}}
+ else if(d2<40*40&&S==='play'&&twinPool().length){G.shr=q;G.tr=0;G.art=0;choices=[{t:'shA',k:q.k},{t:'shR',k:q.k}];S='level';break}}
 while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TIERS[G.ti][1]].n,t:3.5,k:TIERS[G.ti][1]};G.ti++}
 if(G.t>=G.elite){G.elite+=ELITEI*DF().elite;let ei=G.ti-1;while(ei>0&&TIERS[ei][1]==='archer')ei--;const ek=TIERS[ei][1],ea=AFFK[Math.floor(Math.random()*AFFK.length)];
 spawnE(ek,1,ea);G.msg={s:AFF[ea][1]+'  '+AFF[ea][0]+' '+ET[ek].n+' \u2014 '+AFF[ea][3],t:5}}
@@ -1139,8 +1139,11 @@ hp:()=>{p.mhp+=25;const h=Math.min(p.mhp-p.hp,25);p.hp+=h;G.st.heal.hp=(G.st.hea
 regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}},armor:()=>{}})[k]()}
 // The boon half of Twin Paths. A skill that already has one path can take its
 // other now; if none has, the token waits and the next path choice takes both.
-function twinOffer(){const p=G.p,el=Object.keys(BR).filter(k=>(p.sp[k]||0)>=5&&p.br[k]&&!p.br2[k]);
-if(!el.length){G.msg={s:'Twin Paths waits \u2014 your next path choice takes both',t:4};return 0}
+// Skills the bargain can still pay out on: a first path chosen, no second yet.
+// A shrine neither appears nor answers until there is one, so the boon is
+// always a choice among paths already taken, never a promise for later.
+const twinPool=()=>{const p=G.p;return Object.keys(BR).filter(k=>(p.sp[k]||0)>=5&&p.br[k]&&!p.br2[k])};
+function twinOffer(){const p=G.p,el=twinPool();
 choices=el.map(k=>({t:'br2',k,b:BR[k].find(o=>o[0]!==p.br[k])[0]}));G.twin=1;S='level';return 1}
 // The run's story: one entry per pick that changes how the build plays, with the
 // run-time it happened. Drawn on the end screen. Passives are left out on
@@ -1148,14 +1151,14 @@ choices=el.map(k=>({t:'br2',k,b:BR[k].find(o=>o[0]!==p.br[k])[0]}));G.twin=1;S='
 const TLC={sp:'#8FE8FF',ev:'#FF9B5E',br:'#E8C766',ar:'#FFB347',sh:'#FF8FB0',bs:'#A8FF4D',death:'#FF6B7A',win:'#7DFF8A'};
 function mark(k,n,ic){G.tl.push({t:+G.t.toFixed(1),k,n,ic})}
 function pick(i){const c=choices[i];if(!c)return;const p=G.p;
-if(c.t==='shA'){G.cs[c.k]=1;mark('sh',SHR[c.k].n.replace('Shrine of ',''),SHR[c.k].ic);G.sh=G.sh.filter(q=>q!==G.shr);G.shr=null;p.tw=1;
+if(c.t==='shA'){G.cs[c.k]=1;mark('sh',SHR[c.k].n.replace('Shrine of ',''),SHR[c.k].ic);G.sh=G.sh.filter(q=>q!==G.shr);G.shr=null;
  G.msg={s:'The shrine takes its price \u2014 elites now bear a second affix',t:4};burst(p.x,p.y,SHR[c.k].c,26,260);
- if(twinOffer())return}
+ twinOffer();return}
 else if(c.t==='shR'){if(G.shr)G.shr.lock=1;G.shr=null}
-else if(c.t==='br2'){p.br2[c.k]=c.b;{const o=BR[c.k].find(q=>q[0]===c.b);mark('br',o[1],o[2])}p.tw=0;G.twin=0;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' \u2014 both paths of '+SP[c.k].n,t:4}}
+else if(c.t==='br2'){p.br2[c.k]=c.b;{const o=BR[c.k].find(q=>q[0]===c.b);mark('br',o[1],o[2])}G.twin=0;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' \u2014 both paths of '+SP[c.k].n,t:4}}
 else if(c.t==='ar'){p.ar[c.k]=(p.ar[c.k]||0)+1;mark('ar',ART[c.k][0],ART[c.k][2]);applyArt(c.k)}
 else if(c.t==='br'){p.br[c.k]=c.b;G.brFor=null;{const o=BR[c.k].find(q=>q[0]===c.b);mark('br',o[1],o[2])}G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' chosen',t:3};
- if(p.tw){p.br2[c.k]=BR[c.k].find(o=>o[0]!==c.b)[0];{const o=BR[c.k].find(q=>q[0]===p.br2[c.k]);mark('br',o[1],o[2])}p.tw=0;G.msg={s:'Twin Paths \u2014 both paths of '+SP[c.k].n,t:4}}}
+}
 else if(c.t==='sp'){if(!p.sp[c.k])mark('sp',SP[c.k].n,SP[c.k].ic);p.sp[c.k]=(p.sp[c.k]||0)+1;if(p.sp[c.k]===5&&!BR[c.k])mark('ev',SP[c.k].ev,SP[c.k].ic);if(c.k==='shield'&&p.sp.shield===1)p.sh=1;
 if(p.sp[c.k]===5&&BR[c.k]&&!p.br[c.k]){p.inv=1;G.tr=0;G.art=0;G.brFor=c.k;
 choices=BR[c.k].map(o=>({t:'br',k:c.k,b:o[0]}));showChoices();return}}
@@ -2099,7 +2102,7 @@ if(best){ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#E8C97A';
  ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,qy+qh+Math.round(72*S0))}
 if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();return}
 const p=G.p;world(p.x-W/2,p.y-H/2);hud();minimap();if(S==='play')flyout();
-if(S==='level'){dim();ctx.fillStyle='#fff';title(G.shr?SHR[G.shr.k].n:G.twin?'Twin Paths — claim a second path':G.brFor?SP[G.brFor].n+(G.p.tw?' — choose a path, take both':' — choose a path'):G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
+if(S==='level'){dim();ctx.fillStyle='#fff';title(G.shr?SHR[G.shr.k].n:G.twin?'Twin Paths — claim a second path':G.brFor?SP[G.brFor].n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
 else if(S==='pause'){dim(.72);title('Paused',H/2-142,42);
 kbButton(H/2-96);
 restartBtn=btn(H/2-48,'Restart run','#7dff8a');

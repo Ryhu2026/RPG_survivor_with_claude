@@ -944,3 +944,11 @@ Requested: a shrine that spawns like a chest, offers a boon and a curse together
 **The end screen had to move.** The best-runs table is no longer at a fixed offset: the block is centred from the timeline's real height, and if the screen is short the table drops rows (5 down to as few as 1) before anything is cut off. This also fixed a latent bug: the table always drew five rows regardless of the room.
 
 **Verified headless:** 1280x800, 1280x720 and 1920x1080; a short real run (picks, death logged in order, `Death` at the exact second); a hand-built crowded run for the lane search; the 37-pick compact mode and its hover tooltip; no page errors. **Touch is not a goal.** The game is keyboard-and-mouse on desktop by design (see the controls), so the hover-only names in compact mode are final, not a gap, and no tap target will be built. **Not tested:** a run with a very late first pick, windows shorter than about 650px, where the table is reduced to one row and the bottom button can still fall off the screen.
+
+## D71: The bargain waits for a path
+
+**Reverses part of D69.** D69 let a player accept the shrine with no skill on a path: the boon became a token (`p.tw`) and the next rank-5 fork granted both paths automatically. The user asked for a different rule: the boon must **always** be a choice among skills that already have a path, and when there are none, the shrine waits for the next one.
+
+**What was built.** `twinPool()` lists skills at rank 5 with a first path and no second. A shrine spawns only while it is non-empty (the 120 s timer keeps running, so the first appears as soon after 120 s as a path exists), and touching one does nothing while it is empty. The token, its messages, the "choose a path, take both" fork title and the `p.tw` state are gone; a fork reached after the bargain is a normal one-path choice. I chose "hold the bargain" over "choose at the next fork" because it keeps the boon one screen and one decision, and because the user's wording was *choose from the ones they already have unlocked*.
+
+**Cost.** A run that is slow to its first rank 5 sees its first shrine later than 120 s. D69's "not tested: a token waiting at a fork" is moot. **Not measured:** how late the first shrine now arrives in a typical run.
