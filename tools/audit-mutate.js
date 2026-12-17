@@ -116,7 +116,7 @@ const M=[
  ['the death may merge into a group', s=>s.replace("const solo=e=>e.k==='death'||e.k==='win'||e.k==='bs',","const solo=e=>0,")],
  ['a group names only its first moment', s=>s.replace("q.es.slice(0,12)","q.es.slice(0,1)")],
  ['the run is never sampled', s=>s.replace("if(G.t>=G.nts)sample();","")],
- ['hits taken are not logged', s=>s.replace("G.hl.push([+G.t.toFixed(1),src||'?'","0&&G.hl.push([+G.t.toFixed(1),src||'?'")],
+ ['hits taken are not logged', s=>s.replace("G.hl.push([+G.t.toFixed(1),src||'?'","G.hl.length=0;[+G.t.toFixed(1),src||'?'")],
  ['picks are not logged', s=>s.replace("G.pk.push([+G.t.toFixed(1),c.t,c.k||c.b]);","")],
  ['Copy run does nothing', s=>s.replace("else if(hit(exBtn))copyRun();","")],
  ['a refused clipboard shows nothing', s=>s.replace("navigator.clipboard.writeText(s).then(ok,()=>exShow(s))","navigator.clipboard.writeText(s).then(ok,()=>{})")],
