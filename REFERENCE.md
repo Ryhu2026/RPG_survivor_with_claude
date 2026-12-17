@@ -80,6 +80,9 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `AFH(e,k)` / `AFN` / `AFI` | helpers | Does elite `e` carry affix `k` as `af` or `af2`; its joined name; its joined icons. Every affix check goes through them |
 | `G.cs` / `G.sh` / `p.tw` / `p.br2` | state | Curses taken (`{twin:1}`), shrines standing, the waiting Twin Paths token, the second paths |
 | `BOSS.spd` | 90 | Bramblewrath's walking speed before enrage; `min(SPDCAP, 90×(1+0.3E))` after (D68) |
+| `G.tl` / `mark(k,n,ic)` | `[{t,k,n,ic}]` | The run's timeline: one entry per spell first taken, rank-5 evolution of a skill with no fork, path, artifact, shrine bargain, boss arrival, and the end (D70). `k` is one of the keys of `TLC` |
+| `TLC` | `sp ev br ar sh bs death win` | Timeline marker colours: spell `#8FE8FF`, evolution `#FF9B5E`, path `#E8C766`, artifact `#FFB347`, shrine `#FF8FB0`, boss `#A8FF4D`, death `#FF6B7A`, victory `#7DFF8A` |
+| `tlLayout(w,cp)` / `tlFit(w)` | `{items,up,dn,h,over}` | Greedy lane placement for the timeline; `cp` is the compact (icon-only) mode `tlFit` falls back to when four lanes are not enough |
 | `G.death` / `thornfall:death` | `{by,t,lvl,hit,diff}` | The killing blow, set by `die()`; also a DOM event on `window`; the run record keeps `by` (D68) |
 | `ARC` | stand 300, back 235, draw 0.75, cool 2.1, speed 330, reach 780 | Quillback standoff behaviour and its arrows. These are the **Easy** values; Hard and Impossible scale speed and draw through `DIFFS.as` / `DIFFS.ad` |
 | `DIFFS.as` / `DIFFS.ad` | arrow speed ×1 / 1.1 / 1.15; draw time ×1 / 0.9 / 0.85 | Quillback arrow speed (reach stays 780px, so the arrow's life shortens) and its draw time, by tier. `ARC` stays the Easy baseline (D67) |

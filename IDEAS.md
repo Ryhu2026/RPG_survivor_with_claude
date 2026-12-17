@@ -180,6 +180,13 @@ The shrine system is a table (`SHR`) and one `shA` card, so a second kind is a r
 - **Shrines on the minimap with their name**, and a glossary entry once there are several.
 - **Twin Paths and Mirror Image** may need the restriction noted in `SPELLS.md` once a sweep is run.
 
+## Timeline extras
+
+- Passives as a count on the axis ("Arcane Power x6") rather than as pills (D70).
+- Mark each rank of a spell, not only the first, as small ticks on the stem.
+- Keep the timeline with the run record so the best-runs table can open any past run's story.
+- A tap target for touch, where there is no hover.
+
 ## A thorn patch under the player
 
 *Not built. Recorded on request; no code for it exists.*

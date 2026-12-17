@@ -180,6 +180,14 @@ check('Warchief is not an else-if behind Warder',!/else if\(AFH\(w,'chief'\)/.te
 check('a second affix gets its own mark and its own name',/if\(e\.af2\)affix\(e,t,e\.af2\)/.test(src)&&/AFI\(e\)\+' '\+AFN\(e\)/.test(src));
 check('the curse is shown while it is on',/SHR\[k\]\.tag,14,76/.test(src));
 check('shrines are in all the documents',/## Shrines and Twin Paths/.test(docs['SPELLS.md'])&&/### The shrine's curse/.test(docs['ENEMIES.md'])&&/Shrine of Twin Paths/.test(docs['README.md'])&&/\| `SHR` \|/.test(docs['REFERENCE.md'])&&/## More shrines/.test(docs['IDEAS.md']));
+// --- The end-screen timeline (D70). Recording and drawing are asserted where they happen.
+check('timeline: a spell is marked when first taken, an evolution at rank 5 with no fork',/if\(!p\.sp\[c\.k\]\)mark\('sp',SP\[c\.k\]\.n,SP\[c\.k\]\.ic\)/.test(src)&&/if\(p\.sp\[c\.k\]===5&&!BR\[c\.k\]\)mark\('ev',SP\[c\.k\]\.ev/.test(src));
+check('timeline: paths, artifacts and the bargain are marked',(src.match(/mark\('br',o\[1\],o\[2\]\)/g)||[]).length===3&&/mark\('ar',ART\[c\.k\]\[0\],ART\[c\.k\]\[2\]\)/.test(src)&&/mark\('sh',SHR\[c\.k\]\.n/.test(src));
+check('timeline: the boss and the end are marked',/mark\('bs','Bramblewrath'/.test(src)&&/if\(win\)mark\('win','Victory'.*else mark\('death','Death'/.test(src));
+check('timeline: every marker kind has a colour',['sp','ev','br','ar','sh','bs','death','win'].every(k=>new RegExp("TLC=\\{[^}]*\\b"+k+":'#").test(src)));
+check('timeline: it is drawn on the end screen, above the best runs, and the table follows its height',/drawTimeline\(W\/2-tlW\/2,top\+172,tlW\)/.test(src)&&/ty=top\+172\+hT\+46/.test(src)&&/runs\.slice\(0,n5\)\.forEach/.test(src));
+check('timeline: stems may not cross pills, and a crowded run goes compact with hover names',/if\(o\.sd===sd&&o\.lv<lv&&x>o\.r\.left-3&&x<o\.r\.right\+3\)continue search/.test(src)&&/if\(o\.sd===sd&&o\.lv>lv&&o\.x>r\.left-3&&o\.x<r\.right\+3\)continue search/.test(src)&&/o\.r\.left<r\.right\+6&&o\.r\.right>r\.left-6\)continue search/.test(src)&&/const tlFit=w=>\{const L=tlLayout\(w,0\);return L\.over\?tlLayout\(w,1\):L\}/.test(src)&&/tlHits\.push\(/.test(src)&&/mx>=q\.x0&&mx<=q\.x1/.test(src));
+check('timeline: it is in the documents',/\*\*Your run\*\*/.test(docs['README.md'])&&/`G\.tl` \/ `mark\(k,n,ic\)`/.test(docs['REFERENCE.md'])&&/## D70: The end-screen timeline/.test(docs['DECISIONS.md'])&&/## Timeline extras/.test(docs['IDEAS.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
