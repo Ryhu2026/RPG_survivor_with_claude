@@ -952,3 +952,17 @@ Requested: a shrine that spawns like a chest, offers a boon and a curse together
 **What was built.** `twinPool()` lists skills at rank 5 with a first path and no second. A shrine spawns only while it is non-empty (the 120 s timer keeps running, so the first appears as soon after 120 s as a path exists), and touching one does nothing while it is empty. The token, its messages, the "choose a path, take both" fork title and the `p.tw` state are gone; a fork reached after the bargain is a normal one-path choice. I chose "hold the bargain" over "choose at the next fork" because it keeps the boon one screen and one decision, and because the user's wording was *choose from the ones they already have unlocked*.
 
 **Cost.** A run that is slow to its first rank 5 sees its first shrine later than 120 s. D69's "not tested: a token waiting at a fork" is moot. **Not measured:** how late the first shrine now arrives in a typical run.
+
+## D72: Keen Edges and critical hits
+
+**Asked for:** a second shrine whose boon is a 20% chance to critically strike for 50% more damage, and whose price is that artifacts are no longer offered. The game had no critical hits, so the mechanic is new.
+
+**Where a crit lives.** Every hit on an enemy already goes through `hurt()`, so the roll is made there once, not in each spell: `const cr=G.cs.crit&&!nc&&Math.random()<CRITC;if(cr)d*=CRITM;`. Anything that adds a new damage source after this gets crits for free, which is the reason not to put it in the spells. It is placed after the Warden's immunity check, so a hit that does nothing does not roll.
+
+**What does not crit, and why.** Three callers pass `nc`: Eviscerate (an execute, 8% of a boss), the Arcane Shield's burst (a share of the target's health) and a burn tick (a share of its current health). A crit on a hit defined as a percentage of the target would be extra damage nobody designed. The shield burst and burn share `src` names with spells that do crit ('shield', 'fire'), which is why the exemption is an argument and not a list of names.
+
+**The curse is cheap to build and expensive to pay.** The 5-minute boon timer still ticks (`G.boon+=300`) and the offer is skipped, so no artifact is ever queued and nothing changes for artifacts already held. Chests are untouched: they give ordinary upgrades, not artifacts. The curse's real cost is the artifacts missed, which varies with when it is taken (a shrine at 2 minutes forfeits all six).
+
+**Shrines became two kinds.** `SHR` has `twin` and `crit`; `shOk(k)` says whether a kind may stand or answer. Each spawn picks at random among kinds not taken, so with no path yet every shrine is Keen Edges. A side fix: the spawn timer used to reset even when the random spot was blocked and no shrine appeared, silently adding 150 s; it now resets only when one is placed.
+
+**Verified headless:** over 20,000 hits the crit rate was 19.8% and the mean 109.9 for a base of 100 (expected 110); the largest hit was exactly 150; hits with `nc` never crit; the counters agreed (4,070 crits and 203,500 extra damage for 4,070 hits of 50); with the curse the 5-minute offer did not open and without it did; spawns were all Keen Edges with no path, a mix with one, none after both were taken; the offer cards, the world sprite and the two stacked curse lines were reviewed on screenshots. **Not measured:** how Keen Edges compares with the artifacts it replaces, a crit's feel (there are no damage numbers, only a spark), and whether 150% on a many-tick spell like Frost Cone makes it a favourite.

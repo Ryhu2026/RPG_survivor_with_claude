@@ -63,7 +63,17 @@ const HF=(k,b)=>{const q=G.p;return q.br[k]===b||(q.br2!==undefined&&q.br2[k]===
 // They appear like chests, but taking one is a choice, and refusing leaves it standing.
 const SHR={twin:{n:'Shrine of Twin Paths',ic:'\u{1F5FF}',c:'#E8C766',
  boon:'Both paths of a skill',curse:'Elites gain a second affix',
- tag:'Twin Paths curse \u2014 elites bear a second affix'}};
+ tag:'Twin Paths curse \u2014 elites bear a second affix',
+ msg:'The shrine takes its price \u2014 elites now bear a second affix'},
+ crit:{n:'Shrine of Keen Edges',ic:'\u{1F3AF}',c:'#FFE27A',
+ boon:'20% chance to hit for 50% more',curse:'No more artifacts surface',
+ tag:'Keen Edges curse \u2014 no more artifacts',
+ msg:'The shrine takes its price \u2014 artifacts will no longer surface'}};
+// A critical hit (D72): once the Keen Edges bargain is taken, every hit that
+// comes from your own damage has this chance to land for this multiple.
+const CRITC=.2,CRITM=1.5;
+// Whether a shrine of this kind may stand, or answer, right now.
+const shOk=k=>!G.cs[k]&&(k!=='twin'||twinPool().length);
 const SHRT=150,SHR1=120;   // seconds to the first shrine, and between shrines
 const WARD_R=220,CHIEF_R=200;
 const runScore=r=>r.s!=null?r.s:Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*(DSC[r.g]||1)*(r.w?WINB:1));
@@ -227,7 +237,7 @@ const bx=W/2+70,by=H/2+70,hit=G.en.filter(e=>!e.dead&&Math.abs(e.x-p.x)<bx&&Math
 if(!hit.length)return;p.ev--;sfx('evisc');
 for(const e of hit){G.fx.push({k:'cut',x:e.x,y:e.y,a:rnd(0,TAU),r:e.r*2.6,l:.3,m:.3});
 // A boss is wounded by it, never deleted: otherwise the artifact is a win button.
-hurt(e,e.boss?e.mhp*.08:e.hp+1,'#ff3b5c','evisc')}
+hurt(e,e.boss?e.mhp*.08:e.hp+1,'#ff3b5c','evisc',1)}
 G.msg={s:'Eviscerate — '+hit.filter(e=>!e.boss).length+' slain',t:3};
 burst(p.x,p.y,'#ff3b5c',30,420);
 for(let i=0;i<2;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:260+i*180,l:.4+i*.12,m:.4+i*.12,c:'#ff3b5c'})}
@@ -267,9 +277,9 @@ function drawSmashed(o){const sc=o.s||1,rk=o.t==='rock';
 // A standing stone wrapped in thorn, a gilt ring carved on its face with a
 // crimson heart: the boon outside, the curse within. A refused shrine goes dull.
 // The halo is drawn first and additive, so the stone itself stays solid (D21).
-function drawShrine(x,y,tm,lock){const pu=.6+.4*Math.sin(tm*2.4+x*.01),dim2=lock?.35:1;
+function drawShrine(x,y,tm,lock,k){const kc=(SHR[k]||SHR.twin).c,pu=.6+.4*Math.sin(tm*2.4+x*.01),dim2=lock?.35:1;
 ctx.fillStyle='rgba(8,24,12,.42)';ctx.beginPath();ctx.ellipse(x+4,y+24,34,11,0,0,TAU);ctx.fill();
-ctx.save();ctx.globalAlpha=dim2;ctx.globalCompositeOperation='lighter';gl(x,y-8,92,'#E8C766',.22+.16*pu);ctx.restore();
+ctx.save();ctx.globalAlpha=dim2;ctx.globalCompositeOperation='lighter';gl(x,y-8,92,kc,.22+.16*pu);ctx.restore();
 ctx.globalAlpha=1;
 // plinth, shaft, cap
 ctx.fillStyle='#3A3D38';ctx.beginPath();ctx.roundRect(x-30,y+10,60,15,5);ctx.fill();
@@ -281,12 +291,15 @@ ctx.fillStyle='#585C54';ctx.beginPath();ctx.roundRect(x-24,y-50,48,13,5);ctx.fil
 // cracks and moss
 ctx.strokeStyle='rgba(20,22,18,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-10,y-38);ctx.lineTo(x-13,y-20);ctx.lineTo(x-8,y-8);ctx.moveTo(x+12,y-30);ctx.lineTo(x+9,y-14);ctx.stroke();
 ctx.fillStyle='rgba(88,128,60,.62)';for(const[mx2,my2,mr]of[[-18,y+8,9],[14,y-34,6],[-12,y-38,5]]){ctx.beginPath();ctx.ellipse(x+(mx2>-30&&mx2<30?mx2:0),my2,mr,mr*.5,0,0,TAU);ctx.fill()}
-// the sigil: a gilt ring, a crimson heart, and three thorns
+// the sigil: Twin Paths is a gilt ring, a crimson heart and three thorns;
+// Keen Edges is a pale ring around a four-pointed star, a blade seen end-on
 ctx.globalAlpha=dim2*(.7+.3*pu);
-ctx.strokeStyle='#E8C766';ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,y-18,12,0,TAU);ctx.stroke();
-ctx.strokeStyle='#C8203C';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-18,5.5,0,TAU);ctx.stroke();
-ctx.fillStyle='#E8C766';for(let i=0;i<3;i++){const a=-Math.PI/2+i*TAU/3;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);
- ctx.lineTo(x+Math.cos(a+.2)*18,y-18+Math.sin(a+.2)*18);ctx.lineTo(x+Math.cos(a-.2)*18,y-18+Math.sin(a-.2)*18);ctx.closePath();ctx.fill()}
+ctx.strokeStyle=kc;ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,y-18,12,0,TAU);ctx.stroke();
+if(k==='crit'){ctx.fillStyle='#FFF6D0';ctx.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=i%2?3.2:10;ctx.lineTo(x+Math.cos(a)*r,y-18+Math.sin(a)*r)}ctx.closePath();ctx.fill();
+ ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.18)*18,y-18+Math.sin(a+.18)*18);ctx.lineTo(x+Math.cos(a-.18)*18,y-18+Math.sin(a-.18)*18);ctx.closePath();ctx.fill()}}
+else{ctx.strokeStyle='#C8203C';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-18,5.5,0,TAU);ctx.stroke();
+ctx.fillStyle=kc;for(let i=0;i<3;i++){const a=-Math.PI/2+i*TAU/3;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);
+ ctx.lineTo(x+Math.cos(a+.2)*18,y-18+Math.sin(a+.2)*18);ctx.lineTo(x+Math.cos(a-.2)*18,y-18+Math.sin(a-.2)*18);ctx.closePath();ctx.fill()}}
 ctx.globalAlpha=1;
 // thorn vines climbing both sides
 ctx.lineCap='round';for(const sd of[-1,1]){ctx.strokeStyle='#3E6B2A';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+sd*20,y+12);
@@ -294,7 +307,7 @@ ctx.lineCap='round';for(const sd of[-1,1]){ctx.strokeStyle='#3E6B2A';ctx.lineWid
  ctx.fillStyle='#8A5A3A';for(let i=0;i<4;i++){const ty=y+8-i*13,tx=x+sd*(22+(i%2)*4);ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx+sd*7,ty-4);ctx.lineTo(tx+sd*1,ty-7);ctx.closePath();ctx.fill()}}
 ctx.lineCap='butt';
 // motes rising off the cap
-if(!lock)for(let i=0;i<3;i++){const t2=(tm*.5+i/3)%1;ctx.globalAlpha=(1-t2)*.8;ctx.fillStyle=i%2?'#FF8FB0':'#E8C766';
+if(!lock)for(let i=0;i<3;i++){const t2=(tm*.5+i/3)%1;ctx.globalAlpha=(1-t2)*.8;ctx.fillStyle=i%2?'#FF8FB0':kc;
  ctx.beginPath();ctx.arc(x+Math.sin(tm*1.7+i*2)*14,y-52-t2*34,2.2,0,TAU);ctx.fill()}
 ctx.globalAlpha=1}
 function drawChest(x,y,tm){const Wc=58,L=x-Wc/2,R=x+Wc/2,by=y+21,ly=y-1,dome=ly-20;
@@ -617,6 +630,7 @@ const ks=Object.keys(st.dmg).sort((a,b)=>st.dmg[b]-st.dmg[a]);
 if(!ks.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing dealt','0','#A6B58C',null);
 for(const k of ks){const b=G.p.br&&G.p.br[k]&&BR[k]&&BR[k].find(o=>o[0]===G.p.br[k]),b2=b&&G.p.br2&&G.p.br2[k]&&BR[k].find(o=>o[0]===G.p.br2[k]);
 cy=statRow(lx,cy,lw,ly,lh,srcName(k),grp(Math.round(st.dmg[k])),srcCol(k),tot?st.dmg[k]/tot:0,b?(b2?g1(b)+g1(b2)+' '+b[1]+' + '+b2[1]:b[2]+' '+b[1]):0)}
+if(G.cs.crit)cy=statRow(lx,cy,lw,ly,lh,'Critical hits',grp(st.crits)+' hits, +'+grp(Math.round(st.critX))+' damage','#FFE27A',null);
 cy+=10;cy=statHead(lx,cy,ly,lh,'Survival');
 cy=statRow(lx,cy,lw,ly,lh,'Damage taken',grp(Math.round(st.taken))+' over '+st.hits+' hits','#ff8da1',null);
 cy=statRow(lx,cy,lw,ly,lh,'Blocked by Arcane Shield',grp(Math.round(st.blkS))+' over '+st.blkN+' hits','#FFC24D',null);
@@ -720,7 +734,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -873,20 +887,23 @@ burst(p.x,p.y,'#ffe6a8',26,420)}
 if(nv){const R=NOVAR,fl=NOVAF*p.dmg;
 for(const e of G.en){if(e.dead)continue;
  const dx=e.x-p.x,dy=e.y-p.y;if(dx*dx+dy*dy>(R+e.r)**2)continue;
- hurt(e,e.boss?e.mhp*NOVAB:Math.max(fl,e.mhp*NOVAP),'#FFC24D','shield')}
+ hurt(e,e.boss?e.mhp*NOVAB:Math.max(fl,e.mhp*NOVAP),'#FFC24D','shield',1)}
 for(let i=0;i<3;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:R*(.45+i*.28),l:.32+i*.07,m:.32+i*.07,c:'#FFC24D'});
 burst(p.x,p.y,'#FFC24D',22,R*2.1)}}
-function hurt(e,d,c,src){if(e.dead)return;
+function hurt(e,d,c,src,nc){if(e.dead)return;
 // The heart-core is the whole answer to a boss you can only kite: while it is
 // open, damage dealt from close up is multiplied, which is where a Thorn
 // Wreath or Frost Cone build finally gets paid.
 if(e.boss&&e.core>0&&(G.p.x-e.x)**2+(G.p.y-e.y)**2<BOSS.coreR*BOSS.coreR)d*=BOSS.coreMul;
 if(e.wd){e.fl=.05;return}
+// Hits pegged to the target's own health (the execute, the shield's burst, a burn tick) pass nc and never crit.
+const cr=G.cs.crit&&!nc&&Math.random()<CRITC;if(cr)d*=CRITM;
 if(AFH(e,'iron'))d*=.75;
 if(AFH(e,'regen'))e.rg=1.5;
 // Count damage applied, not damage dealt: overkill would flatter the spells
 // that tick many small hits, which is exactly what we are trying to measure.
 if(src)G.st.dmg[src]=(G.st.dmg[src]||0)+Math.min(d,e.hp);
+if(cr){G.st.crits++;G.st.critX+=Math.min(d,e.hp)*(1-1/CRITM);burst(e.x,e.y,'#FFE27A',3,170)}
 e.hp-=d;e.fl=.08;if(e.hp<=0){e.dead=1;G.kills++;G.gm.push({x:e.x,y:e.y,v:e.lb?Math.max(1,Math.round(e.xp*1.2)):e.xp});burst(e.x,e.y,c||e.col,8);
 if(e.af)eliteDown(e)}}
 // An elite is an encounter, so killing one pays like a chest. A Splitter also
@@ -1047,16 +1064,16 @@ if(nar<DF().arch)spawnE('archer')}
 G.sp-=dt;if(G.sp<=0&&G.en.length<350){G.sp=G.t<300?Math.max(.40,1.1*(.85-G.t*.0035)):Math.max(.15,.40-(G.t-300)*.0007);G.sp/=DF().spawn;if(G.bs)G.sp*=2.1;const n=1;
 for(let i=0;i<n;i++)spawnE(pickType())}
 if(G.msg)G.msg.t-=dt;
-if(G.t>=G.boon){G.boon+=300;G.msg={s:'An artifact surfaces',t:3};offer('art')}
+if(G.t>=G.boon){G.boon+=300;if(!G.cs.crit){G.msg={s:'An artifact surfaces',t:3};offer('art')}}
 G.chT-=dt;if(G.chT<=0&&G.ch.length<3){G.chT=40;const a=rnd(0,TAU),d=rnd(550,900),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(!collide({x,y},26))G.ch.push({x,y})}
 for(const c of G.ch)if((c.x-p.x)**2+(c.y-p.y)**2<34*34){c.got=1;G.tr=1;G.msg={s:'Treasure! Choose an upgrade',t:2};offer()}
 G.ch=G.ch.filter(c=>!c.got);
 // Shrines (D69): one at a time, off-screen like a chest, and never again once its bargain is taken.
-G.shT-=dt;if(G.shT<=0&&!G.sh.length&&!G.cs.twin&&twinPool().length){G.shT=SHRT;const a=rnd(0,TAU),d=rnd(550,900),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;
- if(!collide({x,y},30))G.sh.push({x,y,k:'twin',sh:1,lock:0})}
+G.shT-=dt;if(G.shT<=0&&!G.sh.length){const ok=Object.keys(SHR).filter(shOk);if(ok.length){const a=rnd(0,TAU),d=rnd(550,900),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;
+ if(!collide({x,y},30)){G.shT=SHRT;G.sh.push({x,y,k:ok[Math.floor(Math.random()*ok.length)],sh:1,lock:0})}}}
 for(const q of G.sh){const d2=(q.x-p.x)**2+(q.y-p.y)**2;
  if(q.lock){if(d2>140*140)q.lock=0}
- else if(d2<40*40&&S==='play'&&twinPool().length){G.shr=q;G.tr=0;G.art=0;choices=[{t:'shA',k:q.k},{t:'shR',k:q.k}];S='level';break}}
+ else if(d2<40*40&&S==='play'&&shOk(q.k)){G.shr=q;G.tr=0;G.art=0;choices=[{t:'shA',k:q.k},{t:'shR',k:q.k}];S='level';break}}
 while(G.ti<TIERS.length&&G.t>=TIERS[G.ti][0]){if(G.ti)G.msg={s:'New foe: '+ET[TIERS[G.ti][1]].n,t:3.5,k:TIERS[G.ti][1]};G.ti++}
 if(G.t>=G.elite){G.elite+=ELITEI*DF().elite;let ei=G.ti-1;while(ei>0&&TIERS[ei][1]==='archer')ei--;const ek=TIERS[ei][1],ea=AFFK[Math.floor(Math.random()*AFFK.length)];
 spawnE(ek,1,ea);G.msg={s:AFF[ea][1]+'  '+AFF[ea][0]+' '+ET[ek].n+' \u2014 '+AFF[ea][3],t:5}}
@@ -1082,7 +1099,7 @@ for(const e of G.en){let tx=p.x,ty=p.y,td=(tx-e.x)**2+(ty-e.y)**2;
 if(AFH(e,'iron')){e.sl=0;e.gt=0;e.pz=0}
 if(e.boss){e.sl=0;e.gt=0;e.pz=0;e.kt=0;e.bn=0}
 if(AFH(e,'regen')){e.rg-=dt;if(e.rg<=0&&e.hp<e.mhp)e.hp=Math.min(e.mhp,e.hp+e.mhp*.02*dt)}for(const c of G.cls){const cd=(c.x-e.x)**2+(c.y-e.y)**2;if(cd<420*420&&cd<td*2.2){tx=c.x;ty=c.y;td=cd}}
-if(e.bn>0){e.bn-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.5;hurt(e,e.hp*.04,'#ff7a3d','fire')}}
+if(e.bn>0){e.bn-=dt;e.bt-=dt;if(e.bt<=0){e.bt=.5;hurt(e,e.hp*.04,'#ff7a3d','fire',1)}}
 if(e.pz>0){e.pz-=dt;e.fl=Math.max(e.fl,.05);continue}
 if(e.kt>0){e.kt-=dt;const ks=640*Math.max(0,e.kt/.38);
 e.x+=e.kx*ks*dt;e.y+=e.ky*ks*dt;e.gt-=dt;continue}
@@ -1152,8 +1169,8 @@ const TLC={sp:'#8FE8FF',ev:'#FF9B5E',br:'#E8C766',ar:'#FFB347',sh:'#FF8FB0',bs:'
 function mark(k,n,ic){G.tl.push({t:+G.t.toFixed(1),k,n,ic})}
 function pick(i){const c=choices[i];if(!c)return;const p=G.p;
 if(c.t==='shA'){G.cs[c.k]=1;mark('sh',SHR[c.k].n.replace('Shrine of ',''),SHR[c.k].ic);G.sh=G.sh.filter(q=>q!==G.shr);G.shr=null;
- G.msg={s:'The shrine takes its price \u2014 elites now bear a second affix',t:4};burst(p.x,p.y,SHR[c.k].c,26,260);
- twinOffer();return}
+ G.msg={s:SHR[c.k].msg,t:4};burst(p.x,p.y,SHR[c.k].c,26,260);
+ if(c.k==='twin'){twinOffer();return}}
 else if(c.t==='shR'){if(G.shr)G.shr.lock=1;G.shr=null}
 else if(c.t==='br2'){p.br2[c.k]=c.b;{const o=BR[c.k].find(q=>q[0]===c.b);mark('br',o[1],o[2])}G.twin=0;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' \u2014 both paths of '+SP[c.k].n,t:4}}
 else if(c.t==='ar'){p.ar[c.k]=(p.ar[c.k]||0)+1;mark('ar',ART[c.k][0],ART[c.k][2]);applyArt(c.k)}
@@ -1584,7 +1601,7 @@ for(const g of G.gm){const P=gemT(g.v);gl(g.x,g.y,P.r*2,P.h,.3)}
 ctx.globalCompositeOperation='source-over';
 {const gt=performance.now()/1000;
 for(const g of G.gm){const P=gemT(g.v);drawGem(g.x,g.y+Math.sin(gt*2+g.x*.05)*1.2,P.r,P)}}
-const tm=performance.now()/1000;for(const c of G.ch)drawChest(c.x,c.y,tm);for(const q of G.sh)drawShrine(q.x,q.y,tm,q.lock);
+const tm=performance.now()/1000;for(const c of G.ch)drawChest(c.x,c.y,tm);for(const q of G.sh)drawShrine(q.x,q.y,tm,q.lock,q.k);
 for(const c of G.cl){const k=Math.min(1,c.t/.8),cy=c.y-120;
 ctx.globalCompositeOperation='lighter';gl(c.x,cy,90,'#2348D8',.3*k);ctx.globalCompositeOperation='source-over';
 ctx.fillStyle='rgba(32,38,74,'+(.82*k)+')';
@@ -1691,7 +1708,7 @@ ctx.restore();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
 function hud(){const p=G.p;ctx.textAlign='left';
 ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(0,0,W,10);ctx.fillStyle='#59f0ff';ctx.fillRect(0,0,W*Math.min(1,p.xp/p.need),10);
 ctx.fillStyle='#fff';ctx.font='700 16px '+F;ctx.fillText('Level '+p.lvl,14,32);
-for(const k in G.cs)if(G.cs[k]){ctx.fillStyle='#FF9AA6';ctx.font='12px '+F;ctx.fillText(SHR[k].ic+' '+SHR[k].tag,14,76)}
+{let ty=76;for(const k in G.cs)if(G.cs[k]){ctx.fillStyle='#FF9AA6';ctx.font='12px '+F;ctx.fillText(SHR[k].ic+' '+SHR[k].tag,14,ty);ty+=16}}
 ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(14,42,180,14);
 ctx.fillStyle=p.glass?'#9ef1ff':'#ff6b8a';
 ctx.fillRect(14,42,180*(p.glass?1:Math.max(0,p.hp/p.mhp)),14);

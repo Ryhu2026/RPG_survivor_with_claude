@@ -180,6 +180,13 @@ The shrine system is a table (`SHR`) and one `shA` card, so a second kind is a r
 - **Shrines on the minimap with their name**, and a glossary entry once there are several.
 - **Twin Paths and Mirror Image** may need the restriction noted in `SPELLS.md` once a sweep is run.
 
+## Critical hits
+
+- Floating damage numbers with a bigger, gold one for a crit, so the 20% is felt.
+- A crit sound, distinct from the hit.
+- Passives or artifacts that raise the chance (the shrine sets a flat 20%).
+- A crit-hungry artifact that gives something to the player who took the curse.
+
 ## Timeline extras
 
 - Mark each rank of a spell, not only the first, as small ticks on the stem.

@@ -75,6 +75,9 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
 | `SHR` | `twin`: name, icon `🗿`, colour `#E8C766`, boon and curse text | The table of shrines. One entry today; a new one is a row here plus its effect (D69) |
+| `CRITC` / `CRITM` | .2 / 1.5 | Critical hit chance and multiple, live once `G.cs.crit` is set. Rolled in `hurt()`; `hurt(e,d,c,src,nc)` takes `nc` for hits that never crit: Eviscerate, the shield burst, a burn tick (D72) |
+| `shOk(k)` | predicate | Whether a shrine of kind `k` may stand or answer: its bargain not yet taken, and for `twin` a skill with one path |
+| `G.st.crits` / `G.st.critX` | counters | Critical hits landed and the extra damage they added, shown in Run details |
 | `SHR1` / `SHRT` | 120 / 150 | Seconds to the first shrine, and between shrines |
 | `HF(k,b)` | helper | Does the player hold path `b` of skill `k`, as first (`p.br`) or second (`p.br2`) path. Every fork check goes through it |
 | `AFH(e,k)` / `AFN` / `AFI` | helpers | Does elite `e` carry affix `k` as `af` or `af2`; its joined name; its joined icons. Every affix check goes through them |

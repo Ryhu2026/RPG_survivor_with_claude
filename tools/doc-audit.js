@@ -170,16 +170,16 @@ check('right-click is refused and held keys dropped',/addEventListener\('context
 // --- Shrines (D69). Each line is asserted where it is applied, not just declared.
 const SH1=num(/SHR1=(\d+)/),SHT=num(/SHRT=(\d+)/);
 check('shrines: 120s to the first, 150s between',SH1==='120'&&SHT==='150'&&/\*\*120 seconds\*\*/.test(docs['SPELLS.md'])&&/\*\*150 seconds\*\*/.test(docs['SPELLS.md']),SH1+' '+SHT);
-check('shrines spawn off-screen, one at a time, until the bargain is taken',/G\.shT-=dt;if\(G\.shT<=0&&!G\.sh\.length&&!G\.cs\.twin&&twinPool\(\)\.length\)\{G\.shT=SHRT/.test(src)&&/G\.sh\.push\(\{x,y,k:'twin',sh:1,lock:0\}\)/.test(src));
-check('touching a shrine asks, and a refused one stays locked until you leave',/d2<40\*40&&S==='play'&&twinPool\(\)\.length\)\{G\.shr=q/.test(src)&&/if\(q\.lock\)\{if\(d2>140\*140\)q\.lock=0\}/.test(src)&&/else if\(c\.t==='shR'\)\{if\(G\.shr\)G\.shr\.lock=1/.test(src));
+check('shrines spawn off-screen, one at a time, until the bargain is taken',/G\.shT-=dt;if\(G\.shT<=0&&!G\.sh\.length\)\{const ok=Object\.keys\(SHR\)\.filter\(shOk\)/.test(src)&&/G\.shT=SHRT;G\.sh\.push\(\{x,y,k:ok\[/.test(src));
+check('touching a shrine asks, and a refused one stays locked until you leave',/d2<40\*40&&S==='play'&&shOk\(q\.k\)\)\{G\.shr=q/.test(src)&&/if\(q\.lock\)\{if\(d2>140\*140\)q\.lock=0\}/.test(src)&&/else if\(c\.t==='shR'\)\{if\(G\.shr\)G\.shr\.lock=1/.test(src));
 check('the price is charged: accepting sets the curse',/if\(c\.t==='shA'\)\{G\.cs\[c\.k\]=1;/.test(src));
 check('the boon is paid at once, as a choice among paths already taken',/else if\(c\.t==='br2'\)\{p\.br2\[c\.k\]=c\.b/.test(src)&&/el=twinPool\(\)/.test(src)&&/choices=el\.map\(k=>\(\{t:'br2'/.test(src)&&/twinOffer\(\);return\}/.test(src)&&!/\bp\.tw\b/.test(src));
-check('a shrine neither appears nor answers until a skill has one path',/!G\.cs\.twin&&twinPool\(\)\.length\)\{G\.shT=SHRT/.test(src)&&/S==='play'&&twinPool\(\)\.length\)\{G\.shr=q/.test(src)&&/Object\.keys\(BR\)\.filter\(k=>\(p\.sp\[k\]\|\|0\)>=5&&p\.br\[k\]&&!p\.br2\[k\]\)/.test(src)&&/until at least one skill has taken a path/.test(docs['SPELLS.md']));
+check('a shrine neither appears nor answers until a skill has one path',/const shOk=k=>!G\.cs\[k\]&&\(k!=='twin'\|\|twinPool\(\)\.length\)/.test(src)&&/S==='play'&&shOk\(q\.k\)\)\{G\.shr=q/.test(src)&&/Object\.keys\(BR\)\.filter\(k=>\(p\.sp\[k\]\|\|0\)>=5&&p\.br\[k\]&&!p\.br2\[k\]\)/.test(src)&&/until at least one skill has taken a path/.test(docs['SPELLS.md']));
 check('elites roll a different second affix under the curse',/if\(el&&ne\.af&&G\.cs\.twin\)\{const o=AFFK\.filter\(q=>q!==ne\.af\)/.test(src)&&/ne\.af2=o\[/.test(src));
 check('every fork read goes through HF, every affix read through AFH',!/\bp\.br\.\w+\s*===/.test(src)&&!/\b(e|w)\.af\s*===\s*'/.test(src)&&/const HF=/.test(src)&&/const AFH=/.test(src));
 check('Warchief is not an else-if behind Warder',!/else if\(AFH\(w,'chief'\)/.test(src)&&/if\(AFH\(w,'chief'\)\)for/.test(src));
 check('a second affix gets its own mark and its own name',/if\(e\.af2\)affix\(e,t,e\.af2\)/.test(src)&&/AFI\(e\)\+' '\+AFN\(e\)/.test(src));
-check('the curse is shown while it is on',/SHR\[k\]\.tag,14,76/.test(src));
+check('every curse taken is shown while it is on, one line each',/SHR\[k\]\.tag,14,ty\);ty\+=16/.test(src));
 check('shrines are in all the documents',/## Shrines and Twin Paths/.test(docs['SPELLS.md'])&&/### The shrine's curse/.test(docs['ENEMIES.md'])&&/Shrine of Twin Paths/.test(docs['README.md'])&&/\| `SHR` \|/.test(docs['REFERENCE.md'])&&/## More shrines/.test(docs['IDEAS.md']));
 // --- The end-screen timeline (D70). Recording and drawing are asserted where they happen.
 check('timeline: a spell is marked when first taken, an evolution at rank 5 with no fork',/if\(!p\.sp\[c\.k\]\)mark\('sp',SP\[c\.k\]\.n,SP\[c\.k\]\.ic\)/.test(src)&&/if\(p\.sp\[c\.k\]===5&&!BR\[c\.k\]\)mark\('ev',SP\[c\.k\]\.ev/.test(src));
@@ -189,6 +189,15 @@ check('timeline: every marker kind has a colour',['sp','ev','br','ar','sh','bs',
 check('timeline: it is drawn on the end screen, above the best runs, and the table follows its height',/drawTimeline\(W\/2-tlW\/2,top\+172,tlW\)/.test(src)&&/ty=top\+172\+hT\+46/.test(src)&&/runs\.slice\(0,n5\)\.forEach/.test(src));
 check('timeline: stems may not cross pills, and a crowded run goes compact with hover names',/if\(o\.sd===sd&&o\.lv<lv&&x>o\.r\.left-3&&x<o\.r\.right\+3\)continue search/.test(src)&&/if\(o\.sd===sd&&o\.lv>lv&&o\.x>r\.left-3&&o\.x<r\.right\+3\)continue search/.test(src)&&/o\.r\.left<r\.right\+6&&o\.r\.right>r\.left-6\)continue search/.test(src)&&/const tlFit=w=>\{const L=tlLayout\(w,0\);return L\.over\?tlLayout\(w,1\):L\}/.test(src)&&/tlHits\.push\(/.test(src)&&/mx>=q\.x0&&mx<=q\.x1/.test(src));
 check('timeline: it is in the documents',/\*\*Your run\*\*/.test(docs['README.md'])&&/`G\.tl` \/ `mark\(k,n,ic\)`/.test(docs['REFERENCE.md'])&&/## D70: The end-screen timeline/.test(docs['DECISIONS.md'])&&/## Timeline extras/.test(docs['IDEAS.md']));
+// --- Keen Edges and critical hits (D72). The roll, the multiple, its limits and the price are each asserted where they are applied.
+check('shrines: two kinds, each a boon and a curse with a name',['twin','crit'].every(k=>new RegExp("\\b"+k+":\\{n:'Shrine of [^']+',ic:.+?boon:'[^']+',curse:'[^']+'","s").test(src.slice(src.indexOf('const SHR='),src.indexOf('const SHRT=')))));
+const CC=num(/CRITC=([\d.]+)/),CM=num(/CRITM=([\d.]+)/);
+check('critical hits: 20% chance for x1.5, as documented',CC==='.2'&&CM==='1.5'&&/\*\*20%\*\*/.test(docs['SPELLS.md'])&&/\*\*50% more\*\*/.test(docs['SPELLS.md']),CC+' '+CM);
+check('critical hits: rolled and applied in hurt(), only once the bargain is taken',/const cr=G\.cs\.crit&&!nc&&Math\.random\(\)<CRITC;if\(cr\)d\*=CRITM;/.test(src));
+check('critical hits: health-pegged hits never crit (execute, shield burst, burn tick)',/'#ff3b5c','evisc',1\)/.test(src)&&/'#FFC24D','shield',1\)/.test(src)&&/'#ff7a3d','fire',1\)/.test(src)&&/execute/i.test(docs['SPELLS.md']));
+check('critical hits: counted, with the extra damage they added, and shown in Run details',/G\.st\.crits\+\+;G\.st\.critX\+=Math\.min\(d,e\.hp\)\*\(1-1\/CRITM\)/.test(src)&&/if\(G\.cs\.crit\)cy=statRow\(lx,cy,lw,ly,lh,'Critical hits'/.test(src));
+check('Keen Edges curse: the 5-minute artifact no longer surfaces, the clock still runs',/G\.boon\+=300;if\(!G\.cs\.crit\)\{G\.msg=\{s:'An artifact surfaces',t:3\};offer\('art'\)\}/.test(src));
+check('Keen Edges and Twin Paths are in all the documents',/## Shrine of Keen Edges/.test(docs['SPELLS.md'])&&/\| `CRITC` \/ `CRITM` \|/.test(docs['REFERENCE.md'])&&/## D72: /.test(docs['DECISIONS.md'])&&/Keen Edges/.test(docs['README.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);

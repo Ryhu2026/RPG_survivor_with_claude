@@ -331,7 +331,7 @@ Every entry below is also in the game, on the **Glossary** screen reachable from
 
 ## Shrines and Twin Paths
 
-A **Shrine of Twin Paths** stands somewhere on the map: the first appears **120 seconds** into a run, or as soon after as a skill of yours has taken one path, and while none is standing and its bargain has not been taken, another follows **150 seconds** after the last. It appears like a chest, 550 to 900 pixels away, shows on the minimap as a pink dot and at the screen edge as a pink arrow, and is claimed by walking onto it. Only one stands at a time, and once its bargain is taken no more appear.
+A shrine stands somewhere on the map: the first appears **120 seconds** into a run, and while none is standing, another follows **150 seconds** after the last. There are two kinds, the **Shrine of Twin Paths** (below) and the [**Shrine of Keen Edges**](#shrine-of-keen-edges); each time one appears, it is picked at random from the kinds whose bargain you have not yet taken and which can be offered. Twin Paths can be offered only once a skill of yours has taken one path, so while that is not true every shrine is a Keen Edges. A shrine appears like a chest, 550 to 900 pixels away, shows on the minimap as a pink dot and at the screen edge as a pink arrow, and is claimed by walking onto it. Only one stands at a time, each bargain can be taken once, and when both have been taken no more appear. The first section below applies to Twin Paths; the cards and the refusal are the same for both.
 
 Touching it asks a question with two cards:
 
@@ -345,6 +345,16 @@ Touching it asks a question with two cards:
 A skill holding two paths shows both names (`Barrage + Lance`) and both icons on its skill bar slot and tooltip, and its Run details row. Both paths take effect in full, at the same time: Barrage's three missiles each pierce four foes, Immolation's burning fireballs also call meteors, Aegis Nova's burst and Bulwark's shove happen together.
 
 **Not measured.** No sweep has been run with twin paths. The pair most likely to be too strong is **Mirror Image**, where Twin Phantoms and Echo of the Caster together give **two images each at 50%**, which is the full-power copy D51 measured as +46% damage and tripled survival. It is in on purpose, as the user's request was "both forks on a skill", and the curse is the price; if a bot sweep shows it dominates, restrict that pair rather than the shrine ([D69](DECISIONS.md#d69-the-shrine-a-boon-you-pay-for)).
+
+## Shrine of Keen Edges
+
+**Boon: critical hits.** Once taken, every hit from your own damage has a **20%** chance to be a critical hit, which deals **50% more** damage than it would have. The roll is made on each hit separately: a Chain Lightning that jumps four times rolls four times, a Frost Cone rolls on every tick it lands, a Thorn Wreath leaf on every pass. A critical hit is marked by a small gilt spark on the target. It is multiplied before an Ironhide's 25% reduction, so the two combine; the heart-core's bonus on Bramblewrath applies as well. Mirror Image's bolts, Twin Phantoms' and Echo of the Caster's all roll like any other hit.
+
+**Hits that never crit.** Hits whose size is a share of the target's own health, not of your damage: **Eviscerate** (it is an execute; its wound to Bramblewrath is 8% of his maximum), the **Arcane Shield's** burst, and a **burn tick**. A crit on any of them would be a bonus the design never offered, and on a percentage hit it would be unbounded by your build.
+
+**Curse: no more artifacts.** The 5-minute artifact no longer surfaces for the rest of the run. The 5-minute clock keeps running, so the artifacts already held are unaffected, and treasure chests still give ordinary upgrades. Taken early, this costs you every artifact; taken late, only the ones still to come. A pink line under the health bar says the curse is on.
+
+**Run details** gains a row, **Critical hits**, with how many landed and how much extra damage they added. **Not measured:** the value of the boon against the artifacts it replaces; see [D72](DECISIONS.md#d72-keen-edges-and-critical-hits).
 
 ## How upgrades are offered
 
