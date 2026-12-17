@@ -182,8 +182,6 @@ The shrine system is a table (`SHR`) and one `shA` card, so a second kind is a r
 
 ## Critical hits
 
-- Floating damage numbers with a bigger, gold one for a crit, so the 20% is felt.
-- A crit sound, distinct from the hit.
 - Passives or artifacts that raise the chance (the shrine sets a flat 20%).
 - A crit-hungry artifact that gives something to the player who took the curse.
 
