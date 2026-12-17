@@ -182,10 +182,8 @@ The shrine system is a table (`SHR`) and one `shA` card, so a second kind is a r
 
 ## Timeline extras
 
-- Passives as a count on the axis ("Arcane Power x6") rather than as pills (D70).
 - Mark each rank of a spell, not only the first, as small ticks on the stem.
 - Keep the timeline with the run record so the best-runs table can open any past run's story.
-- A tap target for touch, where there is no hover.
 
 ## A thorn patch under the player
 
