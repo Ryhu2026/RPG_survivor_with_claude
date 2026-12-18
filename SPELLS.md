@@ -331,7 +331,7 @@ Every entry below is also in the game, on the **Glossary** screen reachable from
 
 ## Shrines and Twin Paths
 
-A shrine stands somewhere on the map: the first appears **120 seconds** into a run, and while none is standing, another follows **150 seconds** after the last. There are two kinds, the **Shrine of Twin Paths** (below) and the [**Shrine of Keen Edges**](#shrine-of-keen-edges); each time one appears, it is picked at random from the kinds whose bargain you have not yet taken and which can be offered. Twin Paths can be offered only once a skill of yours has taken one path, so while that is not true every shrine is a Keen Edges. A shrine appears like a chest, 550 to 900 pixels away, shows on the minimap as a pink dot and at the screen edge as a pink arrow, and is claimed by walking onto it. Only one stands at a time, each bargain can be taken once, and when both have been taken no more appear. The first section below applies to Twin Paths; the cards and the refusal are the same for both.
+A shrine stands somewhere on the map: the first appears **120 seconds** into a run, and while none is standing, another follows **150 seconds** after the last. There are three kinds, the **Shrine of Twin Paths** (below), the [**Shrine of Keen Edges**](#shrine-of-keen-edges) and the [**Shrine of Many Roads**](#shrine-of-many-roads); each time one appears, it is picked at random from the kinds whose bargain you have not yet taken and which can be offered. Twin Paths can be offered only once a skill of yours has taken one path; until then the other kinds are drawn. A shrine appears like a chest, 550 to 900 pixels away, and is claimed by walking onto it. **Its kind can be read from afar:** a badge floats over the stone with its icon and short name (*Twin Paths*, *Keen Edges*, *Many Roads*), the pink arrow at the screen edge carries the same icon beside it, and so does its pink dot on the minimap ([D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves)). Only one stands at a time, each bargain can be taken once, and when all three have been taken no more appear. The first section below applies to Twin Paths; the cards and the refusal are the same for both.
 
 Touching it asks a question with two cards:
 
@@ -355,6 +355,12 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 **Curse: no more artifacts.** The 5-minute artifact no longer surfaces for the rest of the run. The 5-minute clock keeps running, so the artifacts already held are unaffected, and treasure chests still give ordinary upgrades. Taken early, this costs you every artifact; taken late, only the ones still to come. A pink line under the health bar says the curse is on.
 
 **Run details** gains a row, **Critical hits**, with how many landed and how much extra damage they added. **Not measured:** the value of the boon against the artifacts it replaces; see [D72](DECISIONS.md#d72-keen-edges-and-critical-hits).
+
+## Shrine of Many Roads
+
+**Boon: four cards instead of three.** Once taken, every offer holds **four** choices: level-ups, treasure chests, an elite's chest and the 5-minute artifact (four artifacts to choose from). The keys **1** to **4** pick them. Rarity is rolled per card exactly as before, so a fourth card is a fourth draw from the same weights. It does not touch the shrine's own screens or the choice of a path, which are not draws from a pool.
+
+**Curse: the map goes dark.** For the rest of the run the **minimap is not drawn**, and neither are the **arrows at the edge of the screen that point to treasure chests and to shrines**. Bramblewrath's arrow stays: the end of the run is announced by the game and is not a thing to find. A pink line under the health bar says the curse is on. Chests and shrines still stand where they stood, glowing; you just have to look for them. **Not measured:** the value of a fourth card against the search for chests; see [D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves).
 
 ## How upgrades are offered
 

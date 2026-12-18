@@ -74,14 +74,15 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170 |
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
-| `SHR` | `twin`: name, icon `🗿`, colour `#E8C766`, boon and curse text | The table of shrines. One entry today; a new one is a row here plus its effect (D69) |
+| `SHR` | `twin` `🗿` `#E8C766`, `crit` `🎯` `#FFE27A`, `roads` `🧭` `#C7A6FF`: name, short name `s` (the badge), icon, colour, boon and curse text | The table of shrines. A new one is a row here plus its effect and a sigil in `drawShrine` (D69, D79) |
+| `CHN()` | 3, or 4 once `G.cs.roads` | How many cards every offer holds. Read in `offer()` for upgrades, chests and artifacts (D79) |
 | `CRITC` / `CRITM` | .2 / 1.5 | Critical hit chance and multiple, live once `G.cs.crit` is set. Rolled in `hurt()`; `hurt(e,d,c,src,nc)` takes `nc` for hits that never crit: Eviscerate, the shield burst, a burn tick (D72) |
 | `shOk(k)` | predicate | Whether a shrine of kind `k` may stand or answer: its bargain not yet taken, and for `twin` a skill with one path |
 | `G.st.crits` / `G.st.critX` | counters | Critical hits landed and the extra damage they added, shown in Run details |
 | `SHR1` / `SHRT` | 120 / 150 | Seconds to the first shrine, and between shrines |
 | `HF(k,b)` | helper | Does the player hold path `b` of skill `k`, as first (`p.br`) or second (`p.br2`) path. Every fork check goes through it |
 | `AFH(e,k)` / `AFN` / `AFI` | helpers | Does elite `e` carry affix `k` as `af` or `af2`; its joined name; its joined icons. Every affix check goes through them |
-| `G.cs` / `G.sh` / `p.br2` | state | Curses taken (`{twin:1}`), shrines standing, the second paths |
+| `G.cs` / `G.sh` / `p.br2` | state | Curses taken (`{twin:1,crit:1,roads:1}`; `roads` is read by `CHN()`, the minimap call and the world arrows), shrines standing, the second paths |
 | `LVLOCK` / `lvOpen()` | 350 ms | A choice screen ignores mouse and keys for this long after it opens, and a click makes one pick, not a loop over the next screen's cards (D75) |
 | `twinPool()` | `[skill keys]` | Skills with one path and not two; a shrine spawns and answers only while this is non-empty (D71) |
 | `BOSS.spd` | 90 | Bramblewrath's walking speed before enrage; `min(SPDCAP, 90×(1+0.3E))` after (D68) |

@@ -131,7 +131,7 @@ The shrine system is a table (`SHR`) and one `shA` card, so a second kind is a r
 - **Shrine of Glass:** a large damage bonus; your maximum health is cut. Overlaps Crystal Edge, which may be reason enough not to.
 - **Shrine of Plenty:** gems pay double; the horde spawns 20% faster. The cleanest trade, and a good first one to add.
 - **A curse that eases.** A curse for the whole run is harsh late; one that fades after a boss kill or after N minutes would let shrines be offered more often.
-- **Shrines on the minimap with their name**, and a glossary entry once there are several.
+- **A glossary entry for shrines**, now that there are three. Their kind already shows as an icon on the minimap and arrow, and as a named badge in the world ([D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves)); the minimap carries no name.
 - **Twin Paths and Mirror Image** may need the restriction noted in `SPELLS.md` once a sweep is run.
 
 ## Timeline extras

@@ -64,14 +64,21 @@ const AFN=e=>AFF[e.af][0]+(e.af2?' \u00B7 '+AFF[e.af2][0]:''),AFI=e=>AFF[e.af][1
 const HF=(k,b)=>{const q=G.p;return q.br[k]===b||(q.br2!==undefined&&q.br2[k]===b)};
 // --- Shrines (D69). A bargain: a boon now, a curse for the rest of the run.
 // They appear like chests, but taking one is a choice, and refusing leaves it standing.
-const SHR={twin:{n:'Shrine of Twin Paths',ic:'\u{1F5FF}',c:'#E8C766',
+const SHR={twin:{n:'Shrine of Twin Paths',s:'Twin Paths',ic:'\u{1F5FF}',c:'#E8C766',
  boon:'Both paths of a skill',curse:'Elites gain a second affix',
  tag:'Twin Paths curse \u2014 elites bear a second affix',
  msg:'The shrine takes its price \u2014 elites now bear a second affix'},
- crit:{n:'Shrine of Keen Edges',ic:'\u{1F3AF}',c:'#FFE27A',
+ crit:{n:'Shrine of Keen Edges',s:'Keen Edges',ic:'\u{1F3AF}',c:'#FFE27A',
  boon:'20% chance to hit for 50% more',curse:'No more artifacts surface',
  tag:'Keen Edges curse \u2014 no more artifacts',
- msg:'The shrine takes its price \u2014 artifacts will no longer surface'}};
+ msg:'The shrine takes its price \u2014 artifacts will no longer surface'},
+ roads:{n:'Shrine of Many Roads',s:'Many Roads',ic:'\u{1F9ED}',c:'#C7A6FF',
+ boon:'Four choices instead of three',curse:'The minimap and the treasure arrows go dark',
+ tag:'Many Roads curse \u2014 no minimap, no treasure arrows',
+ msg:'The shrine takes its price \u2014 the map goes dark'}};
+// Many Roads (D79): every offer holds CHN() cards. The curse is read where the
+// minimap and the world arrows are drawn.
+const CHN=()=>G.cs.roads?4:3;
 // A critical hit (D72): once the Keen Edges bargain is taken, every hit that
 // comes from your own damage has this chance to land for this multiple.
 const CRITC=.2,CRITM=1.5;
@@ -327,6 +334,8 @@ ctx.globalAlpha=dim2*(.7+.3*pu);
 ctx.strokeStyle=kc;ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,y-18,12,0,TAU);ctx.stroke();
 if(k==='crit'){ctx.fillStyle='#FFF6D0';ctx.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=i%2?3.2:10;ctx.lineTo(x+Math.cos(a)*r,y-18+Math.sin(a)*r)}ctx.closePath();ctx.fill();
  ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.18)*18,y-18+Math.sin(a+.18)*18);ctx.lineTo(x+Math.cos(a-.18)*18,y-18+Math.sin(a-.18)*18);ctx.closePath();ctx.fill()}}
+else if(k==='roads'){ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.2)*19,y-18+Math.sin(a+.2)*19);ctx.lineTo(x+Math.cos(a-.2)*19,y-18+Math.sin(a-.2)*19);ctx.closePath();ctx.fill()}
+ ctx.strokeStyle='#F2EBD3';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-8,y-18);ctx.lineTo(x+8,y-18);ctx.moveTo(x,y-26);ctx.lineTo(x,y-10);ctx.stroke();ctx.fillStyle='#F2EBD3';ctx.beginPath();ctx.arc(x,y-18,2.4,0,TAU);ctx.fill()}
 else{ctx.strokeStyle='#C8203C';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-18,5.5,0,TAU);ctx.stroke();
 ctx.fillStyle=kc;for(let i=0;i<3;i++){const a=-Math.PI/2+i*TAU/3;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);
  ctx.lineTo(x+Math.cos(a+.2)*18,y-18+Math.sin(a+.2)*18);ctx.lineTo(x+Math.cos(a-.2)*18,y-18+Math.sin(a-.2)*18);ctx.closePath();ctx.fill()}}
@@ -339,6 +348,11 @@ ctx.lineCap='butt';
 // motes rising off the cap
 if(!lock)for(let i=0;i<3;i++){const t2=(tm*.5+i/3)%1;ctx.globalAlpha=(1-t2)*.8;ctx.fillStyle=i%2?'#FF8FB0':kc;
  ctx.beginPath();ctx.arc(x+Math.sin(tm*1.7+i*2)*14,y-52-t2*34,2.2,0,TAU);ctx.fill()}
+// A badge floating over the stone, so the kind reads from across the screen (D79)
+{const sh=SHR[k]||SHR.twin,by=y-104+Math.sin(tm*2+x*.01)*3;ctx.globalAlpha=lock?.6:1;ctx.font='700 13px '+F;
+ const tw=ctx.measureText(sh.s).width,bw=tw+46,bx=x-bw/2;
+ ctx.fillStyle='rgba(12,22,14,.86)';ctx.strokeStyle=kc;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by-14,bw,28,14);ctx.fill();ctx.stroke();
+ icon(sh.ic,bx+18,by+1,17,'center',20);ctx.font='700 13px '+F;ctx.fillStyle=kc;ctx.textAlign='left';ctx.fillText(sh.s,bx+32,by+5);ctx.globalAlpha=1}
 ctx.globalAlpha=1}
 function drawChest(x,y,tm){const Wc=58,L=x-Wc/2,R=x+Wc/2,by=y+21,ly=y-1,dome=ly-20;
 // halo under the chest, so it reads as glowing without bleaching the woodwork
@@ -1211,14 +1225,14 @@ function exShow(s){let o=document.getElementById('exo');if(o)o.remove();
 // CDRB^n reaches the CDRF floor. Offering either past that is a dead card.
 const PSMAX={regen:5,armor:Math.round(ARMCAP/ARMPR),cdr:Math.ceil(Math.log(CDRF)/Math.log(CDRB))};
 function offer(mode){const p=G.p,pool=[];
-if(mode==='art'){const a=Object.keys(ART).sort(()=>Math.random()-.5).slice(0,3);
+if(mode==='art'){const a=Object.keys(ART).sort(()=>Math.random()-.5).slice(0,CHN());
 choices=a.map(k=>({t:'ar',k}));G.art=1;showChoices();return}
 const first=mode==='first';
 for(const k in SP)if((p.sp[k]||0)<5&&!(first&&!DMGSP[k]))pool.push({t:'sp',k});
 if(!first)for(const k in PS)if(!PSMAX[k]||(p.ps[k]||0)<PSMAX[k])pool.push({t:'ps',k});
-if(first)choices=pool.sort(()=>Math.random()-.5).slice(0,3);else{choices=[];const bt={c:[],u:[],r:[]},fb={r:['r','u','c'],u:['u','c','r'],c:['c','u','r']};
+if(first)choices=pool.sort(()=>Math.random()-.5).slice(0,CHN());else{choices=[];const bt={c:[],u:[],r:[]},fb={r:['r','u','c'],u:['u','c','r'],c:['c','u','r']};
 for(const o of pool)bt[RAR[o.k]].push(o);
-while(choices.length<3){const t=Math.random()<RCH.r?'r':Math.random()<RCH.u?'u':'c';let got=null;
+while(choices.length<CHN()){const t=Math.random()<RCH.r?'r':Math.random()<RCH.u?'u':'c';let got=null;
 for(const f of fb[t]){const a=bt[f];if(a.length){got=a.splice(Math.floor(Math.random()*a.length),1)[0];break}}
 if(!got)break;choices.push(got)}}
 showChoices()}
@@ -1700,13 +1714,14 @@ ctx.beginPath();ctx.arc(sx,sy,.9+f.s*1.4,0,TAU);ctx.fill()}}
 ctx.globalAlpha=1}
 for(const e of G.en)drawEnemy(e);
 drawPlayer();
-for(const c of (G.bs?G.ch.concat(G.sh,[G.bs]):G.ch.concat(G.sh))){const dx=c.x-G.p.x,dy=c.y-G.p.y;
+for(const c of (G.cs.roads?(G.bs?[G.bs]:[]):G.bs?G.ch.concat(G.sh,[G.bs]):G.ch.concat(G.sh))){const dx=c.x-G.p.x,dy=c.y-G.p.y;
 if(Math.abs(dx)<W/2-46&&Math.abs(dy)<H/2-46)continue;
 const a=Math.atan2(dy,dx),pz=.62+.22*Math.sin(tm*4);
 ctx.save();ctx.translate(G.p.x+Math.cos(a)*64,G.p.y+Math.sin(a)*64);ctx.rotate(a);
 ctx.globalAlpha=pz;ctx.fillStyle=c===G.bs?'#A8FF4D':c.sh?'#FF8FB0':'#ffd36e';ctx.strokeStyle='rgba(60,34,8,.5)';ctx.lineWidth=1.5;
 ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-6,-7);ctx.lineTo(-2,0);ctx.lineTo(-6,7);ctx.closePath();
-ctx.fill();ctx.stroke();ctx.globalAlpha=1;ctx.restore()}
+ctx.fill();ctx.stroke();ctx.globalAlpha=1;ctx.restore();
+if(c.sh){ctx.globalAlpha=pz;icon(SHR[c.k].ic,G.p.x+Math.cos(a)*92,G.p.y+Math.sin(a)*92,17,'center',20);ctx.globalAlpha=1}}
 for(const c of G.cls){ctx.globalAlpha=Math.min(1,c.t)*.75;ctx.globalCompositeOperation='lighter';gl(c.x,c.y,54,'#ffb3f0',.5);ctx.globalCompositeOperation='source-over';
 ctx.fillStyle='#d98ac4';ctx.beginPath();ctx.arc(c.x,c.y+4,14,0,TAU);ctx.fill();ctx.fillStyle='#ffd9b8';ctx.beginPath();ctx.arc(c.x,c.y-4,8,0,TAU);ctx.fill();
 ctx.fillStyle='#ffb3f0';ctx.beginPath();ctx.ellipse(c.x,c.y-9,15,5,0,0,TAU);ctx.fill();ctx.beginPath();ctx.moveTo(c.x-10,c.y-10);ctx.lineTo(c.x+3,c.y-34);ctx.lineTo(c.x+10,c.y-10);ctx.fill();ctx.globalAlpha=1}
@@ -1925,11 +1940,11 @@ function minimap(){const p=G.p,Z=130,x=W-Z-26,y=60,c=Z/2,k=(c-6)/1000;ctx.save()
 ctx.fillStyle='rgba(15,40,25,.65)';ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-c,-c,Z,Z,6);ctx.fill();ctx.stroke();
 ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;ctx.beginPath();for(let i=1;i<3;i++){const o=-c+Z*i/3;ctx.moveTo(o,-c);ctx.lineTo(o,c);ctx.moveTo(-c,o);ctx.lineTo(c,o)}ctx.stroke();
 ctx.fillStyle='#fff';ctx.font='700 11px '+FN;ctx.textAlign='center';ctx.fillText('N',0,-c-4);ctx.fillText('S',0,c+13);ctx.fillText('E',c+10,4);ctx.fillText('W',-c-10,4);
-const dot=(wx,wy,col,arrow)=>{let dx=(wx-p.x)*k,dy=(wy-p.y)*k;const lim=c-8,m=Math.max(Math.abs(dx),Math.abs(dy));
-if(m>lim){if(arrow){const s=(c-9)/m,a=Math.atan2(dy,dx);ctx.save();ctx.translate(dx*s,dy*s);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-5,-7);ctx.lineTo(-5,7);ctx.fill();ctx.restore();return}dx*=lim/m;dy*=lim/m}
-ctx.fillStyle=col;ctx.beginPath();ctx.arc(dx,dy,4,0,TAU);ctx.fill()};
+const dot=(wx,wy,col,arrow,ic)=>{let dx=(wx-p.x)*k,dy=(wy-p.y)*k;const lim=c-8,m=Math.max(Math.abs(dx),Math.abs(dy));
+if(m>lim){if(arrow){const s=(c-9)/m,a=Math.atan2(dy,dx);ctx.save();ctx.translate(dx*s,dy*s);ctx.rotate(a);ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-5,-7);ctx.lineTo(-5,7);ctx.fill();ctx.restore();if(ic)icon(ic,dx*s,dy*s-12,11,'center',14);return}dx*=lim/m;dy*=lim/m}
+ctx.fillStyle=col;ctx.beginPath();ctx.arc(dx,dy,4,0,TAU);ctx.fill();if(ic)icon(ic,dx,dy-10,11,'center',14)};
 for(const e of G.en)if(e.el)dot(e.x,e.y,e.af?AFF[e.af][2]:'#ff6b3d',0);
-if(G.bs)dot(G.bs.x,G.bs.y,'#A8FF4D',1);for(const h of G.ch)dot(h.x,h.y,'#ffd36e',1);for(const h of G.sh)dot(h.x,h.y,'#FF8FB0',1);
+if(G.bs)dot(G.bs.x,G.bs.y,'#A8FF4D',1);for(const h of G.ch)dot(h.x,h.y,'#ffd36e',1);for(const h of G.sh)dot(h.x,h.y,'#FF8FB0',1,SHR[h.k].ic);
 ctx.fillStyle='#fff';ctx.strokeStyle='#8fe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,4,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}
 function wrap(t,x,y,w,lh){let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){ctx.fillText(l,x,y);y+=lh;l=wd}else l=n}ctx.fillText(l,x,y);return y+lh}
 function card(i,c){const[x,y,w,h]=cr(i),p=G.p,hov=mx>=x&&mx<=x+w&&my>=y&&my<=y+h;let col,ic,name,sub,desc;
@@ -2208,7 +2223,7 @@ ctx.globalAlpha=1;
 if(best){ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#E8C97A';
  ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,qy+qh+Math.round(72*S0))}
 if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();return}
-const p=G.p;world(p.x-W/2,p.y-H/2);hud();minimap();if(S==='play')flyout();
+const p=G.p;world(p.x-W/2,p.y-H/2);hud();if(!G.cs.roads)minimap();if(S==='play')flyout();
 if(S==='level'){dim();ctx.fillStyle='#fff';title(G.shr?SHR[G.shr.k].n:G.twin?'Twin Paths — claim a second path':G.brFor?SP[G.brFor].n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
 else if(S==='pause'){dim(.72);title('Paused',H/2-142,42);
 kbButton(H/2-96);
