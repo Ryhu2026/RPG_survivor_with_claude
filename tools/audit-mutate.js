@@ -129,6 +129,7 @@ const M=[
  ['a shrine badge has no name', s=>s.replace("ctx.fillText(sh.s,bx+32,by+5)","0")],
  ['the shrine arrow has no icon', s=>s.replace("if(c.sh){ctx.globalAlpha=pz;icon(SHR[c.k].ic,","if(0){ctx.globalAlpha=pz;icon(SHR[c.k].ic,")],
  ['the minimap shrine has no icon', s=>s.replace("'#FF8FB0',1,SHR[h.k].ic);","'#FF8FB0',1);")],
+ ['a shrine sigil rides high on the stone', s=>s.replace('const sy=y-13;','const sy=y-18;')],
  ['moments never merge into a pill', s=>s.replace("if(m>1&&g&&!solo(e)&&!solo(g.es[0])&&X(e.t)-X(g.es[0].t)<28)g.es.push(e);else groups.push({es:[e]})","groups.push({es:[e]})")],
  ['the death may merge into a group', s=>s.replace("const solo=e=>e.k==='death'||e.k==='win'||e.k==='bs',","const solo=e=>0,")],
  ['a group names only its first moment', s=>s.replace("q.es.slice(0,12)","q.es.slice(0,1)")],

@@ -327,15 +327,16 @@ ctx.strokeStyle='rgba(20,22,18,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveT
 ctx.fillStyle='rgba(88,128,60,.62)';for(const[mx2,my2,mr]of[[-18,y+8,9],[14,y-34,6],[-12,y-38,5]]){ctx.beginPath();ctx.ellipse(x+(mx2>-30&&mx2<30?mx2:0),my2,mr,mr*.5,0,0,TAU);ctx.fill()}
 // the sigil: Twin Paths is a gilt ring, a crimson heart and three thorns;
 // Keen Edges is a pale ring around a four-pointed star, a blade seen end-on
+const sy=y-13;   // the middle of the stone between cap (y-37) and plinth (y+10), D79
 ctx.globalAlpha=dim2*(.7+.3*pu);
-ctx.strokeStyle=kc;ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,y-18,12,0,TAU);ctx.stroke();
-if(k==='crit'){ctx.fillStyle='#FFF6D0';ctx.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=i%2?3.2:10;ctx.lineTo(x+Math.cos(a)*r,y-18+Math.sin(a)*r)}ctx.closePath();ctx.fill();
- ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.18)*18,y-18+Math.sin(a+.18)*18);ctx.lineTo(x+Math.cos(a-.18)*18,y-18+Math.sin(a-.18)*18);ctx.closePath();ctx.fill()}}
-else if(k==='roads'){ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.2)*19,y-18+Math.sin(a+.2)*19);ctx.lineTo(x+Math.cos(a-.2)*19,y-18+Math.sin(a-.2)*19);ctx.closePath();ctx.fill()}
- ctx.strokeStyle='#F2EBD3';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-8,y-18);ctx.lineTo(x+8,y-18);ctx.moveTo(x,y-26);ctx.lineTo(x,y-10);ctx.stroke();ctx.fillStyle='#F2EBD3';ctx.beginPath();ctx.arc(x,y-18,2.4,0,TAU);ctx.fill()}
-else{ctx.strokeStyle='#C8203C';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-18,5.5,0,TAU);ctx.stroke();
-ctx.fillStyle=kc;for(let i=0;i<3;i++){const a=-Math.PI/2+i*TAU/3;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,y-18+Math.sin(a)*12);
- ctx.lineTo(x+Math.cos(a+.2)*18,y-18+Math.sin(a+.2)*18);ctx.lineTo(x+Math.cos(a-.2)*18,y-18+Math.sin(a-.2)*18);ctx.closePath();ctx.fill()}}
+ctx.strokeStyle=kc;ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,sy,12,0,TAU);ctx.stroke();
+if(k==='crit'){ctx.fillStyle='#FFF6D0';ctx.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=i%2?3.2:10;ctx.lineTo(x+Math.cos(a)*r,sy+Math.sin(a)*r)}ctx.closePath();ctx.fill();
+ ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,sy+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.18)*18,sy+Math.sin(a+.18)*18);ctx.lineTo(x+Math.cos(a-.18)*18,sy+Math.sin(a-.18)*18);ctx.closePath();ctx.fill()}}
+else if(k==='roads'){ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,sy+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.2)*19,sy+Math.sin(a+.2)*19);ctx.lineTo(x+Math.cos(a-.2)*19,sy+Math.sin(a-.2)*19);ctx.closePath();ctx.fill()}
+ ctx.strokeStyle='#F2EBD3';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-8,sy);ctx.lineTo(x+8,sy);ctx.moveTo(x,sy-8);ctx.lineTo(x,sy+8);ctx.stroke();ctx.fillStyle='#F2EBD3';ctx.beginPath();ctx.arc(x,sy,2.4,0,TAU);ctx.fill()}
+else{ctx.strokeStyle='#C8203C';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,sy,5.5,0,TAU);ctx.stroke();
+ctx.fillStyle=kc;for(let i=0;i<3;i++){const a=-Math.PI/2+i*TAU/3;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,sy+Math.sin(a)*12);
+ ctx.lineTo(x+Math.cos(a+.2)*18,sy+Math.sin(a+.2)*18);ctx.lineTo(x+Math.cos(a-.2)*18,sy+Math.sin(a-.2)*18);ctx.closePath();ctx.fill()}}
 ctx.globalAlpha=1;
 // thorn vines climbing both sides
 ctx.lineCap='round';for(const sd of[-1,1]){ctx.strokeStyle='#3E6B2A';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+sd*20,y+12);

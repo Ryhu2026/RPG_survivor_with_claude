@@ -1055,3 +1055,11 @@ Asked for as a quick headless check: take paths, look at the bottom-left bar for
 **Naming from afar.** A shrine was a stone with a small sigil, in two near-identical golds. Now a rounded badge floats over each stone with its icon and short name (`SHR[k].s`), in the shrine's colour; the screen-edge arrow carries the icon beside it; the minimap dot carries the icon above it. The third shrine got a violet (`#C7A6FF`) so that it is not a third gold. The sigil on the stone (a compass cross over four thorns) is for the near view. **Rejected:** recolouring Twin Paths or Keen Edges, which are cited by colour in the documents; names on the minimap (130px is too small for text; an icon is legible there).
 
 **Verified headless on Hard:** offers are 3 before and 4 after, for upgrades and artifacts; the three shrines drawn at once with their badges and two off-screen ones with arrows and minimap icons; after the curse the minimap and the arrows are gone; a real click on the bargain sets the curse and the next offer holds four; key 4 picks the fourth; the four-card screen at 1280x800 and 900x640. **Not verified:** a boss arrow under the curse (the term is one conditional), and a run played with the curse.
+
+## D80: Shrine sigils sat five pixels high
+
+**Reported:** the Many Roads sigil sits slightly high on the stone; asked whether the other two do too.
+
+**Measured, by zooming a render 3x with all three shrines side by side.** All three did, because they share one centre: the sigil was drawn at `y-18`, while the visible face of the stone runs from the bottom of the cap (`y-37`) to the top of the plinth (`y+10`), whose middle is `y-13.5`. The outer thorns, 18px out, therefore nearly touched the cap and left a gap above the plinth.
+
+**Changed:** one centre for all three, `sy=y-13`, used by the ring and every sigil (crit's star, roads' cross, twin's heart and thorns). The thorns now clear the cap and the plinth by the same margin. No size changed. **Not changed:** the floating badge, whose icon was centred in its pill already.
