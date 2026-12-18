@@ -54,6 +54,17 @@ node tools/doc-audit.js     # the docs still describe the game
 node tools/audit-mutate.js  # the audit still catches things
 ```
 
+## Releasing
+
+Work is pushed to the **`DEV`** branch and tested there. **`main`** is only ever moved forward to a commit that is already on `DEV` and has passed the audit, the smoke build and the mutation test:
+
+```
+node tools/release.js dev               # after a commit: doc audit and smoke build, then push DEV
+node tools/release.js promote --yes     # when it has been tested: gates, then fast-forward main
+```
+
+`node tools/release.js status` shows where the two stand. A `pre-push` hook (`ln -sf ../../tools/pre-push .git/hooks/pre-push`, once per clone) refuses any other push to `main`. The reasoning is in [D84](DECISIONS.md#d84-dev-first-and-main-only-by-promotion), the rules for contributors in [CLAUDE.md](CLAUDE.md).
+
 ## Documentation
 
 Five files, each with one job.
