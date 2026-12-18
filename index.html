@@ -611,6 +611,7 @@ const POT={red:{n:'Health Potion',s:'Health',d:'Restores 25% of your maximum hea
  yellow:{n:'Shield Potion',s:'Shield',d:'Recharges your shield at once. Without the Aegis spell it gives one block that does not return',c:'#FFC24D',hi:'#FFF0B0',lo:'#B5601A'},
  blue:{n:'Frost Potion',s:'Frost',d:'Sends out a wave that chills every foe it crosses to half speed for 2 seconds',c:'#3FA0FF',hi:'#A8EEFF',lo:'#4B2FA0'}};
 const POTK=['red','yellow','blue'];
+const POTDBG=1; // DEBUG, TO REVERT: 1 puts the first potion down on the first frame, so its visibility can be judged (D86)
 const POTR=110,POTHOLD=.5,POTT0=180,POTT=180,POTMAX=2,POTFAR=1800,POTHEAL=.25,POTWR=450,POTWS=480,POTCHILL=2;
 // Thorn Wreath forks (D82). LFR widens the resting ring once Thornburst is taken; LFP is the
 // burst's peak reach and is NOT scaled with it, because the Quillback stands at 300 outside every aura.
@@ -916,7 +917,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();RAWC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTDBG?0:POTT0,pw:[],ph:null,boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}

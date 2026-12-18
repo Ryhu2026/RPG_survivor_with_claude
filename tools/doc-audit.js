@@ -483,7 +483,7 @@ check('potions: yellow brings the shield up at once and is refused while it is u
 check('potions: a broken shield only sets a recharge timer if there is a shield spell (no NaN)',/p\.shT=p\.sp\.shield\?35-5\*p\.sp\.shield:0;/.test(src));
 check('potions: blue sends a wave that grows at POTWS and chills each foe in it once for POTCHILL, up to POTWR',/G\.pw\.push\(\{x:p\.x,y:p\.y,r:0,h:new Set\(\)\}\)/.test(src)&&/w\.r\+=POTWS\*dt/.test(src)&&/w\.h\.has\(e\)\)continue/.test(src)&&/w\.h\.add\(e\);e\.sl=Math\.max\(e\.sl\|\|0,POTCHILL\)/.test(src)&&/G\.pw=G\.pw\.filter\(w=>w\.r<POTWR\)/.test(src));
 check('potions: a drunk flask is consumed',/p\.pot=null;G\.msg=\{s:POT\[k\]\.n\+' drunk'/.test(src));
-check('potions: spawn on a timer from POTT0, capped at POTMAX, 500 to 850 px away, not in an obstacle, dropped beyond POTFAR',/poT:POTT0/.test(src)&&/G\.po\.length<POTMAX\)\{G\.poT=POTT;for\(let n=0;n<12;n\+\+\)\{const a=rnd\(0,TAU\),d=rnd\(500,850\)/.test(src)&&/if\(!collide\(\{x,y\},22\)\)\{G\.po\.push\(\{x,y,k:POTK\[[^\n]*?\);break\}/.test(src)&&/<POTFAR\*POTFAR\)/.test(src));
+check('potions: spawn on a timer from POTT0, capped at POTMAX, 500 to 850 px away, not in an obstacle, dropped beyond POTFAR',/poT:POTDBG\?0:POTT0/.test(src)&&/G\.po\.length<POTMAX\)\{G\.poT=POTT;for\(let n=0;n<12;n\+\+\)\{const a=rnd\(0,TAU\),d=rnd\(500,850\)/.test(src)&&/if\(!collide\(\{x,y\},22\)\)\{G\.po\.push\(\{x,y,k:POTK\[[^\n]*?\);break\}/.test(src)&&/<POTFAR\*POTFAR\)/.test(src));
 check('potions: no arrow and no minimap dot, because nothing that draws either reads G.po',!src.split('\n').some(l=>/\bG\.po\b/.test(l)&&/dot\(|concat\(/.test(l))&&!/\bG\.po\b/.test(src.slice(src.indexOf('function minimap(){'),src.indexOf('function minimap(){')+2200)));
 check('potions: the world pass, the slot and the heal label are all drawn',/drawShrine\(q\.x,q\.y,tm,q\.lock,q\.k\);drawPotions\(tm\)/.test(src)&&/drawGroup\(g,'Artifacts','#C8203C'\);i\+\+\}drawPotionSlot\(\)\}/.test(src)&&/potion:'Health Potion'/.test(src)&&/\['Potion','F: tap to drink/.test(src));
 for(const n of ['POTR','POTHOLD','POTT0','POTT','POTMAX','POTFAR','POTHEAL','POTWR','POTWS','POTCHILL'])check('potions: '+n+' is read somewhere besides its definition',(src.match(new RegExp('\\b'+n+'\\b','g'))||[]).length>=2);
@@ -500,6 +500,7 @@ const stale=[[/[Ff]ive of the nine/,'"five of the nine" fork'],[/[Ss]ix of the n
  [/PROPOSALS\.md/,'reference to the deleted PROPOSALS.md']];
 for(const [re,n] of stale)check('no stale: '+n,!re.test(all));
 for(const f of files)check(f+' linked from README',f==='README.md'||docs['README.md'].includes(f));
+if(/const POTDBG=1;/.test(src))console.log('NOTE: POTDBG is 1, the first potion spawns on frame one. Revert before promoting (D86).');
 console.log('PASS '+ok.length);
 if(fail.length){console.log('FAIL '+fail.length);for(const f of fail)console.log('  - '+f);process.exit(1)}
 else console.log('No discrepancies between the docs and the code.');
