@@ -461,8 +461,8 @@ function drawPotions(tm){const p=G.p,ta=ctx.textAlign;
    ctx.fillStyle='#FFF6DF';ctx.fillText(t,o.x,cy+2)}}
  if(G.ph&&!G.ph.done&&G.ph.o){const f=Math.min(1,G.ph.t/POTHOLD);ctx.strokeStyle=POT[G.ph.o.k].c;ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.arc(p.x,p.y,44,-Math.PI/2,-Math.PI/2+TAU*f);ctx.stroke();ctx.lineCap='butt'}
  ctx.textAlign=ta}
-// The held potion, bottom right, away from the skill bar and the minimap. Hover for what it does.
-function drawPotionSlot(){const p=G.p,ta=ctx.textAlign,x=W-60,y=H-60,k=p.pot,col=k?POT[k].c:'rgba(255,255,255,.3)';
+// The held potion, bottom right, above the mute button (which fills the last 44 px) and clear of the skill bar and the minimap. Hover for what it does.
+function drawPotionSlot(){const p=G.p,ta=ctx.textAlign,x=W-56,y=H-106,k=p.pot,col=k?POT[k].c:'rgba(255,255,255,.3)';
  ctx.fillStyle='rgba(34,24,14,.85)';ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x,y,46,46,10);ctx.fill();ctx.stroke();
  ctx.textAlign='center';
  if(k)drawPotion(x+23,y+26,k,performance.now()/1000,.54,1);
