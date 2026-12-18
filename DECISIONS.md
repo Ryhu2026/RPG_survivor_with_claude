@@ -1063,3 +1063,17 @@ Asked for as a quick headless check: take paths, look at the bottom-left bar for
 **Measured, by zooming a render 3x with all three shrines side by side.** All three did, because they share one centre: the sigil was drawn at `y-18`, while the visible face of the stone runs from the bottom of the cap (`y-37`) to the top of the plinth (`y+10`), whose middle is `y-13.5`. The outer thorns, 18px out, therefore nearly touched the cap and left a gap above the plinth.
 
 **Changed:** one centre for all three, `sy=y-13`, used by the ring and every sigil (crit's star, roads' cross, twin's heart and thorns). The thorns now clear the cap and the plinth by the same margin. No size changed. **Not changed:** the floating badge, whose icon was centred in its pill already.
+
+## D81: The well falls inward, it does not turn
+
+**Asked:** make Gravity Well and its Event Horizon path read as a black hole pulling things in, using a reference picture the player generated and called a little overcooked. The player's two points: no rotation, only acceleration inward (`p*p` for rings and streaks); and the additive halo under a solid near-black core, so the centre is a true void with a lit rim (D21).
+
+**Before.** One flat dark disc, a darker inner disc and three spirals turned by `performance.now()/450`, drawn the same for the plain well and the Event Horizon, so the upgrade did not look like one. The spirals also turned, which told the eye the well was a whirlpool, not a pull.
+
+**Designed first, then built.** A prototype was spliced into a copy of the harness page and rendered beside the old look, as stills and a looping animation, before any game code changed; the player approved it ("Ship it"). Tuning that mattered: the first version summed to white, because five additive rings plus a halo saturate, so the rings and streaks are a saturated violet at modest alpha and only the rim and the very head of a streak go near white. The pool is a gradient to a dark centre, not flat discs, so there is no hard-edged disc to read as a rotating plate.
+
+**Event Horizon differs from the plain well in kind, not only size:** a solid edge instead of dashes, falling sparks, a hot rim, and the dashed inner ring at `0.42R`, which is the real boundary of the full pull (`g.pull` applies at full strength inside `0.42R` and at 0.16 outside it; see `update`). The Crush path has no pull, so it keeps the base look.
+
+**Cost, measured.** In the software-rendered headless browser (no GPU, so a pessimistic figure) a frame with no wells took 8 ms; with three wells 16.6 ms against 11.8 ms before this change, and with five 23 ms against 14 ms. Per well that is about 3 ms against 1.2 ms. A first version made a gradient per streak and was 30 ms at five wells; the streaks now draw a cached ramp sprite (`wsp`), which saved about a quarter. Wells overlap rarely (one every 4 s, living 3.5 to 5.5 s, plus Mirror Image copies), so two to three is typical. **Not measured:** a real GPU browser.
+
+**Not changed:** the well's mechanics, timings, radius or slow; the pull uses the same numbers as before.

@@ -75,6 +75,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
 | `SHR` | `twin` `🗿` `#E8C766`, `crit` `🎯` `#FFE27A`, `roads` `🧭` `#C7A6FF`: name, short name `s` (the badge), icon, colour, boon and curse text | The table of shrines. A new one is a row here plus its effect and a sigil in `drawShrine` (D69, D79) |
+| `drawWell(g,tm)` / `wsp(eh)` / `wh(j,s)` | — | A gravity well's drawing (D81): `r = R(1-p*p)` for rings (4, or 5 with `g.pull`), streaks (22, or 36) and the Event Horizon's 34 sparks; additive halo first, then the solid core `cr = R*.11` (`.17` for the Event Horizon), then its rim. `wsp` is the cached streak ramp, `wh` a deterministic per-index hash so nothing flickers |
 | `CHN()` | 3, or 4 once `G.cs.roads` | How many cards every offer holds. Read in `offer()` for upgrades, chests and artifacts (D79) |
 | `CRITC` / `CRITM` | .2 / 1.5 | Critical hit chance and multiple, live once `G.cs.crit` is set. Rolled in `hurt()`; `hurt(e,d,c,src,nc)` takes `nc` for hits that never crit: Eviscerate, the shield burst, a burn tick (D72) |
 | `shOk(k)` | predicate | Whether a shrine of kind `k` may stand or answer: its bargain not yet taken, and for `twin` a skill with one path |

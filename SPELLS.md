@@ -222,6 +222,8 @@ Forks at rank 5.
 
 Drops a well at your cursor every 4s. On its own it only slows — it deals no damage, which is why it is excluded from the opening choice.
 
+**How it looks.** A pool that darkens toward a black core, a dashed edge marking how far it reaches, rings and light streaks that fall straight in, and a violet halo round a rim-lit void. **Nothing rotates**: rings and streaks move along `r = R(1 − p²)`, slow at the rim and snapping inward near the centre, and the streaks stretch as they speed up. The **Event Horizon** path is the same well with more of everything: five rings against four, 36 streaks against 22, falling sparks, a larger core with a hot white-violet rim, and a faint dashed ring at 42% of the radius, which is where its pull is at full strength. The Crush path and the plain well share the base look. See [D81](DECISIONS.md#d81-the-well-falls-inward-it-does-not-turn).
+
 | Rank | Radius | Slow | Duration |
 |---|---|---|---|
 | 1 | 108 | 37% | 3.5s |
