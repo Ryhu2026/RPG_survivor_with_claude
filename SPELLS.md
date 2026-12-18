@@ -345,7 +345,7 @@ Three flasks lie about the map. You can hold **one**, shown in a slot at the bot
 
 **Refused, not wasted.** A drink that would do nothing is not drunk: the flask stays in hand and a line says why. That is a Health Potion at full health or under **Crystal Edge** (health no longer matters), and a Shield Potion while a shield is already up. A Frost Potion is always drunk.
 
-**Where they come from.** The first appears about **30 seconds** in and another every **45 seconds**, at most **2** lying about at a time, **500 to 850 px** from you and never inside a tree or rock. One that falls more than **1800 px** behind you is dropped so that it cannot fill the cap. **There is no arrow and no minimap dot**: you find them by walking. The colour is random and even. They are not offered on a card, are not in the glossary, and leave no mark on the end-screen timeline.
+**Where they come from.** The first appears **180 seconds** in and another every **180 seconds**, at most **2** lying about at a time, **500 to 850 px** from you and never inside a tree or rock (a spot that falls inside one is retried, up to 12 times, so a bad roll does not cost the interval). One that falls more than **1800 px** behind you is dropped so that it cannot fill the cap. **There is no arrow and no minimap dot**: you find them by walking. The colour is random and even. They are not offered on a card, are not in the glossary, and leave no mark on the end-screen timeline.
 
 ## Shrines and Twin Paths
 
