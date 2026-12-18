@@ -9,6 +9,9 @@ node tools/bot/build.js      # writes tools/bot/run/ from the current index.html
 node tools/bot/base.js       # Easy / Hard / Impossible, same loadout
 node tools/bot/tiers.js      # Hard vs Impossible
 node tools/bot/cmp.js        # two builds against each other
+node tools/bot/dropin-jobs.js jobs.json --times 300,720 --seeds 6   # write a drop-in job list
+node tools/bot/dropin.js jobs.json out.json                          # run it (two browsers at once)
+node tools/bot/dropin-report.js out.json                             # one table per mode and clock
 ```
 
 ## The rule this directory exists for
@@ -21,6 +24,18 @@ tier compared with itself — [D37](../../DECISIONS.md#d37-the-harness-forced-ha
 So: **a comparison must assert that its arms actually differ.** Every script
 here reads the difficulty back out of the running game and reports it beside
 the result. A cell that ran at the wrong tier is flagged, not averaged in.
+
+## The drop-in runner
+
+Built for [D82](../../DECISIONS.md#d82-both-wreath-forks-now-answer-the-risk-of-standing-in-the-crowd): one loadout at a fixed clock, measured for a fixed window, over many seeds. It exists because full runs cannot compare two builds (below) and because a single spell's damage means nothing without what it costs to use.
+
+- **`window.__spellRun(c)`** in `bot.js`. `c` is `{t, sp, br, ps, hug, len, diff, mode}`: spells at a rank, fork choices, passive ranks (through the game's own `applyPs`), then a 45s invulnerable warm-up so the field reaches its steady state, then the measured window. Damage counts exclude overkill.
+- **Three modes.** `full` refills health every frame, so it measures damage dealt against damage taken. `floor` keeps health above 50% and reports `top`, the amount the floor had to add: damage the build did not absorb or heal, which is the only mode where healing shows. `mortal` lets the player die and reports `secs` lived.
+- **`hug`** is the distance a close-range spell lets the crowd come to. `0` is the bot's normal kiting, which makes Thorn Wreath nearly useless (80 damage a second at 5:00); 90 stands in the crowd; larger stands further out. The bot's normal movement has no notion of staying close, so a close-range spell must be given one.
+- **`patch`** on a job is a list of `[from, to]` strings swapped into the built game first, so a constant can be varied without editing `index.html` or keeping a page per variant: `patch:[["const LFR=1.3,","const LFR=1.5,"]]`. A patch that does not match exactly once stops the run rather than testing the wrong thing.
+- Every result carries the difficulty read back out of the running game, and the report excludes any run that ran at the wrong tier or raised a page error ([D37](../../DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it)).
+
+A drop-in at the 12:00 clock is not a survival test: every build dies within seconds there. Compare the arms with each other, not against a clock.
 
 ## What the bot cannot measure
 

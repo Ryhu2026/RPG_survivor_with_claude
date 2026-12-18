@@ -72,7 +72,7 @@ The game itself is one file: `index.html`.
 
 `tools/doc-audit.js` reads the real tables out of the source and checks the documentation still matches, so a stale figure or a silently dropped section fails loudly instead of sitting there for weeks. `tools/audit-mutate.js` checks the auditor itself by breaking the game on purpose — it has twice found the gate weaker than its own pass count suggested.
 
-`tools/bot/` holds the scripted player used to compare two builds of the game under identical conditions. Its README says what it can and cannot measure, which matters more than what it reports.
+`tools/bot/` holds the scripted player used to compare two builds of the game under identical conditions, and the drop-in runner that compares one loadout against another. Its README says what it can and cannot measure, which matters more than what it reports.
 
 ## Credits
 

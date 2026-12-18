@@ -1103,3 +1103,14 @@ The wreath's damage was never the problem: it matched the best spell at 5:00 and
 **A reading I chose, flagged.** "Slightly increased … align with Blizzard" was read as a modest widening that makes Thornburst a coverage fork, not as Blizzard's literal radius. Bramble Tithe's XP bonus was *replaced*, not stacked, so the fork has one clear effect to judge in a human test; restoring it is the `e.lb` mark and a `×1.2` on the gem, both removed here.
 
 **What this cannot show.** The bot has perfect information about every enemy; a person reads the crowd worse. Heal and radius were each tuned on a bot that hugs the crowd at 70 to 130. Surviving the drop-in at 12:00 is not meaningful in absolute terms (every build dies within seconds), only relative to the others. Neither fork was tested against the boss, where a single large target is hit at most once every 0.4s however many leaves there are. Bramble Tithe's heal grows with the crowd, so it is stronger late than early: a possible follow-up if a human test finds it too strong at 20 minutes.
+
+
+## D83: The drop-in runner is kept, not rebuilt
+
+[D82](DECISIONS.md#d82-both-wreath-forks-now-answer-the-risk-of-standing-in-the-crowd) rested on just over a thousand runs made with scripts that lived in a scratch folder with the paths of one machine written into them. That is the situation [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it) was written about, so the instrument was moved into `tools/bot/` before the next balance question needed it.
+
+**What was kept, and what changed on the way.** `__spellRun` joined `bot.js`; the crowd-hugging movement became an option (`hug`) in the bot's own steering instead of a patched copy of it, and does nothing unless a job asks for it, so the existing scripts behave as before. The runner swaps constants into the built game through a `patch` on the job, which replaces the hand-made page per variant that D82's sweeps used. The three test modes are documented in `tools/bot/README.md`.
+
+**Checked by reproduction.** Run again from the new location, the Thornburst arm dealt 1,075 damage a second against 1,086 in D82, Meteor Strike took 502 damage against 505, and a patched constant changed the result in the expected direction.
+
+**Not kept:** the one-off analysis scripts that read D82's output by hand. `dropin-report.js` replaces them.

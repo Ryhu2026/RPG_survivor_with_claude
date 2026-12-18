@@ -36,6 +36,11 @@ function drive(d,opts){
    let cost=0;
    for(const e of G.en){if(e.dead)continue;
     const dx=e.x-p.x,dy=e.y-p.y,dd=Math.hypot(dx,dy)||1;
+     if(opts.hug){ // hug: keep the crowd just outside contact, never run from it (close-range spells)
+     const AV=opts.hug;
+     if(dd<AV)cost+=(1-dd/AV)**2*(((dx/dd)*ax+(dy/dd)*ay)+1.15)*(e.el?2.4:1)*14;
+     else if(dd<300)cost-=(1-dd/300)*Math.max(0,(dx/dd)*ax+(dy/dd)*ay)*.9;
+     continue}
     if(dd>340)continue;
     cost+=(1-dd/340)**2*(((dx/dd)*ax+(dy/dd)*ay)+1.15)*(e.el?2.4:1)*6}
    for(const g of G.gm){const dx=g.x-p.x,dy=g.y-p.y,dd=Math.hypot(dx,dy)||1;
@@ -142,5 +147,38 @@ window.__armorRun=(c)=>{
  return {survived:+(G.t-start).toFixed(1),hits:st.hits,taken:Math.round(st.taken),
   turned:Math.round(st.blkA),healed:Math.round(Object.values(st.heal).reduce((a,x)=>a+x,0)),
   mhp:Math.round(p.mhp),kills:G.kills};
+};
+
+// --- a drop-in comparison: one loadout at a fixed clock, measured for a fixed window ---
+// c: {t, sp:{spell:rank}, br:{spell:path}, ps:{passive:ranks}, hug, len, diff, mode}
+// mode 'full'   health refilled every frame: damage dealt against damage taken
+//      'floor'  health kept above 50%: `top` is the damage the build failed to absorb or heal
+//      'mortal' the player can die: `secs` is survival, `died` says whether it did
+// hug is the distance a close-range spell lets the crowd come to (0 = the bot's normal kiting).
+window.__spellRun=(c)=>{
+ const d=window.__g();d.diff=c.diff!=null?c.diff:1;d.start();
+ const G=d.G,p=G.p,mode=c.mode||'full';
+ G.t=c.t;G.elite=c.t+60;
+ for(const k in c.sp)p.sp[k]=c.sp[k];
+ for(const k in c.br)if(c.br[k])p.br[k]=c.br[k];
+ for(const k in c.ps)for(let i=0;i<c.ps[k];i++)d.applyPs(k);
+ p.hp=p.mhp;p.lvl=20;
+ const opt={hug:c.hug||0};
+ // warm-up, invulnerable, so the field reaches its steady state for this clock
+ p.god=1;const stop=G.t+45;
+ drive(d,{...opt,each:()=>{p.xp=0;p.need=1e9;p.hp=p.mhp;if(G.t>=stop)d.S='over'}});
+ p.god=0;d.S='play';p.hp=p.mhp;p.inv=0;
+ G.st={dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0};
+ let top=0;const start=G.t,k0=G.kills;let fr=0,contact=0,any=0,enSum=0;
+ drive(d,{...opt,each:()=>{p.xp=0;p.need=1e9;
+   if(mode==='floor'){const lo=p.mhp*.5;if(p.hp<lo){top+=lo-p.hp;p.hp=lo}}else if(mode==='full')p.hp=p.mhp;
+   fr++;if(!(fr%15)){let n=0,en=0;for(const e of G.en){if(e.dead)continue;en++;if(Math.hypot(e.x-p.x,e.y-p.y)<95+e.r)n++}
+    contact+=n;if(n)any++;enSum+=en}
+   if(G.t>=start+c.len)d.S='over'}});
+ const secs=G.t-start,st=G.st,tot=Object.values(st.dmg).reduce((a,x)=>a+x,0),samp=Math.max(1,Math.floor(fr/15));
+ return {secs:+secs.toFixed(1),died:secs<c.len-1?1:0,kills:G.kills-k0,dmg:Object.fromEntries(Object.entries(st.dmg).map(([k,v])=>[k,Math.round(v)])),
+  total:Math.round(tot),dps:+(tot/secs).toFixed(1),taken:Math.round(st.taken),top:Math.round(top),
+  healed:Math.round(Object.values(st.heal).reduce((a,x)=>a+x,0)),heal:Object.fromEntries(Object.entries(st.heal).map(([k,v])=>[k,Math.round(v)])),
+  xp:st.xp,contactAvg:+(contact/samp).toFixed(2),contactPct:+(100*any/samp).toFixed(0),enAvg:+(enSum/samp).toFixed(1)};
 };
 })();
