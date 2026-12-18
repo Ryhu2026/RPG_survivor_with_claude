@@ -614,7 +614,8 @@ const POT={red:{n:'Health Potion',s:'Health',d:'Restores 25% of your maximum hea
  yellow:{n:'Shield Potion',s:'Shield',d:'Recharges your shield at once. Without the Aegis spell it gives one block that does not return',c:'#FFC24D',hi:'#FFF0B0',lo:'#B5601A'},
  blue:{n:'Frost Potion',s:'Frost',d:'Sends out a wave that chills every foe it crosses to half speed for 2 seconds',c:'#3FA0FF',hi:'#A8EEFF',lo:'#4B2FA0'}};
 const POTK=['red','yellow','blue'];
-const POTR=110,POTHOLD=.5,POTT0=30,POTT=45,POTMAX=2,POTFAR=1800,POTHEAL=.25,POTWR=450,POTWS=480,POTCHILL=2;
+const POTDBG=1; // DEBUG, TO REVERT: 1 puts a potion 220 to 320 px from the player on the first frame, on screen, so its visibility can be judged (D86)
+const POTR=110,POTHOLD=.5,POTT0=180,POTT=180,POTMAX=2,POTFAR=1800,POTHEAL=.25,POTWR=450,POTWS=480,POTCHILL=2;
 // Thorn Wreath forks (D82). LFR widens the resting ring once Thornburst is taken; LFP is the
 // burst's peak reach and is NOT scaled with it, because the Quillback stands at 300 outside every aura.
 // LTH is the share of maximum health each thorn hit restores under Bramble Tithe.
@@ -1259,7 +1260,8 @@ G.chT-=dt;if(G.chT<=0&&G.ch.length<3){G.chT=40;const a=rnd(0,TAU),d=rnd(550,900)
 for(const c of G.ch)if((c.x-p.x)**2+(c.y-p.y)**2<34*34){c.got=1;G.tr=1;G.msg={s:'Treasure! Choose an upgrade',t:2};offer()}
 G.ch=G.ch.filter(c=>!c.got);
 // Potions (D86): placed like a chest, with no arrow. Far ones are dropped so the cap cannot fill up behind you.
-G.poT-=dt;if(G.poT<=0&&G.po.length<POTMAX){G.poT=POTT;const a=rnd(0,TAU),d=rnd(500,850),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(!collide({x,y},22))G.po.push({x,y,k:POTK[Math.floor(Math.random()*POTK.length)]})}
+if(POTDBG&&!G.dbgPo){G.dbgPo=1;for(let n=0;n<30;n++){const a=rnd(0,TAU),d=rnd(220,320),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(!collide({x,y},22)){G.po.push({x,y,k:POTK[Math.floor(Math.random()*POTK.length)]});break}}}
+G.poT-=dt;if(G.poT<=0&&G.po.length<POTMAX){G.poT=POTT;for(let n=0;n<12;n++){const a=rnd(0,TAU),d=rnd(500,850),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(!collide({x,y},22)){G.po.push({x,y,k:POTK[Math.floor(Math.random()*POTK.length)]});break}}}
 G.po=G.po.filter(o=>(o.x-p.x)**2+(o.y-p.y)**2<POTFAR*POTFAR);
 if(G.ph){const held=Object.keys(K).some(c=>K[c]&&kmatch(c,KB.potion));if(!held)G.ph=null;else if(!G.ph.done){G.ph.t+=dt;if(G.ph.t>=POTHOLD){G.ph.done=1;const o=potionHere();if(o&&o===G.ph.o)takePotion(o)}}}
 for(const w of G.pw){w.r+=POTWS*dt;for(const e of G.en){if(e.dead||w.h.has(e))continue;const dx=e.x-w.x,dy=e.y-w.y,m=w.r+e.r,d2=dx*dx+dy*dy;if(d2<=m*m&&d2<=(POTWR+e.r)**2){w.h.add(e);e.sl=Math.max(e.sl||0,POTCHILL)}}}
