@@ -110,6 +110,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Armor icon | 🧿 | Was 🪖, a military helmet, which belonged to a different game |
 | `p.glass` | 0 / 1 | Crystal Edge. Set by `applyArt`, read in `playerHit`, where it replaces the damage with the player's whole remaining health |
 | Crystal Edge | `#9ef1ff` | The crystal health bar, the character's glow and the turning shards |
+| `LFR` / `LFP` / `LTH` | 1.3 / 207 / 0.003 | Thorn Wreath forks (D82): Thornburst's resting-ring factor, its fixed burst reach (not scaled by `LFR`: the Quillback stands at 300), and Bramble Tithe's share of max health restored per damaging hit |
 | `BOSST` / `BOSSENR` / `BOSSENR2` | 1680 / 1740 / 1800 | Bramblewrath arrives at 28:00; enrages at 29:00 and reaches full fury at 30:00 |
 | `enr()` | 0, 1.5 or 3 | Two discrete steps, never a ramp. Scales speed, contact damage, surge rate, shard count and telegraph length |
 | `BOSSHP` | 190000 | Before `DIFFS.hp`. Set directly, not through the usual time scaling |
@@ -175,7 +176,7 @@ then divided by `difficulty.spawn`.
 | Fireball | `14 + 4L`, blast radius `48 + 7L`, projectiles `1 + (L≥2) + (L≥4)` |
 | Chain Lightning | `10 + 4L`, jumps `2 + L` |
 | Frost Cone | `7 + 2.2L` every 0.45s, reach `125 + 14L`, arc 66° |
-| Thorn Wreath | `6 + 3L`, leaves `2 + L`, orbit radius `70 + 4L` |
+| Thorn Wreath | `6 + 3L`, leaves `2 + L`, orbit radius `70 + 4L` (× `LFR` with Thornburst) |
 | Arcane Missile | `16 + 6L` |
 | Gravity Well (Crush) | `8 + 2.4L` every 0.5s |
 

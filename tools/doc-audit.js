@@ -205,6 +205,12 @@ check('gravity wells: drawn by drawWell, with nothing turning and everything fal
 const ih=wb.indexOf("gl(x,y,R*(eh?.85:.62)"),ic=wb.indexOf("ctx.fillStyle='rgba(2,0,6,'"),ir=wb.indexOf("ctx.strokeStyle='#cfb0ff'");
 check('gravity wells: the additive halo goes down before the solid core, and the rim after it (D21)',ih>0&&ic>ih&&ir>ic&&/ctx\.arc\(x,y,cr,0,TAU\);ctx\.fill\(\)/.test(wb)&&/eh=g\.pull>0/.test(wb)&&/\[\]:\[8,8\]/.test(wb.replace(/ctx\.setLineDash\(eh\?\[\]:\[8,8\]\)/,'[]:[8,8]')));
 check('gravity wells: in the documents',/## D81: /.test(docs['DECISIONS.md'])&&/`drawWell\(g,tm\)`/.test(docs['REFERENCE.md'])&&/Nothing rotates/.test(docs['SPELLS.md']))}
+// --- Thorn Wreath forks (D82). Each effect is asserted where it is applied, and the retired XP bonus must be gone.
+{check('thorn wreath: constants LFR 1.3, LFP 207, LTH 0.003 (D82)',/const LFR=1\.3,LFP=207,LTH=\.003;/.test(src));
+check('thorn wreath: Thornburst widens the resting ring but its burst reach stays LFP (D82)',/R0=\(70\+4\*LL\)\*\(ff\?LFR:1\)/.test(src)&&/fr=fl\?1\+\(LFP\/R0-1\)\*Math\.sin\(/.test(src)&&/r:LFP,l:\.42/.test(src)&&/R=R0\*fr/.test(src));
+check('thorn wreath: Bramble Tithe heals a share of max health per damaging hit, credited under its own name (D82)',/const h0=e\.hp;\nhurt\(e,\(6\+3\*LL\)\*p\.dmg,'#7dff8a','leaf'\);\nif\(ft&&e\.hp<h0\)\{const h=Math\.min\(p\.mhp-p\.hp,p\.mhp\*LTH\);if\(h>0\)\{p\.hp\+=h;G\.st\.heal\.tithe=\(G\.st\.heal\.tithe\|\|0\)\+h\}\}/.test(src)&&/tithe:'Bramble Tithe'/.test(src));
+check('thorn wreath: the retired Tithe XP bonus is gone from code and documents (D82)',!/e\.lb/.test(src)&&!/yield 20% more XP|20% more XP when it dies/.test(src+docs['SPELLS.md']+docs['README.md']+docs['REFERENCE.md']+docs['ENEMIES.md']));
+check('thorn wreath: the forks are in the documents (D82)',/## D82: /.test(docs['DECISIONS.md'])&&/restores \*\*0\.3% of your maximum health\*\*/.test(docs['SPELLS.md'])&&/widens the resting ring by \*\*30%\*\*/.test(docs['SPELLS.md'])&&/`LFR` \/ `LFP` \/ `LTH`/.test(docs['REFERENCE.md']))}
 // --- Keen Edges and critical hits (D72). The roll, the multiple, its limits and the price are each asserted where they are applied.
 check('shrines: three kinds, each a boon and a curse with a name and a short name for its badge',['twin','crit','roads'].every(k=>new RegExp("\\b"+k+":\\{n:'Shrine of [^']+',s:'[^']+',ic:.+?boon:'[^']+',curse:'[^']+'","s").test(src.slice(src.indexOf('const SHR='),src.indexOf('const SHRT=')))));
 const CC=num(/CRITC=([\d.]+)/),CM=num(/CRITM=([\d.]+)/);

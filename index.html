@@ -524,6 +524,10 @@ ctx.strokeStyle='#a56a35';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x2,y2,th*.46,0
 if(moss){ctx.fillStyle='rgba(96,196,86,.5)';for(const f of[-.28,.06,.3]){
 ctx.beginPath();ctx.ellipse(x+ca*L*f,y+sa*L*f-th*.45,th*.72,th*.34,a,0,TAU);ctx.fill()}}
 ctx.lineCap='butt'}
+// Thorn Wreath forks (D82). LFR widens the resting ring once Thornburst is taken; LFP is the
+// burst's peak reach and is NOT scaled with it, because the Quillback stands at 300 outside every aura.
+// LTH is the share of maximum health each thorn hit restores under Bramble Tithe.
+const LFR=1.3,LFP=207,LTH=.003;
 const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1};
 // Rank 5 is a fork, not an automatic evolution. A spell listed here stops
 // evolving on its own and asks the player which path to take.
@@ -533,8 +537,8 @@ mirror:[['twin','Twin Phantoms','👥','Two images step out instead of one'],
 ['echo','Echo of the Caster','🪞','Mirrors caster spells']],
 shield:[['nova','Aegis Nova','☀️','The burst takes 30% from everything near'],
 ['repel','Bulwark','🌊','The shield bursts outward, hurling foes away']],
-leaf:[['flare','Thornburst','🌪️','Every tenth hit flings the ring outwards'],
-['tithe','Bramble Tithe','🌱','Foes the thorns touch yield 20% more XP']],
+leaf:[['flare','Thornburst','🌪️','A wider ring, flung outwards every tenth hit'],
+['tithe','Bramble Tithe','🌱','Every thorn hit restores a little health']],
 grav:[['pull','Event Horizon','🕳️','The well hauls everything caught into its centre'],
 ['crush','Crush','💥','The well grinds down whatever it holds']],
 missile:[['multi','Barrage','💫💫💫','Looses three missiles at a time'],
@@ -624,7 +628,7 @@ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 13px '+F;ctx.fillText(
 // clipped scrolling list and its Close button. ---
 const srcName=k=>SP[k]?SP[k].n:ART[k]?ART[k][0]:k;
 const srcCol=k=>SP[k]?SP[k].c:'#C8203C';
-const HLN={regen:'Regeneration',hp:'Vitality',heart:'Heart of the Grove',heart2:'Second Heart'};
+const HLN={regen:'Regeneration',hp:'Vitality',heart:'Heart of the Grove',heart2:'Second Heart',tithe:'Bramble Tithe'};
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 function statRow(lx,cy,lw,ly,lh,label,val,col,frac,sub){
 if(cy<ly+lh&&cy+26>ly){
@@ -996,7 +1000,7 @@ if(AFH(e,'regen'))e.rg=1.5;
 // that tick many small hits, which is exactly what we are trying to measure.
 if(src)G.st.dmg[src]=(G.st.dmg[src]||0)+Math.min(d,e.hp);
 if(cr){G.st.crits++;G.st.critX+=Math.min(d,e.hp)*(1-1/CRITM);burst(e.x,e.y,'#FFE27A',3,170)}
-e.hp-=d;e.fl=.08;if(e.hp<=0){e.dead=1;G.kills++;G.gm.push({x:e.x,y:e.y,v:e.lb?Math.max(1,Math.round(e.xp*1.2)):e.xp});burst(e.x,e.y,c||e.col,8);
+e.hp-=d;e.fl=.08;if(e.hp<=0){e.dead=1;G.kills++;G.gm.push({x:e.x,y:e.y,v:e.xp});burst(e.x,e.y,c||e.col,8);
 if(e.af)eliteDown(e)}}
 // An elite is an encounter, so killing one pays like a chest. A Splitter also
 // leaves four of its own kind behind at a little over half size.
@@ -1105,14 +1109,16 @@ if(LL){const n=2+LL,ft=LL>=5&&HF('leaf','tithe'),ff=LL>=5&&HF('leaf','flare');
 // Thornburst: the ring is flung outwards and hauled back in, sweeping a wider
 // arc than it ever reaches at rest. lfc counts hits toward the next one.
 if(G.lfl>0)G.lfl=Math.max(0,G.lfl-dt);
-const fl=G.lfl>0,fr=fl?1+1.3*Math.sin((1-G.lfl/.55)*Math.PI):1,R=(70+4*LL)*fr,hr=fl?17:11;
+const fl=G.lfl>0,R0=(70+4*LL)*(ff?LFR:1),fr=fl?1+(LFP/R0-1)*Math.sin((1-G.lfl/.55)*Math.PI):1,R=R0*fr,hr=fl?17:11;
 G.leaf+=dt*3/Math.max(CDRF,Math.pow(CDRB,p.cdr));
 for(let i=0;i<n;i++){const a=G.leaf+i*TAU/n,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R;G.lp.push({x,y,a,f:fr>1.06});
 for(const e of G.en)if(!e.dead&&e.lt<=0&&(e.x-x)**2+(e.y-y)**2<(e.r+hr)**2){
-if(ft)e.lb=1;
-hurt(e,(6+3*LL)*p.dmg,'#7dff8a','leaf');e.lt=(fl?.16:.4)*Math.max(CDRF,Math.pow(CDRB,p.cdr));
+const h0=e.hp;
+hurt(e,(6+3*LL)*p.dmg,'#7dff8a','leaf');
+if(ft&&e.hp<h0){const h=Math.min(p.mhp-p.hp,p.mhp*LTH);if(h>0){p.hp+=h;G.st.heal.tithe=(G.st.heal.tithe||0)+h}}
+e.lt=(fl?.16:.4)*Math.max(CDRF,Math.pow(CDRB,p.cdr));
 if(ff&&!fl&&++G.lfc>=10){G.lfc=0;G.lfl=.55;
-G.fx.push({k:'ring',x:p.x,y:p.y,r:R*2.3,l:.42,m:.42,c:'#7dff8a'})}}}}
+G.fx.push({k:'ring',x:p.x,y:p.y,r:LFP,l:.42,m:.42,c:'#7dff8a'})}}}}
 for(const b of G.pr){
 if(b.k==='msl'){let t=b.tgt;
 if(!t||t.dead)

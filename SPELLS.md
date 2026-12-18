@@ -103,12 +103,12 @@ Rank 5 forks:
 
 | Path | Effect |
 |---|---|
-| 🌪️ **Thornburst** | Every tenth hit flings the ring outwards and hauls it back |
-| 🌱 **Bramble Tithe** | Foes the thorns touch yield 20% more XP |
+| 🌪️ **Thornburst** | A wider ring, flung outwards every tenth hit |
+| 🌱 **Bramble Tithe** | Every thorn hit restores a little health |
 
-**Thornburst** is a 0.55s sweep out to roughly 2.3× the resting radius. During it the leaves are larger, their hit radius grows from 11 to 17, and the re-hit timer drops from 0.4s to 0.16s, so the pass connects with everything it crosses. Reaches foes the wreath normally never touches.
+**Thornburst** widens the resting ring by **30%** the moment it is taken (orbit radius 90 becomes 117 at rank 5), so foes are cut before they reach you. Every tenth hit then flings the ring outwards in a 0.55s sweep that always peaks at **207**, the same reach as before the widening, which is 1.77× the new resting radius rather than 2.3×. That ceiling is deliberate: the Quillback stands at 300, outside every aura. During the sweep the leaves are larger, their hit radius grows from 11 to 17, and the re-hit timer drops from 0.4s to 0.16s, so the pass connects with everything it crosses. The ring is not widened to Blizzard's 195: a ring that large thins seven leaves out so far that damage collapses ([D82](DECISIONS.md#d82-both-wreath-forks-now-answer-the-risk-of-standing-in-the-crowd)).
 
-**Bramble Tithe** marks anything the thorns touch, and its gem is worth 20% more XP when it dies. The mark is set on the hit, not on the kill, so a foe that brushes the wreath and dies to a fireball still pays. Multiplies with Avarice.
+**Bramble Tithe** restores **0.3% of your maximum health** on every thorn hit that damages a foe, so it scales with Vitality. A hit on a foe that took no damage (a warded one) restores nothing, and healing stops at full health. It is credited on the end screen under Healing as *Bramble Tithe*. It replaces the earlier +20% XP bonus, and it is not a reason to stand still: against a crowd it repays roughly half to nine-tenths of the extra damage the wreath takes, never all of it.
 
 ## Active abilities
 

@@ -131,6 +131,8 @@ It is the one spell that only pays out in the crowd, so both paths pay that back
 
 The Tithe mark is set on the **hit**, not the kill, so a foe that brushes the wreath and dies to a fireball still pays. Getting close is the risk being rewarded; landing the killing blow with that specific spell is not.
 
+> **Superseded in part by [D82](DECISIONS.md#d82-both-wreath-forks-now-answer-the-risk-of-standing-in-the-crowd):** Bramble Tithe no longer pays extra XP; it restores health. The reasoning above (getting close is the risk being rewarded) is kept because D82 starts from it.
+
 ### D14b. Arcane Shield's paths trade damage for space
 
 Aegis Nova, the old automatic evolution, became one of two paths rather than being thrown away. The second, Bulwark, does no damage at all and instead throws every foe within 185 outward for about a third of a second.
@@ -1077,3 +1079,27 @@ Asked for as a quick headless check: take paths, look at the bottom-left bar for
 **Cost, measured.** In the software-rendered headless browser (no GPU, so a pessimistic figure) a frame with no wells took 8 ms; with three wells 16.6 ms against 11.8 ms before this change, and with five 23 ms against 14 ms. Per well that is about 3 ms against 1.2 ms. A first version made a gradient per streak and was 30 ms at five wells; the streaks now draw a cached ramp sprite (`wsp`), which saved about a quarter. Wells overlap rarely (one every 4 s, living 3.5 to 5.5 s, plus Mirror Image copies), so two to three is typical. **Not measured:** a real GPU browser.
 
 **Not changed:** the well's mechanics, timings, radius or slow; the pull uses the same numbers as before.
+
+## D82: Both wreath forks now answer the risk of standing in the crowd
+
+**Asked:** the player suspected Thorn Wreath was under-budgeted. Thornburst should widen the resting ring, in the spirit of Blizzard's all-round coverage, and Bramble Tithe should heal instead, so that standing close stops costing inherently more damage while the risk stays. Measure first, then build.
+
+**The measurement that started it.** Two full runs (one per fork, Hard) were useless as a test: both died at about 2:30 with the wreath at rank 1 and 4, so no fork was ever offered. [D30](DECISIONS.md#d30-the-bot-is-a-floor-not-a-verdict)'s warning about run-to-death variance held. A drop-in comparison was used instead: one spell at rank 5, identical passives (Arcane Power 4, Quick Cast 3, Vitality 3, Regeneration 2, Swift Boots 2, Magic 2), 45s invulnerable warm-up, then 120s measured on Hard at the 5:00 and 12:00 spawn levels, 5 to 10 seeds per arm. Damage counts exclude overkill.
+
+| Per 120s | Damage/s at 5:00 | Damage taken at 5:00 | Damage/s at 12:00 | Damage taken at 12:00 |
+|---|---|---|---|---|
+| Wreath, Thornburst, standing in the crowd | 1,086 | 2,435 | 3,320 | 6,181 |
+| Fireball, Meteor Strike | 1,066 | 744 | 3,168 | 2,247 |
+| Chain Lightning, Thunderhead | 859 | 446 | 1,920 | 1,098 |
+
+The wreath's damage was never the problem: it matched the best spell at 5:00 and beat it at 12:00. Its **cost** was: about 3× the damage taken for the same output, and a bot that kited normally dealt 80 a second with it. Staying further out bought safety only by giving up damage (at 12:00: distance 50, 3,390 dealt and 7,979 taken; distance 160, 1,695 and 1,688). Tithe's XP bonus could not be told from noise, and this test cannot price it, because levelling is switched off in a drop-in.
+
+**A third test mode was needed.** Refilling health every frame hides healing, so a 50% health floor was added: whatever the floor has to top up is the damage the build failed to absorb or heal. That *net* figure, over 120s, was 391 (5:00) and 1,879 (12:00) for Meteor Strike, 725 and 2,423 for Immolation, 304 and 959 for Thunderhead, and 2,760 and 5,405 for the wreath with no healing.
+
+**Bramble Tithe heals 0.3% of max health per damaging hit.** Swept at 0.1%, 0.2%, 0.4%, 0.8% and 0.3%. Healing scales with how many foes you are touching, so it scales with the danger. 0.2% repaid only about a quarter to a half of the extra damage. 0.8% made the player nearly unkillable late: 120 to 140s survived at 12:00 against 11s for Fireball. At 0.3% the net figure fell to 1,289 (5:00) and 1,305 (12:00) at distance 90, and 2,680 and 1,815 at distance 70. That is still 2 to 3× Fireball's at 5:00, so standing close is still the risky choice, and about level with the other spells at 12:00. Survival with the player mortal: 31s at 5:00 against 18s with no healing.
+
+**Thornburst widens the ring by 30%; its burst keeps a fixed 207.** Swept at ×1, 1.15, 1.3, 1.5, 1.75 and 2.17 (Blizzard's 195 reach). The effect is real but modest, and weakest at 5:00, where it is within noise. At 12:00, over 10 seeds, ×1.3 cut damage taken by roughly 10 to 25% for no measurable loss of damage, and ×1.5 cut more but cost about 10 to 30% of the damage. ×2.17 lost about 10% of the damage at 5:00 and about 65% at 12:00, because seven leaves spread over a ring that wide leave gaps. **Not aligned to Blizzard's number, on that evidence.** The burst reach stays 207 because ENEMIES.md places the Quillback at 300 outside every aura on purpose; scaling the burst with the ring would have put it at 310.
+
+**A reading I chose, flagged.** "Slightly increased … align with Blizzard" was read as a modest widening that makes Thornburst a coverage fork, not as Blizzard's literal radius. Bramble Tithe's XP bonus was *replaced*, not stacked, so the fork has one clear effect to judge in a human test; restoring it is the `e.lb` mark and a `×1.2` on the gem, both removed here.
+
+**What this cannot show.** The bot has perfect information about every enemy; a person reads the crowd worse. Heal and radius were each tuned on a bot that hugs the crowd at 70 to 130. Surviving the drop-in at 12:00 is not meaningful in absolute terms (every build dies within seconds), only relative to the others. Neither fork was tested against the boss, where a single large target is hit at most once every 0.4s however many leaves there are. Bramble Tithe's heal grows with the crowd, so it is stronger late than early: a possible follow-up if a human test finds it too strong at 20 minutes.
