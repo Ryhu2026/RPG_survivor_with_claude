@@ -205,6 +205,11 @@ check('gravity wells: drawn by drawWell, with nothing turning and everything fal
 const ih=wb.indexOf("gl(x,y,R*(eh?.85:.62)"),ic=wb.indexOf("ctx.fillStyle='rgba(2,0,6,'"),ir=wb.indexOf("ctx.strokeStyle='#cfb0ff'");
 check('gravity wells: the additive halo goes down before the solid core, and the rim after it (D21)',ih>0&&ic>ih&&ir>ic&&/ctx\.arc\(x,y,cr,0,TAU\);ctx\.fill\(\)/.test(wb)&&/eh=g\.pull>0/.test(wb)&&/\[\]:\[8,8\]/.test(wb.replace(/ctx\.setLineDash\(eh\?\[\]:\[8,8\]\)/,'[]:[8,8]')));
 check('gravity wells: in the documents',/## D81: /.test(docs['DECISIONS.md'])&&/`drawWell\(g,tm\)`/.test(docs['REFERENCE.md'])&&/Nothing rotates/.test(docs['SPELLS.md']))}
+// --- Release path (D84): the tool, the hook and the rule must all still say DEV first.
+{const rd=f=>{try{return require('fs').readFileSync(f,'utf8')}catch(e){return ''}},rel=rd('tools/release.js'),hook=rd('tools/pre-push');
+check('release: promote is a fast-forward of main to a commit already on origin/DEV, behind --yes (D84)',/DEV:refs\/heads\/main/.test(rel)&&/count\('origin\/DEV','origin\/main'\)/.test(rel)&&/count\('origin\/DEV','DEV'\)/.test(rel)&&/if\(!yes\)/.test(rel)&&/THORNFALL_PROMOTE:'1'/.test(rel)&&!/--force|push -f|\+DEV:/.test(rel));
+check('release: the pre-push hook refuses main unless promoted, requires origin/DEV, and refuses deletion (D84)',/refs\/heads\/main/.test(hook)&&/THORNFALL_PROMOTE/.test(hook)&&/merge-base --is-ancestor "\$lsha" refs\/remotes\/origin\/DEV/.test(hook)&&/Refusing to delete main/.test(hook));
+check('release: the rule is in the documents (D84)',/## Release: DEV first, main on request/.test(rd('CLAUDE.md'))&&/node tools\/release\.js promote/.test(rd('CLAUDE.md'))&&/## Releasing/.test(docs['README.md'])&&/## D84: /.test(docs['DECISIONS.md']))}
 // --- Thorn Wreath forks (D82). Each effect is asserted where it is applied, and the retired XP bonus must be gone.
 {check('thorn wreath: constants LFR 1.3, LFP 207, LTH 0.003 (D82)',/const LFR=1\.3,LFP=207,LTH=\.003;/.test(src));
 check('thorn wreath: Thornburst widens the resting ring but its burst reach stays LFP (D82)',/R0=\(70\+4\*LL\)\*\(ff\?LFR:1\)/.test(src)&&/fr=fl\?1\+\(LFP\/R0-1\)\*Math\.sin\(/.test(src)&&/r:LFP,l:\.42/.test(src)&&/R=R0\*fr/.test(src));

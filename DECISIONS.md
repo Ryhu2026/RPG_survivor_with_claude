@@ -1114,3 +1114,19 @@ The wreath's damage was never the problem: it matched the best spell at 5:00 and
 **Checked by reproduction.** Run again from the new location, the Thornburst arm dealt 1,075 damage a second against 1,086 in D82, Meteor Strike took 502 damage against 505, and a patched constant changed the result in the expected direction.
 
 **Not kept:** the one-off analysis scripts that read D82's output by hand. `dropin-report.js` replaces them.
+
+## D84: DEV first, and main only by promotion
+
+**Asked:** a release strategy that publishes to the `DEV` branch before anything is merged to `main`, so a change can be played on `DEV` before it becomes the release.
+
+**What was built.** `tools/release.js` has three commands. `dev` refuses unless it is run on `DEV` with a clean tree and no commits on `origin/DEV` that are missing locally, runs the doc audit, and pushes `DEV`. `promote` additionally runs the smoke build and the mutation test and then moves `main`, but only as a **fast-forward to a commit already on `origin/DEV`**; without `--yes` it only lists what would move. `status` shows the two branches. `tools/pre-push` is a git hook that refuses every push to `main` that did not come through `promote`, refuses one whose commit is not on `origin/DEV`, and refuses deleting `main`.
+
+**Why fast-forward only.** `main` then never holds a commit that was not first on `DEV`, and its history is a strict prefix of `DEV`'s. A merge commit would make `main` contain something that was never tested as that exact tree. If `main` gets a commit `DEV` lacks, `promote` stops and says to merge `main` into `DEV` first, so the combined tree is what gets played.
+
+**Why `dev` skips the mutation test and `promote` does not.** The mutation test takes several minutes. Running it on every push to `DEV` would make pushing a thing to avoid, and `DEV` is where unfinished work is meant to go. It runs once, before `main`. `promote --skip-mutate` exists for a documentation-only change and is visible in the command.
+
+**Tested before use, against a throwaway local remote, not GitHub.** Ten scenarios: a plain push to `main` is refused; `promote` before the commit is on `DEV` is refused; `dev` pushes; the `promote` dry run lists the commit and moves nothing; a dirty tree is refused; `promote --yes` moves `main` to exactly `DEV`; a commit on `main` that `DEV` lacks is refused, not forced; the wrong branch is refused; the hook refuses a commit that is not on `DEV` even with the promote flag set, and allows one that is; deleting `main` is refused; pushing `DEV` and tags is unaffected. Two of the first run's cases tested nothing (nothing to push, and git rejecting a non-fast-forward before the hook ran) and were redone in a state where only the hook stood in the way.
+
+**The audit's three checks on these files were shown to bite.** The mutation tool only breaks `index.html`, so seven breakages were made by hand and each failed the audit: promote pushing `HEAD` instead of `DEV`, promote no longer needing `--yes`, promote forcing, the hook no longer checking `origin/DEV`, the hook allowing deletion of `main`, `CLAUDE.md` losing the rule, and `CLAUDE.md` naming no promote command. (One attempt changed nothing because of a typo in the `sed` expression and so proved nothing; it was redone.) Extending the mutation tool to other files is not done.
+
+**What this does not cover.** A hook lives in `.git/hooks`, which a clone does not include, and `--no-verify` bypasses it: it stops a careless push, not a determined one. It cannot stop someone merging a pull request on GitHub. Branch protection on `main` in the repository settings (require a pull request, block direct pushes) is the server-side version and is the player's to set. The repository's `Live` tag was made by the player and is **not touched** by any of this; whether a promotion should move it has not been decided. The Claude artifact is rebuilt from `DEV`, which is what the human test plays.

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Refuses a push to main that did not come through  node tools/release.js promote,
+# and refuses one whose commit is not already on origin/DEV. See DECISIONS.md D84.
+# Install once:  ln -sf ../../tools/pre-push .git/hooks/pre-push
+# (git hooks are not part of a clone, so each clone installs its own.)
+zero=0000000000000000000000000000000000000000
+while read lref lsha rref rsha; do
+  [ "$rref" = "refs/heads/main" ] || continue
+  if [ "$THORNFALL_PROMOTE" != "1" ]; then
+    echo
+    echo "  Not pushing to main directly. Releases go DEV first:"
+    echo "    node tools/release.js dev        # push to DEV"
+    echo "    node tools/release.js promote    # then move main"
+    echo "  (If you truly must bypass this:  git push --no-verify)"
+    echo
+    exit 1
+  fi
+  if [ "$lsha" = "$zero" ]; then echo "  Refusing to delete main."; exit 1; fi
+  git fetch -q origin DEV:refs/remotes/origin/DEV 2>/dev/null
+  if ! git merge-base --is-ancestor "$lsha" refs/remotes/origin/DEV; then
+    echo; echo "  $lsha is not on origin/DEV. Publish to DEV before main."; echo; exit 1
+  fi
+done
+exit 0

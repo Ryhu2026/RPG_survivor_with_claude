@@ -14,6 +14,30 @@ This is not bureaucracy. It has already cost real time twice:
 
 Every one of those was cheap to prevent and expensive to find.
 
+## Release: DEV first, main on request
+
+**All work happens on `DEV`. `main` only ever moves by fast-forwarding to a commit that is already on `DEV` and has passed every gate.** Nothing is committed to `main` and nothing is pushed to it directly.
+
+```
+node tools/release.js status                    # where DEV and main stand
+node tools/release.js dev                       # doc audit, then push DEV. Run after every commit.
+node tools/release.js promote                   # dry run: lists what would move main
+node tools/release.js promote --yes             # doc audit, smoke build, mutation test, then main
+```
+
+- **Push to `DEV` after every change**, with `dev`. The Claude artifact is rebuilt from `DEV`, and `DEV` is what gets the human test.
+- **Promote only when the player asks** ("release", "promote", "merge to main"). A passing gate is not a request.
+- `promote` refuses unless `DEV` is pushed, clean, and ahead of `main` with nothing `main` has that `DEV` lacks. It never forces.
+- `main` does not move by any other route. A `pre-push` hook refuses it; install it once per clone, as for `pre-commit`:
+
+```
+ln -sf ../../tools/pre-push .git/hooks/pre-push
+```
+
+- If `main` and `DEV` have diverged, merge `main` into `DEV`, push `DEV`, then promote. Do not bypass the hook with `--no-verify` to get round it.
+
+Why, and what this does not cover: [D84](DECISIONS.md#d84-dev-first-and-main-only-by-promotion).
+
 ## Which document
 
 | If you changed | Update |
