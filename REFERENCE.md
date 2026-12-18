@@ -21,7 +21,8 @@ Verified against the source by `node tools/doc-audit.js`.
 | Field ground | `#2D6032` centre to `#16381F` edge, plus a dark edge vignette | The title's forest hue (`#1B4026`) kept slightly lighter so foes read. Tufts `#1C4A27` / `#5F9A48`, flowers muted, tree canopies `#143F22`–`#4C9150` (D63) |
 | `F` / `FN` | `Georgia` serif stack / `system-ui` sans | `F` for words; `FN` for pure figures (timer, scores, HP, key numerals) and text of 11px or less, because Georgia's numerals are old-style (D62) |
 | `DIFFS` | Difficulty multipliers and score weights |
-| `BINDS` / `KB` / `RESERVED` | Rebindable actives, default keys, keys that cannot be bound |
+| `BINDS` / `KB` / `RESERVED` | Rebindable actives and the potion, default keys (the potion is `KeyF`), keys that cannot be bound |
+| `POT` / `POTK` | The three potions (D86): name, short name `s`, description, and the colours `c` (liquid), `hi` (lit surface), `lo` (bottom); `POTK` is their order |
 | `DMGSP` | The spells allowed as an opening choice |
 | `BASE` | Base cast interval per spell |
 | `CHG` | Which artifacts are spendable charges |
@@ -76,6 +77,13 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
 | `SHR` | `twin` `🗿` `#E8C766`, `crit` `🎯` `#FFE27A`, `roads` `🧭` `#C7A6FF`: name, short name `s` (the badge), icon, colour, boon and curse text | The table of shrines. A new one is a row here plus its effect and a sigil in `drawShrine` (D69, D79) |
 | `drawWell(g,tm)` / `wsp(eh)` / `wh(j,s)` | — | A gravity well's drawing (D81): `r = R(1-p*p)` for rings (4, or 5 with `g.pull`), streaks (22, or 36) and the Event Horizon's 34 sparks; additive halo first, then the solid core `cr = R*.11` (`.17` for the Event Horizon), then its rim. `wsp` is the cached streak ramp, `wh` a deterministic per-index hash so nothing flickers |
+| `POTR` / `POTHOLD` | 110 / .5 | Reach for picking up and swapping: **two character lengths** (the wizard is about 55 px tall), and the seconds the key is held for a swap (D86) |
+| `POTT0` / `POTT` / `POTMAX` / `POTFAR` | 30 / 45 / 2 / 1800 | First potion after 30 s, then one every 45 s while fewer than 2 lie about; a potion further than 1800 px from the player is dropped (D86). Placed 500 to 850 px away, as chests are |
+| `POTHEAL` | .25 | Health Potion: fraction of maximum health, capped by what is missing. Credited to `G.st.heal.potion` (D86) |
+| `POTWR` / `POTWS` / `POTCHILL` | 450 / 480 / 2 | Frost Potion wave: reach in px, growth in px/s, seconds of chill (`e.sl`) given once per foe per wave (D86) |
+| `potionKey()` / `potionRelease()` / `usePotion()` / `takePotion(o)` / `potionHere()` | — | The one key: `potionKey` on key-down (pick up, start a hold, or drink), `potionRelease` on key-up (a tap that did not become a swap drinks), `usePotion` the three effects and the refusals, `takePotion` the pick-up and discard, `potionHere` the nearest flask within `POTR`. A hold that reaches `POTHOLD` swaps inside `update()` (D86) |
+| `drawPotion(x,y,k,tm,sc,hud)` / `drawPotions` / `drawWave` / `drawPotionSlot` | — | The flask (bulb, neck, cork, liquid with a lit wavy top, glass highlights, sparkles; `hud` drops the halo, shadow and sparkles), the world pass (flasks, label, hold ring, waves), the blue wave, and the bottom-right slot with its tooltip (D86) |
+| `p.pot` / `G.po` / `G.poT` / `G.pw` / `G.ph` | `null`, `'red'`, `'yellow'` or `'blue'` / array / seconds / array / object or null | The held potion, flasks on the ground, the spawn timer, waves in flight (each with a `Set` of foes already chilled), and the hold in progress (D86) |
 | `CHN()` | 3, or 4 once `G.cs.roads` | How many cards every offer holds. Read in `offer()` for upgrades, chests and artifacts (D79) |
 | `CRITC` / `CRITM` | .2 / 1.5 | Critical hit chance and multiple, live once `G.cs.crit` is set. Rolled in `hurt()`; `hurt(e,d,c,src,nc)` takes `nc` for hits that never crit: Eviscerate, the shield burst, a burn tick (D72) |
 | `shOk(k)` | predicate | Whether a shrine of kind `k` may stand or answer: its bargain not yet taken, and for `twin` a skill with one path |

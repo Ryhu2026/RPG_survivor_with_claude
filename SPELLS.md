@@ -331,6 +331,22 @@ Deliberately **not** in the pool: flat damage, move-speed and cooldown multiplie
 
 Every entry below is also in the game, on the **Glossary** screen reachable from the title and pause menus. It is gated by discovery: a spell, passive, artifact or path appears only once it has been offered on a card at least once, and until then its row shows a lock and a count. Discovery is stored per browser in `arcaneSeen` and carries across runs.
 
+## Potions
+
+Three flasks lie about the map. You can hold **one**, shown in a slot at the bottom right of the screen (`1/1`; empty when you hold none). Each colour does one thing:
+
+| Flask | Name | Effect |
+|---|---|---|
+| Red | **Health Potion** | Restores **25% of your maximum health** (or what is missing, if less). Counted in the end-screen healing list as *Health Potion* |
+| Yellow | **Shield Potion** | Brings your shield up **at once**. With the Aegis spell it is the ordinary shield, recharging as usual afterwards. Without Aegis it is **one block that does not return** |
+| Blue | **Frost Potion** | Sends a wave out from you, growing to **450 px** at 480 px/s. Every foe it crosses is **chilled for 2 seconds** (about half speed, the game's usual chill), once per wave. Bosses and Iron-affix foes are immune, as to every chill |
+
+**Keys.** `F` by default, rebindable in **Key bindings** with the four actives. One key, three meanings: with no flask within reach, a tap **drinks** what you hold. With one lying within **110 px** (two character lengths), an empty-handed tap **picks it up**; with a potion already in hand, a tap still drinks it, and **holding for half a second swaps**, which throws the one you held away. A ring fills around you while you hold, and a label over the flask on the ground says which. If your saved keys already use `F` for something else, the potion takes the first free key of `G H V C X Z`.
+
+**Refused, not wasted.** A drink that would do nothing is not drunk: the flask stays in hand and a line says why. That is a Health Potion at full health or under **Crystal Edge** (health no longer matters), and a Shield Potion while a shield is already up. A Frost Potion is always drunk.
+
+**Where they come from.** The first appears about **30 seconds** in and another every **45 seconds**, at most **2** lying about at a time, **500 to 850 px** from you and never inside a tree or rock. One that falls more than **1800 px** behind you is dropped so that it cannot fill the cap. **There is no arrow and no minimap dot**: you find them by walking. The colour is random and even. They are not offered on a card, are not in the glossary, and leave no mark on the end-screen timeline.
+
 ## Shrines and Twin Paths
 
 A shrine stands somewhere on the map: the first appears **120 seconds** into a run, and while none is standing, another follows **150 seconds** after the last. There are three kinds, the **Shrine of Twin Paths** (below), the [**Shrine of Keen Edges**](#shrine-of-keen-edges) and the [**Shrine of Many Roads**](#shrine-of-many-roads); each time one appears, it is picked at random from the kinds whose bargain you have not yet taken and which can be offered. Twin Paths can be offered only once a skill of yours has taken one path; until then the other kinds are drawn. A shrine appears like a chest, 550 to 900 pixels away, and is claimed by walking onto it. **Its kind can be read from afar:** a badge floats over the stone with its icon and short name (*Twin Paths*, *Keen Edges*, *Many Roads*), the pink arrow at the screen edge carries the same icon beside it, and so does its pink dot on the minimap ([D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves)). Only one stands at a time, each bargain can be taken once, and when all three have been taken no more appear. The first section below applies to Twin Paths; the cards and the refusal are the same for both.

@@ -1199,3 +1199,38 @@ What stayed in `IDEAS.md`, trimmed to the idea: Bramblewrath's open items, Potio
 > - **A glossary entry for shrines**, now that there are three. Their kind already shows as an icon on the minimap and arrow, and as a named badge in the world ([D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves)); the minimap carries no name.
 
 **Where the rest of the reasoning already lives:** the Quillback in [D38](DECISIONS.md#d38-the-quillback-and-why-a-capped-enemy-needs-its-own-budget), why Impossible's numbers are what they are in [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it) and [D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool), sound effects in [D19](DECISIONS.md#d19-no-sound-effects-on-anything-with-a-cast-timer), and Bramblewrath in [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it).
+
+## D86: Potions
+
+**What was asked.** Three potions, one held at a time (`1/1`), swapped for one on the ground by the same key that drinks (within two character lengths), spawned like chests but with no arrows, `F` by default. Red restores 25% of maximum health, yellow recharges the shield at once, blue sends out a wave that applies permafrost for two seconds, radius left to me. A reference flask was attached, to be redrawn in Thornfall's style.
+
+**Four questions asked, all answered with the recommended option.**
+
+- *One key, two meanings.* A tap drinks, holding for half a second swaps. Empty-handed, a tap near a flask picks it up. The alternative was a second key for swapping, which the request ruled out ("same keybind as use"). A tap always drinking means a swap can never drink by accident when you are being chased and meant to hold; the cost is half a second of holding in a fight, and the ring that fills is there so the half second is visible.
+- *Yellow with no shield spell.* A **one-hit shield that does not return**. The other readings were to do nothing (a wasted flask) or to give a timed shield. With Aegis it is the normal shield and recharges as usual.
+- *Blue.* Half speed for 2 seconds: the game's existing chill (`e.sl`), so bosses and Iron-affix foes are already immune and no new status had to be invented. "Permafrost" is also the name of Frost Cone's fork (see the Frost Cone entry in `SPELLS.md`), which sets 1.2 seconds of the same chill, so it is one mechanic with one set of immunities.
+- *Minimap.* No dot either. The earlier plan in the backlog (a dot in another colour) is reversed: the request's reason, avoiding clutter, applies to the minimap as much as to the arrow.
+
+**Defaults I chose, not asked.**
+
+| Choice | Value | Why |
+|---|---|---|
+| "Slow wave" | A wave that applies a slow, expanding at 480 px/s | The request could also mean a wave that itself moves slowly; the first reading is the one that makes the potion useful when something is on you |
+| Wave reach | 450 px | A guess: wide enough to catch what is closing on you, short of the whole screen. Unmeasured, and the first number to change if it feels wrong |
+| Reach to pick up | 110 px | Two character lengths at about 55 px each |
+| Spawn | First at 30 s, then every 45 s, at most 2 on the ground, 500 to 850 px away, never inside an obstacle; dropped beyond 1800 px | Chests use 40 s, a cap of 3 and 550 to 900 px. Potions are a little rarer and the cap lower; the far drop keeps the cap from being filled by potions the player walked away from |
+| Colour | Uniform random | No reason to weight one yet, and no data |
+| A drink that would do nothing | Refused, the flask kept, a line says why | Wasting the only flask on a full health bar is a mistake the game can prevent for free |
+| Sound | None | Consistent with [D19](DECISIONS.md#d19-no-sound-effects-on-anything-with-a-cast-timer) |
+| Timeline | No entry | Passives are not on it either, and a potion is not a build decision |
+| Heal accounting | `G.st.heal.potion`, shown as *Health Potion* | So the end screen's healing list, which is a balance instrument, does not hide a new source |
+
+**The drawing.** The reference is a pixel-art flask: a round glass bulb, a narrow neck, a pink cork, blue liquid with a lit top and a purple bottom, a few sparkles and a cast shadow. It is redrawn as vector shapes in Thornfall's own style (dark warm outline `#2B1A12` as on the chest, additive halo first, then the body, per D21). The liquid colour comes from `POT` (a lit surface, the colour, a dark base); the cork is warm wood rather than pink so it belongs to the chest's palette. Compared side by side at 4x, then at the in-game sizes (0.85 on the ground, 0.54 in the slot).
+
+**Found and fixed while building.** The existing shield code did `p.shT=35-5*p.sp.shield` when a shield broke. With no Aegis, `p.sp.shield` is `undefined`, which makes `shT` `NaN`; a later pick of Aegis would then never recharge, because `NaN<=0` is false. A potion shield is the first way to have a shield without the spell, so the line now reads `p.sp.shield?35-5*p.sp.shield:0`. Tested: a no-spell shield absorbs one hit, `shT` is 0 afterwards and nothing returns over a simulated minute.
+
+**What was tested** (headless, Hard, real key events through the page): the default is `F`; an empty-handed tap picks up; holding for 0.5 s swaps and the old flask is gone, not left on the ground; a release after a swap does not drink; a tap with a flask in reach drinks the held one and leaves the one on the ground; with nothing within 110 px it drinks at once; red refused at full health and under Crystal Edge, heals exactly 25% (35 of 100 missing becomes 55 from 30), and only what is missing when less; yellow refused with a shield up, grants one without Aegis, and with Aegis brings it up with the timer at 0; blue chills foes inside the wave once for 2 s, not those beyond 450 px, not a boss; spawn at the timer, capped at 2, a far one dropped, placed 500 to 850 px away; a saved `F` binding on another action moves the potion to `G`. No page errors.
+
+**Drawing cost.** Two flasks on the ground, the held-potion slot and a wave in flight were within the run-to-run noise of 5.4 to 5.8 ms a frame in the headless software renderer, at worst about half a millisecond more. Drawing is about 70% of a frame already, so this is recorded rather than dismissed.
+
+**Not tested.** No human playtest. Nothing measures whether a potion every 45 s with a quarter-bar heal is too generous or too stingy, whether 450 px is a good reach, or whether the half-second hold feels right in a fight. They are numbers in `REFERENCE.md` for that reason. The bot never uses potions, so no balance number in this repository includes them: measured damage and survival are for a game without them.

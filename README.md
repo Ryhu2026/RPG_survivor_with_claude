@@ -14,6 +14,7 @@ Open `index.html` in a browser and play. No build step, no dependencies. The onl
 | `Space` | Mirror Image |
 | `E` | Soul Harvest |
 | `Q` | Eviscerate |
+| `F` | Potion: tap to drink the one you hold, hold for half a second to swap it for one lying within two character lengths |
 | `M` | Mute all sound |
 | `P` / `Esc` | Pause |
 
@@ -21,7 +22,7 @@ Right-click is disabled inside the game: the browser's context menu used to open
 
 **Controls**, on the title screen, shows this table in the game. It exists so the title screen is art rather than a list of instructions, which is where these used to live.
 
-The four ability keys are rebindable from **Key bindings**, on both the title and pause screens. Pause also offers **Restart run**, which keeps your difficulty and deals three fresh opening spells, and **Retire run**, which scores and ends it.
+The five ability keys (the four actives and the potion) are rebindable from **Key bindings**, on both the title and pause screens. Pause also offers **Restart run**, which keeps your difficulty and deals three fresh opening spells, and **Retire run**, which scores and ends it.
 
 **Glossary**, beside it on both screens, lists every power in the game — spells, actives, passives, artifacts and the rank-5 paths. Anything you have not been offered yet stays locked, so the slot is visible but its contents are not.
 

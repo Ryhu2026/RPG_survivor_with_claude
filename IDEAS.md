@@ -6,10 +6,9 @@ What is not built yet, with how to build it. Nothing here is committed to a sche
 
 | | Item | Size | Why here |
 |---|---|---|---|
-| 1 | [Potions](#potions) | S–M | Now judgeable: the Quillback changed how damage arrives |
-| 2 | [Damage over the run](#damage-over-the-run-not-only-in-total) | S | Small, and the instrument has already produced one wrong conclusion without it |
-| 3 | [Immolation's burn cap](#immolations-burn-cap) | XS | Only if the per-minute data shows its crowd share crowding out the others |
-| 4 | [Biomes](#biomes) | XL | Largest, most splittable, least urgent |
+| 1 | [Damage over the run](#damage-over-the-run-not-only-in-total) | S | Small, and the instrument has already produced one wrong conclusion without it |
+| 2 | [Immolation's burn cap](#immolations-burn-cap) | XS | Only if the per-minute data shows its crowd share crowding out the others |
+| 3 | [Biomes](#biomes) | XL | Largest, most splittable, least urgent |
 
 Anything that adds things to **draw** is a point to re-measure: drawing is about 70% of a frame already. Biomes above all.
 
@@ -19,19 +18,9 @@ Anything that adds things to **draw** is a point to re-measure: drawing is about
 
 A dedicated boss sting or music, a death animation worth the build-up, whether killing him should offer a final upgrade, and whether the wreckage he leaves should be useful to the player rather than only cosmetic — cover is now a resource that runs down, and nothing yet plays off that.
 
-## Potions
+## More potions
 
-A consumable that restores health on demand. The artifact charges (`p.hv`, `p.ev`) are already exactly this pattern: a counter, an entry in `CHG`, a rebindable key in `BINDS`, a readiness pip under the player.
-
-**Not from chests.** A chest always giving an upgrade is a known good reward, and diluting it makes chests worse rather than potions better. Potions get their own world pickup — a small flask that spawns like a chest but more often and without ceremony. Reuses the `G.ch` machinery: a `G.po` array, a timer around 55s, the same obstacle-free placement, a minimap dot in another colour. No direction arrow, so chests keep that signal.
-
-- Stack of **2**, not 3
-- Heals **30% of maximum health**, not a flat amount, so it keeps value as Vitality raises the pool
-- Default key `R`
-
-It does not undercut the healing passives: Regeneration is sustain between fights, a potion is burst for the moment you are about to die. Vitality raising the pool makes a percentage potion *better*.
-
-The number to watch in playtesting is total banked health — two potions at 30% is 60% of a bar held in reserve, on top of Second Heart. That is why the stack is 2.
+Three kinds are built ([D86](DECISIONS.md#d86-potions)). If they land well, the next questions are a fourth kind (a speed or damage surge was the obvious candidate), a potion dropped by an elite rather than found lying about, and a second held slot, which the one-at-a-time rule was chosen to avoid. Nothing about how often they spawn or how much they heal has been measured over a real run yet; the number to watch is total health banked, which with one slot and 25% is at most a quarter of a bar in reserve.
 
 ---
 
