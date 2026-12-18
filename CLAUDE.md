@@ -20,7 +20,7 @@ Every one of those was cheap to prevent and expensive to find.
 
 ```
 node tools/release.js status                    # where DEV and main stand
-node tools/release.js dev                       # doc audit, then push DEV. Run after every commit.
+node tools/release.js dev                       # doc audit and smoke build, then push DEV. Run after every commit.
 node tools/release.js promote                   # dry run: lists what would move main
 node tools/release.js promote --yes             # doc audit, smoke build, mutation test, then main
 ```

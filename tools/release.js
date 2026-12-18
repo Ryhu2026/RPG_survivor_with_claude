@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The release path: work reaches DEV first, and main only ever fast-forwards to a commit already on DEV.
 //   node tools/release.js status                  where DEV, origin/DEV and origin/main stand
-//   node tools/release.js dev                     gate, then push DEV (what to run after every commit)
+//   node tools/release.js dev                     doc audit and smoke build, then push DEV (run after every commit)
 //   node tools/release.js promote [--yes] [--skip-mutate]
 //                                                 gate again, then fast-forward main to DEV.
 //                                                 Without --yes it only shows what it would do.
@@ -19,9 +19,11 @@ const count=(a,b)=>+sh(`git rev-list --count ${a}..${b}`);
 const fetch=()=>{try{sh('git fetch -q origin DEV:refs/remotes/origin/DEV main:refs/remotes/origin/main')}catch(e){die('Could not reach origin: '+String(e.stderr||e).split('\n')[0])}};
 const needDev=()=>{if(branch()!=='DEV')die('Work happens on DEV, and you are on '+branch()+'.\n  git checkout DEV');
  if(dirty())die('The working tree has uncommitted changes. Commit them first.')};
-const gate=(skipMutate)=>{console.log('\n> doc audit');run('node tools/doc-audit.js');
+// 'dev' is the quick gate: audit and a build that runs. 'promote' adds the mutation test, unless --skip-mutate.
+const gate=(mode)=>{console.log('\n> doc audit');run('node tools/doc-audit.js');
  console.log('\n> smoke build');run('node tools/bot/build.js');
- if(skipMutate)console.log('\n> mutation test SKIPPED (--skip-mutate)');
+ if(mode==='quick')return;
+ if(mode==='skip')console.log('\n> mutation test SKIPPED (--skip-mutate)');
  else{console.log('\n> mutation test (every breakage must be caught)');run('node tools/audit-mutate.js')}};
 
 if(cmd==='status'){fetch();
@@ -32,7 +34,7 @@ if(cmd==='status'){fetch();
 
 if(cmd==='dev'){needDev();fetch();
  if(count('DEV','origin/DEV'))die('origin/DEV has commits you do not have. Merge or rebase them first:  git pull --rebase origin DEV');
- gate(true);
+ gate('quick');
  console.log('\n> push DEV');run(`${PUSH} origin DEV`);
  console.log('\nOn DEV. Nothing has reached main.  Promote when it has been tested:  node tools/release.js promote');
  process.exit(0)}
@@ -46,7 +48,7 @@ if(cmd==='promote'){needDev();fetch();const yes=flags.includes('--yes'),skip=fla
  if(!n){console.log('main is already at DEV. Nothing to promote.');process.exit(0)}
  console.log(n+' commit(s) would move main:\n'+sh('git log --oneline origin/main..origin/DEV').split('\n').map(l=>'  '+l).join('\n'));
  if(!yes){console.log('\nDry run. Add --yes to promote.');process.exit(0)}
- gate(skip);
+ gate(skip?'skip':'full');
  if(dirty())die('The gate changed the working tree (the mutation test restores index.html; something went wrong). Look at git status before promoting.');
  console.log('\n> fast-forward main to DEV');
  run(`${PUSH} origin DEV:refs/heads/main`,{THORNFALL_PROMOTE:'1'});

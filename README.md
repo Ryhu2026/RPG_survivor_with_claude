@@ -59,7 +59,7 @@ node tools/audit-mutate.js  # the audit still catches things
 Work is pushed to the **`DEV`** branch and tested there. **`main`** is only ever moved forward to a commit that is already on `DEV` and has passed the audit, the smoke build and the mutation test:
 
 ```
-node tools/release.js dev               # after a commit: doc audit, then push DEV
+node tools/release.js dev               # after a commit: doc audit and smoke build, then push DEV
 node tools/release.js promote --yes     # when it has been tested: gates, then fast-forward main
 ```
 
