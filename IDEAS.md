@@ -1,8 +1,6 @@
 # Backlog
 
-What is not built yet, with how to build it. Nothing here is committed to a schedule.
-
-Why the built things are the way they are lives in [DECISIONS.md](DECISIONS.md). Exact values live in [REFERENCE.md](REFERENCE.md).
+What is not built yet, with how to build it. Nothing here is committed to a schedule, and nothing here is finished: when an item is built, its reasoning goes to [DECISIONS.md](DECISIONS.md) and it leaves this file. Exact values live in [REFERENCE.md](REFERENCE.md).
 
 ## Build order
 
@@ -10,21 +8,17 @@ Why the built things are the way they are lives in [DECISIONS.md](DECISIONS.md).
 |---|---|---|---|
 | 1 | [Potions](#potions) | S–M | Now judgeable: the Quillback changed how damage arrives |
 | 2 | [Damage over the run](#damage-over-the-run-not-only-in-total) | S | Small, and the instrument has already produced one wrong conclusion without it |
-| 3 | [Immolation's burn cap](#immolation-is-a-crowd-tool-and-may-still-need-a-cap) | XS | Only a crowd question now, and a smaller one than it looked |
+| 3 | [Immolation's burn cap](#immolations-burn-cap) | XS | Only if the per-minute data shows its crowd share crowding out the others |
 | 4 | [Biomes](#biomes) | XL | Largest, most splittable, least urgent |
 
-Everything that was ahead of these — elites as events, the Quillback, Bramblewrath, shrines, critical hits and the end-screen timeline — is built. The two largest remaining items add things to **draw** rather than things to compute, and drawing is about 70% of a frame already, so each is a point to re-measure.
+Anything that adds things to **draw** is a point to re-measure: drawing is about 70% of a frame already. Biomes above all.
+
 ---
 
-## The mega boss — built
+## Bramblewrath: still open
 
-Shipped as **Bramblewrath**: arrives at 28:00, killing it is the win, enrage from 29:00, full fury at 30:00, replaces the clock. The heart-core, the root surge and the thorn nova are all in. See `ENEMIES.md` for the fight and [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it) for why each number is what it is.
+A dedicated boss sting or music, a death animation worth the build-up, whether killing him should offer a final upgrade, and whether the wreckage he leaves should be useful to the player rather than only cosmetic — cover is now a resource that runs down, and nothing yet plays off that.
 
-### Open on Bramblewrath
-
-The four reported after the first playtest are all done: he flattens trees instead of getting stuck ([D48](DECISIONS.md#d48-bramblewrath-flattens-the-forest)), enrage no longer opens his core more often ([D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier); its timing has since changed twice, and is now a first step at 29:00 and full fury at 30:00, [D55](DECISIONS.md#d55-the-enrage-ramp-finished-after-the-run-did) and [D68](DECISIONS.md#d68-the-death-event-right-click-and-a-boss-that-can-be-caught)), and he throws root shards at anyone kiting him.
-
-Still open: a dedicated boss sting or music, a death animation worth the build-up, whether killing him should offer a final upgrade, and whether the wreckage he leaves should be useful to the player rather than only cosmetic — cover is now a resource that runs down, and nothing yet plays off that.
 ## Potions
 
 A consumable that restores health on demand. The artifact charges (`p.hv`, `p.ev`) are already exactly this pattern: a counter, an entry in `CHG`, a rebindable key in `BINDS`, a readiness pip under the player.
@@ -43,7 +37,7 @@ The number to watch in playtesting is total banked health — two potions at 30%
 
 ## Damage over the run, not only in total
 
-Run details reports what each spell dealt across a whole run, which hides *when*. That already produced one wrong conclusion — see [D28](DECISIONS.md#d28-totals-hide-timing-and-that-produced-a-wrong-conclusion).
+Run details reports what each spell dealt across a whole run, which hides *when*, and totals alone have already led to a wrong conclusion ([D28](DECISIONS.md#d28-totals-hide-timing-and-that-produced-a-wrong-conclusion)).
 
 Split the per-spell counters by time, by minute or in thirds, and show the shape: a small stacked bar per segment, or a sparkline beside each spell. The counters exist; this is a bucket index on the existing increment plus some drawing.
 
@@ -78,46 +72,24 @@ The bog slow is the gravity-well field code; the ember eruption is the boss's me
 
 ---
 
-## Immolation is a crowd tool, and may still need a cap
+## Immolation's burn cap
 
-A first Impossible playtest put Immolation at **71% of a run's damage**, and the conclusion drawn — that percentage damage scales with enemy health while everything else stays flat — was half right.
+Only if the per-spell statistics and the per-minute breakdown (item 2) show Immolation's crowd share crowding out the other spells; against a single target it is already the weakest of three builds ([D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool)).
 
-Measured properly afterwards ([D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool)), against a single large target Immolation is the **weakest** of three builds: ~2,420 damage per second against Meteor Strike's ~3,600. A percentage of *current* health shrinks as the pool does, so the burn decays. The 71% came from a horde, where 4% applies to sixty enemies at once, and from the player having held it since minute three.
+Cap each burn tick at a few multiples of the fireball's own hit damage, rather than cutting 4% to 2%, which only halves the effect and delays it. Nothing should be changed before the per-minute data exists.
 
-So it is crowd-dominant and single-target-weak, which is a coherent identity and arguably a good one. **What is left is a narrower question:** does its crowd share still crowd out the other spells? The per-spell statistics and the per-minute breakdown (item 2) can answer it where one run's totals could not.
+## Warders on ordinary Impossible enemies
 
-**If a cap is still wanted**, cap each burn tick at a few multiples of the fireball's own hit damage rather than cutting 4% to 2%, which only halves the effect and delays it. Nothing should be changed before the per-minute data exists; see also [D28](DECISIONS.md#d28-totals-hide-timing-and-that-produced-a-wrong-conclusion).
-## Impossible: settled, and a warning about the instrument
-
-**This section used to argue that Impossible was no harder than Hard. It was wrong, and the reason is worth keeping.**
-
-The harness forced every run to Hard, so every "Hard versus Impossible" comparison was Hard against itself ([D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it)). With it fixed, Impossible is **25–33% shorter than Hard at every drop-in point** and always was. Nothing needed fixing. Two levers were built and reverted chasing a problem that did not exist, and four decision entries were written on the strength of it.
-
-What survives from that work and is still true:
-
-- **The player's clear rate rises with the spawn rate.** At 12:00 Impossible spawns 8.6/s and kills 7.2/s against Hard's 7.5/s and 6.3/s — net accumulation 1.4/s against 1.2/s. More enemies means more bodies inside the same area damage, so scaling the horde feeds the thing that removes it. Any future difficulty lever should expect to be damped by this.
-- **The Quillback escapes it**, which is why it was built: it holds at 300px, outside every aura, and does not feed the clear rate.
-
-Still worth trying if Impossible ever needs more: giving ordinary Impossible enemies a low chance of the Warder affix, which suppresses clear rate directly rather than adding bodies.
-
-## Not pursued
-
-**Spell sound effects** — see [D19](DECISIONS.md#d19-no-sound-effects-on-anything-with-a-cast-timer). Browser audio is the wrong medium for short percussive effects fired once a second. Revisit if the game moves off the web.
-
-## Done
-
-Custom keybinds · background music · skill-bar flyouts · run statistics · developer mode · elites as events and their chests · the dire wolf lunge and speed cap · percentage Armor · the glossary · the Quillback · **Bramblewrath and the ending** · Crystal Edge · forks for all nine spells · Aegis Nova's rework · the mutation test · the death event · shrines (Twin Paths, Keen Edges) and critical hits · the end-screen timeline.
-
-The reasoning for each is in [DECISIONS.md](DECISIONS.md).
+If Impossible ever needs more: give ordinary Impossible enemies a low chance of the Warder affix, which suppresses clear rate directly rather than adding bodies. Any lever that adds bodies is damped by the player's clear rate, which rises with the spawn rate ([D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it)).
 
 ## Root shards that actually threaten a kiting player
 
-[D57](DECISIONS.md#d57-the-root-shards-draw-correctly-and-are-invisible-anyway) found the attack half-swallowed by the forest and invisible; [D59](DECISIONS.md#d59-widening-the-smash-radius-would-deliver-more-shards-and-barely-more-threat) found that clearing the forest does not help, because 58% already arrive near the player and miss. The binding constraint is flight time, not survival.
+The binding constraint is flight time, not survival ([D57](DECISIONS.md#d57-the-root-shards-draw-correctly-and-are-invisible-anyway), [D59](DECISIONS.md#d59-widening-the-smash-radius-would-deliver-more-shards-and-barely-more-threat)).
 
 Untested options, in rough order of how much they change:
 
 - **Faster again.** Done once: `shardSpd` went 300 to 400 ([D60](DECISIONS.md#d60-the-shards-were-too-slow-to-hit-anyone-and-400-is-the-whole-fix)). Anything past that is a second step, and D60 says why 400 was chosen.
-- **Lead the target.** Aim where the player will be, not where they are. The Quillback deliberately does *not* do this ([D33](DECISIONS.md#d33-the-quillback)), so giving it to the boss alone would make him feel distinctly smarter than the horde — which is arguably the point of a boss.
+- **Lead the target.** Aim where the player will be, not where they are. The Quillback deliberately does *not* do this ([D38](DECISIONS.md#d38-the-quillback-and-why-a-capped-enemy-needs-its-own-budget)), so giving it to the boss alone would make him feel distinctly smarter than the horde — which is arguably the point of a boss.
 - **Spawn them clear of his body.** Still `e.r * 0.8`, inside his own silhouette. Pushing to 1.3 would let them read as leaving him.
 - **A throw telegraph.** He has none; every other attack of his does.
 
@@ -125,19 +97,18 @@ Visibility is a separate axis from delivery and may not need solving if delivery
 
 ## More shrines
 
-The shrine system is a table (`SHR`) and one `shA` card, so a second kind is a row and an effect. All follow the same shape: a boon now, a curse for the run, and a refuse card.
+The shrine system is a table (`SHR`) and one `shA` card, so a new kind is a row and an effect. All follow the same shape: a boon now, a curse for the run, and a refuse card.
 
 - **Shrine of Haste:** +15% speed and casting; foes move 10% faster. Probably wants the 158 cap's interaction measured first, since enemy speed is capped and the curse would be absorbed on pinned tiers.
 - **Shrine of Glass:** a large damage bonus; your maximum health is cut. Overlaps Crystal Edge, which may be reason enough not to.
 - **Shrine of Plenty:** gems pay double; the horde spawns 20% faster. The cleanest trade, and a good first one to add.
 - **A curse that eases.** A curse for the whole run is harsh late; one that fades after a boss kill or after N minutes would let shrines be offered more often.
-- **A glossary entry for shrines**, now that there are three. Their kind already shows as an icon on the minimap and arrow, and as a named badge in the world ([D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves)); the minimap carries no name.
+- **A glossary entry for shrines**, now that there are three. The minimap carries no shrine name.
 - **Twin Paths and Mirror Image** may need the restriction noted in `SPELLS.md` once a sweep is run.
 
 ## Timeline extras
 
-The timeline is built ([D70](DECISIONS.md#d70-the-end-screen-timeline)); only these extras remain.
-
+Extras on the built timeline ([D70](DECISIONS.md#d70-the-end-screen-timeline)):
 
 - Mark each rank of a spell, not only the first, as small ticks on the stem.
 - Keep the timeline with the run record so the best-runs table can open any past run's story.

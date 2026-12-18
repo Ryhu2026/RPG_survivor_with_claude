@@ -1133,3 +1133,69 @@ The wreath's damage was never the problem: it matched the best spell at 5:00 and
 
 **Update (18 December): there is no `Live` tag.** The player kept it for a day (it was to sit on the newest build of `main` and nowhere else), then deleted it as maintenance with no use: moving it takes a forced tag push, which the cloud workspace's proxy refuses with a 403, so it would have been a manual step after every merge. **The tip of `main` is the live build; nothing else marks it.** Nothing in the tools or documents depended on the tag. One trap worth keeping: `git tag -d` and `git push --tags` do not remove a tag from GitHub, which is why it survived the player's first attempt; deleting one takes `git push origin :refs/tags/Live`, or the web page, and a GitHub Release attached to a tag has to go with it.
 
+## D85: The backlog was cleaned, and the explanation moved here
+
+`IDEAS.md` had collected sections that explained instead of proposing: a boss recorded as built, a long account of why Impossible is harder than it looked, an Immolation analysis, a list of finished work. A backlog that mixes them cannot be read as "what is left", and the reasoning in the explanations belonged next to the other decisions. **Everything below was moved out of `IDEAS.md` unchanged**, in its original wording, so nothing is lost; `IDEAS.md` now holds only what is not built. Nothing was decided on the day it was moved, so the dates and reasoning of each item are those of the decisions it links to.
+
+What stayed in `IDEAS.md`, trimmed to the idea: Bramblewrath's open items, Potions, Damage over the run, Biomes, a cap on Immolation's burn, Warders on ordinary Impossible enemies, the root-shard options, more shrines, the timeline extras and the thorn patch. The Immolation and Impossible sections each left one forward-looking idea behind (the cap, and the Warder affix) and gave their history to this entry.
+
+**The opening note of the build-order table.**
+
+> Everything that was ahead of these — elites as events, the Quillback, Bramblewrath, shrines, critical hits and the end-screen timeline — is built. The two largest remaining items add things to **draw** rather than things to compute, and drawing is about 70% of a frame already, so each is a point to re-measure.
+
+**The mega boss, as it stood in the backlog.**
+
+> ### The mega boss — built
+>
+> Shipped as **Bramblewrath**: arrives at 28:00, killing it is the win, enrage from 29:00, full fury at 30:00, replaces the clock. The heart-core, the root surge and the thorn nova are all in. See `ENEMIES.md` for the fight and [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it) for why each number is what it is.
+>
+> ### Open on Bramblewrath
+>
+> The four reported after the first playtest are all done: he flattens trees instead of getting stuck ([D48](DECISIONS.md#d48-bramblewrath-flattens-the-forest)), enrage no longer opens his core more often ([D47](DECISIONS.md#d47-enrage-was-making-the-boss-easier); its timing has since changed twice, and is now a first step at 29:00 and full fury at 30:00, [D55](DECISIONS.md#d55-the-enrage-ramp-finished-after-the-run-did) and [D68](DECISIONS.md#d68-the-death-event-right-click-and-a-boss-that-can-be-caught)), and he throws root shards at anyone kiting him.
+
+**Immolation, the first Impossible playtest and what it did and did not show.**
+
+> ### Immolation is a crowd tool, and may still need a cap
+>
+> A first Impossible playtest put Immolation at **71% of a run's damage**, and the conclusion drawn — that percentage damage scales with enemy health while everything else stays flat — was half right.
+>
+> Measured properly afterwards ([D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool)), against a single large target Immolation is the **weakest** of three builds: ~2,420 damage per second against Meteor Strike's ~3,600. A percentage of *current* health shrinks as the pool does, so the burn decays. The 71% came from a horde, where 4% applies to sixty enemies at once, and from the player having held it since minute three.
+>
+> So it is crowd-dominant and single-target-weak, which is a coherent identity and arguably a good one. **What is left is a narrower question:** does its crowd share still crowd out the other spells? The per-spell statistics and the per-minute breakdown (item 2) can answer it where one run's totals could not.
+
+**Impossible: settled, and a warning about the instrument.**
+
+> ### Impossible: settled, and a warning about the instrument
+>
+> **This section used to argue that Impossible was no harder than Hard. It was wrong, and the reason is worth keeping.**
+>
+> The harness forced every run to Hard, so every "Hard versus Impossible" comparison was Hard against itself ([D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it)). With it fixed, Impossible is **25–33% shorter than Hard at every drop-in point** and always was. Nothing needed fixing. Two levers were built and reverted chasing a problem that did not exist, and four decision entries were written on the strength of it.
+>
+> What survives from that work and is still true:
+>
+> - **The player's clear rate rises with the spawn rate.** At 12:00 Impossible spawns 8.6/s and kills 7.2/s against Hard's 7.5/s and 6.3/s — net accumulation 1.4/s against 1.2/s. More enemies means more bodies inside the same area damage, so scaling the horde feeds the thing that removes it. Any future difficulty lever should expect to be damped by this.
+> - **The Quillback escapes it**, which is why it was built: it holds at 300px, outside every aura, and does not feed the clear rate.
+
+**Not pursued.**
+
+> ### Not pursued
+>
+> **Spell sound effects** — see [D19](DECISIONS.md#d19-no-sound-effects-on-anything-with-a-cast-timer). Browser audio is the wrong medium for short percussive effects fired once a second. Revisit if the game moves off the web.
+
+**Done.**
+
+> ### Done
+>
+> Custom keybinds · background music · skill-bar flyouts · run statistics · developer mode · elites as events and their chests · the dire wolf lunge and speed cap · percentage Armor · the glossary · the Quillback · **Bramblewrath and the ending** · Crystal Edge · forks for all nine spells · Aegis Nova's rework · the mutation test · the death event · shrines (Twin Paths, Keen Edges) and critical hits · the end-screen timeline.
+>
+> The reasoning for each is in [DECISIONS.md](DECISIONS.md).
+
+**Why the root shards are hard to dodge for a kiting player, the findings behind the options.**
+
+> [D57](DECISIONS.md#d57-the-root-shards-draw-correctly-and-are-invisible-anyway) found the attack half-swallowed by the forest and invisible; [D59](DECISIONS.md#d59-widening-the-smash-radius-would-deliver-more-shards-and-barely-more-threat) found that clearing the forest does not help, because 58% already arrive near the player and miss. The binding constraint is flight time, not survival.
+
+**The shrine glossary line, before the shrines named themselves.**
+
+> - **A glossary entry for shrines**, now that there are three. Their kind already shows as an icon on the minimap and arrow, and as a named badge in the world ([D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves)); the minimap carries no name.
+
+**Where the rest of the reasoning already lives:** the Quillback in [D38](DECISIONS.md#d38-the-quillback-and-why-a-capped-enemy-needs-its-own-budget), why Impossible's numbers are what they are in [D37](DECISIONS.md#d37-the-harness-forced-hard-and-four-entries-were-built-on-it) and [D44](DECISIONS.md#d44-immolation-is-a-crowd-tool-not-a-boss-tool), sound effects in [D19](DECISIONS.md#d19-no-sound-effects-on-anything-with-a-cast-timer), and Bramblewrath in [D45](DECISIONS.md#d45-bramblewrath-and-the-systems-that-had-to-be-told-about-it).
