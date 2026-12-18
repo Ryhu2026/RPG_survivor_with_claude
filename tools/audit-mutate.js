@@ -226,7 +226,7 @@ const M=[
  ['potions: a drunk flask stays in hand', s=>s.replace("p.pot=null;G.msg={s:POT[k].n+' drunk'","G.msg={s:POT[k].n+' drunk'")],
  ['potions: the ground cap is gone', s=>s.replace("G.po.length<POTMAX","G.po.length<99")],
  ['potions: far flasks are never dropped', s=>s.replace("G.po=G.po.filter(o=>(o.x-p.x)**2+(o.y-p.y)**2<POTFAR*POTFAR);","")],
- ['potions: flasks may spawn inside obstacles', s=>s.replace("if(!collide({x,y},22)){G.po.push","{G.po.push")],
+ ['potions: flasks may spawn inside obstacles', s=>s.replace("d=rnd(500,850),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(!collide({x,y},22)){G.po.push","d=rnd(500,850),x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;{G.po.push")],
  ['potions: a failed placement is no longer retried', s=>s.replace("for(let n=0;n<12;n++){const a=rnd(0,TAU),d=rnd(500,850)","for(let n=0;n<1;n++){const a=rnd(0,TAU),d=rnd(500,850)")],
  ['potions: the minimap gets a dot', s=>s.replace("for(const h of G.sh)dot(h.x,h.y,'#FF8FB0',1,SHR[h.k].ic);","for(const h of G.sh)dot(h.x,h.y,'#FF8FB0',1,SHR[h.k].ic);for(const h of G.po)dot(h.x,h.y,'#fff',1);")],
  ['potions: the edge arrow points at flasks', s=>s.replace("G.ch.concat(G.sh,[G.bs])","G.ch.concat(G.sh,G.po,[G.bs])")],
