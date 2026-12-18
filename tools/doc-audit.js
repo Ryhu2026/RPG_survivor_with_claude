@@ -500,7 +500,6 @@ const stale=[[/[Ff]ive of the nine/,'"five of the nine" fork'],[/[Ss]ix of the n
  [/PROPOSALS\.md/,'reference to the deleted PROPOSALS.md']];
 for(const [re,n] of stale)check('no stale: '+n,!re.test(all));
 for(const f of files)check(f+' linked from README',f==='README.md'||docs['README.md'].includes(f));
-if(/const POTDBG=1;/.test(src))console.log('NOTE: POTDBG is 1, a potion is placed on screen on frame one. Revert before promoting (D86).');
 console.log('PASS '+ok.length);
 if(fail.length){console.log('FAIL '+fail.length);for(const f of fail)console.log('  - '+f);process.exit(1)}
 else console.log('No discrepancies between the docs and the code.');
