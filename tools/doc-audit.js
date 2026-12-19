@@ -193,7 +193,7 @@ check('lance: the fork makes a beam instead of a missile, at LNDMG of the missil
 check('lance: the beam strikes every foe within its radius plus LNW of the line, up to LNLEN, once, on a copy of the list',
  /function lanceBeam\(x,y,q,d,src\)\{/.test(src)&&/for\(const e of G\.en\.slice\(\)\)\{if\(e\.dead\)continue;const t=Math\.max\(0,Math\.min\(LNLEN,/.test(src)&&/if\(dx\*dx\+dy\*dy<\(e\.r\+LNW\)\*\*2\)\{hurt\(e,d,c,src\)/.test(src)
  &&!/function lanceBeam[^\n]*\n[^\n]*\n[^\n]*(break|b\.pi|--)/.test(src));
-check('lance: the beam is drawn',/G\.fx\.push\(\{k:'beam',x,y,x2:x\+ca\*LNLEN,y2:y\+sa\*LNLEN/.test(src)&&/else if\(f\.k==='beam'\)\{/.test(src));
+check('lance: the beam is drawn',/\nG\.fx\.push\(\{k:'beam',x,y,x2:x\+ca\*LNLEN,y2:y\+sa\*LNLEN/.test(src)&&/else if\(f\.k==='beam'\)\{/.test(src));
 check('lance: the card says beam, and the old four-foe wording is gone',/\['pierce','Lance','☄️','A beam through everything in its line, for 80% of a missile\\'s damage'\]/.test(src)&&!/drives through four/.test(src+docs['SPELLS.md']));
 check('lance: the constants are read, and the documents give the numbers',['LNDMG','LNLEN','LNW'].every(n=>(src.match(new RegExp('\\b'+n+'\\b','g'))||[]).length>=2)
  &&(()=>{const n=n=>parseFloat(src.match(new RegExp('\\b'+n+'=([\\d.]+)'))[1]),sp=docs['SPELLS.md'];return sp.includes('**'+Math.round(n('LNDMG')*100)+'%**')&&sp.includes('**'+n('LNLEN')+' px**')&&sp.includes('**'+n('LNW')+' px**')&&['LNDMG','LNLEN','LNW','lanceBeam'].every(k=>docs['REFERENCE.md'].includes('`'+k))&&/## D91: Lance becomes a beam/.test(docs['DECISIONS.md'])})());
