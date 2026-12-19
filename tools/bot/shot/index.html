@@ -353,9 +353,9 @@ if(!lock)for(let i=0;i<3;i++){const t2=(tm*.5+i/3)%1;ctx.globalAlpha=(1-t2)*.8;c
  ctx.beginPath();ctx.arc(x+Math.sin(tm*1.7+i*2)*14,y-52-t2*34,2.2,0,TAU);ctx.fill()}
 // A badge floating over the stone, so the kind reads from across the screen (D79)
 {const sh=SHR[k]||SHR.twin,by=y-104+Math.sin(tm*2+x*.01)*3;ctx.globalAlpha=lock?.6:1;ctx.font='700 13px '+F;
- const tw=ctx.measureText(sh.s).width,bw=tw+46,bx=x-bw/2;
+ const tw=ctx.measureText(sh.s).width,bw=tw+50,bx=x-bw/2;
  ctx.fillStyle='rgba(12,22,14,.86)';ctx.strokeStyle=kc;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(bx,by-14,bw,28,14);ctx.fill();ctx.stroke();
- icon(sh.ic,bx+18,by+1,17,'center',20);ctx.font='700 13px '+F;ctx.fillStyle=kc;ctx.textAlign='left';ctx.fillText(sh.s,bx+32,by+5);ctx.globalAlpha=1}
+ icon(sh.ic,bx+22,by+6.5,17,'center',20);ctx.font='700 13px '+F;ctx.fillStyle=kc;ctx.textAlign='left';ctx.fillText(sh.s,bx+36,by+5);ctx.globalAlpha=1}
 ctx.globalAlpha=1}
 // A gravity well (D81). Nothing turns: the rings, the streaks and the Event
 // Horizon's sparks all fall straight in along r = R(1 - p*p), so they linger
@@ -2405,7 +2405,7 @@ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 16px '+F;
 ctx.fillText('Press Space to return to the title',W/2,by+66);
 if(stOpen)stPanel()}}
 function loop(n){const dt=Math.min((n-last)/1000,.05);last=n;if(S==='play')update(dt);render();requestAnimationFrame(loop)}
-window.__g=()=>({chunk,pick,mark,hurt,playerHit,twinOffer,spawnE,HF,drawPotion,POT,potionKey,usePotion,drawPotions,get ctx(){return ctx},get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
+window.__g=()=>({chunk,pick,mark,hurt,playerHit,twinOffer,spawnE,HF,drawPotion,drawShrine,SHR,POT,potionKey,usePotion,drawPotions,get ctx(){return ctx},get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
  update,render,pick,blink,mirror,harvest,eviscerate,start,offer,applyArt,applyPs,
  set mx(v){mx=v},set my(v){my=v},get K(){return K},
  get diff(){return diff},set diff(v){diff=v},DIFFS,SP,PS,ART,BR,AFF,ET,ARC,BOSS,

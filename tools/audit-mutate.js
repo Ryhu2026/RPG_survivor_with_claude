@@ -134,8 +134,8 @@ const M=[
  ['Many Roads still offers three upgrades', s=>s.replace("while(choices.length<CHN()){const t=","while(choices.length<3){const t=")],
  ['the minimap survives the curse', s=>s.replace("if(!G.cs.roads)minimap();","minimap();")],
  ['chest and shrine arrows survive the curse', s=>s.replace("(G.cs.roads?(G.bs?[G.bs]:[]):G.bs?","(G.bs?")],
- ['a shrine badge has no icon', s=>s.replace("icon(sh.ic,bx+18,by+1,17,'center',20);","")],
- ['a shrine badge has no name', s=>s.replace("ctx.fillText(sh.s,bx+32,by+5)","0")],
+ ['a shrine badge has no icon', s=>s.replace("icon(sh.ic,bx+22,by+6.5,17,'center',20);","")],
+ ['a shrine badge has no name', s=>s.replace("ctx.fillText(sh.s,bx+36,by+5)","0")],
  ['the shrine arrow has no icon', s=>s.replace("if(c.sh){ctx.globalAlpha=pz;icon(SHR[c.k].ic,","if(0){ctx.globalAlpha=pz;icon(SHR[c.k].ic,")],
  ['the minimap shrine has no icon', s=>s.replace("'#FF8FB0',1,SHR[h.k].ic);","'#FF8FB0',1);")],
  ['a shrine sigil rides high on the stone', s=>s.replace('const sy=y-13;','const sy=y-18;')],
@@ -243,6 +243,7 @@ const M=[
  ['timeline: a Second Heart save is no longer marked', s=>s.replace("mark('rv','Saved by Second Heart','\\u{1FAC0}');","")],
  ['timeline: a Second Heart save may merge into a numbered group', s=>s.replace("||e.k==='bs'||e.k==='rv',groups=[]","||e.k==='bs',groups=[]")],
  ['timeline: a Second Heart save has no colour', s=>s.replace("rv:'#FFD0DA',","")],
+ ['a shrine badge icon rides high again', s=>s.replace("icon(sh.ic,bx+22,by+6.5,17,'center',20)","icon(sh.ic,bx+18,by+1,17,'center',20)")],
  ['apply: a constant left unread', s=>s.replace('const PARAC=.25;','const PARAC=.25;const DEADC=7;').replace("Math.random()<PARAC",'Math.random()<.25')],
 ];
 let caught=0,dead=0;
