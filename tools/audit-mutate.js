@@ -147,7 +147,7 @@ const M=[
  ['the well halo is laid over its core', s=>{const h="gl(x,y,R*(eh?.85:.62),'#6a30d8',(eh?.5:.3)*k);",c="ctx.fillStyle='rgba(2,0,6,'+Math.min(1,k*1.6)+')';ctx.beginPath();ctx.arc(x,y,cr,0,TAU);ctx.fill();";return s.replace(h,"").replace(c,c+"ctx.globalCompositeOperation='lighter';"+h+"ctx.globalCompositeOperation='source-over';")}],
  ['the event horizon looks like the plain well', s=>s.replace("eh=g.pull>0","eh=0")],
  ['moments never merge into a pill', s=>s.replace("if(m>1&&g&&!solo(e)&&!solo(g.es[0])&&X(e.t)-X(g.es[0].t)<28)g.es.push(e);else groups.push({es:[e]})","groups.push({es:[e]})")],
- ['the death may merge into a group', s=>s.replace("const solo=e=>e.k==='death'||e.k==='win'||e.k==='bs',","const solo=e=>0,")],
+ ['the death may merge into a group', s=>s.replace("const solo=e=>e.k==='death'||e.k==='win'||e.k==='bs'||e.k==='rv',","const solo=e=>0,")],
  ['a group names only its first moment', s=>s.replace("q.es.slice(0,12)","q.es.slice(0,1)")],
  ['the run is never sampled', s=>s.replace("if(G.t>=G.nts)sample();","")],
  ['hits taken are not logged', s=>s.replace("G.hl.push([+G.t.toFixed(1),src||'?'","G.hl.length=0;[+G.t.toFixed(1),src||'?'")],
