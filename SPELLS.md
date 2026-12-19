@@ -299,7 +299,7 @@ Three of the six are offered each time, and repeats stack.
 | Eviscerate | One charge. Press `Q` to slay everything on screen, dropping all its experience. Bramblewrath is wounded for 8% of its maximum instead of killed |
 | Heart of the Grove | +60 max health and a full heal |
 | Avarice | ×1.5 XP from every gem |
-| Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills. A **heart-shaped pip** under the character is lit while it is held and hollow once spent |
+| Second Heart | Survives one fatal blow at half health, with a shockwave; your shield refills, and **a heartbeat plays** (three beats, 2 seconds) so the save cannot go unnoticed. A **heart-shaped pip** under the character is lit while it is held and hollow once spent |
 | Crystal Edge | **×3 damage**, true multiplication on everything. In exchange, any blow that lands is fatal, whatever your health |
 
 ### Crystal Edge

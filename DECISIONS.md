@@ -173,6 +173,8 @@ Browser audio is the wrong medium for short percussive effects fired roughly onc
 
 **Amended** for the two one-shot artifacts: Soul Harvest and Eviscerate each carry a supplied recording, because a charge spent once or twice a run is nothing like a spell fired every second.
 
+**Amended again** by [D87](DECISIONS.md#d87-second-heart-gets-a-heartbeat): Second Heart, which fires once per copy per run, carries a third.
+
 The method is worth keeping even though the output was discarded:
 
 - Match a reference by **measurement, not by ear** — onset-aligned RMS envelope, spectral centroid, and energy share across four bands got both attempts within a few percent of their references.
@@ -1242,3 +1244,15 @@ What stayed in `IDEAS.md`, trimmed to the idea: Bramblewrath's open items, Potio
 **Debug change reverted.** The player confirmed flasks are visible after downloading `index.html` from `DEV` directly: the run that showed none most likely used an older or different copy than `DEV` as it stood, but the cause was not established. `POTDBG` and its placement block are removed; the first potion is back at 180 s and the audit's NOTE is gone. Nothing about spawning changed in the code, so the earlier retry fix and the 180 s cadence stand.
 
 **Slot moved.** The potion slot first sat at `x=W-60, y=H-60`, which overlapped the mute button (`x=W-40, y=H-44`, 30 px). It is now at `x=W-56, y=H-106`: its right edge lines up with the button's, and there are 14 px between its foot and the button.
+
+## D87: Second Heart gets a heartbeat
+
+**The problem.** The player died after Second Heart had already fired and had not noticed that it had: the only signs were a three-second line of text, a burst of pink particles and a shockwave, all of which are easy to lose in a crowded screen. Losing the spare life unnoticed means playing on at half health believing there is a spare.
+
+**The change.** A heartbeat plays when Second Heart fires. The player supplied the recording (8.3 seconds, a "lub-dub" pair every 0.75 s). It is cut to the first three beats, 2.3 seconds, with a 5 ms fade-in so that it does not click and a 0.4 s fade-out so that it does not stop dead, and stored as `assets/heartbeat.mp3` (mono, 96 kbps). It plays at .6 rather than the .38 the other two effects use, because a cue that exists to be noticed should not sit at the level of the music; this level was chosen by reading the waveform, not by listening in a browser, so it is the first number to change if it is wrong.
+
+**Why a sound and not a bigger visual.** It was the player's suggestion, and D19 already allows a recording for a one-shot artifact. It is a cue for something that happens at most once per copy per run, which is the case D19's rule was never about.
+
+**What it does not cover.** A muted game gets nothing new, since the existing line and burst are all that is left; and no sound alone can help a player who is not listening. A screen-edge flash was considered and not built, because it was not asked for. It is a small addition if the sound alone proves not to be enough.
+
+**Not tested.** Nobody has listened to it in a browser at this level. The headless check confirms that the file loads, that firing Second Heart plays it, and that it plays once.

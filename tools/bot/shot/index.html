@@ -143,10 +143,10 @@ const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{});
 // fade in, so it does not slam in at full level on the first frame
 clearInterval(m._f);m._f=setInterval(()=>{if(muted||m.volume>=.34){clearInterval(m._f);return}
 m.volume=Math.min(.34,m.volume+.02)},90)}
-const SFX={harvest:'assets/pull_in.mp3',evisc:'assets/bell.mp3'},SB={};
+const SFX={harvest:'assets/pull_in.mp3',evisc:'assets/bell.mp3',heart2:'assets/heartbeat.mp3'},SV={heart2:.6},SB={};
 function sfx(k){if(muted)return;let a=SB[k];
 if(!a){try{a=SB[k]=new Audio(SFX[k]);a.preload='auto'}catch(e){return}}
-try{a.currentTime=0;a.volume=.38;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+try{a.currentTime=0;a.volume=SV[k]||.38;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
 function toggleMute(){muted=muted?0:1;try{localStorage.setItem('arcaneMute',muted?'1':'0')}catch(e){}
 if(muted){const m=music();if(m){clearInterval(m._f);m.pause()}}else musicPlay()}
 const hit=b=>b&&mx>=b.x&&mx<=b.x+b.w&&my>=b.y&&my<=b.y+b.h;
@@ -1046,7 +1046,7 @@ p.inv=IFRAME*DF().iv;
 // The last hits taken, for the run export: when, by what, raw, taken, shield, hp left.
 G.hl.push([+G.t.toFixed(1),src||'?',Math.round(hd),Math.round(hp0-p.hp),sh0?1:0,Math.round(p.hp)]);if(G.hl.length>40)G.hl.shift();
 if(p.hp<=0){if(p.rev>0){p.rev--;G.st.heal.heart2=(G.st.heal.heart2||0)+(p.mhp*.5-p.hp);p.hp=p.mhp*.5;p.inv=2;p.sh=p.sp.shield?1:0;
-G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}
+sfx('heart2');G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}
 else{die(src,hd);end();return 1}}
 return 0}
 function wolfAI(e,dt,tx,ty){e.wc=(e.wc||0)-dt;
@@ -2405,7 +2405,7 @@ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 16px '+F;
 ctx.fillText('Press Space to return to the title',W/2,by+66);
 if(stOpen)stPanel()}}
 function loop(n){const dt=Math.min((n-last)/1000,.05);last=n;if(S==='play')update(dt);render();requestAnimationFrame(loop)}
-window.__g=()=>({chunk,pick,mark,hurt,twinOffer,spawnE,HF,drawPotion,POT,potionKey,usePotion,drawPotions,get ctx(){return ctx},get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
+window.__g=()=>({chunk,pick,mark,hurt,playerHit,twinOffer,spawnE,HF,drawPotion,POT,potionKey,usePotion,drawPotions,get ctx(){return ctx},get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
  update,render,pick,blink,mirror,harvest,eviscerate,start,offer,applyArt,applyPs,
  set mx(v){mx=v},set my(v){my=v},get K(){return K},
  get diff(){return diff},set diff(v){diff=v},DIFFS,SP,PS,ART,BR,AFF,ET,ARC,BOSS,

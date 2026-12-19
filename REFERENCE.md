@@ -224,4 +224,4 @@ XP thresholds: 5, 10, 17, 26, 39, 56, 79, 110, 152, 209, 286, …
 
 ## Assets
 
-`assets/music.mp3` (96kbps, 2.4MB), `assets/bell.mp3`, `assets/pull_in.mp3`. Everything else is drawn in code.
+`assets/music.mp3` (96kbps, 2.4MB), `assets/bell.mp3`, `assets/pull_in.mp3`, `assets/heartbeat.mp3` (three beats, 2.3 s, mono 96kbps, cut from a longer supplied recording). Everything else is drawn in code. `SFX` maps an effect to its file and `SV` gives any that should not play at the default volume .38 (the heartbeat plays at .6).

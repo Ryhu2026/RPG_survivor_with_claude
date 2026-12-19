@@ -235,6 +235,10 @@ const M=[
  ['potions: the slot is never drawn', s=>s.replace("i++}drawPotionSlot()}","i++}}")],
  ['potions: the flasks are never drawn in the world', s=>s.replace("q.lock,q.k);drawPotions(tm);","q.lock,q.k);")],
  ['potions: the end screen has no name for the heal', s=>s.replace(",potion:'Health Potion'};","};")],
+ // --- Second Heart's heartbeat (D87)
+ ['heartbeat: Second Heart no longer makes a sound', s=>s.replace("sfx('heart2');G.msg={s:'Your second heart beats'","G.msg={s:'Your second heart beats'")],
+ ['heartbeat: the sound table loses the heartbeat file', s=>s.replace(",heart2:'assets/heartbeat.mp3'","")],
+ ['heartbeat: the louder level is ignored', s=>s.replace("a.volume=SV[k]||.38;","a.volume=.38;")],
  ['apply: a constant left unread', s=>s.replace('const PARAC=.25;','const PARAC=.25;const DEADC=7;').replace("Math.random()<PARAC",'Math.random()<.25')],
 ];
 let caught=0,dead=0;

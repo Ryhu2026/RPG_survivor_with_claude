@@ -2,7 +2,7 @@
 
 A fantasy survival game in the spirit of *Vampire Survivors*. Spells cast themselves; your job is positioning and aim.
 
-Open `index.html` in a browser and play. No build step, no dependencies. The only assets are three audio files in `assets/`: the background music, and one short effect each for Soul Harvest and Eviscerate.
+Open `index.html` in a browser and play. No build step, no dependencies. The only assets are four audio files in `assets/`: the background music, and one short effect each for Soul Harvest, Eviscerate and Second Heart (a heartbeat when it saves you).
 
 ## Controls
 
