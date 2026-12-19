@@ -106,7 +106,7 @@ const M=[
  ['no second affix is ever rolled', s=>s.replace("if(el&&ne.af&&G.cs.twin)","if(0)")],
  ['a refused shrine reopens at once', s=>s.replace("else if(c.t==='shR'){if(G.shr)G.shr.lock=1;","else if(c.t==='shR'){")],
  ['shrines never spawn', s=>s.replace("if(G.shT<=0&&!G.sh.length){const ok=","if(0){const ok=")],
- ['a fork read bypasses HF', s=>s.replace("ev&&HF('missile','pierce')?4:1","ev&&G.p.br.missile==='pierce'?4:1")],
+ ['a fork read bypasses HF', s=>s.replace("lance=ev&&HF('missile','pierce')","lance=ev&&G.p.br.missile==='pierce'")],
  ['an affix read bypasses AFH', s=>s.replace("if(AFH(e,'regen'))e.rg=1.5;","if(e.af==='regen')e.rg=1.5;")],
  ['Warchief hides behind Warder again', s=>s.replace("if(AFH(w,'chief'))for","else if(AFH(w,'chief'))for")],
  ['the second affix has no mark', s=>s.replace("if(e.af2)affix(e,t,e.af2)","")],
@@ -244,6 +244,15 @@ const M=[
  ['timeline: a Second Heart save may merge into a numbered group', s=>s.replace("||e.k==='bs'||e.k==='rv',groups=[]","||e.k==='bs',groups=[]")],
  ['timeline: a Second Heart save has no colour', s=>s.replace("rv:'#FFD0DA',","")],
  ['a shrine badge icon rides high again', s=>s.replace("icon(sh.ic,bx+22,by+6.5,17,'center',20)","icon(sh.ic,bx+18,by+1,17,'center',20)")],
+ // --- Lance is a beam (D91): each deletes behaviour rather than changing a number.
+ ['lance: the fork no longer makes a beam', s=>s.replace("if(lance)lanceBeam(O.x,O.y,q,(16+6*L)*D*LNDMG,SRC);\nelse G.pr.push","G.pr.push")],
+ ['lance: the beam is not reduced', s=>s.replace("(16+6*L)*D*LNDMG,SRC)","(16+6*L)*D,SRC)")],
+ ['lance: the beam hits nobody', s=>s.replace("{hurt(e,d,c,src);burst(e.x,e.y,c,5,110)}","{burst(e.x,e.y,c,5,110)}")],
+ ['lance: the beam stops at the first foe', s=>s.replace("{hurt(e,d,c,src);burst(e.x,e.y,c,5,110)}","{hurt(e,d,c,src);burst(e.x,e.y,c,5,110);break}")],
+ ['lance: the beam ignores the line and strikes every foe', s=>s.replace("<(e.r+LNW)**2","<(e.r+LNW)**2||1")],
+ ['lance: the beam walks the live list', s=>s.replace("for(const e of G.en.slice())","for(const e of G.en)")],
+ ['lance: the beam is not credited to the cast', s=>s.replace("lanceBeam(O.x,O.y,q,(16+6*L)*D*LNDMG,SRC)","lanceBeam(O.x,O.y,q,(16+6*L)*D*LNDMG,'missile')")],
+ ['lance: the beam is not drawn', s=>s.replace("G.fx.push({k:'beam',x,y,x2:x+ca*LNLEN","0&&G.fx.push({k:'beam',x,y,x2:x+ca*LNLEN")],
  ['apply: a constant left unread', s=>s.replace('const PARAC=.25;','const PARAC=.25;const DEADC=7;').replace("Math.random()<PARAC",'Math.random()<.25')],
 ];
 let caught=0,dead=0;

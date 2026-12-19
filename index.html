@@ -612,6 +612,10 @@ const POT={red:{n:'Health Potion',s:'Health',d:'Restores 25% of your maximum hea
  blue:{n:'Frost Potion',s:'Frost',d:'Sends out a wave that chills every foe it crosses to half speed for 2 seconds',c:'#3FA0FF',hi:'#A8EEFF',lo:'#4B2FA0'}};
 const POTK=['red','yellow','blue'];
 const POTR=110,POTHOLD=.5,POTT0=180,POTT=180,POTMAX=2,POTFAR=1800,POTHEAL=.25,POTWR=450,POTWS=480,POTCHILL=2;
+// Lance (D91): an instant beam through everything on its line, for LNDMG of a missile's damage. It is no
+// longer a missile that pierces four. LNLEN reaches past the 640 px a target can be chosen at; LNW is the
+// reach either side of the line (a foe is hit when the line passes within its radius plus LNW).
+const LNDMG=.8,LNLEN=800,LNW=14;
 // Thorn Wreath forks (D82). LFR widens the resting ring once Thornburst is taken; LFP is the
 // burst's peak reach and is NOT scaled with it, because the Quillback stands at 300 outside every aura.
 // LTH is the share of maximum health each thorn hit restores under Bramble Tithe.
@@ -630,7 +634,7 @@ leaf:[['flare','Thornburst','🌪️','A wider ring, flung outwards every tenth 
 grav:[['pull','Event Horizon','🕳️','The well hauls everything caught into its centre'],
 ['crush','Crush','💥','The well grinds down whatever it holds']],
 missile:[['multi','Barrage','💫💫💫','Looses three missiles at a time'],
-['pierce','Lance','☄️','One missile that drives through four foes']],
+['pierce','Lance','☄️','A beam through everything in its line, for 80% of a missile\'s damage']],
 ice:[['slow','Permafrost','🧊','Foes caught in the cone are chilled to half speed'],
 ['ring','Blizzard','🌀','The cone widens into a full ring around you']],
 fire:[['meteor','Meteor Strike','🌠','Calls meteors down around your cursor'],
@@ -1123,6 +1127,12 @@ const PARAC=.25;        // Overload's chance to root. 40% left Thunderhead no ro
 // Blink is a mobility tool, so neither of its paths deals damage. One buys
 // time on arrival, the other buys distance by pinning what you left behind.
 const BLKI=1,BLKR=150,BLKZ=.2;
+// Lance's beam (D91). Instant: every living foe whose centre lies within its own radius plus LNW of the segment
+// takes the damage once. Walking a copy of the list, because a kill can add foes (an elite Troll splits).
+function lanceBeam(x,y,q,d,src){const c='#2BD9C4',ca=Math.cos(q),sa=Math.sin(q);
+for(const e of G.en.slice()){if(e.dead)continue;const t=Math.max(0,Math.min(LNLEN,(e.x-x)*ca+(e.y-y)*sa)),dx=e.x-(x+ca*t),dy=e.y-(y+sa*t);
+if(dx*dx+dy*dy<(e.r+LNW)**2){hurt(e,d,c,src);burst(e.x,e.y,c,5,110)}}
+G.fx.push({k:'beam',x,y,x2:x+ca*LNLEN,y2:y+sa*LNLEN,l:.32,m:.32,c})}
 function cast(k,L,o){const p=G.p,D=p.dmg*(o?o.ec:1),ev=L>=5;
 // A phantom's damage is credited to Mirror Image, not to the spell it copied,
 // so the panel measures the fork rather than hiding it inside four rows. D54.
@@ -1135,11 +1145,12 @@ const PT=()=>o?(oe?{x:oe.x,y:oe.y}:{x:O.x+Math.cos(AIM())*180,y:O.y+Math.sin(AIM
 if(k==='fire'){const n=1+(L>=2)+(L>=4),a=AIM();
 for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*.25;G.pr.push({k:'fire',x:O.x,y:O.y,vx:Math.cos(q)*360,vy:Math.sin(q)*360,r:9,d:(14+4*L)*D,ex:48+7*L,c:'#9B111E',l:1.6,src:SRC,cm:1,ph:Math.random()*9,bn:ev&&HF('fire','burn')})}
 if(ev&&HF('fire','meteor'))for(let i=0;i<4;i++){const m=PT();G.dl.push({t:.7+i*.18,x:m.x+rnd(-80,80),y:m.y+rnd(-80,80),r:95,d:45*D,c:'#E8384F',src:SRC})}}
-else if(k==='missile'){const n2=ev&&HF('missile','multi')?3:1,pi=ev&&HF('missile','pierce')?4:1;
+else if(k==='missile'){const n2=ev&&HF('missile','multi')?3:1,lance=ev&&HF('missile','pierce');
 const near=G.en.filter(e=>!e.dead&&(e.x-O.x)**2+(e.y-O.y)**2<640*640).sort((u,v)=>v.hp-u.hp);
 for(let i=0;i<n2;i++){const t=near[Math.min(i,near.length-1)]||null;
 const q=t?Math.atan2(t.y-O.y,t.x-O.x):AIM()+(i-(n2-1)/2)*.3;
-G.pr.push({k:'msl',x:O.x,y:O.y,vx:Math.cos(q)*300,vy:Math.sin(q)*300,r:8,d:(16+6*L)*D,pi,src:SRC,
+if(lance)lanceBeam(O.x,O.y,q,(16+6*L)*D*LNDMG,SRC);
+else G.pr.push({k:'msl',x:O.x,y:O.y,vx:Math.cos(q)*300,vy:Math.sin(q)*300,r:8,d:(16+6*L)*D,pi:1,src:SRC,
 c:'#2BD9C4',l:2.4,h:new Set(),tgt:t})}}
 else if(k==='grav'){const m=PT();
 G.gw.push({x:m.x,y:m.y,r:90+18*L,t:3+.5*L,m:3+.5*L,sl:Math.max(.3,.72-.09*L),
@@ -1920,6 +1931,9 @@ const gc=f.gc||GEMT[0];
 ctx.globalAlpha=Math.min(1,(1-k)*2.4);ctx.strokeStyle=gc.h;ctx.lineWidth=f.big?3:2;ctx.lineCap='round';
 ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(cx,cy);ctx.stroke();ctx.lineCap='butt';
 gl(cx,cy,gc.r*1.5,gc.h);gl(cx,cy,3,'#fff');ctx.globalAlpha=1}
+else if(f.k==='beam'){const k=f.l/f.m;ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+for(const[w,c,a]of[[30,'#1B7FB8',.22],[13,f.c,.55],[4.5,'#EFFFFF',.95]]){ctx.strokeStyle=c;ctx.globalAlpha=a*k;ctx.lineWidth=w*(.55+.45*k);ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x2,f.y2);ctx.stroke()}
+ctx.lineCap='butt';gl(f.x,f.y,34,f.c,.7*k);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
 else if(f.k==='cut'){const k=f.l/f.m;ctx.globalAlpha=k;
 ctx.strokeStyle='#ff3b5c';ctx.lineWidth=3*k+1;ctx.lineCap='round';
 for(const o of[0,1.25]){ctx.beginPath();

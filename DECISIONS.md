@@ -1291,3 +1291,23 @@ On a small window the curse is close to nothing, and on a large one it is severe
 **The fix.** The icon is drawn at `by + 6.5`, so its centre lands at 96.5 against 96.6 for the capital letters of the name, on all three badges (Twin Paths, Keen Edges, Many Roads). The badge is 4 px wider (`tw + 50`), the icon 4 px to the right and the name 4 px to the right, which brings the space before the icon (11.5 to 14 px) in line with the space after the name (12.5 px). The gap between icon and name still depends on the emoji (4.8 to 8 px), because the emoji's drawn width does.
 
 **Not covered.** The check is on the font stack this environment draws with. An emoji font with different metrics, on another system, will place the glyph a pixel or two differently; the badge was not measured there.
+
+## D91: Lance becomes a beam
+
+**What was asked.** The Arcane Missile's two rank-5 forks had grown alike: Barrage sends three missiles, each of which can pierce four foes with Lance, and Lance was one missile through four. Lance was to stop being a missile that stops at four enemies and become **a beam that hits everything in its path, however many that is**, with its damage cut to justify that. For initial testing the factor is **0.8 of the Arcane Missile's damage**.
+
+**What was built.** When the Lance fork is held, the cast skips the projectile and calls `lanceBeam`: an instant segment from the caster, aimed exactly as the missile was (at the sturdiest foe within 640 units, or along the cursor if there is none), 800 px long. Every living foe whose centre is within its own radius plus 14 px of the segment takes `(16 + 6L) * D * LNDMG` once, credited to Arcane Missile as before. A brief additive beam (a cyan band with a white core, .32 s) is drawn; each foe struck sparks. With Barrage as well, each of the three beams is aimed at a different one of the three sturdiest foes, as the three missiles were. The missile without the fork is unchanged, and its pierce count is now always 1.
+
+**Choices I made that were not specified.**
+
+| Choice | Value | Why |
+|---|---|---|
+| Instant, not a travelling bolt | Hit on the cast | "A beam that hits everything in its path" reads as hitscan, and a slow beam is a missile again. The cost is that Lance now never misses a moving foe and never arrives late, which is part of why the damage is cut |
+| Length | 800 px | A target can be chosen at 640; the beam runs past it so that a column behind the target is struck |
+| Width | within 14 px of the line, plus the foe's radius | Wide enough that a foe the line only grazes is hit, narrow enough that foes beside the line are not. The beam is drawn about 30 px across at its widest |
+| Hit once per cast | yes | Each cast is one strike; casts follow every 1.3 s |
+| Icon | the comet, unchanged | A beam is not a comet, but D66 chose it for "a single streak" and the player did not ask to change it |
+
+**Tested** (headless, Hard, on a scripted line of foes): one beam and no projectile; all six foes on the line struck exactly once; foes 40 and 60 px beside the line, a foe behind the caster and a foe past the beam's end untouched; the damage is 36.8 against a plain missile's 46, a ratio of exactly 0.8; a second cast hits again; Barrage with Lance makes three beams and no missile; a kill in the middle of the line does not stop the beam (an elite Troll that splits would add foes to the list while it is walked, so it walks a copy); no foes, no error; without the fork, a missile. No page errors.
+
+**Not tested.** Whether 0.8 is the right factor. It is the first number to try. What the factor has to be set against is not measured: a beam through a stacked column can do several times the damage of a missile that stops at the first foe, and through a lone elite it does less, so the right figure depends on how crowded the screen is when it fires, and the harness has not been asked how often a line of three or more stands in front of the sturdiest foe. Nobody has played it. The beam's look was judged on one screenshot.

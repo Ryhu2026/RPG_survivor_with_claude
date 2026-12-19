@@ -259,9 +259,9 @@ Rank 5 forks:
 | Path | Effect |
 |---|---|
 | 💫💫💫 **Barrage** | Three missiles per cast, each sent at a different one of the three sturdiest foes |
-| ☄️ **Lance** | A single missile that drives through up to four enemies |
+| ☄️ **Lance** | The missile becomes an instant **beam** that strikes **every** enemy in its line, however many, for **80%** of the missile's damage (37 at rank 5, against 46) |
 
-Barrage's icon is the Arcane Missile's own, three times, so the fork reads as three missiles; Lance's is a comet, not a bow ([D66](DECISIONS.md#d66-barrage-is-three-missiles-lance-is-a-comet)). Barrage is the answer to several elites at once; Lance to a line of foes stacked behind a tank.
+Barrage's icon is the Arcane Missile's own, three times, so the fork reads as three missiles; Lance's is a comet, not a bow ([D66](DECISIONS.md#d66-barrage-is-three-missiles-lance-is-a-comet)). Barrage is the answer to several elites at once; Lance to a line of foes stacked behind a tank, or a whole column. The beam is aimed as the missile was, at the sturdiest foe within 640 units, and runs on past it for **800 px**; it hits anything whose edge is within **14 px** of the line (so a foe the line only grazes is struck), each foe once per cast, and it cannot miss or be dodged. It is no longer something you can watch travel, so unlike the missile it does not arrive late. Each foe takes 80% rather than the missile's full damage, which is what a beam that never stops at the first foe costs ([D91](DECISIONS.md#d91-lance-becomes-a-beam)).
 
 ## Passives
 
@@ -360,7 +360,7 @@ Touching it asks a question with two cards:
 
 **How the boon lands.** Accepting opens a second screen, *Twin Paths — claim a second path*, with one card per skill that already has a path and lacks the other; pick the skill and it gains its other path. A shrine does not appear, and will not answer if one is standing, until at least one skill has taken a path and lacks the other, so the boon is always a choice among paths you already have and never a promise for a later fork ([D71](DECISIONS.md#d71-the-bargain-waits-for-a-path)). A fork reached afterwards is chosen normally: one path.
 
-A skill holding two paths shows both names (`Barrage + Lance`) and both icons on its skill bar slot and tooltip, and its Run details row. Both paths take effect in full, at the same time: Barrage's three missiles each pierce four foes, Immolation's burning fireballs also call meteors, Aegis Nova's burst and Bulwark's shove happen together.
+A skill holding two paths shows both names (`Barrage + Lance`) and both icons on its skill bar slot and tooltip, and its Run details row. Both paths take effect in full, at the same time: Barrage's three missiles each become a beam through everything in their line (Barrage and Lance together: three beams, each at a different one of the three sturdiest foes), Immolation's burning fireballs also call meteors, Aegis Nova's burst and Bulwark's shove happen together.
 
 **Not measured.** No sweep has been run with twin paths. The pair most likely to be too strong is **Mirror Image**, where Twin Phantoms and Echo of the Caster together give **two images each at 50%**, which is the full-power copy D51 measured as +46% damage and tripled survival. It is in on purpose, as the user's request was "both forks on a skill", and the curse is the price; if a bot sweep shows it dominates, restrict that pair rather than the shrine ([D69](DECISIONS.md#d69-the-shrine-a-boon-you-pay-for)).
 

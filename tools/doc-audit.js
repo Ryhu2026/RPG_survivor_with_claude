@@ -187,6 +187,16 @@ check('timeline: paths, artifacts and the bargain are marked',(src.match(/mark\(
 check('timeline: the boss and the end are marked',/mark\('bs','Bramblewrath'/.test(src)&&/if\(win\)mark\('win','Victory'.*else mark\('death','Death'/.test(src));
 check('timeline: a Second Heart save is marked in the branch that revives, and stands alone',/p\.rev--;[^\n]*\n?[^\n]*mark\('rv','Saved by Second Heart','\\u\{1FAC0\}'\);G\.msg=\{s:'Your second heart beats'/.test(src)&&/e\.k==='bs'\|\|e\.k==='rv',groups=\[\]/.test(src)&&/## D89: The timeline marks Second Heart's save/.test(docs['DECISIONS.md'])&&/each time Second Heart saves you/.test(docs['README.md']));
 check('shrine badge: the icon is centred on the text and the padding is even (D90)',/bw=tw\+50,bx=x-bw\/2/.test(src)&&/icon\(sh\.ic,bx\+22,by\+6\.5,17,'center',20\)/.test(src)&&/ctx\.fillText\(sh\.s,bx\+36,by\+5\)/.test(src)&&/## D90: The shrine badge's icon is centred by measurement/.test(docs['DECISIONS.md']));
+// --- Lance is a beam (D91). Each behaviour is asserted where it is applied.
+check('lance: the fork makes a beam instead of a missile, at LNDMG of the missile damage, from the caster, credited to the cast',
+ /lance=ev&&HF\('missile','pierce'\)/.test(src)&&/if\(lance\)lanceBeam\(O\.x,O\.y,q,\(16\+6\*L\)\*D\*LNDMG,SRC\);\s*else G\.pr\.push\(\{k:'msl'/.test(src));
+check('lance: the beam strikes every foe within its radius plus LNW of the line, up to LNLEN, once, on a copy of the list',
+ /function lanceBeam\(x,y,q,d,src\)\{/.test(src)&&/for\(const e of G\.en\.slice\(\)\)\{if\(e\.dead\)continue;const t=Math\.max\(0,Math\.min\(LNLEN,/.test(src)&&/if\(dx\*dx\+dy\*dy<\(e\.r\+LNW\)\*\*2\)\{hurt\(e,d,c,src\)/.test(src)
+ &&!/function lanceBeam[^\n]*\n[^\n]*\n[^\n]*(break|b\.pi|--)/.test(src));
+check('lance: the beam is drawn',/G\.fx\.push\(\{k:'beam',x,y,x2:x\+ca\*LNLEN,y2:y\+sa\*LNLEN/.test(src)&&/else if\(f\.k==='beam'\)\{/.test(src));
+check('lance: the card says beam, and the old four-foe wording is gone',/\['pierce','Lance','☄️','A beam through everything in its line, for 80% of a missile\\'s damage'\]/.test(src)&&!/drives through four/.test(src+docs['SPELLS.md']));
+check('lance: the constants are read, and the documents give the numbers',['LNDMG','LNLEN','LNW'].every(n=>(src.match(new RegExp('\\b'+n+'\\b','g'))||[]).length>=2)
+ &&(()=>{const n=n=>parseFloat(src.match(new RegExp('\\b'+n+'=([\\d.]+)'))[1]),sp=docs['SPELLS.md'];return sp.includes('**'+Math.round(n('LNDMG')*100)+'%**')&&sp.includes('**'+n('LNLEN')+' px**')&&sp.includes('**'+n('LNW')+' px**')&&['LNDMG','LNLEN','LNW','lanceBeam'].every(k=>docs['REFERENCE.md'].includes('`'+k))&&/## D91: Lance becomes a beam/.test(docs['DECISIONS.md'])})());
 check('timeline: every marker kind has a colour',['sp','ev','br','ar','sh','bs','rv','death','win'].every(k=>new RegExp("TLC=\\{[^}]*\\b"+k+":'#").test(src)));
 check('timeline: it is drawn on the end screen, above the best runs, and the table follows its height',/drawTimeline\(W\/2-tlW\/2,top\+172,tlW\)/.test(src)&&/ty=top\+172\+hT\+46/.test(src)&&/runs\.slice\(0,n5\)\.forEach/.test(src));
 check('timeline: stems may not cross pills, and a crowded run goes compact with hover names',/if\(o\.sd===sd&&o\.lv<lv&&x>o\.r\.left-3&&x<o\.r\.right\+3\)continue search/.test(src)&&/if\(o\.sd===sd&&o\.lv>lv&&o\.x>r\.left-3&&o\.x<r\.right\+3\)continue search/.test(src)&&/o\.r\.left<r\.right\+6&&o\.r\.right>r\.left-6\)continue search/.test(src)&&/const tlFit=w=>\{let L=tlLayout\(w,0\);for\(let m=1;L\.over&&m<3;m\+\+\)L=tlLayout\(w,m\);return L\}/.test(src)&&/m>1&&g&&!solo\(e\)&&!solo\(g\.es\[0\]\)&&X\(e\.t\)-X\(g\.es\[0\]\.t\)<28\)g\.es\.push\(e\)/.test(src)&&/const solo=e=>e\.k==='death'\|\|e\.k==='win'\|\|e\.k==='bs'/.test(src)&&/q\.es\.slice\(0,12\)/.test(src)&&/tlHits\.push\(/.test(src)&&/mx>=q\.x0&&mx<=q\.x1/.test(src));
@@ -379,7 +389,7 @@ check('enrage scales contact damage and speed',
 check('a phantom cast is credited to Mirror Image',/const SRC=o\?'mirror':k;/.test(src));
 check('every echoed emitter uses it',
  /c:'#9B111E',l:1\.6,src:SRC,cm:1/.test(src)&&/c:'#E8384F',src:SRC\}/.test(src)
- &&/pi,src:SRC,/.test(src)&&/hurt\(cur,\(10\+4\*L\)\*D,'#8FC3FF',SRC\)/.test(src));
+ &&/pi:1,src:SRC,/.test(src)&&/lanceBeam\(O\.x,O\.y,q,\(16\+6\*L\)\*D\*LNDMG,SRC\)/.test(src)&&/hurt\(cur,\(10\+4\*L\)\*D,'#8FC3FF',SRC\)/.test(src));
 check('a gravity well remembers who cast it',
  /nx:\.4,sr:SRC\}/.test(src)&&/hurt\(e,g\.dmg,'#9b5bff',g\.sr\|\|'grav'\)/.test(src));
 // The root surge deals no damage; tagging it opened an unnamed 'boss' row in
