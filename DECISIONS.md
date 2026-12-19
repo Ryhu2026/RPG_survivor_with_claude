@@ -1256,3 +1256,20 @@ What stayed in `IDEAS.md`, trimmed to the idea: Bramblewrath's open items, Potio
 **What it does not cover.** A muted game gets nothing new, since the existing line and burst are all that is left; and no sound alone can help a player who is not listening. A screen-edge flash was considered and not built, because it was not asked for. It is a small addition if the sound alone proves not to be enough.
 
 **Not tested.** Nobody has listened to it in a browser at this level. The headless check confirms that the file loads, that firing Second Heart plays it, and that it plays once.
+
+## D88: A reduced light radius was rejected as a curse
+
+**The idea.** A shrine whose curse cut the player's sight to a 500 px radius, paired with a boon that gave a bonus state ("ascension") from a bar filled by kills near the player. It was analysed before anything was built, and the player dropped the curse after reading the analysis. The boon was kept as an idea: see *Shrine of Ascension* in `IDEAS.md`.
+
+**Why the curse does not work.** The view is the whole browser window and nothing scales it, so a fixed 500 px costs very different amounts on different screens. Computed for a 500 px circle centred on the player, with enemies spawning at 60% of the larger window dimension plus 40 px:
+
+| Window | Screen lit | Enemy approach unseen |
+|---|---|---|
+| 900×640 | 98% | 80 of 580 px |
+| 1280×800 | 69% | 308 of 808 px |
+| 1920×1080 | 38% | 692 of 1192 px |
+| 2560×1440 | 21% | 1076 of 1576 px |
+
+On a small window the curse is close to nothing, and on a large one it is severe. A radius that scales with the window would fix that, but the player chose to drop it rather than redesign it. It would also have hidden potions and shrines at spawn, since both appear 500 px or more away.
+
+**What carried over.** Filling the boon by kills was replaced by filling it by XP, because the kill rate rises about fourfold over a run (about 2 per second in the first ten minutes against 7 to 8 from minute ten, in a 29-minute Hard export) and a flat fill per kill would make the state rare early and common late. Nothing was built and no code changed.
