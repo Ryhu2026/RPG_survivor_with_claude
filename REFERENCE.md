@@ -95,8 +95,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `LVLOCK` / `lvOpen()` | 350 ms | A choice screen ignores mouse and keys for this long after it opens, and a click makes one pick, not a loop over the next screen's cards (D75) |
 | `twinPool()` | `[skill keys]` | Skills with one path and not two; a shrine spawns and answers only while this is non-empty (D71) |
 | `BOSS.spd` | 90 | Bramblewrath's walking speed before enrage; `min(SPDCAP, 90×(1+0.3E))` after (D68) |
-| `G.tl` / `mark(k,n,ic)` | `[{t,k,n,ic}]` | The run's timeline: one entry per spell first taken, rank-5 evolution of a skill with no fork, path, artifact, shrine bargain, boss arrival, and the end (D70). `k` is one of the keys of `TLC` |
-| `TLC` | `sp ev br ar sh bs death win` | Timeline marker colours: spell `#8FE8FF`, evolution `#FF9B5E`, path `#E8C766`, artifact `#FFB347`, shrine `#FF8FB0`, boss `#A8FF4D`, death `#FF6B7A`, victory `#7DFF8A` |
+| `G.tl` / `mark(k,n,ic)` | `[{t,k,n,ic}]` | The run's timeline: one entry per spell first taken, rank-5 evolution of a skill with no fork, path, artifact, shrine bargain, boss arrival, each Second Heart save, and the end (D70, D89). `k` is one of the keys of `TLC` |
+| `TLC` | `sp ev br ar sh bs rv death win` | Timeline marker colours: spell `#8FE8FF`, evolution `#FF9B5E`, path `#E8C766`, artifact `#FFB347`, shrine `#FF8FB0`, boss `#A8FF4D`, Second Heart's save `#FFD0DA`, death `#FF6B7A`, victory `#7DFF8A` |
 | `tlLayout(w,m)` / `tlFit(w)` | `{items,up,dn,h,over}` | Greedy lane placement for the timeline; `m` is 0 full pills, 1 compact (icon-only), 2 compact with moments closer than 28 px merged into one numbered pill (`items[].es` holds the moments). `tlFit` takes the first mode that fits four lanes |
 | `G.ts` / `G.nts` / `sample()` | `[{t,l,h,m,k,n,x,d}]` | A snapshot every 30 s of play: time, level, HP, max HP, kills, enemies alive, damage taken, cumulative damage per source. Feeds the run export |
 | `G.hl` | `[[t,by,raw,took,shield,hpleft]]` | The last 40 hits on the player, written in `playerHit` |

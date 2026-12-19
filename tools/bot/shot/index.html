@@ -747,7 +747,7 @@ function tlLayout(w,m){
  ctx.font='700 12px '+F;
  // grouped mode: moments closer than a pill merge into one numbered pill;
  // the run's ends and the boss always stand alone
- const solo=e=>e.k==='death'||e.k==='win'||e.k==='bs',groups=[];
+ const solo=e=>e.k==='death'||e.k==='win'||e.k==='bs'||e.k==='rv',groups=[];
  for(const e of G.tl){const g=groups[groups.length-1];
   if(m>1&&g&&!solo(e)&&!solo(g.es[0])&&X(e.t)-X(g.es[0].t)<28)g.es.push(e);else groups.push({es:[e]})}
  let last=1,over=0;
@@ -1046,7 +1046,7 @@ p.inv=IFRAME*DF().iv;
 // The last hits taken, for the run export: when, by what, raw, taken, shield, hp left.
 G.hl.push([+G.t.toFixed(1),src||'?',Math.round(hd),Math.round(hp0-p.hp),sh0?1:0,Math.round(p.hp)]);if(G.hl.length>40)G.hl.shift();
 if(p.hp<=0){if(p.rev>0){p.rev--;G.st.heal.heart2=(G.st.heal.heart2||0)+(p.mhp*.5-p.hp);p.hp=p.mhp*.5;p.inv=2;p.sh=p.sp.shield?1:0;
-sfx('heart2');G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}
+sfx('heart2');mark('rv','Saved by Second Heart','\u{1FAC0}');G.msg={s:'Your second heart beats',t:3};burst(p.x,p.y,'#ff5f7a',34,340);boom(p.x,p.y,170,60*p.dmg,'#ff5f7a',0,'heart2')}
 else{die(src,hd);end();return 1}}
 return 0}
 function wolfAI(e,dt,tx,ty){e.wc=(e.wc||0)-dt;
@@ -1396,7 +1396,7 @@ choices=el.map(k=>({t:'br2',k,b:BR[k].find(o=>o[0]!==p.br[k])[0]}));G.twin=1;sho
 // The run's story: one entry per pick that changes how the build plays, with the
 // run-time it happened. Drawn on the end screen. Passives are left out on
 // purpose: dozens of them would bury the handful of moments that matter.
-const TLC={sp:'#8FE8FF',ev:'#FF9B5E',br:'#E8C766',ar:'#FFB347',sh:'#FF8FB0',bs:'#A8FF4D',death:'#FF6B7A',win:'#7DFF8A'};
+const TLC={sp:'#8FE8FF',ev:'#FF9B5E',br:'#E8C766',ar:'#FFB347',sh:'#FF8FB0',bs:'#A8FF4D',rv:'#FFD0DA',death:'#FF6B7A',win:'#7DFF8A'};
 function mark(k,n,ic){G.tl.push({t:+G.t.toFixed(1),k,n,ic})}
 function pick(i){const c=choices[i];if(!c)return;const p=G.p;G.pk.push([+G.t.toFixed(1),c.t,c.k||c.b]);
 if(c.t==='shA'){G.cs[c.k]=1;mark('sh',SHR[c.k].n.replace('Shrine of ',''),SHR[c.k].ic);G.sh=G.sh.filter(q=>q!==G.shr);G.shr=null;

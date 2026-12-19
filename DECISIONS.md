@@ -1273,3 +1273,11 @@ What stayed in `IDEAS.md`, trimmed to the idea: Bramblewrath's open items, Potio
 On a small window the curse is close to nothing, and on a large one it is severe. A radius that scales with the window would fix that, but the player chose to drop it rather than redesign it. It would also have hidden potions and shrines at spawn, since both appear 500 px or more away.
 
 **What carried over.** Filling the boon by kills was replaced by filling it by XP, because the kill rate rises about fourfold over a run (about 2 per second in the first ten minutes against 7 to 8 from minute ten, in a 29-minute Hard export) and a flat fill per kill would make the state rare early and common late. Nothing was built and no code changed.
+
+## D89: The timeline marks Second Heart's save
+
+**The problem.** A player died soon after Second Heart had fired and did not know that it had ([D87](DECISIONS.md#d87-second-heart-gets-a-heartbeat) added a sound for the moment itself). The end screen had no trace of it either: the artifact appeared at the minute it was taken, and the save, which can be many minutes later, appeared nowhere. A run that ended in a death gave no hint that the player had already died once.
+
+**The change.** Each time Second Heart saves the player, the timeline gets a **Saved by Second Heart** marker at that minute, with the heart icon. It is a new kind, `rv`, in a blush pink (`#FFD0DA`) that is neither the shrine pink nor the death red; the heart icon and the name carry the distinction in compact mode. It stands alone like the boss and the death: moments that fall close together merge into numbered groups on a crowded run, and this is the one a reader looks for, so it never merges. It is marked in the same branch that revives the player, so it is recorded once per save, and a second copy of the artifact gives a second marker. The run export carries it, because the export copies the timeline as it is.
+
+**Not changed.** The damage and healing statistics already counted the revive (`heal.heart2`); nothing there was touched.
