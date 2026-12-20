@@ -97,7 +97,7 @@ const M=[
  ['the killer is not saved on the run', s=>s.replace('else if(G.death)r.by=G.death.by;','')],
  ['right-click menu allowed again', s=>s.replace("addEventListener('contextmenu',e=>{e.preventDefault();K={}});",'')],
  ['the enraged boss escapes the speed cap', s=>s.replace('e.spd=Math.min(SPDCAP,BOSS.spd*(1+E*.3));','e.spd=BOSS.spd*(1+E*.3);')],
- ['the boss goes back to a 62 walk', s=>s.replace('const BOSS={spd:90,','const BOSS={spd:62,')],
+ ['the boss goes back to a 62 walk', s=>s.replace('const BOSS={spd:105,','const BOSS={spd:62,')],
  ['the bargain costs nothing', s=>s.replace("if(c.t==='shA'){G.cs[c.k]=1;","if(c.t==='shA'){")],
  ['the boon is never paid', s=>s.replace("else if(c.t==='br2'){p.br2[c.k]=c.b;","else if(c.t==='br2'){")],
  ['a shrine appears before any skill has a path', s=>s.replace("(k!=='twin'||twinPool().length)","true")],

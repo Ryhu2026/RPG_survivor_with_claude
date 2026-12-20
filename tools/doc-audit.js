@@ -161,7 +161,7 @@ for(const d of DIFFS){const want=DM[d.k];
 check('archer arrow speed and draw are applied, not just declared',
  /ARC\.speed\*DF\(\)\.as,vy:Math\.sin\(a\)\*ARC\.speed\*DF\(\)\.as/.test(src)&&/l:ARC\.reach\/\(ARC\.speed\*DF\(\)\.as\)/.test(src)&&/e\.at=ARC\.draw\*DF\(\)\.ad/.test(src)&&/1-e\.at\/\(ARC\.draw\*DF\(\)\.ad\)/.test(src));
 check('the boss is no longer a 62px/s walk, and is capped when enraged',
- /const BOSS=\{spd:90,/.test(src)&&/\| Speed \| 90 \(62 before D68\)/.test(docs['ENEMIES.md'])&&/\| Speed \| 90 \| 130\.5 \| 158/.test(docs['ENEMIES.md']));
+ /const BOSS=\{spd:105,/.test(src)&&/\| Speed \| 105 \(90 before D93, 62 before D68\)/.test(docs['ENEMIES.md'])&&/\| Speed \| 105 \| 152\.25 \| 158 \(199\.5 uncapped\)/.test(docs['ENEMIES.md']));
 check('the death event: named by every caller, kept, announced, saved and shown',
  /function die\(src,hd\)/.test(src)&&/thornfall:death/.test(src)&&/else\{die\(src,hd\);end\(\);return 1\}/.test(src)
  &&/thorn nova'\)/.test(src)&&/a root shard'/.test(src)&&/'a root surge'\)/.test(src)&&/playerHit\(hd,e\.boss\?'Bramblewrath'/.test(src)&&/else if\(G\.death\)r\.by=G\.death\.by/.test(src)&&/'Slain by '\+G\.death\.by/.test(src)

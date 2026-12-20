@@ -200,7 +200,7 @@ A root-and-bramble colossus, and the only enemy in the game that is not made of 
 |---|---|
 | Health | 190,000 before difficulty — 152,000 on Easy, 237,500 on Hard, 256,500 on Impossible |
 | Contact damage | 52 |
-| Speed | 90 (62 before D68), capped at 158 once enraged |
+| Speed | 105 (90 before D93, 62 before D68), capped at 158 once enraged |
 | Radius | 72, more than double a troll's |
 | Arrives | 28:00, with a 25-second warning |
 | Enrage | two steps: 29:00, then 30:00 |
@@ -245,7 +245,7 @@ One minute after it arrives, at 29:00, it enrages; the run does not end at 30:00
 | | normal | enraged, 29:00 | fury, 30:00 |
 |---|---|---|---|
 | Enrage value `E` | 0 | 1.5 | 3 |
-| Speed | 90 | 130.5 | 158 (170.9 uncapped) |
+| Speed | 105 | 152.25 | 158 (199.5 uncapped) |
 | Contact damage | 52 | 87 | 122 |
 | Root shards per fan | 3 | 5 | 6 |
 | Surges per 2 minutes | 22 | 33 | 44 |

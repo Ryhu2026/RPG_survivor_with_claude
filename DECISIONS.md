@@ -1337,3 +1337,13 @@ On a small window the curse is close to nothing, and on a large one it is severe
 
 **Not tested.** Whether 10 / 0.4 s / 1 s are the right numbers; they are the first ones tried. At 1 s the trail is only about 150 px long at 150 px/s, so it matters mainly to a player who fights close to the elite and not at all to one who keeps away, which is a possible reason to raise `SCL` later. The cost of drawing it was not measured separately (about 6 points a Scorcher, a few glows each).
 
+## D93: Bramblewrath walks at 105
+
+**What was asked.** `BOSS.spd` from 90 to 105, without letting enrage push the boss past `SPDCAP`.
+
+**What changed.** One number. The cap needed no new code: the enrage step already sets `e.spd=Math.min(SPDCAP,BOSS.spd*(1+E*.3))`, and the audit and a mutation ("the enraged boss escapes the speed cap") already guard that line. The three stages are now **105, 152.25 and 158**, where D68 gave 90, 130.5 and 158. Uncapped, fury would be 199.5; the cap removes 41.5 of it. The opening walk is 62% of the player's 170 (it was 53%).
+
+**What it costs.** The enraged stage at 29:00 (152.25) is now only 5.75 below the cap, so the step from 29:00 to 30:00 adds 5.75 px/s where it used to add 27.5. The speed no longer escalates in the last minute; the pressure comes from the other enrage scalings (damage, surges, shards). If a visible fury step is wanted, the cap is the thing in the way, not this number.
+
+**Not measured.** D68 predicted "much easier to kite than it should be" and said to raise `BOSS.spd` first if it was still too easy; this is that raise, made on request and not from a sweep against D58's orbit harness. Whether 105 leaves a kiting player room has not been measured.
+
