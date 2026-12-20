@@ -244,6 +244,15 @@ const M=[
  ['timeline: a Second Heart save may merge into a numbered group', s=>s.replace("||e.k==='bs'||e.k==='rv',groups=[]","||e.k==='bs',groups=[]")],
  ['timeline: a Second Heart save has no colour', s=>s.replace("rv:'#FFD0DA',","")],
  ['a shrine badge icon rides high again', s=>s.replace("icon(sh.ic,bx+22,by+6.5,17,'center',20)","icon(sh.ic,bx+18,by+1,17,'center',20)")],
+ // --- Classes and tags (D97): each deletes behaviour rather than changing a number.
+ ['classes: spells are offered whatever their tag', s=>s.replace("if(canTake('sp',k)&&(p.sp[k]||0)<5","if((p.sp[k]||0)<5")],
+ ['classes: passives are offered whatever their tag', s=>s.replace("if(canTake('ps',k)&&(!PSMAX[k]","if((!PSMAX[k]")],
+ ['classes: artifacts are offered whatever their tag', s=>s.replace(".filter(k=>canTake('ar',k))","")],
+ ['classes: nothing is ever class-restricted', s=>s.replace("return g==='shared'||g===G.p.cls}","return true}")],
+ ['classes: a spell has no tag', s=>s.replace("grav:'elementalist',missile:'elementalist',","missile:'elementalist',")],
+ ['classes: a passive has a tag for a class that does not exist', s=>s.replace("armor:'shared'},\nar:","armor:'wizard'},\nar:")],
+ ['classes: the player has no class', s=>s.replace("asu:0,cls:CLS0,face:1","asu:0,face:1")],
+ ['classes: the export forgets the class', s=>s.replace("v:1,cls:p.cls,diff:","v:1,diff:")],
  // --- The Shrine of Ascension (D94): each deletes behaviour rather than changing a number.
  ['ascension: gems that land do not fill the bar', s=>s.replace("p.xp+=v;asFill(v);G.st.xp+=v;","p.xp+=v;G.st.xp+=v;")],
  ['ascension: harvested gems do not fill the bar', s=>s.replace("p.xp+=f.v;asFill(f.v);G.st.xp+=f.v;","p.xp+=f.v;G.st.xp+=f.v;")],

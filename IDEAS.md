@@ -36,6 +36,15 @@ Worth doing before any balance change that depends on reading those numbers.
 
 ---
 
+## More classes
+
+The tags and the class table exist ([D97](DECISIONS.md#d97-classes-and-tags)); no second class does. What it would take, found while tagging:
+- **A first-pick pool.** The opening choice offers only damage spells (`DMGSP`) and the class's own tagged spells. A class with no damage spell tagged to it would be offered an empty first screen, so each class needs at least one.
+- **Class selection.** Nothing sets `p.cls` but `CLS0`; a title-screen choice and a model per class are missing.
+- **Fork text and artwork per class.** Forks follow their spell's tag, so a shared spell offers the same forks to every class.
+- **Wording.** *Arcane Power* and *Quick Cast* speak of spells.
+- **The dev panel and the documents** list every upgrade, whatever the class.
+
 ## Biomes
 
 One grassy forest is the whole world. The terrain generates in chunks from a deterministic hash (`hr(i,j,k)`, cached in `OC`, collision circles in `HC`), so a biome is mostly a palette and a different scatter.

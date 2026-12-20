@@ -1393,3 +1393,27 @@ On a small window the curse is close to nothing, and on a large one it is severe
 
 **Not measured.** Whether 960 px is too long when several Scorchers are alive on the same map (each Twin Paths pair still lays one trail), or too short on a large screen.
 
+## D97: Classes and tags
+
+**What was asked.** To prepare a future update, go through every spell, card and upgrade and give each a **class** tag (only that class can be offered it) or a **shared** tag (every class can), and name the current player character, the Runed Warlock, the **Elementalist**.
+
+**What was built.** `CLASSES` (one row, the Elementalist), `p.cls` (set from `CLS0` for every player), the `TAG` table (every spell, passive and artifact, 22 in all), and `canTake(type,id)`, which `offer()` now applies to the spell pool, the passive pool and the artifact boon. The run export gets a `cls` field. Because the Elementalist is offered everything, **no run plays differently**; the tagging is the preparation.
+
+**What was tagged, and why.** This is the part that was mine to decide, and the player has not reviewed it.
+
+| Tag | What | Reason |
+|---|---|---|
+| Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well | Elemental forces: the class's identity |
+| Elementalist | Arcane Missile, Mirror Image | Cast spells of the Warlock's own. Mirror Image's fork (*Echo of the Caster*) repeats your casts, so a class without a cast cannot use it |
+| Shared | Arcane Shield, Blink | Defence and movement: any class wants them |
+| Shared | all seven passives | Stats. Two are worded for spells (*Arcane Power*, *Quick Cast*) and are left shared for now |
+| Shared | all six artifacts | One-off boons that act on the run (a heal, a revive, a screen clear, more XP, triple damage), not on a class's spells |
+
+**Not tagged, on purpose.** Forks (they follow their spell), shrines (bargains found on the map, not offered as upgrades) and potions.
+
+**Found while doing it.**
+- **The first pick would be empty for a class with no damage spell.** `offer('first')` keeps only the damage spells (`DMGSP`), and the only shared spells (Shield, Blink) are not among them. Tested: a class offered only shared things gets no first-pick cards. A second class must therefore bring at least one tagged damage spell.
+- **The dev panel lists everything**, whatever the class. It is a developer tool and was left alone.
+
+**Tested** (headless): a new player is an Elementalist and the export says so; over 400 level-up offers the Elementalist sees all 9 spells and all 7 passives, over 200 artifact boons all 6 artifacts, and the first pick is still only Fireball, Frost Cone, Chain Lightning, Thorn Wreath or Arcane Missile; with the class changed to one that does not exist, 400 level-up offers show only Blink and Arcane Shield among the spells, all the passives, and all the artifacts.
+

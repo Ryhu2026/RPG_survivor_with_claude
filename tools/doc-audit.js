@@ -187,6 +187,15 @@ check('timeline: paths, artifacts and the bargain are marked',(src.match(/mark\(
 check('timeline: the boss and the end are marked',/mark\('bs','Bramblewrath'/.test(src)&&/if\(win\)mark\('win','Victory'.*else mark\('death','Death'/.test(src));
 check('timeline: a Second Heart save is marked in the branch that revives, and stands alone',/p\.rev--;[^\n]*\n?[^\n]*mark\('rv','Saved by Second Heart','\\u\{1FAC0\}'\);G\.msg=\{s:'Your second heart beats'/.test(src)&&/e\.k==='bs'\|\|e\.k==='rv',groups=\[\]/.test(src)&&/## D89: The timeline marks Second Heart's save/.test(docs['DECISIONS.md'])&&/each time Second Heart saves you/.test(docs['README.md']));
 check('shrine badge: the icon is centred on the text and the padding is even (D90)',/bw=tw\+50,bx=x-bw\/2/.test(src)&&/icon\(sh\.ic,bx\+22,by\+6\.5,17,'center',20\)/.test(src)&&/ctx\.fillText\(sh\.s,bx\+36,by\+5\)/.test(src)&&/## D90: The shrine badge's icon is centred by measurement/.test(docs['DECISIONS.md']));
+// --- Classes and tags (D97).
+check('classes: every spell, passive and artifact has a tag that is shared or a class in CLASSES, and no tag is stale',(()=>{
+ const t=src.match(/const TAG=\{sp:\{([^}]*)\},\s*ps:\{([^}]*)\},\s*ar:\{([^}]*)\}\};/);if(!t)return false;
+ const ids=s=>[...s.matchAll(/(\w+):'([a-z]+)'/g)].map(m=>[m[1],m[2]]);const cls=table('CLASSES')?Object.keys(table('CLASSES')):[];
+ return [[SP,t[1]],[PS,t[2]],[ART,t[3]]].every(([tab,txt])=>{const l=ids(txt);const ks=Object.keys(tab);
+ return l.length===ks.length&&ks.every(k=>l.some(([n,v])=>n===k&&(v==='shared'||cls.includes(v))))})})());
+check('classes: the offers respect the tags, and a new player is the default class',
+ /for\(const k in SP\)if\(canTake\('sp',k\)&&/.test(src)&&/for\(const k in PS\)if\(canTake\('ps',k\)&&/.test(src)&&/Object\.keys\(ART\)\.filter\(k=>canTake\('ar',k\)\)/.test(src)&&/const canTake=\(t,k\)=>\{const g=TAG\[t\]\[k\];return g==='shared'\|\|g===G\.p\.cls\}/.test(src)&&/cls:CLS0,face:1/.test(src)&&/const CLASSES=\{elementalist:\{n:'Elementalist'/.test(src)&&/fmt:'thornfall-run',v:1,cls:p\.cls,/.test(src));
+check('classes: documents list the tags and the class',/## Classes and tags/.test(docs['SPELLS.md'])&&/\| Elementalist \| Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image \|/.test(docs['SPELLS.md'])&&/## D97: Classes and tags/.test(docs['DECISIONS.md'])&&/## More classes/.test(docs['IDEAS.md'])&&/`TAG` \/ `canTake\(t,k\)`/.test(docs['REFERENCE.md']));
 // --- The Shrine of Ascension (D94). Each behaviour is asserted where it is applied.
 check('ascension: both places XP is granted fill the bar',/p\.xp\+=v;asFill\(v\);G\.st\.xp\+=v;/.test(src)&&/p\.xp\+=f\.v;asFill\(f\.v\);G\.st\.xp\+=f\.v;/.test(src));
 check('ascension: the bar fills in levels, only with the bargain and not while ascended, and starts the ascension with both bonuses',

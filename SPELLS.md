@@ -388,6 +388,17 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 
 **Not measured.** How often the bar fills at 5, 10 or 20 minutes in a real run; how much 15% and 20% are worth against 60% of your health; and whether 40 health survives the early game at all. All of `ASD`, `ASM`, `ASDUR`, `ASLV` and `ASHP` are first values ([D94](DECISIONS.md#d94-the-shrine-of-ascension)).
 
+## Classes and tags
+
+Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. The one class today is the **Elementalist**, the Runed Warlock, and every player is one; nothing in the game changes yet, because the Elementalist is offered everything. The tags are in place for a second class ([D97](DECISIONS.md#d97-classes-and-tags)).
+
+| Tag | Upgrades |
+|---|---|
+| Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image |
+| Shared | Arcane Shield, Blink; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
+
+These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. Shrines and potions have no tag: they are not offered as upgrades.
+
 ## How upgrades are offered
 
 Upgrades come from level-ups, treasure chests — found in the world, or dropped by a slain elite where it fell — and a bonus power every 5 minutes. An elite's chest is an ordinary one: it waits on the ground, so claiming it is a second decision, taken on the most dangerous patch of the map ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)).

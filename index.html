@@ -246,6 +246,14 @@ avarice:['Avarice','Gems are worth 50% more XP','👑'],
 heart2:['Second Heart','Survive one fatal blow at half health','🫀'],
 edge:['Crystal Edge','Triple damage, but any blow that lands is fatal','⚔️']};
 for(const k in ART)RAR[k]='a';
+// Classes (D97). Every spell, passive and artifact carries a tag: a class id (only that class is offered it) or
+// 'shared' (every class is). Forks belong to the spell they fork from. The only class today is the Elementalist,
+// the Runed Warlock; a new class is a row in CLASSES, its own tagged upgrades, and a player whose p.cls is its id.
+const CLASSES={elementalist:{n:'Elementalist',d:'The Runed Warlock: fire, frost, storm, thorns and gravity'}},CLS0='elementalist';
+const TAG={sp:{fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'shared'},
+ps:{dmg:'shared',spd:'shared',mag:'shared',cdr:'shared',hp:'shared',regen:'shared',armor:'shared'},
+ar:{harvest:'shared',evisc:'shared',heart:'shared',avarice:'shared',heart2:'shared',edge:'shared'}};
+const canTake=(t,k)=>{const g=TAG[t][k];return g==='shared'||g===G.p.cls};
 function applyArt(k){const p=G.p;({
 harvest:()=>p.hv++, evisc:()=>p.ev++, heart:()=>{p.mhp+=60;G.st.heal.heart=(G.st.heal.heart||0)+(p.mhp-p.hp);p.hp=p.mhp},
 avarice:()=>p.xpm*=1.5, heart2:()=>p.rev++,
@@ -946,7 +954,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();RAWC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,cls:CLS0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -1387,7 +1395,7 @@ function runExport(){const p=G.p,st=G.st,R=Math.round,nm={},rows=G.ts.slice();
  const dm={};for(const k in st.dmg)dm[k]=rows.map(r=>R(r.d[k]||0));
  const en={},el=[];for(const e of G.en){if(e.dead)continue;const n=ET[e.k]?ET[e.k].n:e.k;en[(e.el?'elite ':'')+n]=(en[(e.el?'elite ':'')+n]||0)+1;if(e.el&&el.length<20)el.push([n,e.af||0,e.af2||0,R(100*e.hp/e.mhp)])}
  const sr={};for(const k in st)sr[k]=typeof st[k]==='number'?R(st[k]):Object.fromEntries(Object.entries(st[k]).map(([a,b])=>[a,R(b)]));
- return JSON.stringify({fmt:'thornfall-run',v:1,diff:DIFFS[diff].k,win:won?1:0,dev:devRun?1:0,t:+G.t.toFixed(1),lvl:p.lvl,kills:G.kills,score:S==='over'?runScore_last:null,
+ return JSON.stringify({fmt:'thornfall-run',v:1,cls:p.cls,diff:DIFFS[diff].k,win:won?1:0,dev:devRun?1:0,t:+G.t.toFixed(1),lvl:p.lvl,kills:G.kills,score:S==='over'?runScore_last:null,
   death:G.death||null,boss:G.bs?{hp:R(G.bs.hp),mhp:G.bs.mhp,enr:G.enraged||0}:G.bsDead?{dead:1}:null,
   build:{sp:p.sp,br:p.br,br2:p.br2,ps:p.ps,ar:p.ar,cs:G.cs},
   pl:{hp:R(p.hp),mhp:R(p.mhp),spd:R(p.spd),dmg:+p.dmg.toFixed(2),cdr:+(+p.cdr).toFixed(3)},
@@ -1411,11 +1419,11 @@ function exShow(s){let o=document.getElementById('exo');if(o)o.remove();
 // CDRB^n reaches the CDRF floor. Offering either past that is a dead card.
 const PSMAX={regen:5,armor:Math.round(ARMCAP/ARMPR),cdr:Math.ceil(Math.log(CDRF)/Math.log(CDRB))};
 function offer(mode){const p=G.p,pool=[];
-if(mode==='art'){const a=Object.keys(ART).sort(()=>Math.random()-.5).slice(0,CHN());
+if(mode==='art'){const a=Object.keys(ART).filter(k=>canTake('ar',k)).sort(()=>Math.random()-.5).slice(0,CHN());
 choices=a.map(k=>({t:'ar',k}));G.art=1;showChoices();return}
 const first=mode==='first';
-for(const k in SP)if((p.sp[k]||0)<5&&!(first&&!DMGSP[k]))pool.push({t:'sp',k});
-if(!first)for(const k in PS)if(!PSMAX[k]||(p.ps[k]||0)<PSMAX[k])pool.push({t:'ps',k});
+for(const k in SP)if(canTake('sp',k)&&(p.sp[k]||0)<5&&!(first&&!DMGSP[k]))pool.push({t:'sp',k});
+if(!first)for(const k in PS)if(canTake('ps',k)&&(!PSMAX[k]||(p.ps[k]||0)<PSMAX[k]))pool.push({t:'ps',k});
 if(first)choices=pool.sort(()=>Math.random()-.5).slice(0,CHN());else{choices=[];const bt={c:[],u:[],r:[]},fb={r:['r','u','c'],u:['u','c','r'],c:['c','u','r']};
 for(const o of pool)bt[RAR[o.k]].push(o);
 while(choices.length<CHN()){const t=Math.random()<RCH.r?'r':Math.random()<RCH.u?'u':'c';let got=null;
