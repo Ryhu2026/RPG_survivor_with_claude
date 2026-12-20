@@ -197,15 +197,18 @@ check('classes: the offers respect the tags, and a new player is the default cla
  /for\(const k in SP\)if\(canTake\('sp',k\)&&/.test(src)&&/for\(const k in PS\)if\(canTake\('ps',k\)&&/.test(src)&&/Object\.keys\(ART\)\.filter\(k=>canTake\('ar',k\)\)/.test(src)&&/const tagOk=\(t,k,c\)=>\{const g=TAG\[t\]\[k\];return g==='shared'\|\|g===c\};\s*const canTake=\(t,k\)=>tagOk\(t,k,G\.p\.cls\);/.test(src)&&/cls:curCls,face:1/.test(src)&&/const CLASSES=\{elementalist:\{n:'Elementalist'/.test(src)&&/fmt:'thornfall-run',v:1,cls:p\.cls,/.test(src));
 check('classes: documents list the tags and the class',/## Classes and tags/.test(docs['SPELLS.md'])&&/\| Elementalist \| Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image \|/.test(docs['SPELLS.md'])&&/## D97: Classes and tags/.test(docs['DECISIONS.md'])&&/## More classes/.test(docs['IDEAS.md'])&&/`TAG` \/ `canTake\(t,k\)`/.test(docs['REFERENCE.md']));
 // --- The class screen and the Empty Class (D98).
-check('class screen: the title leads to it by Enter and by click, and Begin and Enter start only a playable class',
- /if\(S==='title'\)\{if\(e\.code==='Enter'\)S='class';/.test(src)&&/if\(b\)diff=b\.i;else\{nameF=0;S='class'\}/.test(src)&&/else if\(S==='class'\)\{if\(e\.code==='Escape'\)S='title';else if\(e\.code==='Enter'\)\{if\(clsPlayable\(curCls\)\)start\(\)\}/.test(src)&&/clsGo=btn\(by,'Begin',ok\?'#7dff8a':'#6c7168',190,cx-110\);if\(!ok\)clsGo=null;/.test(src)&&/else if\(clsGo&&hit\(clsGo\)\)start\(\)/.test(src));
-check('class screen: cards and arrow keys choose, the choice is saved and restored, a run starts as the chosen class',
- /const b=clsBox\.find\(hit\);if\(b\)setCls\(b\.id\)/.test(src)&&/setCls\(ids\[\(ids\.indexOf\(curCls\)\+\(e\.code==='ArrowLeft'\?ids\.length-1:1\)\)%ids\.length\]\)/.test(src)&&/const setCls=id=>\{curCls=id;try\{localStorage\.setItem\('arcaneClass',id\)\}/.test(src)&&/const c=localStorage\.getItem\('arcaneClass'\);if\(CLASSES\[c\]\)curCls=c/.test(src));
+check('start screen: the title leads to it by Enter and by the Start Game button, and Begin Run and Enter start only a playable class',
+ /if\(S==='title'\)\{if\(e\.code==='Enter'\)\{S='setup';setTab=0\}/.test(src)&&/else if\(hit\(startBtn\)\)\{S='setup';setTab=0\}/.test(src)&&/else if\(S==='setup'\)\{const ids=Object\.keys\(CLASSES\);\s*if\(e\.code==='Escape'\)S='title';\s*else if\(e\.code==='Enter'\)\{if\(clsPlayable\(curCls\)\)start\(\)\}/.test(src)&&/clsGo=btn\(by,'Begin Run',ok\?'#7dff8a':'#6c7168',220,px\+pw-pad-110\);if\(!ok\)clsGo=null;/.test(src)&&/else if\(clsGo&&hit\(clsGo\)\)start\(\)/.test(src));
+check('start screen: the three tabs each choose what they say, and the title menu has all five buttons',
+ /\['Start Game','#7dff8a',b=>startBtn=b\]/.test(src)&&/\['Developer Panel','#FF8DA1',b=>dvBtn=b\]/.test(src)&&/const t=setTabs\.find\(hit\),b=clsBox\.find\(hit\),d=dbox\.find\(hit\);if\(t\)setTab=t\.i;else if\(b\)setCls\(b\.id\);else if\(d\)diff=d\.i/.test(src)&&/setTab===0\)setCls\(ids\[\(ids\.indexOf\(curCls\)\+d\+ids\.length\)%ids\.length\]\);else if\(setTab===2\)diff=\(diff\+d\+3\)%3/.test(src)&&/setTab===1&&e\.key&&e\.key\.length===1&&pname\.length<14&&/.test(src)&&/setTab=\(setTab\+\(e\.code==='ArrowUp'\?2:1\)\)%3/.test(src));
+check('start screen: the choice is saved and restored, a run starts as the chosen class',
+ /const setCls=id=>\{curCls=id;try\{localStorage\.setItem\('arcaneClass',id\)\}/.test(src)&&/const c=localStorage\.getItem\('arcaneClass'\);if\(CLASSES\[c\]\)curCls=c/.test(src)&&/localStorage\.setItem\('arcaneName',pname\);localStorage\.setItem\('arcaneDiff',diff\)/.test(src));
+check('start screen: documents describe it, and the difficulty lines read as chosen',/Start Game screen/.test(docs['README.md'])&&/setupScreen\(\)/.test(docs['REFERENCE.md'])&&/## D100: The start menu and the Start Game screen/.test(docs['DECISIONS.md'])&&/d:'Sturdier foes'/.test(src)&&/d:'Thicker, faster, and even less forgiving of a hit'/.test(src));
 check('class screen: a class is playable only if it owns a damage spell, and the Empty Class owns nothing',
  /const clsPlayable=c=>Object\.keys\(SP\)\.some\(k=>TAG\.sp\[k\]===c&&DMGSP\[k\]\)/.test(src)&&Object.keys(table('CLASSES')).includes('empty')&&!/'empty'/.test(src.match(/const TAG=[\s\S]*?const tagOk/)[0]));
 check('developer panel: a class row first, lists and Max everything limited to the class, switching class prunes the picks',
  /\{t:'cls',v:id\}/.test(src)&&/for\(const k in SP\)if\(tagOk\('sp',k,curCls\)\)cy=dvRow/.test(src)&&/for\(const k in PS\)if\(tagOk\('ps',k,curCls\)\)cy=dvRow/.test(src)&&/for\(const k in ART\)if\(tagOk\('ar',k,curCls\)\)cy=dvRow/.test(src)&&/else if\(a\.t==='max'\)\{for\(const k in SP\)if\(tagOk\('sp',k,curCls\)\)dvSp\[k\]=5;/.test(src)&&/else if\(a\.t==='cls'\)\{setCls\(a\.v\);for\(const k in dvSp\)if\(!tagOk\('sp',k,curCls\)\)\{delete dvSp\[k\];delete dvBr\[k\]\}/.test(src));
-check('class screen: the documents describe it',/## D98: The class screen and the Empty Class/.test(docs['DECISIONS.md'])&&/\*\*class screen\*\*/.test(docs['SPELLS.md'])&&/\*\*class screen\*\*/.test(docs['README.md'])&&/`curCls` \/ `setCls\(id\)` \/ `clsPlayable\(c\)`/.test(docs['REFERENCE.md']));
+check('class screen: the documents describe it',/## D98: The class screen and the Empty Class/.test(docs['DECISIONS.md'])&&/\*\*Start Game screen\*\*/.test(docs['SPELLS.md'])&&/\*\*Start Game screen\*\*/.test(docs['README.md'])&&/`curCls` \/ `setCls\(id\)` \/ `clsPlayable\(c\)`/.test(docs['REFERENCE.md']));
 // --- The Shrine of Ascension (D94). Each behaviour is asserted where it is applied.
 check('ascension: both places XP is granted fill the bar',/p\.xp\+=v;asFill\(v\);G\.st\.xp\+=v;/.test(src)&&/p\.xp\+=f\.v;asFill\(f\.v\);G\.st\.xp\+=f\.v;/.test(src));
 check('ascension: the bar fills in levels, only with the bargain and not while ascended, and starts the ascension with both bonuses',
@@ -299,7 +302,7 @@ check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
 // The prose count drifted from the code once before, through a passing audit.
 check('docs say all nine fork',/[Aa]ll nine fork/.test(all)
  &&!/[Ss]even of the nine fork/.test(all)&&!/[Ee]ight of the nine fork/.test(all));
-check('M mutes on the title screen',/!nameF&&e\.code==='KeyM'/.test(src));
+check('M mutes on the title screen',/else if\(e\.code==='KeyM'\)toggleMute\(\)/.test(src));
 check('Quillback has its own spawn budget, not tier weight',
  TIERS.some(x=>x[1]==='archer'&&x[2]===0)&&/G\.as<=0&&G\.t>=ARCT/.test(src));
 check('a Quillback is never an elite',/while\(ei>0&&TIERS\[ei\]\[1\]==='archer'\)ei--/.test(src));
@@ -315,7 +318,7 @@ check('facing is overridable for portraits',/const fac=e=>e\.fa!=null/.test(src)
 // an arrow, the boss's root surge, its thorn nova.
 check('one path for every hit on the player',
  (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===6);
-check('the name field has focus state',/nameF/.test(src)&&/nameBox/.test(src));
+check('the name tab is the name focus, and the name box is drawn',/setTab===1&&e\.code==='Backspace'/.test(src)&&/nameBox=\{x:rx,y:y0,w:rw,h:nh\}/.test(src)&&!/nameF/.test(src));
 // Second Heart's state must be visible somewhere, and it must not become an
 // active: putting it in CHG would move it out of the Artifacts group.
 check('Second Heart has a readiness pip',/p\.ar&&p\.ar\.heart2\)rp\.push/.test(src));

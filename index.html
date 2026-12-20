@@ -98,14 +98,14 @@ const runScore=r=>r.s!=null?r.s:Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*(
 const grp=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const rnd=(a,b)=>a+Math.random()*(b-a),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 let W,H,S='title',G,best=0,mx=-1,my=-1,choices=[],K={},last=performance.now();
-let pname='',nameF=0,nameBox=null,runs=[],newBest=0,prevBest=0,curRun=0,runScore_last=0,diff=0,dbox=[];
+let pname='',nameBox=null,startBtn=null,setTab=0,setTabs=[],runs=[],newBest=0,prevBest=0,curRun=0,runScore_last=0,diff=0,dbox=[];
 // BASELINE v1 — the tuned reference configuration. All three tiers sit at 1.0,
 // so every tier currently plays the baseline. Tuning a tier means editing its
 // multipliers here and nothing else; the baseline numbers themselves live in
 // ET, TIERS and the spawn curve and should not be edited to change difficulty.
 const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and damage',m:{hp:.8,spd:1,dmg:.8,spawn:1,xp:1,iv:1,elite:1,wspent:.9,arch:2,as:1,ad:1}},
-{k:'hard',n:'Hard',c:'#ffb347',sc:1.8,d:'Sturdier foes, arriving thicker',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9,arch:3,as:1.1,ad:.9}},
-{k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Thicker, faster, and far less forgiving of a hit',m:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:6,as:1.15,ad:.85}}];
+{k:'hard',n:'Hard',c:'#ffb347',sc:1.8,d:'Sturdier foes',m:{hp:1.25,spd:1,dmg:1.15,spawn:1.15,xp:1,iv:1,elite:1,wspent:.9,arch:3,as:1.1,ad:.9}},
+{k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Thicker, faster, and even less forgiving of a hit',m:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:6,as:1.15,ad:.85}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
 const BINDS=[['blink','Blink','💨'],['mirror','Mirror Image','👥'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️'],['potion','Potion','🧪']];
@@ -212,7 +212,7 @@ ctx.fillStyle=ch?'rgba(255,255,255,.18)':'rgba(255,255,255,.08)';ctx.strokeStyle
 ctx.beginPath();ctx.roundRect(closeBtn.x,closeBtn.y,cw,32,8);ctx.fill();ctx.stroke();
 ctx.fillStyle='#fff';ctx.font='700 14px '+F;ctx.fillText('Close',W/2,closeBtn.y+21);
 panelBox={x,y,w,h}}
-try{pname=localStorage.getItem('arcaneName')||'';nameF=pname?0:1;runs=JSON.parse(localStorage.getItem('arcaneRuns')||'[]');diff=Math.min(2,Math.max(0,+localStorage.getItem('arcaneDiff')||0));
+try{pname=localStorage.getItem('arcaneName')||'';runs=JSON.parse(localStorage.getItem('arcaneRuns')||'[]');diff=Math.min(2,Math.max(0,+localStorage.getItem('arcaneDiff')||0));
 for(const r of runs)best=Math.max(best,runScore(r));
 const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const k in KB)if(sk[k])KB[k]=sk[k]}catch(e){}
 // A player whose saved keys already use F for something else keeps that, and the potion moves to a free key.
@@ -1515,15 +1515,17 @@ else if(e.code==='Enter'&&dvOpen)devStart();
 else if(e.code==='ArrowDown')mv(48);else if(e.code==='ArrowUp')mv(-48);
 else if(e.code==='PageDown')mv(300);else if(e.code==='PageUp')mv(-300);
 return}
-if(S==='title'){if(e.code==='Enter')S='class';
-else if(e.code==='ArrowLeft')diff=(diff+2)%3;
-else if(e.code==='ArrowRight'||e.code==='Tab')diff=(diff+1)%3;
-else if(nameF&&e.code==='Backspace')pname=pname.slice(0,-1);
-else if(nameF&&e.key&&e.key.length===1&&pname.length<14&&/[A-Za-z0-9 _.'-]/.test(e.key))pname+=e.key;
-else if(!nameF&&e.code==='KeyM')toggleMute()}
-else if(S==='class'){if(e.code==='Escape')S='title';else if(e.code==='Enter'){if(clsPlayable(curCls))start()}
-else if(e.code==='ArrowLeft'||e.code==='ArrowRight'||e.code==='Tab'){e.preventDefault();const ids=Object.keys(CLASSES);setCls(ids[(ids.indexOf(curCls)+(e.code==='ArrowLeft'?ids.length-1:1))%ids.length])}}
-else if(S==='over'){if(['Space','Enter','KeyR'].includes(e.code)){S='title';nameF=pname?0:1}else if(e.code==='KeyT'){stOpen=1;stScroll=0}}
+if(S==='title'){if(e.code==='Enter'){S='setup';setTab=0}
+else if(e.code==='KeyM')toggleMute()}
+else if(S==='setup'){const ids=Object.keys(CLASSES);
+if(e.code==='Escape')S='title';
+else if(e.code==='Enter'){if(clsPlayable(curCls))start()}
+else if(e.code==='ArrowUp'||e.code==='ArrowDown'||e.code==='Tab'){e.preventDefault();setTab=(setTab+(e.code==='ArrowUp'?2:1))%3}
+else if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();const d=e.code==='ArrowLeft'?-1:1;
+ if(setTab===0)setCls(ids[(ids.indexOf(curCls)+d+ids.length)%ids.length]);else if(setTab===2)diff=(diff+d+3)%3}
+else if(setTab===1&&e.code==='Backspace')pname=pname.slice(0,-1);
+else if(setTab===1&&e.key&&e.key.length===1&&pname.length<14&&/[A-Za-z0-9 _.'-]/.test(e.key))pname+=e.key}
+else if(S==='over'){if(['Space','Enter','KeyR'].includes(e.code)){S='title'}else if(e.code==='KeyT'){stOpen=1;stScroll=0}}
 else if(S==='level'){const i=+e.key-1;if(performance.now()>=lvOK&&i>=0&&i<choices.length)pick(i)}
 else if(S==='play'&&kmatch(e.code,KB.harvest))harvest();
 else if(S==='play'&&kmatch(e.code,KB.evisc))eviscerate();
@@ -1557,9 +1559,9 @@ if(S==='level'){if(performance.now()>=lvOK)for(let i=0;i<choices.length;i++){con
 if(kb){listen=kb.k;kbMsg=''}
 else if(hit(closeBtn)||!hit(panelBox)){kbOpen=0;listen=null;kbMsg=''}
 else if(listen){listen=null;kbMsg=''}}
-else if(S==='title'){if(hit(nameBox))nameF=1;else if((nameF=0,hit(muteBtn)))toggleMute();else if(hit(kbBtn))kbOpen=1;else if(hit(glBtn)){glOpen=1;glScroll=0}else if(hit(ctBtn))ctOpen=1;else if(hit(dvBtn)){dvOpen=1;dvScroll=0}else{const b=dbox.find(hit);if(b)diff=b.i;else{nameF=0;S='class'}}}
-else if(S==='class'){const b=clsBox.find(hit);if(b)setCls(b.id);else if(clsGo&&hit(clsGo))start();else if(hit(muteBtn))toggleMute();else if(hit(clsBack))S='title'}
-else if(S==='over'){if(hit(stBtn)){stOpen=1;stScroll=0}else if(hit(exBtn))copyRun();else{S='title';nameF=pname?0:1}}
+else if(S==='title'){if(hit(muteBtn))toggleMute();else if(hit(kbBtn))kbOpen=1;else if(hit(glBtn)){glOpen=1;glScroll=0}else if(hit(ctBtn))ctOpen=1;else if(hit(dvBtn)){dvOpen=1;dvScroll=0}else if(hit(startBtn)){S='setup';setTab=0}}
+else if(S==='setup'){const t=setTabs.find(hit),b=clsBox.find(hit),d=dbox.find(hit);if(t)setTab=t.i;else if(b)setCls(b.id);else if(d)diff=d.i;else if(clsGo&&hit(clsGo))start();else if(hit(muteBtn))toggleMute();else if(hit(clsBack))S='title'}
+else if(S==='over'){if(hit(stBtn)){stOpen=1;stScroll=0}else if(hit(exBtn))copyRun();else{S='title'}}
 else if(S==='play'){if(hit(muteBtn))toggleMute()}
 else if(S==='pause'){if(hit(muteBtn))toggleMute();
 else if(hit(kbBtn))kbOpen=1;
@@ -2389,81 +2391,89 @@ const hw=ctx.measureText(t).width/2+16,g=ctx.createLinearGradient(0,y-sz*.8,0,y+
 g.addColorStop(0,'#FFF6D6');g.addColorStop(.55,'#F3D78F');g.addColorStop(1,'#C99B47');
 ctx.shadowColor='rgba(110,255,160,.38)';ctx.shadowBlur=sz>30?22:12;ctx.fillStyle=g;ctx.fillText(t,W/2,y);ctx.shadowBlur=0;
 sprig(W/2-hw,y-sz*.3,-1,sz/22,rgba(TW.moss2,.9));sprig(W/2+hw,y-sz*.3,1,sz/22,rgba(TW.moss2,.9))}
-// The class screen (D98): between the title and the first pick. Click a class, then Begin or Enter.
+// The Start Game screen (D98, rebuilt as tabs in D100): class, name and difficulty on one panel, one Begin Run.
 let clsBox=[],clsGo=null,clsBack=null;
-function classScreen(tt){forestVeil(tt);
-const S0=Math.min(1,W/1280),cx=W/2,ids=Object.keys(CLASSES),n=ids.length;
-title('Choose your class',Math.round(H*.17),Math.round(46*S0));
-const gap=24,cw=Math.min(300,(W-60)/n-gap),ch=Math.round(Math.min(330,H*.46)),y0=Math.round(H*.25);clsBox=[];
-ids.forEach((id,i)=>{const c=CLASSES[id],x=cx-(n*cw+(n-1)*gap)/2+i*(cw+gap),on=id===curCls,hv=hit({x,y:y0,w:cw,h:ch});
- clsBox.push({x,y:y0,w:cw,h:ch,id});
- plaque(x,y0,cw,ch,{seed:60+i*40,acc:c.c,lit:on||hv,thorn:11,spine:i===0,top:'#5E4429',bot:'#33230f'});
- ctx.textAlign='center';icon(c.ic,x+cw/2,y0+ch*.26,Math.round(58*S0),'center',cw*.5);
- ctx.font='700 '+Math.round(27*S0)+'px '+F;ctx.fillStyle=on?'#FFF6DF':'rgba(255,246,223,.72)';
- if(on){ctx.shadowColor=c.c;ctx.shadowBlur=16}ctx.fillText(c.n,x+cw/2,y0+ch*.47);ctx.shadowBlur=0;
- ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#CFE3B8';
- const yy=wrap(c.d,x+cw/2,y0+ch*.57,cw-36,Math.round(19*S0));
- ctx.fillStyle='#E8DFC0';ctx.font=Math.round(13*S0)+'px '+F;
- ctx.fillText('Spells of its own: '+Object.keys(TAG.sp).filter(k=>TAG.sp[k]===id).length,x+cw/2,yy+Math.round(8*S0));
- ctx.font='700 '+Math.round(14*S0)+'px '+F;
- if(!clsPlayable(id)){ctx.fillStyle='#FF8DA1';ctx.fillText('Cannot be played yet',x+cw/2,y0+ch-Math.round(20*S0))}
- else if(on){ctx.fillStyle=c.c;ctx.fillText('Selected',x+cw/2,y0+ch-Math.round(20*S0))}});
-const by=y0+ch+Math.round(26*S0),ok=clsPlayable(curCls);
-clsGo=btn(by,'Begin',ok?'#7dff8a':'#6c7168',190,cx-110);if(!ok)clsGo=null;
-clsBack=btn(by,'Back','#CFE3B8',150,cx+110);
-ctx.textAlign='center';ctx.font=Math.round(14*S0)+'px '+F;
-ctx.fillStyle='rgba(255,246,223,.55)';ctx.fillText(ok?'Click a class, then Enter to begin  \u00B7  Esc to go back':'This class cannot be played yet  \u00B7  choose another, or Esc to go back',cx,by+Math.round(72*S0));
+function tickDot(x,y,on){ctx.beginPath();ctx.arc(x,y,11,0,TAU);ctx.lineWidth=2;ctx.strokeStyle=on?'#E8C97A':'#6f8f66';ctx.stroke();
+ if(on){ctx.fillStyle='#E8C97A';ctx.beginPath();ctx.arc(x,y,6,0,TAU);ctx.fill()}}
+function setupScreen(tt){forestVeil(tt);
+const S0=Math.min(1,W/1280),cx=W/2;
+title('Start Game',Math.round(H*.12),Math.round(42*S0));
+const pw=Math.min(900,W-60),ph=Math.round(Math.min(H*.7,520)),px=Math.round(cx-pw/2),py=Math.round(H*.17),pad=24;
+plaque(px,py,pw,ph,{seed:7,thorn:12,spine:1,acc:'#E8DFC0',top:'#4B3623',bot:'#2B1E10'});
+const lw=Math.round(Math.min(212,pw*.27)),lx=px+pad,rx=lx+lw+24,rw=px+pw-pad-rx,rh=ph-2*pad-84;
+clsBox=[];dbox=[];setTabs=[];nameBox=null;
+const dfc=DIFFS[diff],cc=CLASSES[curCls],th=Math.round(66*S0);
+[['Class',cc.n,cc.c],['Name',pname||'Wanderer','#FFF6DF'],['Difficulty',dfc.n,dfc.c]].forEach(([k,v,col],i)=>{
+ const y=py+pad+i*(th+10),on=i===setTab,b={x:lx,y,w:lw,h:th,i};setTabs.push(b);
+ plaque(lx,y,lw,th,{seed:80+i*30,acc:col,lit:on||hit(b),thorn:8,top:on?'#6B4E31':'#3C2B1A',bot:on?'#4A3420':'#271A0D'});
+ ctx.textAlign='left';ctx.font='600 '+Math.round(12*S0)+'px '+F;ctx.fillStyle=on?'#E8C97A':'#A6B58C';ctx.fillText(k.toUpperCase(),lx+16,y+th*.36);
+ ctx.font='700 '+Math.round(19*S0)+'px '+F;ctx.fillStyle=on?'#FFF6DF':'rgba(255,246,223,.78)';ctx.fillText(v,lx+16,y+th*.74)});
+clsBack=btn(py+pad+3*(th+10)+4,'Back','#CFE3B8',lw,lx+lw/2);
+const hd=[['Class','Your class decides which powers can appear.'],['Name','Who will the thorns remember?'],['Difficulty','You can change this before every run.']][setTab];
+ctx.textAlign='left';ctx.font='700 '+Math.round(26*S0)+'px '+F;ctx.fillStyle='#E8C97A';ctx.fillText(hd[0],rx,py+pad+Math.round(26*S0));
+ctx.font='italic '+Math.round(15*S0)+'px '+F;ctx.fillStyle='#BFD3A8';ctx.fillText(hd[1],rx,py+pad+Math.round(50*S0));
+const y0=py+pad+Math.round(70*S0);
+if(setTab===0){const ih=Math.round(Math.min(104,(rh-70*S0-12)/2));
+ Object.keys(CLASSES).forEach((id,i)=>{const c=CLASSES[id],y=y0+i*(ih+12),on=id===curCls,b={x:rx,y,w:rw,h:ih,id};clsBox.push(b);
+  plaque(rx,y,rw,ih,{seed:60+i*40,acc:c.c,lit:on||hit(b),thorn:11,spine:i===0,top:'#5E4429',bot:'#33230f'});
+  icon(c.ic,rx+ih*.5,y+ih*.5,Math.round(44*S0),'center',ih*.7);
+  ctx.textAlign='left';ctx.font='700 '+Math.round(23*S0)+'px '+F;ctx.fillStyle=on?'#FFF6DF':'rgba(255,246,223,.75)';
+  if(on){ctx.shadowColor=c.c;ctx.shadowBlur=14}ctx.fillText(c.n,rx+ih,y+ih*.33);ctx.shadowBlur=0;
+  ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#CFE3B8';wrap(c.d,rx+ih,y+ih*.5,rw-ih-60,Math.round(18*S0));
+  ctx.font='700 '+Math.round(13*S0)+'px '+F;
+  if(!clsPlayable(id)){ctx.fillStyle='#FF8DA1';ctx.fillText('Cannot be played yet',rx+ih,y+ih-12)}
+  else{ctx.fillStyle='#E8DFC0';ctx.fillText('Spells of its own: '+Object.keys(TAG.sp).filter(k=>TAG.sp[k]===id).length,rx+ih,y+ih-12)}
+  tickDot(rx+rw-28,y+ih/2,on)})}
+else if(setTab===1){const nh=Math.round(62*S0);nameBox={x:rx,y:y0,w:rw,h:nh};
+ plaque(rx,y0,rw,nh,{seed:2,thorn:11,spine:1,acc:'#E8DFC0',lit:1,top:'#6B4E31',bot:'#4A3420',bot2:'#3A2816'});
+ ctx.textAlign='center';ctx.font='700 '+Math.round(27*S0)+'px '+F;const nm=pname||'Wanderer';
+ ctx.fillStyle='#FFF6DF';ctx.globalAlpha=pname?1:.45;ctx.fillText(nm,rx+rw/2,y0+nh*.67);ctx.globalAlpha=1;
+ if(((tt*2)|0)%2){const hw=ctx.measureText(nm).width/2;ctx.fillStyle='#CFE3B8';ctx.fillRect(pname?rx+rw/2+hw+5:rx+rw/2-hw-7,y0+nh*.24,2,nh*.52)}
+ ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#BFD3A8';
+ ctx.textAlign='right';ctx.fillText(pname.length+' / 14',rx+rw,y0+nh+22);
+ ctx.textAlign='left';ctx.fillText("Type to rename. Letters, numbers, spaces and . _ ' - only.",rx,y0+nh+22);
+ ctx.fillText('Shown on the end screen and the best score line.',rx,y0+nh+44)}
+else{const dh=Math.round(Math.min(84,(rh-70*S0-24)/3));
+ DIFFS.forEach((o,i)=>{const y=y0+i*(dh+12),on=i===diff,b={x:rx,y,w:rw,h:dh,i};dbox.push(b);
+  const sty=i===0?{top:'#5E8438',bot:'#36541F',frame:'#5F7A3A',moss:1,thorn:9}
+   :i===1?{top:'#6B4E31',bot:'#422D1A',thorn:10,spine:1}
+   :{top:'#4A2320',bot:'#24100F',frame:'#5E2A22',thorn:16};
+  plaque(rx,y,rw,dh,Object.assign({seed:20+i*40,acc:o.c,lit:on||hit(b)},sty));
+  ctx.textAlign='left';ctx.font='700 '+Math.round(22*S0)+'px '+F;ctx.fillStyle=on?'#FFF6DF':'rgba(255,246,223,.75)';
+  if(on){ctx.shadowColor=o.c;ctx.shadowBlur=14}ctx.fillText(o.n,rx+22,y+dh*.42);ctx.shadowBlur=0;
+  ctx.font=Math.round(15*S0)+'px '+F;ctx.fillStyle='#CFE3B8';ctx.fillText(o.d,rx+22,y+dh*.74);
+  tickDot(rx+rw-28,y+dh/2,on)})}
+const ry=py+ph-pad-62,by=ry+16,ok=clsPlayable(curCls);
+ctx.fillStyle='rgba(232,201,122,.35)';ctx.fillRect(lx,ry,pw-2*pad,2);
+let sx=lx;const seg=(t,col,bold)=>{ctx.textAlign='left';ctx.font=(bold?'700 ':'400 ')+Math.round(17*S0)+'px '+F;ctx.fillStyle=col;ctx.fillText(t,sx,by+26);sx+=ctx.measureText(t).width};
+seg('Run: ','#A6B58C');seg(pname||'Wanderer','#FFF6DF',1);seg(' the ','#A6B58C');seg(cc.n,cc.c,1);seg(' on ','#A6B58C');seg(dfc.n,dfc.c,1);
+clsGo=btn(by,'Begin Run',ok?'#7dff8a':'#6c7168',220,px+pw-pad-110);if(!ok)clsGo=null;
+ctx.textAlign='center';ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='rgba(255,246,223,.55)';
+ctx.fillText(ok?'Up and down pick a section  \u00B7  left and right change it  \u00B7  Enter to begin  \u00B7  Esc to go back':'This class cannot be played yet  \u00B7  choose another, or Esc to go back',cx,py+ph+Math.round(30*S0));
 muteButton()}
-function render(){const tt=performance.now()/1000;if(S==='class'){classScreen(tt);if(dvOpen)dvPanel();return}
+function render(){const tt=performance.now()/1000;if(S==='setup'){setupScreen(tt);if(dvOpen)dvPanel();return}
 if(S==='title'){forestVeil(tt);
 const S0=Math.min(1,W/1280),cx=W/2;
-wordmark(cx,H*.205,Math.min(86,W/9.6));
-heading('Rooted in shadow. Survive the wild.',H*.285,Math.round(23*S0));
-const bw=Math.min(430,W-80),bx=cx-bw/2,bh=Math.round(56*S0),by=Math.round(H*.345);
-heading('Your name',by-16,Math.round(16*S0),'#CFE3B8');
-nameBox={x:bx,y:by,w:bw,h:bh};
-plaque(bx,by,bw,bh,{seed:2,thorn:11,spine:1,acc:'#E8DFC0',lit:nameF||hit(nameBox),
- top:'#6B4E31',bot:'#4A3420',bot2:'#3A2816'});
-ctx.textAlign='center';ctx.font='700 '+Math.round(25*S0)+'px '+F;
-const nm=pname||'Wanderer';ctx.fillStyle='#FFF6DF';ctx.globalAlpha=pname?1:.45;
-ctx.fillText(nm,cx,by+bh*.66);ctx.globalAlpha=1;
-if(nameF&&((tt*2)|0)%2){const hw=ctx.measureText(nm).width/2;
- ctx.fillStyle='#CFE3B8';ctx.fillRect(pname?cx+hw+5:cx-hw-7,by+bh*.26,2,bh*.5)}
-if(!nameF){ctx.fillStyle='rgba(190,206,170,.6)';ctx.font=Math.round(12*S0)+'px '+F;
- ctx.fillText('click to rename',cx,by+bh+20)}
-const dy=by+bh+Math.round(60*S0);
-heading('Difficulty',dy-14,Math.round(16*S0),'#CFE3B8');
-const pw=Math.min(168,(bw+56)/3-10),ph=Math.round(48*S0),py=dy+6,gp=(bw+56-3*pw)/2;dbox=[];
-DIFFS.forEach((o,i)=>{const px=cx-(3*pw+2*gp)/2+i*(pw+gp),on=i===diff,hv=hit({x:px,y:py,w:pw,h:ph});
- dbox.push({x:px,y:py,w:pw,h:ph,i});
- const st=i===0?{top:'#5E8438',bot:'#36541F',frame:'#5F7A3A',moss:1,thorn:9}
-  :i===1?{top:'#6B4E31',bot:'#422D1A',thorn:10,spine:1}
-  :{top:'#4A2320',bot:'#24100F',frame:'#5E2A22',thorn:16};
- plaque(px,py,pw,ph,Object.assign({seed:20+i*40,acc:o.c,lit:on||hv},st));
- ctx.textAlign='center';ctx.font=(on?'700 ':'600 ')+Math.round((i===2?20:21)*S0)+'px '+F;
- ctx.fillStyle=on?'#FFF6DF':'rgba(255,246,223,.72)';
- if(on){ctx.shadowColor=o.c;ctx.shadowBlur=14}
- ctx.fillText(o.n,px+pw/2,py+ph*.66);ctx.shadowBlur=0});
-ctx.textAlign='center';ctx.fillStyle='#BFD3A8';ctx.font=Math.round(15*S0)+'px '+F;
-ctx.fillText(DIFFS[diff].d,cx,py+ph+Math.round(30*S0));
-const row=[['Key bindings','#8FE8FF',b=>kbBtn=b],['Glossary','#FFD36E',b=>glBtn=b],
- ['Controls','#9BE07A',b=>ctBtn=b]];
-if(1)row.push(['Developer','#FF8DA1',b=>dvBtn=b]);else dvBtn=null;
-const n=row.length,qw=Math.min(228,(W-70)/n-10),qh=Math.round(50*S0),qy=py+ph+Math.round(52*S0),qg=10;
-row.forEach(([lab,col,set],i)=>{const qx=cx-(n*qw+(n-1)*qg)/2+i*(qw+qg),b={x:qx,y:qy,w:qw,h:qh};
+wordmark(cx,H*.215,Math.min(86,W/9.6));
+heading('Rooted in shadow. Survive the wild.',H*.3,Math.round(23*S0));
+const bw=Math.min(430,W-80),bx=cx-bw/2,bh=Math.round(Math.min(54,H*.075)),bg=Math.round(Math.min(12,H*.017)),by=Math.round(H*.37);
+const row=[['Start Game','#7dff8a',b=>startBtn=b],['Controls','#9BE07A',b=>ctBtn=b],['Key bindings','#8FE8FF',b=>kbBtn=b],
+ ['Glossary','#FFD36E',b=>glBtn=b],['Developer Panel','#FF8DA1',b=>dvBtn=b]];
+row.forEach(([lab,col,set],i)=>{const qy=by+i*(bh+bg),b={x:bx,y:qy,w:bw,h:bh};
  set(b);const hv=hit(b);
- plaque(qx,qy,qw,qh,{seed:300+i*50,acc:col,lit:hv,thorn:10,spine:i===1||i===2,
-  top:'#5A4229',bot:'#33230f'});
- ctx.textAlign='center';ctx.font='700 '+Math.round(19*S0)+'px '+F;ctx.fillStyle=col;
- if(hv){ctx.shadowColor=col;ctx.shadowBlur=12}
- ctx.fillText(lab,qx+qw/2,qy+qh*.65);ctx.shadowBlur=0});
+ plaque(bx,qy,bw,bh,{seed:300+i*50,acc:col,lit:hv||i===0,thorn:10,spine:i===0||i===3,
+  top:i===0?'#4F7A33':'#5A4229',bot:i===0?'#2F5320':'#33230f'});
+ ctx.textAlign='center';ctx.font='700 '+Math.round(bh*.4)+'px '+F;ctx.fillStyle=col;
+ if(hv||i===0){ctx.shadowColor=col;ctx.shadowBlur=12}
+ ctx.fillText(lab,cx,qy+bh*.65);ctx.shadowBlur=0});
+const ey=by+row.length*(bh+bg);
 muteButton();
 ctx.textAlign='center';ctx.fillStyle='#FFF6DF';ctx.font='600 '+Math.round(21*S0)+'px '+F;
 ctx.globalAlpha=.55+.45*Math.sin(tt*4);
-ctx.fillText(nameF?'Type your name, then press Enter to continue':'Press Enter to continue',cx,qy+qh+Math.round(44*S0));
+ctx.fillText('Press Enter to continue',cx,ey+Math.round(26*S0));
 ctx.globalAlpha=1;
 if(best){ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#E8C97A';
- ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,qy+qh+Math.round(72*S0))}
+ ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,ey+Math.round(54*S0))}
 if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();return}
 const p=G.p;world(p.x-W/2,p.y-H/2);hud();if(!G.cs.roads)minimap();if(S==='play')flyout();
 if(S==='level'){dim();ctx.fillStyle='#fff';title(G.shr?SHR[G.shr.k].n:G.twin?'Twin Paths — claim a second path':G.brFor?SP[G.brFor].n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}

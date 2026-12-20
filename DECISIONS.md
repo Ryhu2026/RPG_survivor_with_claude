@@ -1440,3 +1440,19 @@ On a small window the curse is close to nothing, and on a large one it is severe
 
 **What changed.** The card's description (it no longer mentions storm, thorns or gravity, and calls the spell families fire, frost, nature and lightning); the line "Every class also gets the shared upgrades: …" is removed from the class screen and the hint line moves up to close the gap; the code comments and `SPELLS.md` and `IDEAS.md` say Elementalist. **Left alone:** D24 and the other old entries, which describe the Runed Warlock *design* when it was chosen, and are history. The art is unchanged.
 
+
+## D100: The start menu and the Start Game screen
+
+**What was asked.** Three clickable prototypes of a start menu were built outside the game (a step-by-step wizard, a single panel, tabs with a run summary) and the player chose the **tabs**. The goal: the main menu offers **Start Game**, and class, name and difficulty live inside it. The player also reworded two difficulty lines.
+
+**What was built.**
+- **The title is a menu.** Five plaques: *Start Game* (green, lit), *Controls*, *Key bindings*, *Glossary*, *Developer Panel*, then *Press Enter to continue* and the best score. The name field and the difficulty row left the title; a click on bare ground no longer does anything, because the title now has buttons and a stray click should not start a run. Enter, or Start Game, opens the new screen; M still mutes.
+- **The Start Game screen** (`S==='setup'`, replacing the class screen `S==='class'` of D98): one wood panel, three tabs on the left (each shows its current value), the active tab's content on the right, a summary line (*Name the Class on Difficulty*) and one **Begin Run** button along the bottom. Up, Down and Tab move between tabs; Left and Right change the class or the difficulty; on the Name tab typing edits the name (14 characters, same character set as before); Enter begins; Esc or Back returns. The Empty Class still has no Begin Run.
+- **The name field lost its separate focus state** (`nameF`): the Name tab is the focus. A first-time player with no saved name sees the placeholder *Wanderer* and can simply begin; before, the title forced the cursor into the name box.
+- **Wording:** Hard now reads *Sturdier foes*; Impossible reads *Thicker, faster, and even less forgiving of a hit*. Numbers untouched; only `d` in `DIFFS`.
+
+**Why tabs, not a wizard or one panel.** The wizard costs three Enters on every run for a player who changes nothing; the single panel is crowded at 1280 wide. Tabs keep the run summary and Begin Run always in reach, so a returning player presses Enter once and a new one can still explore each choice.
+
+**Tested** (headless, real keys and clicks, no page errors): the five buttons exist and a bare click does nothing; Start Game and Enter open the Class tab; typing, Backspace, the 14-character cap and bad-character filter; Tab, Up and Down move tabs; Left and Right change difficulty and class; clicking a difficulty and a class selects it; Enter on the Empty Class does nothing and `clsGo` is null; Back and Esc return; Begin Run starts a run and saves name, difficulty and class.
+
+**Not done.** The prototypes (steps and single panel) stay in the design artifact for a later look; nothing of them is in the game. A first-run hint that opens on the Name tab was considered and left out.
