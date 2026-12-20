@@ -73,7 +73,17 @@ const SHR={twin:{n:'Shrine of Twin Paths',s:'Twin Paths',ic:'\u{1F5FF}',c:'#E8C7
  roads:{n:'Shrine of Many Roads',s:'Many Roads',ic:'\u{1F9ED}',c:'#C7A6FF',
  boon:'Four choices instead of three',curse:'The minimap and the treasure arrows go dark',
  tag:'Many Roads curse \u2014 no minimap, no treasure arrows',
- msg:'The shrine takes its price \u2014 the map goes dark'}};
+ msg:'The shrine takes its price \u2014 the map goes dark'},
+ ascend:{n:'Shrine of Ascension',s:'Ascension',ic:'\u{1F305}',c:'#FFA45E',
+ boon:'Earn XP to fill a bar, then ascend: 15% more damage, 20% faster',curse:'Maximum health cut by 60%',
+ tag:'Ascension curse \u2014 maximum health cut by 60%',
+ msg:'The shrine takes its price \u2014 your health is cut by 60%'}};
+// Ascension (D94). The bar p.asx (0 to 1) fills with XP earned, counted in levels so that it fills at a steady pace
+// as the XP a level costs grows: ASLV levels' worth of XP fills it. Full, it starts the ascension: p.asu seconds
+// (ASDUR) left, during which the bar drains to empty, damage is x ASD and speed x ASM, and nothing fills it.
+const ASD=1.15,ASM=1.2,ASDUR=12,ASLV=3,ASHP=.4;
+function asFill(v){const p=G.p;if(!G.cs.ascend||p.asu>0)return;p.asx=Math.min(1,p.asx+v/(p.need*ASLV));
+ if(p.asx>=1){p.asu=ASDUR;p.dmg*=ASD;p.spd*=ASM;G.msg={s:'ASCENDED \u2014 more damage, more speed',t:3};burst(p.x,p.y,SHR.ascend.c,40,360)}}
 // Many Roads (D79): every offer holds CHN() cards. The curse is read where the
 // minimap and the world arrows are drawn.
 const CHN=()=>G.cs.roads?4:3;
@@ -335,6 +345,8 @@ ctx.globalAlpha=dim2*(.7+.3*pu);
 ctx.strokeStyle=kc;ctx.lineWidth=2.6;ctx.beginPath();ctx.arc(x,sy,12,0,TAU);ctx.stroke();
 if(k==='crit'){ctx.fillStyle='#FFF6D0';ctx.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,r=i%2?3.2:10;ctx.lineTo(x+Math.cos(a)*r,sy+Math.sin(a)*r)}ctx.closePath();ctx.fill();
  ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,sy+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.18)*18,sy+Math.sin(a+.18)*18);ctx.lineTo(x+Math.cos(a-.18)*18,sy+Math.sin(a-.18)*18);ctx.closePath();ctx.fill()}}
+else if(k==='ascend'){ctx.fillStyle='#FFF1C9';ctx.beginPath();ctx.arc(x,sy+4,6,Math.PI,0);ctx.fill();
+ ctx.strokeStyle=kc;ctx.lineWidth=2.4;ctx.beginPath();for(let i=0;i<5;i++){const a=Math.PI+i*Math.PI/4;ctx.moveTo(x+Math.cos(a)*9,sy+4+Math.sin(a)*9);ctx.lineTo(x+Math.cos(a)*15,sy+4+Math.sin(a)*15)}ctx.moveTo(x-9,sy+4);ctx.lineTo(x+9,sy+4);ctx.stroke()}
 else if(k==='roads'){ctx.fillStyle=kc;for(let i=0;i<4;i++){const a=i*Math.PI/2;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*12,sy+Math.sin(a)*12);ctx.lineTo(x+Math.cos(a+.2)*19,sy+Math.sin(a+.2)*19);ctx.lineTo(x+Math.cos(a-.2)*19,sy+Math.sin(a-.2)*19);ctx.closePath();ctx.fill()}
  ctx.strokeStyle='#F2EBD3';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x-8,sy);ctx.lineTo(x+8,sy);ctx.moveTo(x,sy-8);ctx.lineTo(x,sy+8);ctx.stroke();ctx.fillStyle='#F2EBD3';ctx.beginPath();ctx.arc(x,sy,2.4,0,TAU);ctx.fill()}
 else{ctx.strokeStyle='#C8203C';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,sy,5.5,0,TAU);ctx.stroke();
@@ -932,7 +944,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();RAWC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -1344,12 +1356,13 @@ G.en=G.en.filter(e=>!e.dead);
 p.scT-=dt;for(const s of G.sc)s.t-=dt;G.sc=G.sc.filter(s=>s.t>0);
 if(p.scT<=0&&p.inv<=0&&G.sc.some(s=>(s.x-p.x)**2+(s.y-p.y)**2<(SCR+14)**2)){const fresh=G.t-p.scL>SCT*2;p.scT=SCT;p.scL=G.t;
 if(playerHit(SCD*DF().dmg,'a burning trail',fresh?1:2))return}
-const mr=90*p.mag;for(const g of G.gm){const d=Math.hypot(p.x-g.x,p.y-g.y);if(d<mr)g.pull=1;if(g.pull&&d>1){g.x+=(p.x-g.x)/d*380*dt;g.y+=(p.y-g.y)/d*380*dt}if(d<16){const v=Math.max(1,Math.round(g.v*p.xpm));p.xp+=v;G.st.xp+=v;G.st.gems++;g.got=1}}
+if(p.asu>0){p.asu-=dt;p.asx=Math.max(0,p.asu/ASDUR);if(p.asu<=0){p.asu=0;p.asx=0;p.dmg/=ASD;p.spd/=ASM}}
+const mr=90*p.mag;for(const g of G.gm){const d=Math.hypot(p.x-g.x,p.y-g.y);if(d<mr)g.pull=1;if(g.pull&&d>1){g.x+=(p.x-g.x)/d*380*dt;g.y+=(p.y-g.y)/d*380*dt}if(d<16){const v=Math.max(1,Math.round(g.v*p.xpm));p.xp+=v;asFill(v);G.st.xp+=v;G.st.gems++;g.got=1}}
 G.gm=G.gm.filter(g=>!g.got);
 if(p.xp>=p.need){p.xp-=p.need;p.lvl++;p.need=Math.floor(p.need*1.35+4);offer()}
 for(const q of G.pt){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.95;q.vy*=.95;q.l-=dt}G.pt=G.pt.filter(q=>q.l>0);
 for(const f of G.fx){f.l-=dt;
-if(f.l<=0&&f.v){p.xp+=f.v;G.st.xp+=f.v;G.st.gems++;f.v=0;burst(p.x,p.y,(f.gc||GEMT[0]).h,3,80)}}
+if(f.l<=0&&f.v){p.xp+=f.v;asFill(f.v);G.st.xp+=f.v;G.st.gems++;f.v=0;burst(p.x,p.y,(f.gc||GEMT[0]).h,3,80)}}
 G.fx=G.fx.filter(f=>f.l>0)}
 function end(win){S='over';const p=G.p;if(win)mark('win','Victory','\u{1F3C6}');else mark('death','Death','\u{1F480}');prevBest=best;curRun=Date.now();won=win?1:0;
 const r={n:pname||'Wanderer',t:+G.t.toFixed(1),lvl:p.lvl,k:G.kills,d:curRun,g:DIFFS[diff].k};
@@ -1429,6 +1442,7 @@ function mark(k,n,ic){G.tl.push({t:+G.t.toFixed(1),k,n,ic})}
 function pick(i){const c=choices[i];if(!c)return;const p=G.p;G.pk.push([+G.t.toFixed(1),c.t,c.k||c.b]);
 if(c.t==='shA'){G.cs[c.k]=1;mark('sh',SHR[c.k].n.replace('Shrine of ',''),SHR[c.k].ic);G.sh=G.sh.filter(q=>q!==G.shr);G.shr=null;
  G.msg={s:SHR[c.k].msg,t:4};burst(p.x,p.y,SHR[c.k].c,26,260);
+ if(c.k==='ascend'){p.mhp=Math.round(p.mhp*ASHP);p.hp=Math.max(1,Math.min(p.mhp,p.hp*ASHP))}
  if(c.k==='twin'){twinOffer();return}}
 else if(c.t==='shR'){if(G.shr)G.shr.lock=1;G.shr=null}
 else if(c.t==='br2'){p.br2[c.k]=c.b;{const o=BR[c.k].find(q=>q[0]===c.b);mark('br',o[1],o[2])}G.twin=0;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' \u2014 both paths of '+SP[c.k].n,t:4}}
@@ -1825,6 +1839,9 @@ poly([[x-tw,ty],[x,ty],[x-tw*.2,sy],[x-tw*.7,sy]],P.g)}
 function drawPlayer(){const p=G.p,t=performance.now()/1000;
 ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,p.glass?'#9ef1ff':'#8a6bff',.45);
 ctx.globalCompositeOperation='source-over';
+if(p.asu>0){ctx.globalCompositeOperation='lighter';gl(p.x,p.y,92,'#FFD36E',.3+.1*Math.sin(t*8));
+ for(let i=0;i<5;i++){const q=(t*.9+i*.2)%1;gl(p.x+Math.sin(t*2+i*2.1)*20,p.y+18-q*58,7,'#FFE9A8',(1-q)*.8)}
+ ctx.globalCompositeOperation='source-over'}
 if(p.glass){ctx.strokeStyle='rgba(185,246,255,'+(.62+.3*Math.sin(t*3.2))+')';ctx.lineWidth=2.4;
  for(let i=0;i<6;i++){const a=t*.5+i*TAU/6,r1=29,r2=43;
   ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r1,p.y+Math.sin(a)*r1*.72);
@@ -1973,7 +1990,10 @@ ctx.restore();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
 function hud(){const p=G.p;ctx.textAlign='left';
 ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(0,0,W,10);ctx.fillStyle='#59f0ff';ctx.fillRect(0,0,W*Math.min(1,p.xp/p.need),10);
 ctx.fillStyle='#fff';ctx.font='700 16px '+F;ctx.fillText('Level '+p.lvl,14,32);
-{let ty=76;for(const k in G.cs)if(G.cs[k]){ctx.fillStyle='#FF9AA6';ctx.font='12px '+F;ctx.fillText(SHR[k].ic+' '+SHR[k].tag,14,ty);ty+=16}}
+if(G.cs.ascend){const on=p.asu>0;ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(14,59,180,7);
+ ctx.fillStyle=on?'rgba(255,'+(200+((Math.sin(performance.now()/90)*30)|0))+',110,1)':'#E39A55';ctx.fillRect(14,59,180*p.asx,7);
+ if(on){ctx.font='700 11px '+FN;ctx.fillStyle='#FFD9A0';ctx.textAlign='left';ctx.fillText('ASCENDED '+Math.ceil(p.asu)+'s',200,66)}}
+{let ty=G.cs.ascend?84:76;for(const k in G.cs)if(G.cs[k]){ctx.fillStyle='#FF9AA6';ctx.font='12px '+F;ctx.fillText(SHR[k].ic+' '+SHR[k].tag,14,ty);ty+=16}}
 ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(14,42,180,14);
 ctx.fillStyle=p.glass?'#9ef1ff':'#ff6b8a';
 ctx.fillRect(14,42,180*(p.glass?1:Math.max(0,p.hp/p.mhp)),14);

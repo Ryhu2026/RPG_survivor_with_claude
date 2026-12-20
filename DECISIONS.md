@@ -1347,3 +1347,26 @@ On a small window the curse is close to nothing, and on a large one it is severe
 
 **Not measured.** D68 predicted "much easier to kite than it should be" and said to raise `BOSS.spd` first if it was still too easy; this is that raise, made on request and not from a sweep against D58's orbit harness. Whether 105 leaves a kiting player room has not been measured.
 
+## D94: The Shrine of Ascension
+
+**What was asked.** The idea saved in D88's wake, built: a bar beside the health bar that fills with XP earned and, once full, gives a damage bonus and a movement speed bonus while it drains to empty, then starts again, with no shield bonus. The player chose the curse: **cut maximum health by 60%**, so 100 becomes 40.
+
+**What was built.** `SHR.ascend` (fourth shrine, 🌅, `#FFA45E`, a half-sun sigil), `asFill(v)` called where XP is granted (gems arriving, and the harvest's gems landing), the bar in the HUD under the health bar, a golden aura while ascended, and the curse applied in `pick()` when the bargain is taken.
+
+**Choices I made that were not specified.**
+
+| Choice | Value | Why |
+|---|---|---|
+| Bonuses | ×1.15 damage, ×1.2 speed | The numbers in the first sketch (D88's discussion); "subject to change" |
+| Duration | 12 s | Not specified. Long enough to matter, short enough to be an event |
+| Bar size | 3 levels' worth of XP, counted in levels (`v / (need × 3)`) | A fixed XP figure cannot work: XP per second grows by an order of magnitude over a run while the XP a level costs grows 35% each level, so a bar of 300 XP would take minutes at 2:00 and seconds at 12:00. Counting in levels keeps the rhythm tied to the player's own progress. It is still XP earned, not kills, so elites and the boss fill it faster |
+| No filling while ascended | yes | Otherwise a rich enough run would never leave the ascension |
+| The bonuses are multiplied in and out | `p.dmg*=ASD`, then `/=ASD` | The game has no separate damage layer, every spell reads `p.dmg`. Multiplication commutes, so a passive taken during an ascension survives it: tested (×1.2 taken mid-ascension, ratio 1.2 after) |
+| The curse is a one-time cut | `p.mhp = round(mhp × .4)` | "Cut the total HP by 60%" read literally. The alternative, a permanent 0.4 on every later gain, would make Vitality worth +10 and the Heart of the Grove +24; it is a different and harsher curse and was not chosen for the player |
+| Current health | scaled by the same 0.4 | 50/100 becomes 20/40, so taking the shrine hurt is not a heal. The alternative (cap at the new maximum) would turn 50/100 into 40/40 |
+| Run end mid-ascension | nothing to restore | The player object is built anew for each run |
+
+**Tested** (headless, Hard, no page errors): the shrine offers the bargain on touch; taking it turns 100/100 into 40/40 and 50/100 into 20/40; leaving it changes nothing; without the bargain XP fills nothing; one level's XP fills a third of the bar and three start the ascension at ×1.15 and ×1.2; at 6 s the bar is at 0.5, the bonuses hold and extra XP does not refill it; at 12 s the bar is empty and damage and speed are back *exactly* (`===`); it can start again afterwards; a passive taken during an ascension is kept.
+
+**Not measured.** The cadence in real time: "three levels' worth" says how much XP, not how many minutes, and no bot run was made. Whether 40 health is survivable in the opening minutes at all, which is the question the curse stands or falls on. Whether ×1.15 and ×1.2 for 12 s pays for 60% of the health. The curse also interacts with: Crystal Edge (health already does not matter, so the curse is free), Second Heart (heals half of a smaller maximum), the Heart of the Grove (+60 is now +150% of the cut maximum), and the Scorcher burn (11.5 a tick is more than a quarter of 40).
+

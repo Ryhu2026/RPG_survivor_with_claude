@@ -76,7 +76,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170 |
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
-| `SHR` | `twin` `🗿` `#E8C766`, `crit` `🎯` `#FFE27A`, `roads` `🧭` `#C7A6FF`: name, short name `s` (the badge), icon, colour, boon and curse text | The table of shrines. A new one is a row here plus its effect and a sigil in `drawShrine` (D69, D79) |
+| `SHR` | `twin` `🗿` `#E8C766`, `crit` `🎯` `#FFE27A`, `roads` `🧭` `#C7A6FF`, `ascend` `🌅` `#FFA45E`: name, short name `s` (the badge), icon, colour, boon and curse text | The table of shrines. A new one is a row here plus its effect and a sigil in `drawShrine` (D69, D79) |
 | `drawWell(g,tm)` / `wsp(eh)` / `wh(j,s)` | — | A gravity well's drawing (D81): `r = R(1-p*p)` for rings (4, or 5 with `g.pull`), streaks (22, or 36) and the Event Horizon's 34 sparks; additive halo first, then the solid core `cr = R*.11` (`.17` for the Event Horizon), then its rim. `wsp` is the cached streak ramp, `wh` a deterministic per-index hash so nothing flickers |
 | `LNDMG` / `LNLEN` / `LNW` | .8 / 800 / 14 | Lance (D91): the beam's damage as a fraction of the missile's `16 + 6L`, its length in px from the caster, and the reach either side of the line in px (a foe is hit when the line passes within its radius plus `LNW`) |
 | `lanceBeam(x,y,q,d,src)` | — | Lance's instant beam: every living foe within reach of the segment takes `d` once, on a copy of the list, and a `beam` effect (`k:'beam'`, .32 s) is pushed to `G.fx` (D91) |
@@ -87,6 +87,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `potionKey()` / `potionRelease()` / `usePotion()` / `takePotion(o)` / `potionHere()` | — | The one key: `potionKey` on key-down (pick up, start a hold, or drink), `potionRelease` on key-up (a tap that did not become a swap drinks), `usePotion` the three effects and the refusals, `takePotion` the pick-up and discard, `potionHere` the nearest flask within `POTR`. A hold that reaches `POTHOLD` swaps inside `update()` (D86) |
 | `drawPotion(x,y,k,tm,sc,hud)` / `drawPotions` / `drawWave` / `drawPotionSlot` | — | The flask (bulb, neck, cork, liquid with a lit wavy top, glass highlights, sparkles; `hud` drops the halo, shadow and sparkles), the world pass (flasks, label, hold ring, waves), the blue wave, and the bottom-right slot with its tooltip (D86) |
 | `p.pot` / `G.po` / `G.poT` / `G.pw` / `G.ph` | `null`, `'red'`, `'yellow'` or `'blue'` / array / seconds / array / object or null | The held potion, flasks on the ground, the spawn timer, waves in flight (each with a `Set` of foes already chilled), and the hold in progress (D86) |
+| `ASD` / `ASM` / `ASDUR` / `ASLV` / `ASHP` | 1.15 / 1.2 / 12 / 3 / .4 | Shrine of Ascension (D94): damage and speed multipliers while ascended, seconds ascended, levels' worth of XP that fill the bar, and the share of maximum health left by the curse |
+| `asFill(v)` / `p.asx` / `p.asu` | — / 0 to 1 / seconds | Ascension: `asFill` adds `v / (p.need × ASLV)` to the bar from both places XP is granted and starts the ascension when it reaches 1; `p.asu` counts the ascension down and `p.asx` drains with it |
 | `CHN()` | 3, or 4 once `G.cs.roads` | How many cards every offer holds. Read in `offer()` for upgrades, chests and artifacts (D79) |
 | `CRITC` / `CRITM` | .2 / 1.5 | Critical hit chance and multiple, live once `G.cs.crit` is set. Rolled in `hurt()`; `hurt(e,d,c,src,nc)` takes `nc` for hits that never crit: Eviscerate, the shield burst, a burn tick (D72) |
 | `shOk(k)` | predicate | Whether a shrine of kind `k` may stand or answer: its bargain not yet taken, and for `twin` a skill with one path |
@@ -94,7 +96,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `SHR1` / `SHRT` | 120 / 150 | Seconds to the first shrine, and between shrines |
 | `HF(k,b)` | helper | Does the player hold path `b` of skill `k`, as first (`p.br`) or second (`p.br2`) path. Every fork check goes through it |
 | `AFH(e,k)` / `AFN` / `AFI` | helpers | Does elite `e` carry affix `k` as `af` or `af2`; its joined name; its joined icons. Every affix check goes through them |
-| `G.cs` / `G.sh` / `p.br2` | state | Curses taken (`{twin:1,crit:1,roads:1}`; `roads` is read by `CHN()`, the minimap call and the world arrows), shrines standing, the second paths |
+| `G.cs` / `G.sh` / `p.br2` | state | Curses taken (`{twin:1,crit:1,roads:1,ascend:1}`; `roads` is read by `CHN()`, the minimap call and the world arrows), shrines standing, the second paths |
 | `LVLOCK` / `lvOpen()` | 350 ms | A choice screen ignores mouse and keys for this long after it opens, and a click makes one pick, not a loop over the next screen's cards (D75) |
 | `twinPool()` | `[skill keys]` | Skills with one path and not two; a shrine spawns and answers only while this is non-empty (D71) |
 | `BOSS.spd` | 105 | Bramblewrath's walking speed before enrage; `min(SPDCAP, 105×(1+0.3E))` after (D68, D93) |
