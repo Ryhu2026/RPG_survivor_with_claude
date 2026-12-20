@@ -254,7 +254,7 @@ const M=[
  ['scorcher: no tick timer', s=>s.replace("p.scT=SCT;p.scL=G.t;","p.scL=G.t;")],
  ['scorcher: the burn ignores invulnerability', s=>s.replace("if(p.scT<=0&&p.inv<=0&&G.sc.some","if(p.scT<=0&&G.sc.some")],
  ['scorcher: the trail is not drawn', s=>s.replace("drawTrail(tm);for(const c of G.ch)","for(const c of G.ch)")],
- ['scorcher: the elite has no mark', s=>s.replace("else if(k==='scorch'){ctx.globalCompositeOperation='lighter';","else if(k==='scorch'){ctx.globalCompositeOperation='lighter';return;")],
+ ['scorcher: the elite has no mark', s=>s.replace("gl(e.x,e.y+e.r*.6,e.r*1.3,c,.18+.08*pu);","")],
  // --- Lance is a beam (D91): each deletes behaviour rather than changing a number.
  ['lance: the fork no longer makes a beam', s=>s.replace("if(lance)lanceBeam(O.x,O.y,q,(16+6*L)*D*LNDMG,SRC);\nelse G.pr.push","G.pr.push")],
  ['lance: the beam is not reduced', s=>s.replace("(16+6*L)*D*LNDMG,SRC)","(16+6*L)*D,SRC)")],

@@ -195,7 +195,7 @@ check('scorcher: standing on a point hurts through playerHit as a dot every SCT,
 check('scorcher: a dot skips the shield, the hit count and the invulnerability window',
  /if\(p\.sh&&!dot\)\{p\.sh=0/.test(src)&&/if\(!dot\)G\.st\.hits\+\+/.test(src)&&/if\(!dot\)p\.inv=IFRAME\*DF\(\)\.iv/.test(src));
 check('scorcher: constants are the player\'s numbers and the documents carry them',/const SCD=10,SCT=\.4,SCL=1,SCSP=24,SCR=20;/.test(src)&&/`SCD` \/ `SCT` \/ `SCL` \| 10 \/ \.4 \/ 1/.test(docs['REFERENCE.md'])&&/## D92: The Scorcher affix/.test(docs['DECISIONS.md']));
-check('scorcher: the trail is drawn, and the elite is marked',/drawTrail\(tm\);for\(const c of G\.ch\)/.test(src)&&/k==='scorch'\)\{ctx\.globalCompositeOperation/.test(src));
+check('scorcher: the trail is drawn, and the elite is marked',/drawTrail\(tm\);for\(const c of G\.ch\)/.test(src)&&/k==='scorch'\)\{ctx\.globalCompositeOperation='lighter';\s*for\(let i=0;i<5;i\+\+\)\{[^\n]*gl\(e\.x\+Math\.cos\(a\)[^\n]*\n\s*gl\(e\.x,e\.y\+e\.r\*\.6,e\.r\*1\.3,c,/.test(src));
 // --- Lance is a beam (D91). Each behaviour is asserted where it is applied.
 check('lance: the fork makes a beam instead of a missile, at LNDMG of the missile damage, from the caster, credited to the cast',
  /lance=ev&&HF\('missile','pierce'\)/.test(src)&&/if\(lance\)lanceBeam\(O\.x,O\.y,q,\(16\+6\*L\)\*D\*LNDMG,SRC\);\s*else G\.pr\.push\(\{k:'msl'/.test(src));
