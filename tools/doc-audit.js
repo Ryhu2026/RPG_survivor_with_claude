@@ -187,6 +187,15 @@ check('timeline: paths, artifacts and the bargain are marked',(src.match(/mark\(
 check('timeline: the boss and the end are marked',/mark\('bs','Bramblewrath'/.test(src)&&/if\(win\)mark\('win','Victory'.*else mark\('death','Death'/.test(src));
 check('timeline: a Second Heart save is marked in the branch that revives, and stands alone',/p\.rev--;[^\n]*\n?[^\n]*mark\('rv','Saved by Second Heart','\\u\{1FAC0\}'\);G\.msg=\{s:'Your second heart beats'/.test(src)&&/e\.k==='bs'\|\|e\.k==='rv',groups=\[\]/.test(src)&&/## D89: The timeline marks Second Heart's save/.test(docs['DECISIONS.md'])&&/each time Second Heart saves you/.test(docs['README.md']));
 check('shrine badge: the icon is centred on the text and the padding is even (D90)',/bw=tw\+50,bx=x-bw\/2/.test(src)&&/icon\(sh\.ic,bx\+22,by\+6\.5,17,'center',20\)/.test(src)&&/ctx\.fillText\(sh\.s,bx\+36,by\+5\)/.test(src)&&/## D90: The shrine badge's icon is centred by measurement/.test(docs['DECISIONS.md']));
+// --- The Scorcher (D92). Each behaviour is asserted where it is applied.
+check('scorcher: the elite lays a point every SCSP px walked, and each point ages out after SCL',
+ /AFH\(e,'scorch'\)&&!e\.dead\)\{[^\n]*>=SCSP\*SCSP\)\{[^\n]*G\.sc\.push\(\{x:e\.x,y:e\.y,t:SCL,m:SCL/.test(src)&&/for\(const s of G\.sc\)s\.t-=dt;G\.sc=G\.sc\.filter\(s=>s\.t>0\)/.test(src));
+check('scorcher: standing on a point hurts through playerHit as a dot every SCT, waiting out invulnerability',
+ /p\.scT<=0&&p\.inv<=0&&G\.sc\.some\([^\n]*<\(SCR\+14\)\*\*2\)\)\{[^\n]*p\.scT=SCT;[^\n]*\n?[^\n]*playerHit\(SCD\*DF\(\)\.dmg,'a burning trail',fresh\?1:2\)/.test(src)&&/p\.scT-=dt;/.test(src));
+check('scorcher: a dot skips the shield, the hit count and the invulnerability window',
+ /if\(p\.sh&&!dot\)\{p\.sh=0/.test(src)&&/if\(!dot\)G\.st\.hits\+\+/.test(src)&&/if\(!dot\)p\.inv=IFRAME\*DF\(\)\.iv/.test(src));
+check('scorcher: constants are the player\'s numbers and the documents carry them',/const SCD=10,SCT=\.4,SCL=1,SCSP=24,SCR=20;/.test(src)&&/`SCD` \/ `SCT` \/ `SCL` \| 10 \/ \.4 \/ 1/.test(docs['REFERENCE.md'])&&/## D92: The Scorcher affix/.test(docs['DECISIONS.md']));
+check('scorcher: the trail is drawn, and the elite is marked',/drawTrail\(tm\);for\(const c of G\.ch\)/.test(src)&&/k==='scorch'\)\{ctx\.globalCompositeOperation/.test(src));
 // --- Lance is a beam (D91). Each behaviour is asserted where it is applied.
 check('lance: the fork makes a beam instead of a missile, at LNDMG of the missile damage, from the caster, credited to the cast',
  /lance=ev&&HF\('missile','pierce'\)/.test(src)&&/if\(lance\)lanceBeam\(O\.x,O\.y,q,\(16\+6\*L\)\*D\*LNDMG,SRC\);\s*else G\.pr\.push\(\{k:'msl'/.test(src));
@@ -252,7 +261,8 @@ check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
 check('6 artifacts',Object.keys(ART).length===6,Object.keys(ART).length);
 check('docs say three of the six',/[Tt]hree of the six/.test(all));
-check('5 affixes',Object.keys(AFF).length===5,Object.keys(AFF).length);
+check('6 affixes',Object.keys(AFF).length===6,Object.keys(AFF).length);
+check('docs say six affixes',/one of six affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['README.md']));
 // Every spell forks now, so this is also a check that none has lost its paths.
 check('9 forks, 18 paths',Object.keys(BR).length===9&&paths===18,Object.keys(BR).length+'/'+paths);
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
@@ -275,7 +285,7 @@ check('facing is overridable for portraits',/const fac=e=>e\.fa!=null/.test(src)
 // hurt must go through it, so a new one is a deliberate edit here: contact,
 // an arrow, the boss's root surge, its thorn nova.
 check('one path for every hit on the player',
- (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===5);
+ (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===6);
 check('the name field has focus state',/nameF/.test(src)&&/nameBox/.test(src));
 // Second Heart's state must be visible somewhere, and it must not become an
 // active: putting it in CHG would move it out of the Artifacts group.

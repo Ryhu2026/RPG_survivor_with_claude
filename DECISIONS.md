@@ -1311,3 +1311,29 @@ On a small window the curse is close to nothing, and on a large one it is severe
 **Tested** (headless, Hard, on a scripted line of foes): one beam and no projectile; all six foes on the line struck exactly once; foes 40 and 60 px beside the line, a foe behind the caster and a foe past the beam's end untouched; the damage is 36.8 against a plain missile's 46, a ratio of exactly 0.8; a second cast hits again; Barrage with Lance makes three beams and no missile; a kill in the middle of the line does not stop the beam (an elite Troll that splits would add foes to the list while it is walked, so it walks a copy); no foes, no error; without the fork, a missile. No page errors.
 
 **Not tested.** Whether 0.8 is the right factor. It is the first number to try. What the factor has to be set against is not measured: a beam through a stacked column can do several times the damage of a missile that stops at the first foe, and through a lone elite it does less, so the right figure depends on how crowded the screen is when it fires, and the harness has not been asked how often a line of three or more stands in front of the sturdiest foe. Nobody has played it. The beam's look was judged on one screenshot.
+
+## D92: The Scorcher affix
+
+**What was asked.** An elite that leaves a burning trail, which hurts the player who steps on it. It began as a shrine curse (every elite gets it) and became a sixth elite affix instead, on the player's choice. The player's numbers: **10 damage a tick, a tick every 0.4 s, each point of trail lasting 1 s**, a damage over time that **bypasses the shield**.
+
+**What was built.** `AFF.scorch`, rolled like the other five (so each affix's share of the roll went from 1 in 5 to 1 in 6), and a second affix under Twin Paths like any other. A Scorcher lays a point (`G.sc`) every `SCSP` = 24 px it has walked, so slowing it spaces nothing out; a point ages out after `SCL` = 1 s on its own. While the player is within `SCR` + 14 px of any point and the tick timer `p.scT` has run out, `playerHit(SCD × DF().dmg, 'a burning trail', dot)` is called and the timer reset to `SCT`. `dot` makes `playerHit` skip the shield, skip the hit counter and skip the invulnerability window; armor, the regeneration pause, God mode, Second Heart and death work as for any hit.
+
+**Choices I made that were not specified.**
+
+| Choice | Value | Why |
+|---|---|---|
+| Points by distance, not time | every 24 px | A time spacing would thin the trail on a slowed elite and let a gap through; distance keeps it continuous (the zone is 40 px across, so 24 px overlaps) |
+| The tick timer runs always | `p.scT` counts down off the trail too | Stepping off and on again cannot restart the tick: tested, one tick in 0.4 s, not two |
+| First tick is at once | on contact | No warm-up was asked for. The risk of a cooldown that waits is a trail that can be crossed for free; the risk of a tick at once is a punishing graze. A warm-up is a one-constant change if this proves harsh |
+| Waits for invulnerability | `p.inv>0` skips the burn | Blink and Second Heart exist to give room; a trail that ignored them would undo both |
+| Armor applies | yes | It is damage the player takes; only the shield and the iframes are bypassed, as asked |
+| Hit list | the first tick of a contact only | A 3 s stand on the trail would otherwise fill the last-hits log with one line each tick |
+| Crystal Edge | one tick kills | The Edge turns any damage past the shield into the full health bar, and the shield is bypassed here. **This was not decided with the player**; if it is wrong, exempt `dot` from the glass rule |
+| Hurts only the player | yes | Not asked for |
+
+**Rejected: as a shrine curse.** Which was the original idea. A curse that made every elite burn would have put a second thing on the field with each Twin Paths elite, and the player preferred the affix.
+
+**Tested** (headless, Hard, no page errors): an elite lays points and the count levels off at about 6 at 150 px/s; a point lives 1 s and is gone, elite or not; on the trail the ticks land at 0.02, 0.43, 0.85, 1.27, 1.68, 2.1 s for 11.5 each (10 × the Hard factor 1.15); the shield stays up, no hit is counted and no invulnerability starts; stepping off and on within 0.4 s gives one tick; 60 px away gives none; invulnerability suppresses it; a fatal tick spends Second Heart (half health, marked on the timeline) and without one ends the run as "a burning trail"; 2.5 s of standing logs one line.
+
+**Not tested.** Whether 10 / 0.4 s / 1 s are the right numbers; they are the first ones tried. At 1 s the trail is only about 150 px long at 150 px/s, so it matters mainly to a player who fights close to the elite and not at all to one who keeps away, which is a possible reason to raise `SCL` later. The cost of drawing it was not measured separately (about 6 points a Scorcher, a few glows each).
+

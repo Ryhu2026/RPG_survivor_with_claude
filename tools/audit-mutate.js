@@ -244,6 +244,17 @@ const M=[
  ['timeline: a Second Heart save may merge into a numbered group', s=>s.replace("||e.k==='bs'||e.k==='rv',groups=[]","||e.k==='bs',groups=[]")],
  ['timeline: a Second Heart save has no colour', s=>s.replace("rv:'#FFD0DA',","")],
  ['a shrine badge icon rides high again', s=>s.replace("icon(sh.ic,bx+22,by+6.5,17,'center',20)","icon(sh.ic,bx+18,by+1,17,'center',20)")],
+ // --- The Scorcher (D92): each deletes behaviour rather than changing a number.
+ ['scorcher: no trail is laid', s=>s.replace("G.sc.push({x:e.x,y:e.y,t:SCL,m:SCL,q:Math.random()})","")],
+ ['scorcher: points never expire', s=>s.replace("G.sc=G.sc.filter(s=>s.t>0);","")],
+ ['scorcher: the burn never lands', s=>s.replace("if(playerHit(SCD*DF().dmg,'a burning trail',fresh?1:2))return","")],
+ ['scorcher: the burn strips the shield', s=>s.replace("if(p.sh&&!dot){","if(p.sh){")],
+ ['scorcher: the burn starts invulnerability', s=>s.replace("if(!dot)p.inv=IFRAME*DF().iv;","p.inv=IFRAME*DF().iv;")],
+ ['scorcher: the burn counts as a hit', s=>s.replace("if(!dot)G.st.hits++;","G.st.hits++;")],
+ ['scorcher: no tick timer', s=>s.replace("p.scT=SCT;p.scL=G.t;","p.scL=G.t;")],
+ ['scorcher: the burn ignores invulnerability', s=>s.replace("if(p.scT<=0&&p.inv<=0&&G.sc.some","if(p.scT<=0&&G.sc.some")],
+ ['scorcher: the trail is not drawn', s=>s.replace("drawTrail(tm);for(const c of G.ch)","for(const c of G.ch)")],
+ ['scorcher: the elite has no mark', s=>s.replace("else if(k==='scorch'){ctx.globalCompositeOperation='lighter';","else if(k==='scorch'){ctx.globalCompositeOperation='lighter';return;")],
  // --- Lance is a beam (D91): each deletes behaviour rather than changing a number.
  ['lance: the fork no longer makes a beam', s=>s.replace("if(lance)lanceBeam(O.x,O.y,q,(16+6*L)*D*LNDMG,SRC);\nelse G.pr.push","G.pr.push")],
  ['lance: the beam is not reduced', s=>s.replace("(16+6*L)*D*LNDMG,SRC)","(16+6*L)*D,SRC)")],

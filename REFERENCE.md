@@ -67,6 +67,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Rare | `#5aa9ff` | | Splitter | `#ff8ad9` |
 | Artifact | `#C8203C` | | Warchief | `#ffd36e` |
 | | | | Ironhide | `#cfd6e2` |
+| | | | Scorcher | `#ff7a2e` |
 
 ## Constants
 
@@ -146,6 +147,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `PSMAX` | regen 5, armor 12, cdr 12 | Last rank of each capped passive that still changes anything. **Derived** from `ARMCAP/ARMPR` and `log(CDRF)/log(CDRB)`, so the offer pool follows the caps automatically |
 | `WARD_R` | 220 | Warder dome radius |
 | `CHIEF_R` | 200 | Warchief aura radius |
+| `SCD` / `SCT` / `SCL` | 10 / .4 / 1 | Scorcher (D92): burn damage per tick (× the tier's damage), seconds between ticks, seconds a point of fire lasts |
+| `SCSP` / `SCR` | 24 / 20 | Scorcher: px walked between points, and a point's reach in px (the player's 14 is added) |
 | `RCH` | `{r: .12, u: .35}` | Rare and Uncommon roll chances |
 | `DSC` | `{easy: 1, hard: 1.8, imp: 3}` | Score multiplier per tier |
 | Elite multipliers | ×8 HP, ×10 XP, ×1.7 radius, ×1.3 damage | in `spawnE` |

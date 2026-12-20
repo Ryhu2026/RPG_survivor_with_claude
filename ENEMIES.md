@@ -122,7 +122,7 @@ The chest cannot be lost to scenery: if the elite died against a tree, the drop 
 
 ### Affixes
 
-Every elite rolls one of five affixes, which changes how the fight is fought rather than how long it takes. The affix is announced with its effect when the elite spawns, named above its health bar, drawn with a mark of its own, and coloured to match on the minimap.
+Every elite rolls one of six affixes (each with the same chance, one in six), which changes how the fight is fought rather than how long it takes. The affix is announced with its effect when the elite spawns, named above its health bar, drawn with a mark of its own, and coloured to match on the minimap.
 
 | Affix | Mark | Effect |
 |---|---|---|
@@ -131,6 +131,7 @@ Every elite rolls one of five affixes, which changes how the fight is fought rat
 | 🧬 Splitter | A dashed outline | On death leaves **four** of its own tier at 8% of its health. Killing it is not purely a gain |
 | 👑 Warchief | A dashed aura, radius 200 | Foes inside move **30% faster** and hit **20% harder**. The pack becomes the threat |
 | 🪨 Ironhide | A plated outline | Immune to **slows, pulls and paralysis**, and takes **25% less damage**. The explicit counter to Permafrost, Gravity Well and Overload |
+| 🌋 Scorcher | Embers round it, and a trail of flame behind | Lays a point of fire every **24 px** it walks. Each point burns for **1 s**, then goes out, whether or not the elite is alive. Standing within **20 px** of a point (plus your own 14) burns for **10 damage, every 0.4 s** for as long as you stay, **through the shield** (it does not break it), counting as no hit and starting no invulnerability. Armor still reduces it. It waits out any invulnerability you already have (a hit, Blink, Second Heart) and does not hurt other foes. At 150 px/s the trail is about 6 points, 150 px, long |
 
 Affected foes carry a ring of their own — cyan for warded, gold for driven — so it is visible which enemies an aura is reaching.
 

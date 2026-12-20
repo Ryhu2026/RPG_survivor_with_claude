@@ -42,7 +42,7 @@ At **28 minutes** the horde thins and **Bramblewrath** arrives — a root coloss
 
 Spells rank up to 5. All nine fork there into a choice of two permanent paths.
 
-Enemies arrive in tiers — slimes through to trolls, plus the **Quillback**, an archer that holds its distance and shoots — growing tougher and more numerous as the clock runs. They also grow faster, up to a hard cap below your own speed: nothing can ever catch you by outrunning you. Every 150 seconds — 120 on Impossible — an **elite** arrives carrying one of five affixes that changes how the fight is fought, and killing it drops a chest where it fell.
+Enemies arrive in tiers — slimes through to trolls, plus the **Quillback**, an archer that holds its distance and shoots — growing tougher and more numerous as the clock runs. They also grow faster, up to a hard cap below your own speed: nothing can ever catch you by outrunning you. Every 150 seconds — 120 on Impossible — an **elite** arrives carrying one of six affixes that changes how the fight is fought, and killing it drops a chest where it fell.
 
 Runs are ranked by **score**, not time survived, so a short run on a harder tier can outrank a long one on Easy.
 
