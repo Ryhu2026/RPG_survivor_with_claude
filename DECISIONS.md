@@ -1434,3 +1434,9 @@ On a small window the curse is close to nothing, and on a large one it is severe
 
 **Not done.** A drawn model per class: the card shows an emoji, and every class would play as the Runed Warlock. A real second class also needs a damage spell tagged to it (IDEAS, *More classes*).
 
+## D99: The Elementalist is called the Elementalist
+
+**What was asked.** After playing D98 the player asked for wording only: the character is **the Elementalist**, not the Runed Warlock, and the class card should read *The Elementalist, master of fire, frost, nature and lightning*; the line on the class screen about the shared upgrades is to go.
+
+**What changed.** The card's description (it no longer mentions storm, thorns or gravity, and calls the spell families fire, frost, nature and lightning); the line "Every class also gets the shared upgrades: …" is removed from the class screen and the hint line moves up to close the gap; the code comments and `SPELLS.md` and `IDEAS.md` say Elementalist. **Left alone:** D24 and the other old entries, which describe the Runed Warlock *design* when it was chosen, and are history. The art is unchanged.
+
