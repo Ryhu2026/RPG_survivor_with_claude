@@ -1417,3 +1417,20 @@ On a small window the curse is close to nothing, and on a large one it is severe
 
 **Tested** (headless): a new player is an Elementalist and the export says so; over 400 level-up offers the Elementalist sees all 9 spells and all 7 passives, over 200 artifact boons all 6 artifacts, and the first pick is still only Fireball, Frost Cone, Chain Lightning, Thorn Wreath or Arcane Missile; with the class changed to one that does not exist, 400 level-up offers show only Blink and Arcane Shield among the spells, all the passives, and all the artifacts.
 
+## D98: The class screen and the Empty Class
+
+**What was asked.** A way to choose a class between the title and the start of a run, a second class that is empty and cannot be played yet (to build and test the selection with), and a developer panel that works the same way: pick the class first, and see only what that class can be offered.
+
+**What was built.**
+- **A screen in between, not a row on the title.** Enter or a click on the title opens the class screen (`S==='class'`); Begin, or Enter, calls the unchanged `start()`; Esc and Back return. A third row on the title screen would not fit in a 640-pixel-tall window (the Enter hint would land at 627 of 640), and a screen has room for what a class will need: art, description, its spells.
+- **The choice is remembered** (`arcaneClass` in local storage, as the name and difficulty are) and a missing, stale or unknown value falls back to the Elementalist.
+- **The Empty Class** (`empty`): no tagged upgrades at all. It can be selected, shown and saved, but it cannot begin. The rule is derived, not flagged: a class is playable if it owns a `DMGSP` spell, because `offer('first')` offers only those, and for the Empty Class that pool is empty (found in D97). Its card says *Cannot be played yet*, its Begin button is absent and Enter does nothing, instead of opening a first-pick screen with no cards in it.
+- **The dev panel** has a class row above the lists; the lists show only what `tagOk` allows for the class, switching class deletes picks and fork choices the new class cannot have, and *Max everything* maxes only what is allowed. It shares `curCls` with the class screen, so a class chosen there is the dev panel's class, and the reverse.
+- `reset()` gives the player `curCls`, and the run export's `cls` field now follows the choice.
+
+**A deliberate gap.** A developer run as the Empty Class **can** start, because the dev panel composes a loadout directly and never uses the first pick: it plays with Arcane Shield, Blink, the passives and the artifacts, whatever is chosen. That is useful, since it exercises the shared tags, and it is the one place the "cannot be played" rule does not reach. It is not a bug.
+
+**Tested end to end with real key presses and clicks** (headless, no page errors): Enter and a click on the title both open the class screen; the default is the Elementalist; Right arrow selects the Empty Class; Enter on it does nothing and there is no Begin button; Esc returns; clicking either card selects it; clicking Begin starts a run as an Elementalist; the choice survives a reload; a saved `empty` is restored and a saved `bogus` falls back; the dev panel lists 9 spells, 7 passives and 6 artifacts for the Elementalist and only Arcane Shield and Blink, 7 passives and 6 artifacts for the Empty Class (counted by scrolling the list, since the panel only keeps visible rows); switching class drops Fireball and keeps Shield and Arcane Power; *Max everything* and *Start run* as the Empty Class gives a run with exactly Blink and Arcane Shield.
+
+**Not done.** A drawn model per class: the card shows an emoji, and every class would play as the Runed Warlock. A real second class also needs a damage spell tagged to it (IDEAS, *More classes*).
+

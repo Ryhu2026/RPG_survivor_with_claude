@@ -12,7 +12,7 @@ window.__adv=(ms)=>{T+=ms};window.__now=()=>T;})()<\/script>`;
 if(process.env.SHOTFONT)h=h.split('Georgia,"Iowan Old Style","Palatino Linotype",serif').join(process.env.SHOTFONT);
 h=h.replace('<script>',shim+'\n<script>');
 h=h.replace('rs();reset();requestAnimationFrame(loop);',
-`window.__g=()=>({chunk,pick,mark,hurt,playerHit,twinOffer,spawnE,HF,drawPotion,drawShrine,asFill,offer,canTake,TAG,CLASSES,runExport,get choices(){return choices},SHR,POT,cast,potionKey,usePotion,drawPotions,get ctx(){return ctx},get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
+`window.__g=()=>({chunk,pick,mark,hurt,playerHit,twinOffer,spawnE,HF,drawPotion,drawShrine,asFill,offer,canTake,tagOk,TAG,CLASSES,clsPlayable,dvAct,devStart,get dv(){return {sp:dvSp,ps:dvPs,ar:dvAr,br:dvBr}},set dvOpen(v){dvOpen=v},get dvOpen(){return dvOpen},get curCls(){return curCls},get clsBox(){return clsBox},get clsGo(){return clsGo},get clsBack(){return clsBack},get dvBits(){return dvBits},runExport,get choices(){return choices},SHR,POT,cast,potionKey,usePotion,drawPotions,get ctx(){return ctx},get S(){return S},set S(v){S=v},get G(){return G},get choices(){return choices},
  update,render,pick,blink,mirror,harvest,eviscerate,start,offer,applyArt,applyPs,
  set mx(v){mx=v},set my(v){my=v},get K(){return K},
  get diff(){return diff},set diff(v){diff=v},DIFFS,SP,PS,ART,BR,AFF,ET,ARC,BOSS,

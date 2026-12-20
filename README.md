@@ -20,13 +20,15 @@ Open `index.html` in a browser and play. No build step, no dependencies. The onl
 
 Right-click is disabled inside the game: the browser's context menu used to open, swallowed the key-up of whatever was held, and the wizard kept walking ([D68](DECISIONS.md#d68-the-death-event-right-click-and-a-boss-that-can-be-caught)).
 
+Pressing Enter on the title, or clicking it, opens the **class screen**: click a class (or use the arrow keys), then **Begin** or Enter; Esc goes back. Your choice is remembered ([`SPELLS.md`](SPELLS.md#classes-and-tags)).
+
 **Controls**, on the title screen, shows this table in the game. It exists so the title screen is art rather than a list of instructions, which is where these used to live.
 
 The five ability keys (the four actives and the potion) are rebindable from **Key bindings**, on both the title and pause screens. Pause also offers **Restart run**, which keeps your difficulty and deals three fresh opening spells, and **Retire run**, which scores and ends it.
 
 **Glossary**, beside it on both screens, lists every power in the game — spells, actives, passives, artifacts and the rank-5 paths. Anything you have not been offered yet stays locked, so the slot is visible but its contents are not.
 
-**Developer**, on the title screen, drops you into a run at 0, 5, 10, 15, 20, 25 or 30 minutes with a loadout you compose — any spell, rank, path, passive or artifact, and an optional god mode. Developer runs are never added to your best runs.
+**Developer**, on the title screen, drops you into a run at 0, 5, 10, 15, 20, 25 or 30 minutes with a loadout you compose — any spell, rank, path, passive or artifact, and an optional god mode. Developer runs are never added to your best runs. The panel opens with a **class** row: pick a class first and the lists below show only the spells, passives and artifacts that class can be offered (its own and the shared ones).
 
 The end screen opens with **Your run**: a timeline of the moments that shaped the build, each placed at the minute it happened (see [D70](DECISIONS.md#d70-the-end-screen-timeline)). Spells, paths, artifacts, the shrine's bargain, Bramblewrath's arrival, each time Second Heart saves you, and your death or victory are marked; passives are left out. A very long run shrinks the markers to icons, and where even those cannot fit, moments close together merge into one numbered pill; hovering a pill names what it holds ([D76](DECISIONS.md#d76-the-timeline-groups-what-cannot-fit)).
 
