@@ -1378,3 +1378,18 @@ On a small window the curse is close to nothing, and on a large one it is severe
 
 **Not measured.** How it plays against a crowd or several Scorchers at once (Twin Paths can give two affixes, but each elite lays one trail; more elites alive means proportionally more points), and the frame cost of the longer trail.
 
+## D96: The Scorcher's trail has a length, not a lifetime
+
+**Why.** After D95 (2.5 s) the player pointed out the intent: the trail should cut off the paths the player can take, and it was still only a short way behind the elite. The cause was in the design. A trail that lives for a time is as long as the elite is fast, and most elites are slow: a Troll walks 42 px/s at the start and about 67 at ten minutes, so 2.5 s was 170 px, a few body lengths, while a Goblin's was over 350. A longer time would have helped fast elites most (12 s would have made a Goblin's trail 1,760 px and a Troll's 810). Offered a longer lifetime or a fixed length, the player chose **a fixed trail length**.
+
+**What changed.** `SCN` = **40**. Each elite keeps its last 40 points (`e.tr`), 40 × `SCSP` 24 = **960 px** of trail, whatever its speed. A point stays lit while its elite is alive and keeps it; the 41st pushes the oldest off the end, and that point burns for a last 0.4 s and goes. When the elite dies its points are orphaned and burn for `SCL` = 2.5 s, as before, so a dead elite's trail does not linger for ever. Damage, tick and reach are unchanged.
+
+**What this means.**
+- A slow elite is as dangerous as a fast one: 960 px is a long trail behind a Troll, which will cross everything it has walked over in 22 s or so at 42 px/s.
+- Because the trail does not age while its elite lives, an elite that **stops** keeps its whole trail, and points never go out at the tail unless it is moving. Elites seldom stop, since they chase the player; one stuck behind scenery would leave a standing fire, which seems right.
+- The trail follows the elite's path, which leads from where it spawned to the player, so it cuts the player's way back, not their way forward. It blocks mostly when the player circles, kites in a loop or retreats past the elite.
+
+**Cost.** Up to 40 points per Scorcher instead of up to 16 at 2.5 s, each a few additive glows and flame tongues: with two or three alive that is a hundred or so points. Measured below.
+
+**Not measured.** Whether 960 px is too long when several Scorchers are alive on the same map (each Twin Paths pair still lays one trail), or too short on a large screen.
+

@@ -149,7 +149,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `PSMAX` | regen 5, armor 12, cdr 12 | Last rank of each capped passive that still changes anything. **Derived** from `ARMCAP/ARMPR` and `log(CDRF)/log(CDRB)`, so the offer pool follows the caps automatically |
 | `WARD_R` | 220 | Warder dome radius |
 | `CHIEF_R` | 200 | Warchief aura radius |
-| `SCD` / `SCT` / `SCL` | 10 / .4 / 2.5 | Scorcher (D92): burn damage per tick (× the tier's damage), seconds between ticks, seconds a point of fire lasts |
+| `SCD` / `SCT` / `SCL` / `SCN` | 10 / .4 / 2.5 / 40 | Scorcher (D92, D96): burn damage per tick (× the tier's damage), seconds between ticks, seconds a point lasts once cut off from its elite or orphaned by its death, and the points an elite keeps burning (40 × 24 px = 960 px of trail) |
 | `SCSP` / `SCR` | 24 / 20 | Scorcher: px walked between points, and a point's reach in px (the player's 14 is added) |
 | `RCH` | `{r: .12, u: .35}` | Rare and Uncommon roll chances |
 | `DSC` | `{easy: 1, hard: 1.8, imp: 3}` | Score multiplier per tier |

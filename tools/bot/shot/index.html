@@ -635,10 +635,12 @@ const POT={red:{n:'Health Potion',s:'Health',d:'Restores 25% of your maximum hea
  blue:{n:'Frost Potion',s:'Frost',d:'Sends out a wave that chills every foe it crosses to half speed for 2 seconds',c:'#3FA0FF',hi:'#A8EEFF',lo:'#4B2FA0'}};
 const POTK=['red','yellow','blue'];
 const POTR=110,POTHOLD=.5,POTT0=180,POTT=180,POTMAX=2,POTFAR=1800,POTHEAL=.25,POTWR=450,POTWS=480,POTCHILL=2;
-// Scorcher (D92): an elite leaves a point of fire every SCSP px it walks, each burning for SCL seconds. Standing on
+// Scorcher (D92, D96): an elite leaves a point of fire every SCSP px it walks and keeps its last SCN of them burning,
+// so its trail is SCN x SCSP px long whatever its speed. A point it has dropped off the end of, or one whose elite has
+// died, burns on for SCL seconds (SCL x .4 of it fading). Standing on
 // one (within SCR of it, plus the player's 14) hurts for SCD (times the tier's damage) every SCT seconds, through the
 // shield and through no invulnerability the burn itself grants.
-const SCD=10,SCT=.4,SCL=2.5,SCSP=24,SCR=20;
+const SCD=10,SCT=.4,SCL=2.5,SCSP=24,SCR=20,SCN=40;
 // Lance (D91): an instant beam through everything on its line, for LNDMG of a missile's damage. It is no
 // longer a missile that pierces four. LNLEN reaches past the 640 px a target can be chosen at; LNW is the
 // reach either side of the line (a foe is hit when the line passes within its radius plus LNW).
@@ -1329,7 +1331,7 @@ const dx=e.x-w.x,dy=e.y-w.y;if(dx*dx+dy*dy<WARD_R*WARD_R)e.wd=1}
 if(AFH(w,'chief'))for(const e of G.en){if(e===w||e.dead)continue;
 const dx=e.x-w.x,dy=e.y-w.y;if(dx*dx+dy*dy<CHIEF_R*CHIEF_R)e.bf=1}}
 for(const e of G.en){let tx=p.x,ty=p.y,td=(tx-e.x)**2+(ty-e.y)**2;
-if(AFH(e,'scorch')&&!e.dead){if(e.lx===undefined){e.lx=e.x;e.ly=e.y}else if((e.x-e.lx)**2+(e.y-e.ly)**2>=SCSP*SCSP){e.lx=e.x;e.ly=e.y;G.sc.push({x:e.x,y:e.y,t:SCL,m:SCL,q:Math.random()})}}
+if(AFH(e,'scorch')&&!e.dead){if(e.lx===undefined){e.lx=e.x;e.ly=e.y}else if((e.x-e.lx)**2+(e.y-e.ly)**2>=SCSP*SCSP){e.lx=e.x;e.ly=e.y;const pt={x:e.x,y:e.y,t:SCL,m:SCL,q:Math.random(),o:e};G.sc.push(pt);(e.tr||(e.tr=[])).push(pt);if(e.tr.length>SCN){const old=e.tr.shift();old.o=null;old.t=.4}}}
 if(AFH(e,'iron')){e.sl=0;e.gt=0;e.pz=0}
 if(e.boss){e.sl=0;e.gt=0;e.pz=0;e.kt=0;e.bn=0}
 if(AFH(e,'regen')){e.rg-=dt;if(e.rg<=0&&e.hp<e.mhp)e.hp=Math.min(e.mhp,e.hp+e.mhp*.02*dt)}for(const c of G.cls){const cd=(c.x-e.x)**2+(c.y-e.y)**2;if(cd<420*420&&cd<td*2.2){tx=c.x;ty=c.y;td=cd}}
@@ -1356,7 +1358,7 @@ if(!e.dead&&p.inv<=0&&(e.x-p.x)**2+(e.y-p.y)**2<(e.r+14)**2){if(playerHit(hd,e.b
 G.en=G.en.filter(e=>!e.dead);
 // The trail (D92): points age out on their own whether or not the elite lives. The cooldown runs always, so stepping
 // off and on cannot restart it, and a burn waits for any invulnerability (a hit, a blink, a second heart).
-p.scT-=dt;for(const s of G.sc)s.t-=dt;G.sc=G.sc.filter(s=>s.t>0);
+p.scT-=dt;for(const s of G.sc){if(s.o&&!s.o.dead)continue;s.o=null;s.t-=dt}G.sc=G.sc.filter(s=>s.t>0);
 if(p.scT<=0&&p.inv<=0&&G.sc.some(s=>(s.x-p.x)**2+(s.y-p.y)**2<(SCR+14)**2)){const fresh=G.t-p.scL>SCT*2;p.scT=SCT;p.scL=G.t;
 if(playerHit(SCD*DF().dmg,'a burning trail',fresh?1:2))return}
 if(p.asu>0){p.asu-=dt;p.asx=Math.max(0,p.asu/ASDUR);if(p.asu<=0){p.asu=0;p.asx=0;p.dmg/=ASD;p.spd/=ASM}}

@@ -196,13 +196,15 @@ check('ascension: the curse cuts maximum health to ASHP and current health with 
 check('ascension: the constants are the documented ones',/const ASD=1\.15,ASM=1\.2,ASDUR=12,ASLV=3,ASHP=\.4;/.test(src)&&/`ASD` \/ `ASM` \/ `ASDUR` \/ `ASLV` \/ `ASHP` \| 1\.15 \/ 1\.2 \/ 12 \/ 3 \/ \.4/.test(docs['REFERENCE.md'])&&/## Shrine of Ascension/.test(docs['SPELLS.md'])&&/## D94: The Shrine of Ascension/.test(docs['DECISIONS.md'])&&/There are four kinds/.test(docs['SPELLS.md'])&&/There are four\./.test(docs['README.md']));
 check('ascension: the bar, the aura and the sigil are drawn',/if\(G\.cs\.ascend\)\{const on=p\.asu>0;[^\n]*\n[^\n]*ctx\.fillRect\(14,59,180\*p\.asx,7\)/.test(src)&&/if\(p\.asu>0\)\{ctx\.globalCompositeOperation='lighter';gl\(p\.x,p\.y,92,/.test(src)&&/else if\(k==='ascend'\)\{ctx\.fillStyle='#FFF1C9'/.test(src));
 // --- The Scorcher (D92). Each behaviour is asserted where it is applied.
-check('scorcher: the elite lays a point every SCSP px walked, and each point ages out after SCL',
- /AFH\(e,'scorch'\)&&!e\.dead\)\{[^\n]*>=SCSP\*SCSP\)\{[^\n]*G\.sc\.push\(\{x:e\.x,y:e\.y,t:SCL,m:SCL/.test(src)&&/for\(const s of G\.sc\)s\.t-=dt;G\.sc=G\.sc\.filter\(s=>s\.t>0\)/.test(src));
+check('scorcher: the elite lays a point every SCSP px walked and keeps only its last SCN',
+ /AFH\(e,'scorch'\)&&!e\.dead\)\{[^\n]*>=SCSP\*SCSP\)\{[^\n]*G\.sc\.push\(pt\);[^\n]*if\(e\.tr\.length>SCN\)\{const old=e\.tr\.shift\(\);old\.o=null;old\.t=\.4\}/.test(src));
+check('scorcher: points burn on only once cut off or orphaned, and then for SCL',
+ /for\(const s of G\.sc\)\{if\(s\.o&&!s\.o\.dead\)continue;s\.o=null;s\.t-=dt\}G\.sc=G\.sc\.filter\(s=>s\.t>0\)/.test(src)&&/t:SCL,m:SCL,q:Math\.random\(\),o:e/.test(src));
 check('scorcher: standing on a point hurts through playerHit as a dot every SCT, waiting out invulnerability',
  /p\.scT<=0&&p\.inv<=0&&G\.sc\.some\([^\n]*<\(SCR\+14\)\*\*2\)\)\{[^\n]*p\.scT=SCT;[^\n]*\n?[^\n]*playerHit\(SCD\*DF\(\)\.dmg,'a burning trail',fresh\?1:2\)/.test(src)&&/p\.scT-=dt;/.test(src));
 check('scorcher: a dot skips the shield, the hit count and the invulnerability window',
  /if\(p\.sh&&!dot\)\{p\.sh=0/.test(src)&&/if\(!dot\)G\.st\.hits\+\+/.test(src)&&/if\(!dot\)p\.inv=IFRAME\*DF\(\)\.iv/.test(src));
-check('scorcher: constants are the player\'s numbers and the documents carry them',/const SCD=10,SCT=\.4,SCL=2\.5,SCSP=24,SCR=20;/.test(src)&&/`SCD` \/ `SCT` \/ `SCL` \| 10 \/ \.4 \/ 2\.5/.test(docs['REFERENCE.md'])&&/## D92: The Scorcher affix/.test(docs['DECISIONS.md']));
+check('scorcher: constants are the player\'s numbers and the documents carry them',/const SCD=10,SCT=\.4,SCL=2\.5,SCSP=24,SCR=20,SCN=40;/.test(src)&&/`SCD` \/ `SCT` \/ `SCL` \/ `SCN` \| 10 \/ \.4 \/ 2\.5 \/ 40/.test(docs['REFERENCE.md'])&&/## D92: The Scorcher affix/.test(docs['DECISIONS.md']));
 check('scorcher: the trail is drawn, and the elite is marked',/drawTrail\(tm\);for\(const c of G\.ch\)/.test(src)&&/k==='scorch'\)\{ctx\.globalCompositeOperation='lighter';\s*for\(let i=0;i<5;i\+\+\)\{[^\n]*gl\(e\.x\+Math\.cos\(a\)[^\n]*\n\s*gl\(e\.x,e\.y\+e\.r\*\.6,e\.r\*1\.3,c,/.test(src));
 // --- Lance is a beam (D91). Each behaviour is asserted where it is applied.
 check('lance: the fork makes a beam instead of a missile, at LNDMG of the missile damage, from the caster, credited to the cast',

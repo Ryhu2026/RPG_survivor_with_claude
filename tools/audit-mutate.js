@@ -260,8 +260,11 @@ const M=[
  ['ascension: no aura', s=>s.replace("if(p.asu>0){ctx.globalCompositeOperation='lighter';gl(p.x,p.y,92,","if(0){ctx.globalCompositeOperation='lighter';gl(p.x,p.y,92,")],
  ['ascension: the shrine has no sigil of its own', s=>s.replace("else if(k==='ascend'){ctx.fillStyle='#FFF1C9'","else if(0){ctx.fillStyle='#FFF1C9'")],
  // --- The Scorcher (D92): each deletes behaviour rather than changing a number.
- ['scorcher: no trail is laid', s=>s.replace("G.sc.push({x:e.x,y:e.y,t:SCL,m:SCL,q:Math.random()})","")],
+ ['scorcher: no trail is laid', s=>s.replace("G.sc.push(pt);(e.tr||(e.tr=[])).push(pt);","")],
  ['scorcher: points never expire', s=>s.replace("G.sc=G.sc.filter(s=>s.t>0);","")],
+ ['scorcher: the trail has no length limit', s=>s.replace("const old=e.tr.shift();old.o=null;old.t=.4","")],
+ ['scorcher: points outlive a slain elite for ever', s=>s.replace("if(s.o&&!s.o.dead)continue;s.o=null;s.t-=dt","if(s.o)continue;s.t-=dt")],
+ ['scorcher: points never burn out while the elite lives', s=>s.replace("if(s.o&&!s.o.dead)continue;s.o=null;s.t-=dt","s.o=null;s.t-=dt")],
  ['scorcher: the burn never lands', s=>s.replace("if(playerHit(SCD*DF().dmg,'a burning trail',fresh?1:2))return","")],
  ['scorcher: the burn strips the shield', s=>s.replace("if(p.sh&&!dot){","if(p.sh){")],
  ['scorcher: the burn starts invulnerability', s=>s.replace("if(!dot)p.inv=IFRAME*DF().iv;","p.inv=IFRAME*DF().iv;")],
