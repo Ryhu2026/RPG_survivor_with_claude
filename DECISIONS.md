@@ -1370,3 +1370,11 @@ On a small window the curse is close to nothing, and on a large one it is severe
 
 **Not measured.** The cadence in real time: "three levels' worth" says how much XP, not how many minutes, and no bot run was made. Whether 40 health is survivable in the opening minutes at all, which is the question the curse stands or falls on. Whether ×1.15 and ×1.2 for 12 s pays for 60% of the health. The curse also interacts with: Crystal Edge (health already does not matter, so the curse is free), Second Heart (heals half of a smaller maximum), the Heart of the Grove (+60 is now +150% of the cut maximum), and the Scorcher burn (11.5 a tick is more than a quarter of 40).
 
+## D95: The Scorcher's trail lasts 2.5 seconds
+
+**Why.** The player tested D92 and found the trail too short, a misjudgement of how far 1 s of walking is (D92 had warned it was about 150 px at 150 px/s). They asked for **2.5 s**. `SCL` 1 to 2.5; nothing else changed.
+
+**What it means.** At 150 px/s a trail is now about **375 px** and about 16 points, up from 150 px and 6. It reaches a player who keeps some distance, and it will cross more of the ground an elite has patrolled; a lingering trail also costs more to draw, but with one or two elites alive that is a few dozen points, a handful of additive glows each. Damage, tick and reach are unchanged, so a player standing on it takes the same 10 every 0.4 s for as long as it lasts. The last 0.4 s of each point still fades out.
+
+**Not measured.** How it plays against a crowd or several Scorchers at once (Twin Paths can give two affixes, but each elite lays one trail; more elites alive means proportionally more points), and the frame cost of the longer trail.
+
