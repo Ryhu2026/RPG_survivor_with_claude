@@ -257,9 +257,7 @@ const M=[
  ['start screen: typing on the Name tab does nothing', s=>s.replace("else if(setTab===1&&e.key&&e.key.length===1&&pname.length<14&&/[A-Za-z0-9 _.'-]/.test(e.key))pname+=e.key","")],
  ['start screen: the name has no length cap', s=>s.replace("e.key.length===1&&pname.length<14&&","e.key.length===1&&")],
  ['start screen: Backspace does nothing on the Name tab', s=>s.replace("else if(setTab===1&&e.code==='Backspace')pname=pname.slice(0,-1);","")],
- ['start screen: Esc does not go back', s=>s.replace("if(e.code==='Escape')S='title';
-else if(e.code==='Enter'){if(clsPlayable(curCls))start()}","if(0){}
-else if(e.code==='Enter'){if(clsPlayable(curCls))start()}")],
+ ['start screen: Esc does not go back', s=>s.replace("if(e.code==='Escape')S='title';\nelse if(e.code==='Enter'){if(clsPlayable(curCls))start()}","if(0){}\nelse if(e.code==='Enter'){if(clsPlayable(curCls))start()}")],
  ['title menu: M no longer mutes', s=>s.replace("else if(e.code==='KeyM')toggleMute()}","}")],
  ['title menu: the Developer Panel button is gone', s=>s.replace(",['Developer Panel','#FF8DA1',b=>dvBtn=b]","")],
  ['difficulty: the Hard line is the old one', s=>s.replace("d:'Sturdier foes'","d:'Sturdier foes, arriving thicker'")],
