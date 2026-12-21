@@ -635,6 +635,8 @@ Measured on Hard against the same build without Blink, survival at 12:00 and 20:
 Noted the same day: **Overload's root chance drops from 40% to 25%**, reported from human play as landing so often that Thunderhead had no room beside it. The two effects share the same 0.2s hold, which is now a deliberate piece of shared vocabulary rather than a coincidence.
 
 
+**Noted under D52, [D104](#d104-retreat-the-rangers-step-back):** the rule that a mobility spell should not carry a damage rider is being tried against on purpose. The Ranger's Retreat, his version of Blink, has a rank 5 path, *Dangerous path*, whose spikes hurt foes. Blink itself is unchanged and its paths stay mobility. If the spikes prove a weak weapon on a spell meant for escape, which is the failure this decision describes, revisit D104.
+
 ### D53. Nine more checks were reading numbers instead of verifying behaviour
 
 Having been caught twice by the same thing — `TWINP` and `BLKZ`, checks that read a constant and passed while the line applying it was deleted — the sensible move was to stop waiting for it to surface a third time and go looking.
@@ -1515,3 +1517,27 @@ The player played D102's build and asked for four changes.
 **Documents.** `SPELLS.md` (Volley text, Classes table, Blink heading, the Empty Class sentence), `REFERENCE.md` (`VLARC`). The audit now checks 30°, the stake icon, the absence of a trail and Blink's tag, each with a mutation.
 
 **Correction to D103, same day: the trail was not gone.** The player sent a screenshot of a Barrage volley showing a green streak behind every bolt. D103 had removed the gradient the bolt draws for itself, but two *generic* projectile effects still applied to it: an additive halo drawn around every projectile in its own colour, and a puff of coloured particles dropped behind every projectile each frame. At 420 px/s the two together read as a green trail, and Barrage's eight bolts made it obvious. Volley now skips both (`b.k!=='vol'`), so a bolt is only its solid shaft, tip and fletching. Lesson: I checked the bolt's own drawing code and the audit checked the same lines, so both agreed that the trail was gone while the game still showed one; the screenshot found what the check could not. The audit now asserts both exclusions and each has a mutation. The impact puff when a bolt hits is unchanged.
+
+## D104: Retreat, the Ranger's step back
+
+**What was asked.** The Ranger's second spell, designed by the player on the ability form and reviewed with me. A utility spell, the Ranger's counterpart to Blink. Decisions below are the player's unless marked as mine.
+
+**The spell.** Pressing `Shift` (the key Blink uses, so that switching class does not change the binding scheme) sends the Ranger **directly away from the cursor**. It is a **0.15s dash**, not a teleport: he passes through foes and stops at trees, rocks and logs. He is untouchable for the dash and **0.3s** after, the figure Blink gives on arrival. The cooldown is **3s**, Blink's, and mine to choose; the spell is weaker than Blink in direction and I saw no reason to make it slower. Distance by rank: **150, 200, 250, 300, 350**, which is Blink's 140 to 340 plus 10, for the single direction. **Uncommon**, as Blink; the draft said Rare, which is Mirror Image's tier, and the player corrected it. **Never the opening pick**, because only damage spells are offered first. Ranger only. Colour `#D9B36A` and icon 🥾 are mine, chosen to be clear of Volley's green and Blink's purple. Rank 5 name *Lightstep*, never shown because the spell forks.
+
+**One key, two spells.** `KB.blink` stays the binding's id, so saved key bindings keep working; its label in the Key bindings menu reads *Blink / Retreat*. A class owns only one of the two, so one press never fires both. They share one cooldown timer, `p.blT`, for the same reason.
+
+**Vanishing step.** Every foe on screen when he steps stops what it is doing, drifts in a random direction at **half speed** for **0.5s** and deals no contact damage, then resumes. Arrows already loosed fly on. Ironhide elites and Bramblewrath are unaffected, as with every other control effect. The player's model is translucent and desaturated for the half second. Compare Riftlock, which holds foes within 150 for 0.2s, and which lifted survival at 12:00 on Hard from 33s to 49s: a *screen-wide* 0.5s is a good deal more, and I have **not measured it**.
+
+**Dangerous path.** A spike every **24 px** of dash (the Scorcher's trail spacing), each lasting **3s** (mine; the player gave no lifetime), hurting a foe that touches it for **15 times Arcane Power**, at most once per **0.4s** per foe, the tick the Scorcher's trail uses. It can crit and benefits from Crystal Edge. The damage is counted under *Retreat* with the path named. The player's own stated numbers were `15, 350, 0.4`; 15 is the damage, 350 the length, 0.4 the tick.
+
+**The D52 question.** D52 removed Blink's damage riders, because a mobility tool asked to be a weak weapon is worse than one that is a better escape. Dangerous path is that again, by the player's choice ("let's try this approach"), and D52 now carries a note saying so. What would make it wrong: spikes that almost never hit because the foes the Ranger flees are behind him but not on the path, a path nobody takes over Vanishing step, or spikes that out-damage Volley and make the escape a weapon. None of these has been measured.
+
+**Icons.** Vanishing step 🥷 (a ninja, for stealth), Dangerous path 🪤 (a trap). Both are mine and are one character each in `BR.retreat`.
+
+**Card text.** The player wrote "A quick step back." for rank 1; I added *away from your cursor*, because the direction is the one thing the card cannot otherwise say. Ranks 2 to 4 read "Retreat farther", the form Blink uses, and rank 5 "Retreat farther, opens a path at rank 5".
+
+**Bug found in testing.** The first dash moved the Ranger by about 39 px a frame and let `collide` push him out afterwards, so he could hop over a tree and be pushed out on its far side. The dash now moves in steps of at most 8 px and ends the moment it touches scenery. The test that found it puts a tree directly behind him.
+
+**Tested** (headless, no page errors): distances 150 to 350 straight away from the cursor with a 3s cooldown; no second retreat during the cooldown; no retreat without the spell; safe for 0.45s in total; the dash stops at a tree; Vanishing step makes only on-screen, non-Ironhide, non-boss foes wander and ends after 0.5s; about fifteen spikes at rank 5, a foe on one taking 15 times Arcane Power at once and again after 0.4s; no spikes without the path; the Ranger can be offered Retreat and not Blink, the Elementalist the reverse.
+
+**Left for the player.** Real play on Hard for both paths; whether the Ranger should be drawn differently while dashing.

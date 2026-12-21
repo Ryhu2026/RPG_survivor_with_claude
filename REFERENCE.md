@@ -8,7 +8,7 @@ Verified against the source by `node tools/doc-audit.js`.
 
 | Table | Holds |
 |---|---|
-| `SP` | The ten spells: display name, colour, icon |
+| `SP` | The eleven spells: display name, colour, icon |
 | `PS` | The seven passives: name, card text, icon |
 | `ART` | The five artifacts |
 | `BR` | Rank-5 fork paths, keyed by spell |
@@ -43,6 +43,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | Gravity Well | `#8a5fd0` |
 | Arcane Missile | `#2BD9C4` |
 | Volley | `#7DD96A` |
+| Retreat | `#D9B36A` |
 
 ### Enemies
 
@@ -150,6 +151,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `WINB` | 1.3 | Score multiplier for finishing |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
 | `PARAC` | 0.25 | Overload's chance to root an enemy it strikes. Was 0.40 |
+| `RTD0` / `RTD1` / `RTCD` / `RTI` / `RTDS` / `RTVAN` / `RTSD` / `RTST` / `RTSP` / `RTSR` / `RTSL` | 100 / 50 / 3 / 0.3 / 0.15 / 0.5 / 15 / 0.4 / 24 / 20 / 3 | Retreat (D104): dash distance is `RTD0+RTD1*rank`, cooldown, safe time after the dash, dash duration, Vanishing step's wander time, a spike's damage (times Arcane Power), a foe's gap between spike hits, spike spacing, spike reach, a spike's lifetime |
+| `p.rd` / `p.vsT` / `G.rs` / `e.wn` / `e.rk` | dash state or 0 / seconds / array of spikes / seconds / seconds | Retreat: the dash in progress, the translucent time under Vanishing step, the spikes on the ground, a foe's remaining wander time and its spike cooldown. `retreat()` starts the dash and `retreatStep(dt)` moves it in 8 px steps so it cannot pass through scenery |
 | `BLKI` / `BLKR` / `BLKZ` | 1 / 150 / 0.2 | Blink: Phase Walk's invulnerability, Riftlock's radius and its hold |
 | `ECHOP` / `TWINP` | 0.5 / 0.2 | The share of your spell damage an image casts at, by Mirror Image path |
 | `cast(k,L,o)` | — | `o` is an echoing image, or undefined for the player. It supplies the origin, aims at what is nearest to **it**, and scales damage by `o.ec` |

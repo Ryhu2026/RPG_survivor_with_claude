@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. **All ten fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
+What rank 5 *does* depends on the spell. **All eleven fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -138,7 +138,7 @@ Triggered by the player. These stay as individual icons on the skill bar with th
 
 Second Heart borrows those pips even though nothing triggers it. It is the one artifact whose state cannot be read from the skill bar — the slot looks identical whether the life is still there or was spent ten minutes ago — so it gets a heart-shaped pip, lit while held and hollow once used, and its slot now reads "spent". It is **not** an active and stays in the Artifacts group; see [D41](DECISIONS.md#d41-second-heart-shows-whether-it-is-still-there).
 
-Blink, Mirror Image, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
+Blink (or Retreat, which shares its key), Mirror Image, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens, where the first is listed as *Blink / Retreat*. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
 
 ### Arcane Shield — Uncommon
 Forks at rank 5.
@@ -204,6 +204,30 @@ Measured on Hard against the same build without the spell:
 | Riftlock | 49s | 39s |
 
 0.2s sounds like nothing and is not: a held enemy stops dealing contact damage, which is what actually kills you.
+
+### Retreat — Uncommon
+Default `Shift`, the key Blink uses, so a player who switches class keeps the same binding scheme. Forks at rank 5. **Ranger only** ([D104](DECISIONS.md#d104-retreat-the-rangers-step-back)). A utility spell, so it is never the opening pick.
+
+The Ranger's mobility: a quick hop **directly away from the cursor**, which is the way a kiting archer wants to go. It is a fast dash of 0.15s, not a teleport, so it passes through foes but stops at trees, rocks and logs. The Ranger is untouchable for the dash and **0.3s** after it, as Blink is on arrival, and the character is drawn translucent while it lasts. The cooldown is **3s** at every rank, Blink's. Each rank adds 50, and the whole range is Blink's plus 10, a small allowance for the single direction. **The spell itself deals no damage.**
+
+| Rank | Distance |
+|---|---|
+| 1 | 150 |
+| 2 | 200 |
+| 3 | 250 |
+| 4 | 300 |
+| 5 | 350 |
+
+Rank 5 forks on what the step leaves behind (its rank 5 name, *Lightstep*, is never shown because the spell forks):
+
+| Path | Effect |
+|---|---|
+| 🥷 **Vanishing step** | Every foe on screen loses you and wanders off for **0.5s** |
+| 🪤 **Dangerous path** | The ground you crossed is strewn with spikes for **3s**, each hurting a foe for **15** |
+
+**Vanishing step.** Every foe on the screen when you step drops what it is doing and drifts in a random direction at **half speed** for half a second, marked with a small *?*. A foe that has lost you also deals no contact damage. Arrows and spit already loosed fly on regardless. Ironhide elites and Bramblewrath are not affected, as with every other control effect. The Ranger is drawn translucent and desaturated while it lasts.
+
+**Dangerous path.** A spike every **24 px** along the dash, the same spacing as a Scorcher's trail, so about fifteen at rank 5. A spike lasts **3s** and hurts any foe whose body touches it for **15 times Arcane Power**, which can crit and is boosted by Crystal Edge like any other hit. A foe takes at most one spike hit every **0.4s**, the tick the Scorcher's trail uses, however many spikes it stands on. Spikes hurt foes only. The damage is counted in the run statistics under **Retreat**, with the path named beside it. This is a damage rider on a mobility spell, which [D52](DECISIONS.md#d52-blink-forks-on-mobility-because-that-is-what-it-is) rejected for Blink; it is tried here on purpose, and D104 records what would make it wrong.
 
 ### Mirror Image — Rare
 Default `Space`. Forks at rank 5.
@@ -412,14 +436,14 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 
 ## Classes and tags
 
-Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns one spell so far, **Volley**, a damage spell, which is what lets him be played ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
+Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns two spells so far, **Volley**, a damage spell, which is what lets him be played ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell)), and **Retreat**, a step back ([D104](DECISIONS.md#d104-retreat-the-rangers-step-back)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
 
 **Choosing.** **Start Game** on the title (or Enter) opens the **Start Game screen**, and its **Class** tab is the first of three (then Name and Difficulty). It shows each class with its description and how many spells it owns. Click a class, or press Left or Right, then **Begin Run** or Enter; Esc or **Back** returns to the title. The choice is kept between visits. A class can be played only if it owns a **damage spell**, because the first pick offers only those: the Empty Class owns none, so its card says *Cannot be played yet* and it has no Begin button. In the **Developer Panel** the class row comes first; the spell, passive and artifact lists show only what that class can be offered, switching class drops any pick the new class could not have, and *Max everything* maxes only those, so a developer run as the Empty Class has Arcane Shield, the passives and the artifacts.
 
 | Tag | Upgrades |
 |---|---|
 | Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image, Blink |
-| Ranger | Volley |
+| Ranger | Volley, Retreat |
 | Shared | Arcane Shield; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
 
 These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. Shrines and potions have no tag: they are not offered as upgrades.
