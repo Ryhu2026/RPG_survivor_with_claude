@@ -1284,7 +1284,7 @@ if(!t||t.dead)
 if(t){const want=Math.atan2(t.y-b.y,t.x-b.x),cur=Math.atan2(b.vy,b.vx);
 let df=((want-cur+Math.PI*3)%TAU)-Math.PI;df=Math.max(-5.5*dt,Math.min(5.5*dt,df));
 const sp=Math.hypot(b.vx,b.vy);b.vx=Math.cos(cur+df)*sp;b.vy=Math.sin(cur+df)*sp}}
-b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;if(Math.random()<.5)G.pt.push({x:b.x,y:b.y,vx:rnd(-20,20),vy:rnd(-20,20),l:.3,m:.3,c:b.c,s:7});
+b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;if(b.k!=='vol'&&Math.random()<.5)G.pt.push({x:b.x,y:b.y,vx:rnd(-20,20),vy:rnd(-20,20),l:.3,m:.3,c:b.c,s:7});
 if(b.k==='vol'&&collide(b,2)){b.l=-1;continue}
 if(b.k==='fire'){let hit=0;for(const e of G.en)if(!e.dead&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){hit=1;break}
 if(hit||b.l<=0){boom(b.x,b.y,b.ex,b.d,b.c,b.bn,b.src);b.l=-1}}
@@ -2043,7 +2043,7 @@ for(const d of G.dl){ctx.strokeStyle='#E8384F';ctx.globalAlpha=.45+.35*Math.sin(
 for(const l of G.lp){gl(l.x,l.y,l.f?30:20,'#7dff8a');ctx.fillStyle=l.f?'#f0fff0':'#d6ffd9';ctx.beginPath();ctx.ellipse(l.x,l.y,l.f?12:9,l.f?6:4,l.a+1.2,0,TAU);ctx.fill()}
 // Additive glow alone washes any hue out to white, so the body is a solid
 // disc in source-over and only the halo is additive.
-for(const b of G.pr)gl(b.x,b.y,b.r*(b.cm?2.4:3.2),b.c,b.cm?.72:1);
+for(const b of G.pr)if(b.k!=='vol')gl(b.x,b.y,b.r*(b.cm?2.4:3.2),b.c,b.cm?.72:1);
 ctx.globalCompositeOperation='source-over';
 for(const b of G.pr){if(b.cm){comet(b,tm);continue}
 if(b.k==='vol'){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));

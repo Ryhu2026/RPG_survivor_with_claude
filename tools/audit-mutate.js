@@ -284,6 +284,8 @@ const M=[
  ['volley: the cooldown is missing', s=>s.replace("missile:1.3,volley:1.6}","missile:1.3}")],
  ['volley: the fan is wide again', s=>s.replace("VLARC=30*Math.PI/180","VLARC=50*Math.PI/180")],
  ['volley: the bolt grows a glowing trail again', s=>s.replace("if(b.k==='vol'){ctx.save();","if(b.k==='vol'){ctx.save();ctx.createLinearGradient(0,0,-36,0);")],
+ ['volley: the bolt leaves a puff of green particles again', s=>s.replace("if(b.k!=='vol'&&Math.random()<.5)G.pt.push(","if(Math.random()<.5)G.pt.push(")],
+ ['volley: the bolt is wrapped in the green halo again', s=>s.replace("for(const b of G.pr)if(b.k!=='vol')gl(","for(const b of G.pr)gl(")],
  ['volley: Impale is a thumbtack again', s=>s.replace("['impale','Impale','🪵',","['impale','Impale','📌',")],
  ['classes: Blink is offered to every class again', s=>s.replace("blink:'elementalist'}","blink:'shared'}")],
  ['class screen: the choice is not saved', s=>s.replace("try{localStorage.setItem('arcaneClass',id)}","try{}")],
