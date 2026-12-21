@@ -8,7 +8,7 @@ Verified against the source by `node tools/doc-audit.js`.
 
 | Table | Holds |
 |---|---|
-| `SP` | The nine spells: display name, colour, icon |
+| `SP` | The ten spells: display name, colour, icon |
 | `PS` | The seven passives: name, card text, icon |
 | `ART` | The five artifacts |
 | `BR` | Rank-5 fork paths, keyed by spell |
@@ -42,6 +42,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | Mirror Image | `#ffb3f0` |
 | Gravity Well | `#8a5fd0` |
 | Arcane Missile | `#2BD9C4` |
+| Volley | `#7DD96A` |
 
 ### Enemies
 
@@ -93,6 +94,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `curCls` / `setCls(id)` / `clsPlayable(c)` | `CLS0` / persists to `arcaneClass` / true if the class owns a `DMGSP` spell | Class selection (D98): the class the next run is played as, the setter that also saves it, and whether a class can begin. `reset()` gives the player `curCls`; the dev panel reads and sets the same `curCls` |
 | `setupScreen()` / `setTab` / `setTabs` / `clsBox` / `dbox` / `clsGo` / `clsBack` | — | The Start Game screen (`S==='setup'`, D100): drawn between the title and `start()`. `setTab` is 0 Class, 1 Name, 2 Difficulty; `setTabs`, `clsBox` and `dbox` are its hit areas (the last two only fill on their own tab); `clsGo` is null for a class that cannot be played |
 | `startBtn` | — | The title menu's Start Game button; Controls, Key bindings, Glossary and Developer Panel keep `ctBtn`, `kbBtn`, `glBtn`, `dvBtn` |
+| `VLN` / `VLBR` / `VLARC` / `VLSP` / `VLD` / `VLDR` / `VLPI` | `[3,3,4,4,5]` / 8 / 50° / 420 / 15 / 3 / 3 | Volley (D102): bolts per rank, bolts under Barrage, the whole fan (does not widen), bolt speed, damage `VLD+VLDR*rank` per bolt, foes an Impale bolt may hit. A bolt's life is `ARC.reach/VLSP`, so it flies as far as an enemy arrow. `BASE.volley` is 1.6 |
+| `p.shot` | seconds since the last volley | The Ranger's crossbow: `drawRanger` reads it for recoil (under .35), a slack string (under .12), the flash (under .12) and the reload (the bolt shows again after .55). Set to 0 by a player's volley, 99 at the start of a run |
 | `drawChar(p,t)` / `drawRanger(p,t)` | — | The player's drawing, chosen by `p.cls`: the Elementalist unless the class is `ranger`. `CLASSES[id].art` marks a class that is drawn rather than shown as an emoji; the class card calls `drawChar` for it. The Ranger's aura in `drawPlayer` is green |
 | `tagOk(t,k,c)` | — | True if the item is shared or tagged `c`; `canTake` is `tagOk` for the player's class, and the dev panel uses `tagOk` with `curCls` |
 | `TAG` / `canTake(t,k)` | `{sp,ps,ar}` | Each spell, passive and artifact id mapped to a class id or `'shared'`; `canTake` is true for shared ones and for the player's own class, and `offer()` uses it for spells, passives and artifacts. The run export's `cls` field carries the class |

@@ -204,9 +204,19 @@ check('start screen: the three tabs each choose what they say, and the title men
 check('start screen: the choice is saved and restored, a run starts as the chosen class',
  /const setCls=id=>\{curCls=id;try\{localStorage\.setItem\('arcaneClass',id\)\}/.test(src)&&/const c=localStorage\.getItem\('arcaneClass'\);if\(CLASSES\[c\]\)curCls=c/.test(src)&&/localStorage\.setItem\('arcaneName',pname\);localStorage\.setItem\('arcaneDiff',diff\)/.test(src));
 check('start screen: documents describe it, and the difficulty lines read as chosen',/Start Game screen/.test(docs['README.md'])&&/setupScreen\(\)/.test(docs['REFERENCE.md'])&&/## D100: The start menu and the Start Game screen/.test(docs['DECISIONS.md'])&&/d:'Sturdier foes'/.test(src)&&/d:'Thicker, faster, and even less forgiving of a hit'/.test(src));
-check('ranger: drawn, selectable, owns no damage spell so not playable, and the game draws him by class',
- Object.keys(table('CLASSES')).includes('ranger')&&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,/.test(src)&&/function drawChar\(p,t\)\{if\(p\.cls==='ranger'\)return drawRanger\(p,t\);/.test(src)&&/function drawRanger\(p,t\)/.test(src)&&/#768705/.test(src)&&/#d93d09/.test(src)&&/p\.cls==='ranger'\?'#6bd86a':'#8a6bff'/.test(src)&&/if\(c\.art\)\{ctx\.save\(\);/.test(src)&&/ih=Math\.round\(Math\.min\(104,\(rh-70\*S0-12\*\(nc-1\)\)\/nc\)\)/.test(src)&&!/ranger/.test(src.match(/const TAG=[\s\S]*?const tagOk/)[0]));
-check('ranger: documents describe it',/## D101: The Ranger is drawn, and is a class/.test(docs['DECISIONS.md'])&&/\| Ranger \| none yet \|/.test(docs['SPELLS.md'])&&/`drawRanger\(p,t\)`/.test(docs['REFERENCE.md']));
+check('ranger: drawn and selectable, playable only through the damage spell tagged to him, and the game draws him by class',
+ Object.keys(table('CLASSES')).includes('ranger')&&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,/.test(src)&&/function drawChar\(p,t\)\{if\(p\.cls==='ranger'\)return drawRanger\(p,t\);/.test(src)&&/function drawRanger\(p,t\)/.test(src)&&/#768705/.test(src)&&/#d93d09/.test(src)&&/p\.cls==='ranger'\?'#6bd86a':'#8a6bff'/.test(src)&&/if\(c\.art\)\{ctx\.save\(\);/.test(src)&&/ih=Math\.round\(Math\.min\(104,\(rh-70\*S0-12\*\(nc-1\)\)\/nc\)\)/.test(src)
+ &&(src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/'ranger'/g)||[]).length===1&&/const TAG=\{sp:\{volley:'ranger',/.test(src)&&/DMGSP=\{[^}]*volley:1/.test(src));
+check('volley: the Ranger\'s spell, fixed 50-degree fan of bolts toward the cursor, stopped by scenery, one foe each unless Impale, drawn and animated',
+ SP.volley&&SP.volley.ic==='\u{1F3F9}'&&SP.volley.c==='#7DD96A'&&/BASE=\{[^}]*volley:1\.6/.test(src)&&/const VLN=\[3,3,4,4,5\],VLBR=8,VLARC=50\*Math\.PI\/180,VLSP=420,VLD=15,VLDR=3,VLPI=3;/.test(src)
+ &&/else if\(k==='volley'\)\{const n=ev&&HF\('volley','barrage'\)\?VLBR:VLN\[L-1\],a=AIM\(\),pi=ev&&HF\('volley','impale'\)\?VLPI:1;/.test(src)
+ &&/const q=a\+\(i-\(n-1\)\/2\)\*VLARC\/\(n-1\);/.test(src)&&/d:\(VLD\+VLDR\*L\)\*D,pi,src:SRC/.test(src)&&/l:ARC\.reach\/VLSP/.test(src)
+ &&/if\(b\.k==='vol'&&collide\(b,2\)\)\{b\.l=-1;continue\}/.test(src)&&/else if\(b\.k!=='vol'\)e\.sl=1\.5;/.test(src)
+ &&/if\(!o\)p\.shot=0;/.test(src)&&/p\.inv-=dt;p\.shot\+=dt;/.test(src)&&/for\(const k of\['fire','bolt','grav','missile','volley'\]\)/.test(src)
+ &&/const shot=p\.shot===undefined\?99:p\.shot,rc=shot<\.35\?Math\.pow\(1-shot\/\.35,2\)\*4:0,loaded=shot>\.55,slack=shot<\.12;/.test(src)&&/if\(shot<\.12\)gl\(cx\+f\*35/.test(src)&&/if\(b\.k==='vol'\)\{ctx\.save\(\);/.test(src)
+ &&BR.volley.map(x=>x[0]).join()==='barrage,impale');
+check('volley: documents describe it',/### Volley — Common/.test(docs['SPELLS.md'])&&/\*\*Barrage\*\*/.test(docs['SPELLS.md'])&&/Iron Hail/.test(docs['SPELLS.md'])&&/`VLN`/.test(docs['REFERENCE.md'])&&/`p\.shot`/.test(docs['REFERENCE.md'])&&/## D102: Volley, the Ranger's first spell/.test(docs['DECISIONS.md'])&&/Only these six can appear/.test(docs['SPELLS.md'])&&/\| Ranger \| Volley \|/.test(docs['SPELLS.md']));
+check('ranger: documents describe it',/## D101: The Ranger is drawn, and is a class/.test(docs['DECISIONS.md'])&&/`drawRanger\(p,t\)`/.test(docs['REFERENCE.md']));
 check('class screen: a class is playable only if it owns a damage spell, and the Empty Class owns nothing',
  /const clsPlayable=c=>Object\.keys\(SP\)\.some\(k=>TAG\.sp\[k\]===c&&DMGSP\[k\]\)/.test(src)&&Object.keys(table('CLASSES')).includes('empty')&&!/'empty'/.test(src.match(/const TAG=[\s\S]*?const tagOk/)[0]));
 check('developer panel: a class row first, lists and Max everything limited to the class, switching class prunes the picks',
@@ -292,19 +302,19 @@ check('choice screens: input is ignored for a moment after one opens, by mouse a
 check('choice screens: every way of opening one goes through the lock',!/S='level'/.test(src.replace(/const lvOpen=\(\)=>\{S='level';/,'')),'a bare S=\'level\' bypasses lvOpen');
 check('choice screens: the second-path cards are shown through showChoices, so their paths are discovered',/G\.twin=1;showChoices\(\);return 1\}/.test(src)&&/LVLOCK/.test(docs['REFERENCE.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
-check('9 spells',Object.keys(SP).length===9,Object.keys(SP).length);
+check('10 spells',Object.keys(SP).length===10,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
 check('6 artifacts',Object.keys(ART).length===6,Object.keys(ART).length);
 check('docs say three of the six',/[Tt]hree of the six/.test(all));
 check('6 affixes',Object.keys(AFF).length===6,Object.keys(AFF).length);
 check('docs say six affixes',/one of six affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['README.md']));
 // Every spell forks now, so this is also a check that none has lost its paths.
-check('9 forks, 18 paths',Object.keys(BR).length===9&&paths===18,Object.keys(BR).length+'/'+paths);
+check('10 forks, 20 paths',Object.keys(BR).length===10&&paths===20,Object.keys(BR).length+'/'+paths);
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
  Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.
-check('docs say all nine fork',/[Aa]ll nine fork/.test(all)
- &&!/[Ss]even of the nine fork/.test(all)&&!/[Ee]ight of the nine fork/.test(all));
+check('docs say all ten fork',/[Aa]ll ten fork/.test(all)&&!/[Aa]ll nine fork/.test(all)
+ &&!/[Ss]even of the ten fork/.test(all)&&!/[Ee]ight of the ten fork/.test(all));
 check('M mutes on the title screen',/else if\(e\.code==='KeyM'\)toggleMute\(\)/.test(src));
 check('Quillback has its own spawn budget, not tier weight',
  TIERS.some(x=>x[1]==='archer'&&x[2]===0)&&/G\.as<=0&&G\.t>=ARCT/.test(src));
@@ -510,7 +520,7 @@ check('Barrage is three Arcane Missile icons, Lance a comet, every icon fitted b
  &&(src.match(/\bicon\(/g)||[]).length>=7&&!/fillText\(iicon\(/.test(src)&&!/fillText\(ic,/.test(src));
 check('controls are documented',/## Controls/.test(docs['README.md'])&&/Controls/.test(docs['README.md']));
 // Icons the theme has already rejected.
-for(const [g,why] of [['\u{1FA96}','military helmet'],['\u{1F3F9}','bow']])
+for(const [g,why] of [['\u{1FA96}','military helmet']])
  check('no '+why+' icon in the game',!src.includes(g));
 // The game's own wording must match the documentation's. "Relics" lived in
 // the skill bar for weeks while every document said "Artifacts", so looking

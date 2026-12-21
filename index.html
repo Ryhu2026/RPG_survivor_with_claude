@@ -219,7 +219,7 @@ const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const 
 {const used=new Set(Object.keys(KB).filter(k=>k!=='potion').map(k=>KB[k]));if(used.has(KB.potion))KB.potion=['KeyF','KeyG','KeyH','KeyV','KeyC','KeyX','KeyZ'].find(c=>!used.has(c))}
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',rs);
-const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Walk',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'}};
+const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Walk',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'},volley:{n:'Volley',ev:'Iron Hail',c:'#7DD96A',ic:'🏹'}};
 // Keep every line short enough for two lines on an upgrade card, or it
 // collides with the hotkey badge. Full detail lives in SPELLS.md.
 const DESC={fire:['Explodes on impact','+1 fireball, bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain down on your foes'],
@@ -230,9 +230,10 @@ shield:['Blocks one hit, then recharges','Blocks one hit, then recharges','Block
 blink:['Short teleport toward the cursor','Blink farther','Blink farther','Blink farther','Blink farther, striking at both ends'],
 mirror:['Summons a decoy that draws enemies','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Summons two decoys at once'],
 grav:['A well that slows everything inside it','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Opens a path at rank 5'],
-missile:['Homes in on the sturdiest foe nearby','More damage','More damage','More damage','Opens a path at rank 5']};
+missile:['Homes in on the sturdiest foe nearby','More damage','More damage','More damage','Opens a path at rank 5'],
+volley:['Fires a fan of bolts toward your cursor','More damage','+1 bolt, more damage','More damage','+1 bolt, opens a path at rank 5']};
 const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🧿']};
-const RAR={fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
+const RAR={volley:'c',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare'],a:['#C8203C','Artifact']},RCH={r:.12,u:.35};
 // Artifact cards get a white-burgundy-red sweep rather than a flat border.
 function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);
@@ -257,7 +258,7 @@ empty:{n:'Empty Class',ic:'\u2754',c:'#9AA3AD',d:'A placeholder with no spells o
 let curCls=CLS0;try{const c=localStorage.getItem('arcaneClass');if(CLASSES[c])curCls=c}catch(e){}
 const setCls=id=>{curCls=id;try{localStorage.setItem('arcaneClass',id)}catch(e){}};
 const clsPlayable=c=>Object.keys(SP).some(k=>TAG.sp[k]===c&&DMGSP[k]);
-const TAG={sp:{fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'shared'},
+const TAG={sp:{volley:'ranger',fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'shared'},
 ps:{dmg:'shared',spd:'shared',mag:'shared',cdr:'shared',hp:'shared',regen:'shared',armor:'shared'},
 ar:{harvest:'shared',evisc:'shared',heart:'shared',avarice:'shared',heart2:'shared',edge:'shared'}};
 const tagOk=(t,k,c)=>{const g=TAG[t][k];return g==='shared'||g===c};
@@ -662,7 +663,11 @@ const LNDMG=.8,LNLEN=800,LNW=14;
 // burst's peak reach and is NOT scaled with it, because the Quillback stands at 300 outside every aura.
 // LTH is the share of maximum health each thorn hit restores under Bramble Tithe.
 const LFR=1.3,LFP=207,LTH=.003;
-const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1};
+const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3,volley:1.6},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1,volley:1};
+// Volley (D102), the Ranger's first spell: a fixed fan of crossbow bolts toward the cursor. VLN is the bolts per rank
+// (VLBR under Barrage), VLARC the whole fan, which does not widen with rank, VLPI how many foes an Impale bolt may hit
+// (the last one stops it). A bolt flies as far as an enemy arrow does (ARC.reach) and is stopped by scenery.
+const VLN=[3,3,4,4,5],VLBR=8,VLARC=50*Math.PI/180,VLSP=420,VLD=15,VLDR=3,VLPI=3;
 // Rank 5 is a fork, not an automatic evolution. A spell listed here stops
 // evolving on its own and asks the player which path to take.
 const BR={blink:[['phase','Phase Walk','🌫️','You arrive untouchable for a moment longer'],
@@ -675,6 +680,8 @@ leaf:[['flare','Thornburst','🌪️','A wider ring, flung outwards every tenth 
 ['tithe','Bramble Tithe','🌱','Every thorn hit restores a little health']],
 grav:[['pull','Event Horizon','🕳️','The well hauls everything caught into its centre'],
 ['crush','Crush','💥','The well grinds down whatever it holds']],
+volley:[['barrage','Barrage','🏹🏹🏹','Eight bolts a volley instead of five'],
+['impale','Impale','📌','Bolts pass through two foes and stop in the third']],
 missile:[['multi','Barrage','💫💫💫','Looses three missiles at a time'],
 ['pierce','Lance','☄️','A beam through everything in its line, for 80% of a missile\'s damage']],
 ice:[['slow','Permafrost','🧊','Foes caught in the cone are chilled to half speed'],
@@ -965,7 +972,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();RAWC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -1192,6 +1199,10 @@ const PT=()=>o?(oe?{x:oe.x,y:oe.y}:{x:O.x+Math.cos(AIM())*180,y:O.y+Math.sin(AIM
 if(k==='fire'){const n=1+(L>=2)+(L>=4),a=AIM();
 for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*.25;G.pr.push({k:'fire',x:O.x,y:O.y,vx:Math.cos(q)*360,vy:Math.sin(q)*360,r:9,d:(14+4*L)*D,ex:48+7*L,c:'#9B111E',l:1.6,src:SRC,cm:1,ph:Math.random()*9,bn:ev&&HF('fire','burn')})}
 if(ev&&HF('fire','meteor'))for(let i=0;i<4;i++){const m=PT();G.dl.push({t:.7+i*.18,x:m.x+rnd(-80,80),y:m.y+rnd(-80,80),r:95,d:45*D,c:'#E8384F',src:SRC})}}
+else if(k==='volley'){const n=ev&&HF('volley','barrage')?VLBR:VLN[L-1],a=AIM(),pi=ev&&HF('volley','impale')?VLPI:1;
+if(!o)p.shot=0;
+for(let i=0;i<n;i++){const q=a+(i-(n-1)/2)*VLARC/(n-1);
+G.pr.push({k:'vol',x:O.x,y:O.y,vx:Math.cos(q)*VLSP,vy:Math.sin(q)*VLSP,r:5,d:(VLD+VLDR*L)*D,pi,src:SRC,c:'#7DD96A',l:ARC.reach/VLSP,h:new Set()})}}
 else if(k==='missile'){const n2=ev&&HF('missile','multi')?3:1,lance=ev&&HF('missile','pierce');
 const near=G.en.filter(e=>!e.dead&&(e.x-O.x)**2+(e.y-O.y)**2<640*640).sort((u,v)=>v.hp-u.hp);
 for(let i=0;i<n2;i++){const t=near[Math.min(i,near.length-1)]||null;
@@ -1215,7 +1226,7 @@ G.en.push(ne);return ne}
 function update(dt){const p=G.p;G.t+=dt;if(G.t>=G.nts)sample();
 const dx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),dy=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0);
 if(dx||dy){const m=Math.hypot(dx,dy);p.x+=dx/m*p.spd*dt;p.y+=dy/m*p.spd*dt;if(dx)p.face=dx;p.mv=Math.atan2(dy,dx)}collide(p,12);
-p.inv-=dt;p.blT-=dt;if(p.sp.shield&&!p.sh){p.shT-=dt;if(p.shT<=0)p.sh=1}
+p.inv-=dt;p.shot+=dt;p.blT-=dt;if(p.sp.shield&&!p.sh){p.shT-=dt;if(p.shT<=0)p.sh=1}
 p.rgT-=dt;if(p.ps.regen&&p.rgT<=0){const h=Math.min(p.mhp-p.hp,.2*p.ps.regen*dt);p.hp+=h;G.st.heal.regen=(G.st.heal.regen||0)+h}
 tickClones(dt);
 for(const c of G.cl){c.t-=dt;c.nx-=dt;
@@ -1229,7 +1240,7 @@ for(const e of G.en){const dx=g.x-e.x,dy=g.y-e.y,d=Math.hypot(dx,dy);
 if(d<g.r){e.gs=g.sl;e.gt=.12;if(g.pull&&d>8){const pf=d<g.r*.42?1:.16;e.x+=dx/d*g.pull*pf*dt;e.y+=dy/d*g.pull*pf*dt}
 if(tick)hurt(e,g.dmg,'#9b5bff',g.sr||'grav')}}}
 G.gw=G.gw.filter(g=>g.t>0);
-for(const k of['fire','bolt','grav','missile']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;
+for(const k of['fire','bolt','grav','missile','volley']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;
 if(G.ct[k]<=0){cast(k,L);
  // Echo of the Caster: the image casts whatever you just cast, from where it
  // stands and at what is nearest to IT. It is you, until it dies.
@@ -1274,9 +1285,10 @@ if(t){const want=Math.atan2(t.y-b.y,t.x-b.x),cur=Math.atan2(b.vy,b.vx);
 let df=((want-cur+Math.PI*3)%TAU)-Math.PI;df=Math.max(-5.5*dt,Math.min(5.5*dt,df));
 const sp=Math.hypot(b.vx,b.vy);b.vx=Math.cos(cur+df)*sp;b.vy=Math.sin(cur+df)*sp}}
 b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;if(Math.random()<.5)G.pt.push({x:b.x,y:b.y,vx:rnd(-20,20),vy:rnd(-20,20),l:.3,m:.3,c:b.c,s:7});
+if(b.k==='vol'&&collide(b,2)){b.l=-1;continue}
 if(b.k==='fire'){let hit=0;for(const e of G.en)if(!e.dead&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){hit=1;break}
 if(hit||b.l<=0){boom(b.x,b.y,b.ex,b.d,b.c,b.bn,b.src);b.l=-1}}
-else for(const e of G.en)if(!e.dead&&!b.h.has(e)&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){b.h.add(e);hurt(e,b.d,b.c,b.src);if(b.k==='msl'){b.tgt=null;burst(b.x,b.y,b.c,6,120)}else e.sl=1.5;if(--b.pi<=0){b.l=-1;break}}}
+else for(const e of G.en)if(!e.dead&&!b.h.has(e)&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){b.h.add(e);hurt(e,b.d,b.c,b.src);if(b.k==='msl'){b.tgt=null;burst(b.x,b.y,b.c,6,120)}else if(b.k!=='vol')e.sl=1.5;if(--b.pi<=0){b.l=-1;break}}}
 G.pr=G.pr.filter(b=>b.l>0);
 // Arrows: no homing, aimed where you stood when it loosed, and stopped by
 // anything solid - so the trees and rocks finally mean something.
@@ -1776,7 +1788,7 @@ ctx.fillStyle=ac;ctx.fillText(AFI(e)+' '+AFN(e),e.x,by-5)}}}
 // Built like the Elementalist: flat vector shapes, a dark face with two lit eyes, a slow pulse. The colours were
 // chosen by the player (hat #768705, crossbow limbs #d93d09) from the mock-up.
 function drawRanger(p,t){const f=p.face,X=p.x,Y=p.y,y=Y+Math.sin(t*3)*1.6,pu=.72+.28*Math.sin(t*2.6);
-const rc=0,loaded=1,slack=0;   // loaded and still: abilities will drive these when the Ranger gets any
+const shot=p.shot===undefined?99:p.shot,rc=shot<.35?Math.pow(1-shot/.35,2)*4:0,loaded=shot>.55,slack=shot<.12;   // Volley's shot: recoil, a slack string, then a reload
 ctx.fillStyle='rgba(8,24,10,.34)';ctx.beginPath();ctx.ellipse(X,Y+24,16,5,0,0,TAU);ctx.fill();
 // Cloak tail, trailing behind.
 ctx.fillStyle='#1f4a2a';ctx.beginPath();ctx.moveTo(X-f*8,y-27);
@@ -1852,6 +1864,7 @@ if(loaded&&!slack){
  ctx.globalCompositeOperation='lighter';gl(cx+f*32,cy-1.2,9,'#7DD96A',.5*pu);ctx.globalCompositeOperation='source-over'}
 ctx.lineCap='butt';
 ctx.globalCompositeOperation='lighter';gl(cx+f*19,cy-.6,13,'#7DD96A',.22*pu);
+if(shot<.12)gl(cx+f*35,cy-1.2,26,'#E8FFB0',.9*(1-shot/.12));
 ctx.globalCompositeOperation='source-over';
 // Hand over the grip.
 ctx.fillStyle='#3a2a18';ctx.beginPath();ctx.arc(cx+f*3.4,cy+2.6,3.3,0,TAU);ctx.fill();
@@ -2033,6 +2046,12 @@ for(const l of G.lp){gl(l.x,l.y,l.f?30:20,'#7dff8a');ctx.fillStyle=l.f?'#f0fff0'
 for(const b of G.pr)gl(b.x,b.y,b.r*(b.cm?2.4:3.2),b.c,b.cm?.72:1);
 ctx.globalCompositeOperation='source-over';
 for(const b of G.pr){if(b.cm){comet(b,tm);continue}
+if(b.k==='vol'){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));
+ ctx.globalCompositeOperation='lighter';const tg=ctx.createLinearGradient(0,0,-36,0);tg.addColorStop(0,'rgba(125,217,106,.65)');tg.addColorStop(1,'rgba(125,217,106,0)');
+ ctx.fillStyle=tg;ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(-36,0);ctx.lineTo(0,2);ctx.fill();ctx.globalCompositeOperation='source-over';
+ ctx.strokeStyle='#cdbf92';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-15,0);ctx.lineTo(0,0);ctx.stroke();
+ ctx.fillStyle='#dfe8dc';ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-.6,-2.4);ctx.lineTo(-.6,2.4);ctx.fill();
+ ctx.fillStyle='#7DD96A';ctx.beginPath();ctx.moveTo(-15,0);ctx.lineTo(-18.6,-2.8);ctx.lineTo(-18.8,2.4);ctx.fill();ctx.restore();continue}
 ctx.fillStyle=b.c;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill();
 ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(b.x-b.r*.25,b.y-b.r*.25,b.r*.4,0,TAU);ctx.fill()}
 // Enemy arrows: a solid wooden shaft, not a glow, so they never read as the

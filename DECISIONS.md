@@ -899,6 +899,8 @@ Three glyphs do not fit where one did, so every icon is now drawn through `icon(
 
 Checked: reward card, skill bar. Not looked at in this change: the Developer panel rows and the glossary at the new size (they use the same helper).
 
+*Reversed in part by [D102](DECISIONS.md#d102-volley-the-rangers-first-spell): the bow icon is back, for Volley only.*
+
 ## D67: Quillbacks harder on Hard and Impossible
 
 Asked for by the user from play: Quillbacks are too easy to read and dodge on the upper tiers. Three changes, **Easy untouched**, all in the `DIFFS` rows as D1 requires, never in the `ARC` baseline:
@@ -1471,3 +1473,29 @@ On a small window the curse is close to nothing, and on a large one it is severe
 **Tested** (headless, no page errors): the class list shows three cards with the Ranger's drawn; selecting him disables Begin Run and Enter does nothing; a developer run as the Ranger reports `cls:'ranger'` and draws him with the green aura; the Elementalist still draws as before.
 
 **Not done.** His spells, passives and tags (the player is designing them), a damage spell to make him playable, and any change to the shared upgrades' wording.
+
+## D102: Volley, the Ranger's first spell
+
+**What was asked.** The player designed the Ranger's first ability on the ability form: a fan of crossbow bolts, a Ranger-only damage spell, with two rank-5 paths. I reviewed it, listed what was vague, and the player answered. The decisions below are theirs unless marked as mine.
+
+**The spell.** Fires toward the cursor on a **1.6s** cooldown (1.36s at rank 5, like every spell), *whether or not a target is there*, as Fireball does. Bolts per volley by rank: **3, 3, 4, 4, 5**. Damage per bolt: **18, 21, 24, 27, 30**. The fan is a fixed **50°** and does not widen with rank. A bolt flies for as far as an enemy arrow does (780 px, `ARC.reach`), hits one foe and stops, and is stopped by trees, rocks and logs. **Several bolts may hit the same foe**: the player wanted a spell that was poor against a single target, noticed this undoes it up close, and chose to accept it for now and revisit it later.
+
+**Damage.** The first draft had 13, 16, 19, 22, 25 per bolt. Measured by hand, a volley at rank 1 was about 24 DPS if every bolt landed, against Chain Lightning's 56 and a Frost Cone's 20 per foe, and the slow cooldown means every bolt has to carry more. The player asked for **+5 per bolt at every rank** and to see where it lands: rank 1 is now about 34 DPS if all three hit, rank 5 about 110, and Barrage about 176. **Nothing has been measured in play yet**, and a bolt that misses is wasted, so the real figures are lower.
+
+**Forks.** **Barrage**: eight bolts instead of five at the same damage each. **Impale**: each bolt passes through two foes and stops in the third, full damage on all three, still stopped by scenery. Impale can hit up to three foes per bolt along a line, so it may outscale Barrage in a crowd; that is a thing to measure, not a conclusion.
+
+**Names and icon.** The spell is *Volley*. **Barrage is also the name of Arcane Missile's first fork**, and the player kept the name for the Ranger's. The two are separate rows with separate ids (`barrage` and `multi`), but a player reading a run export or a glossary can find the same word twice; renaming either would be one line. The rank-5 name, *Iron Hail* (mine, the player left it to me), is never shown because the spell forks. The colour is the Ranger's green `#7DD96A` (the first draft's near-black `#1C1107` would vanish against the forest) and the icon is 🏹 (there is no crossbow emoji).
+
+**The bow icon.** D66 retired 🏹 because "a bow suggested arrows, which the game has other uses for": the Quillback. The audit had a blacklist entry for it. **That reasoning is set aside here**: the Ranger carries a crossbow and the spell's own bolts are drawn to be unlike an enemy arrow, so a bow icon on this one card was judged to be worth it. The blacklist keeps the military helmet and drops the bow. D66 itself stays as written.
+
+**How a bolt looks.** Small and bolt-shaped: a pale shaft, a steel tip, green fletching and a short green trail. Enemy arrows are solid brown shafts with no glow (the comment in the draw code says why), so the two are told apart by the glow and the tip. No impact effect, no sound.
+
+**The crossbow animates.** `p.shot` counts seconds since the last volley and `drawRanger` reads it: a recoil for the first third of a second, a slack string and a flash for the first eighth, then a reload before the bolt is drawn again. This is the mock-up's animation with nothing added.
+
+**Interactions.** Everything shared applies: Arcane Power and Quick Cast, crits (each bolt rolls its own), Crystal Edge, Eviscerate and the rest. An Echo of the Caster image fires its own volley with its own fan. The Ranger can now be played: Volley is a damage spell tagged to him, which is the rule D98 set for a class to be playable, and his first pick can only be Volley. Mirror Image is the Elementalist's.
+
+**Tested** (headless, no page errors): the Ranger's Begin Run appears and the first pick offers only Volley; three bolts in a 50.0° fan at 18 damage; the table above at every rank; Barrage fires eight; Impale bolts carry three hits and, with four foes in a line, hit the first three and not the fourth; a bolt that reaches a tree stops at its trunk and one in the open flies 784 px; the rank-5 cooldown is 1.36s.
+
+**Left for the player.** Balance in real play, the Ranger's passives and artifacts, and whether the same-target hit rule should change.
+
+**Reversal noted:** D101 said the Ranger could not be played until he had a damage spell. He now has one.

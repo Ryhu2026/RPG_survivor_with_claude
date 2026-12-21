@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. **All nine fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
+What rank 5 *does* depends on the spell. **All ten fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -14,9 +14,9 @@ Run details, on the end screen, reports what each spell actually dealt in a run,
 
 ## Damage spells
 
-Only these five can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
+Only these six can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
 
-Three of them cast on a cooldown and aim at the cursor (Fireball, Chain Lightning, Arcane Missile). Frost Cone is a permanent aura held toward the cursor, and Thorn Wreath orbits you with no aiming at all.
+Four of them cast on a cooldown and aim at the cursor (Fireball, Chain Lightning, Arcane Missile, Volley). Frost Cone is a permanent aura held toward the cursor, and Thorn Wreath orbits you with no aiming at all.
 
 ### Fireball — Common
 Forks at rank 5.
@@ -109,6 +109,28 @@ Rank 5 forks:
 **Thornburst** widens the resting ring by **30%** the moment it is taken (orbit radius 90 becomes 117 at rank 5), so foes are cut before they reach you. Every tenth hit then flings the ring outwards in a 0.55s sweep that always peaks at **207**, the same reach as before the widening, which is 1.77× the new resting radius rather than 2.3×. That ceiling is deliberate: the Quillback stands at 300, outside every aura. During the sweep the leaves are larger, their hit radius grows from 11 to 17, and the re-hit timer drops from 0.4s to 0.16s, so the pass connects with everything it crosses. The ring is not widened to Blizzard's 195: a ring that large thins seven leaves out so far that damage collapses ([D82](DECISIONS.md#d82-both-wreath-forks-now-answer-the-risk-of-standing-in-the-crowd)).
 
 **Bramble Tithe** restores **0.3% of your maximum health** on every thorn hit that damages a foe, so it scales with Vitality. A hit on a foe that took no damage (a warded one) restores nothing, and healing stops at full health. It is credited on the end screen under Healing as *Bramble Tithe*. It replaces the earlier +20% XP bonus, and it is not a reason to stand still: against a crowd it repays roughly half to nine-tenths of the extra damage the wreath takes, never all of it.
+
+### Volley — Common
+Forks at rank 5. **Ranger only** ([D102](DECISIONS.md#d102-volley-the-rangers-first-spell)).
+
+A fan of crossbow bolts loosed toward the cursor, whether or not anything stands there, as Fireball does. The fan is a fixed **50°** whatever the rank and the bolts are spread evenly across it, so more bolts means a denser fan, not a wider one. A bolt flies at 420 px/s for as far as an enemy arrow does (780 px), hits **one** foe and stops, and is also stopped by trees, rocks and logs. Several bolts may strike the same foe, so Volley is stronger up close than at range. The bolt is drawn small and shaped: a pale shaft, a steel tip, green fletching and a short green trail, solid so that it is never mistaken for a Quillback's brown arrow. The Ranger's crossbow recoils on each volley, the string goes slack, and he reloads before the next; there is no other effect on firing or landing, and no sound.
+
+| Rank | Damage per bolt | Bolts |
+|---|---|---|
+| 1 | 18 | 3 |
+| 2 | 21 | 3 |
+| 3 | 24 | 4 |
+| 4 | 27 | 4 |
+| 5 | 30 | 5 |
+
+Base cooldown 1.6s, 1.36s at rank 5. Arcane Power, Quick Cast and crits apply to every bolt (each bolt rolls its own crit), and an Echo of the Caster image fires its own volley. Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| **Barrage** | Eight bolts a volley instead of five, at the same damage each |
+| **Impale** | Each bolt passes through two foes and stops in the third, for full damage on all three; scenery still stops it |
+
+Barrage widens the damage across the fan; Impale reaches into a crowd, hitting up to three foes per bolt along a line. Both paths are credited to Volley in the run details, with the path named beside it. Its card text reads "Fires a fan of bolts toward your cursor" at rank 1. Its rank 5 name, *Iron Hail*, is never shown, because it forks (every spell's second name is used only by a spell that does not).
 
 ## Active abilities
 
@@ -390,14 +412,14 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 
 ## Classes and tags
 
-Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn and selectable but owns nothing yet and so cannot be played until his first damage spell is tagged to him ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
+Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns one spell so far, **Volley**, a damage spell, which is what lets him be played ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
 
 **Choosing.** **Start Game** on the title (or Enter) opens the **Start Game screen**, and its **Class** tab is the first of three (then Name and Difficulty). It shows each class with its description and how many spells it owns. Click a class, or press Left or Right, then **Begin Run** or Enter; Esc or **Back** returns to the title. The choice is kept between visits. A class can be played only if it owns a **damage spell**, because the first pick offers only those: the Empty Class owns none, so its card says *Cannot be played yet* and it has no Begin button. In the **Developer Panel** the class row comes first; the spell, passive and artifact lists show only what that class can be offered, switching class drops any pick the new class could not have, and *Max everything* maxes only those, so a developer run as the Empty Class has Arcane Shield, Blink, the passives and the artifacts.
 
 | Tag | Upgrades |
 |---|---|
 | Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image |
-| Ranger | none yet |
+| Ranger | Volley |
 | Shared | Arcane Shield, Blink; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
 
 These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. Shrines and potions have no tag: they are not offered as upgrades.
@@ -406,7 +428,7 @@ These are first assignments, made by me and not yet reviewed: they are one line 
 
 Upgrades come from level-ups, treasure chests — found in the world, or dropped by a slain elite where it fell — and a bonus power every 5 minutes. An elite's chest is an ordinary one: it waits on the ground, so claiming it is a second decision, taken on the most dangerous patch of the map ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)).
 
-The opening choice is restricted to the five damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
+The opening choice is restricted to the six damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
 
 | Tier | Chance | Border |
 |---|---|---|
