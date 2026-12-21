@@ -298,7 +298,7 @@ const M=[
  ['classes: nothing is ever class-restricted', s=>s.replace("return g==='shared'||g===c};","return true};")],
  ['classes: a spell has no tag', s=>s.replace("grav:'elementalist',missile:'elementalist',","missile:'elementalist',")],
  ['classes: a passive has a tag for a class that does not exist', s=>s.replace("armor:'shared'},\nar:","armor:'wizard'},\nar:")],
- ['classes: the player has no class', s=>s.replace("asu:0,cls:curCls,face:1","asu:0,face:1")],
+ ['classes: the player has no class', s=>s.replace("shot:99,cls:curCls,face:1","shot:99,face:1")],
  ['classes: the export forgets the class', s=>s.replace("v:1,cls:p.cls,diff:","v:1,diff:")],
  // --- The Shrine of Ascension (D94): each deletes behaviour rather than changing a number.
  ['ascension: gems that land do not fill the bar', s=>s.replace("p.xp+=v;asFill(v);G.st.xp+=v;","p.xp+=v;G.st.xp+=v;")],
