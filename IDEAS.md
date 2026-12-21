@@ -38,9 +38,9 @@ Worth doing before any balance change that depends on reading those numbers.
 
 ## More classes
 
-The tags and the class table exist ([D97](DECISIONS.md#d97-classes-and-tags)); no second class does. What it would take, found while tagging:
+The tags and the class table exist ([D97](DECISIONS.md#d97-classes-and-tags)); the Ranger exists as a drawn class with no powers ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class)); no class but the Elementalist can be played. What it would take, found while tagging:
 - **A first-pick pool.** The opening choice offers only damage spells (`DMGSP`) and the class's own tagged spells. A class with no damage spell tagged to it would be offered an empty first screen, so each class needs at least one.
-- **A model, art and text per class.** The Start Game screen's Class tab shows an emoji; a real class needs a drawn character, and the world and game screens draw only the Elementalist.
+- **Art and text per class.** The Elementalist and the Ranger are drawn (`drawChar` picks by class); a third class needs its own drawing, and the Empty Class still shows a question mark.
 - **Fork text and artwork per class.** Forks follow their spell's tag, so a shared spell offers the same forks to every class.
 - **Wording.** *Arcane Power* and *Quick Cast* speak of spells.
 - **The dev panel and the documents** list every upgrade, whatever the class.

@@ -252,7 +252,8 @@ for(const k in ART)RAR[k]='a';
 // Classes (D97). Every spell, passive and artifact carries a tag: a class id (only that class is offered it) or
 // 'shared' (every class is). Forks belong to the spell they fork from. The Elementalist is the
 // player character; a new class is a row in CLASSES, its own tagged upgrades, and a player whose p.cls is its id.
-const CLASSES={elementalist:{n:'Elementalist',ic:'\u{1F52E}',c:'#B38CFF',d:'The Elementalist, master of fire, frost, nature and lightning'},
+const CLASSES={elementalist:{n:'Elementalist',ic:'\u{1F52E}',c:'#B38CFF',art:1,d:'The Elementalist, master of fire, frost, nature and lightning'},
+ranger:{n:'Ranger',ic:'\u{1F33F}',c:'#7DD96A',art:1,d:'The Ranger, a hunter of the deep wood who never misses twice'},
 empty:{n:'Empty Class',ic:'\u2754',c:'#9AA3AD',d:'A placeholder with no spells of its own. It cannot be played yet.'}},CLS0='elementalist';
 // The class the next run is played as, chosen on the class screen (D98) and kept between visits. A class can be
 // played only if it has a damage spell of its own, because the first pick offers nothing else.
@@ -1773,11 +1774,97 @@ for(let i=1;i<4;i++){ctx.moveTo(bx+bw*i/4,by);ctx.lineTo(bx+bw*i/4,by+7)}ctx.str
 if(e.af){ctx.textAlign='center';ctx.font='700 11px '+FN;
 ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillText(AFI(e)+' '+AFN(e),e.x+1,by-4);
 ctx.fillStyle=ac;ctx.fillText(AFI(e)+' '+AFN(e),e.x,by-5)}}}
+// --- Player character: the Ranger (D101). ---
+// A hooded hunter in an olive hat with a cream feather, a quiver on his back and a crossbow with red-orange limbs.
+// Built like the Elementalist: flat vector shapes, a dark face with two lit eyes, a slow pulse. The colours were
+// chosen by the player (hat #768705, crossbow limbs #d93d09) from the mock-up.
+function drawRanger(p,t){const f=p.face,X=p.x,Y=p.y,y=Y+Math.sin(t*3)*1.6,pu=.72+.28*Math.sin(t*2.6);
+const rc=0,loaded=1,slack=0;   // loaded and still: abilities will drive these when the Ranger gets any
+ctx.fillStyle='rgba(8,24,10,.34)';ctx.beginPath();ctx.ellipse(X,Y+24,16,5,0,0,TAU);ctx.fill();
+// Cloak tail, trailing behind.
+ctx.fillStyle='#1f4a2a';ctx.beginPath();ctx.moveTo(X-f*8,y-27);
+ctx.quadraticCurveTo(X-f*26,y-16,X-f*20,y+15);ctx.lineTo(X-f*12,y+11);ctx.quadraticCurveTo(X-f*16,y-8,X-f*6,y-14);ctx.fill();
+ctx.fillStyle='#2f6a3a';ctx.beginPath();ctx.moveTo(X-f*8,y-27);
+ctx.quadraticCurveTo(X-f*20,y-18,X-f*16,y-2);ctx.quadraticCurveTo(X-f*13,y-12,X-f*6,y-15);ctx.fill();
+// Quiver on the back, bolts showing.
+ctx.fillStyle='#4a3420';ctx.beginPath();ctx.moveTo(X-f*7,y-10);ctx.lineTo(X-f*13,y-23);ctx.lineTo(X-f*17,y-21);ctx.lineTo(X-f*11,y-6);ctx.fill();
+ctx.fillStyle='#6b4e31';ctx.beginPath();ctx.moveTo(X-f*7,y-10);ctx.lineTo(X-f*13,y-23);ctx.lineTo(X-f*14.5,y-22.4);ctx.lineTo(X-f*9,y-8);ctx.fill();
+ctx.lineWidth=1.3;ctx.lineCap='round';
+[[-13.5,-25,-12.4,-31],[-15.4,-24.4,-16.6,-30],[-12,-24.6,-9.6,-29]].forEach(([a,b,c,d],i)=>{
+ ctx.strokeStyle='#b9a878';ctx.beginPath();ctx.moveTo(X+f*a,y+b);ctx.lineTo(X+f*c,y+d);ctx.stroke();
+ ctx.fillStyle=i===1?'#e8dfc0':'#7DD96A';ctx.beginPath();ctx.moveTo(X+f*c,y+d);ctx.lineTo(X+f*c+f*2.2,y+d-1.4);ctx.lineTo(X+f*c+f*.4,y+d+3);ctx.fill()});
+ctx.lineCap='butt';
+// Legs and boots.
+ctx.fillStyle='#3b2d1c';ctx.fillRect(X-7,y+9,5.4,12);ctx.fillRect(X+1.6,y+9,5.4,12);
+ctx.fillStyle='#21160c';ctx.beginPath();ctx.ellipse(X-4.3,y+21.5,4.6,2.6,0,0,TAU);ctx.ellipse(X+4.3,y+21.5,4.6,2.6,0,0,TAU);ctx.fill();
+// Tunic, short and flared.
+ctx.fillStyle='#2f6a3a';ctx.beginPath();ctx.moveTo(X-9,y-12);ctx.lineTo(X+9,y-12);
+ctx.quadraticCurveTo(X+14,y,X+13,y+12);ctx.lineTo(X-13,y+12);ctx.quadraticCurveTo(X-14,y,X-9,y-12);ctx.fill();
+ctx.fillStyle='#3f8a4b';ctx.beginPath();ctx.moveTo(X-4,y-12);ctx.lineTo(X+4,y-12);
+ctx.quadraticCurveTo(X+7,y,X+6,y+12);ctx.lineTo(X-6,y+12);ctx.quadraticCurveTo(X-7,y,X-4,y-12);ctx.fill();
+ctx.fillStyle='rgba(8,30,12,.5)';ctx.beginPath();ctx.moveTo(X-13,y+12);ctx.lineTo(X+13,y+12);ctx.lineTo(X+12,y+8);ctx.lineTo(X-12,y+8);ctx.fill();
+// Belt and buckle.
+ctx.fillStyle='#5a4229';ctx.fillRect(X-11,y-1,22,3.2);ctx.fillStyle='#E8C97A';ctx.fillRect(X-1.8,y-1.6,3.6,4.4);
+// Leaf marks along the hem, glowing like the Elementalist's runes.
+ctx.globalCompositeOperation='lighter';ctx.fillStyle='#9BE07A';ctx.globalAlpha=.5+.35*pu;
+for(let i=-3;i<=3;i++){const lx=X+i*3.6;ctx.beginPath();ctx.moveTo(lx,y+8.4);ctx.lineTo(lx+1.5,y+11.2);ctx.lineTo(lx-1.5,y+11.2);ctx.fill()}
+ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+// Mantle over the shoulders.
+ctx.fillStyle='#3a7a45';ctx.beginPath();ctx.ellipse(X,y-14,13,6.6,0,0,TAU);ctx.fill();
+ctx.fillStyle='#E8C97A';ctx.beginPath();ctx.arc(X-f*1,y-11.4,1.7,0,TAU);ctx.fill();
+// Face: a shadow under the brim with two lit eyes.
+ctx.fillStyle='#0d170e';ctx.beginPath();ctx.ellipse(X+f*2.4,y-20.5,6.6,7.4,0,0,TAU);ctx.fill();
+ctx.globalCompositeOperation='lighter';
+gl(X+f*0.2,y-19.8,8,'#FFD36E',.5*pu);gl(X+f*4.8,y-19.8,8,'#FFD36E',.5*pu);
+ctx.globalCompositeOperation='source-over';
+ctx.fillStyle='#FFF0B0';ctx.beginPath();ctx.ellipse(X+f*0.2,y-19.8,1.4,2,0,0,TAU);ctx.fill();
+ctx.beginPath();ctx.ellipse(X+f*4.8,y-19.8,1.4,2,0,0,TAU);ctx.fill();
+// Hat: crown, band, wide brim, and a slim feather.
+ctx.fillStyle='#768705';ctx.beginPath();ctx.moveTo(X-9,y-27);ctx.quadraticCurveTo(X-10,y-39.5,X+f*2,y-40.5);ctx.quadraticCurveTo(X+11,y-39.5,X+9,y-27);ctx.fill();
+ctx.fillStyle='#97ab12';ctx.beginPath();ctx.moveTo(X-1,y-27.5);ctx.quadraticCurveTo(X-1,y-38.5,X+f*2,y-40.5);ctx.quadraticCurveTo(X+10,y-38.5,X+9,y-27.5);ctx.fill();
+ctx.fillStyle='#5a4229';ctx.fillRect(X-9.4,y-31.6,18.8,3.6);
+ctx.fillStyle='#E8C97A';ctx.fillRect(X+f*3.6-1.2,y-32,2.4,4.4);
+ctx.fillStyle='#4c5903';ctx.beginPath();ctx.ellipse(X+f*1,y-26.2,17.5,4.8,-.05*f,0,TAU);ctx.fill();
+ctx.fillStyle='#768705';ctx.beginPath();ctx.ellipse(X+f*1,y-27,17.5,4.4,-.05*f,0,TAU);ctx.fill();
+ctx.fillStyle='#97ab12';ctx.beginPath();ctx.ellipse(X+f*1,y-27.8,14,2.4,-.05*f,Math.PI,TAU);ctx.fill();
+// Feather: tucked in the band, sticking up and back.
+const fx=X-f*5,fy=y-31;
+ctx.fillStyle='#e8dfc0';ctx.beginPath();ctx.moveTo(fx,fy);ctx.quadraticCurveTo(fx-f*9,fy-8,fx-f*7,fy-17);ctx.quadraticCurveTo(fx-f*1.5,fy-11,fx+f*1.2,fy-.5);ctx.fill();
+ctx.fillStyle='#9BE07A';ctx.beginPath();ctx.moveTo(fx-f*4.4,fy-9);ctx.quadraticCurveTo(fx-f*6,fy-13,fx-f*7,fy-17);ctx.quadraticCurveTo(fx-f*3.2,fy-12.5,fx-f*2.2,fy-8);ctx.fill();
+ctx.strokeStyle='#a8975e';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(fx,fy);ctx.quadraticCurveTo(fx-f*6,fy-8,fx-f*7,fy-16.5);ctx.stroke();
+// Arm toward the target.
+const hx=X+f*(17-rc),hy=y-5;
+ctx.fillStyle='#24502e';ctx.beginPath();ctx.moveTo(X+f*6,y-12);ctx.quadraticCurveTo(X+f*15,y-11,hx+f*1,hy-2);
+ctx.lineTo(hx-f*1,hy+3);ctx.quadraticCurveTo(X+f*10,y-2,X+f*4,y-5);ctx.fill();
+// Crossbow: stock, prod, string, bolt.
+const cx=X+f*(13-rc),cy=y-6;
+ctx.lineCap='round';
+ctx.strokeStyle='#2e1f10';ctx.lineWidth=4.4;ctx.beginPath();ctx.moveTo(cx-f*5,cy+2);ctx.lineTo(cx+f*19,cy-.6);ctx.stroke();
+ctx.strokeStyle='#7a5a36';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(cx-f*5,cy+1.4);ctx.lineTo(cx+f*19,cy-1.2);ctx.stroke();
+const tx=cx+f*17,tt=cy-9.5,tb=cy+8.4;
+ctx.strokeStyle='#2e1f10';ctx.lineWidth=4.2;ctx.beginPath();ctx.moveTo(tx-f*2,tt);ctx.quadraticCurveTo(tx+f*5,cy-.6,tx-f*2,tb);ctx.stroke();
+ctx.strokeStyle='#d93d09';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(tx-f*2,tt);ctx.quadraticCurveTo(tx+f*5,cy-.6,tx-f*2,tb);ctx.stroke();
+ctx.fillStyle='#E8C97A';ctx.fillRect(cx+f*17-1.2,cy-2.6,2.4,4);
+ctx.strokeStyle='#e8dfc0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(tx-f*2,tt);
+if(slack)ctx.lineTo(tx+f*1,cy-.8);else ctx.lineTo(cx+f*(loaded?10:13),cy-.6);
+ctx.lineTo(tx-f*2,tb);ctx.stroke();
+if(loaded&&!slack){
+ ctx.strokeStyle='#cdbf92';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(cx+f*10,cy-.7);ctx.lineTo(cx+f*29,cy-1.1);ctx.stroke();
+ ctx.fillStyle='#7DD96A';ctx.beginPath();ctx.moveTo(cx+f*10,cy-.7);ctx.lineTo(cx+f*13,cy-3.2);ctx.lineTo(cx+f*13.2,cy+1.5);ctx.fill();
+ ctx.fillStyle='#dfe8dc';ctx.beginPath();ctx.moveTo(cx+f*34,cy-1.2);ctx.lineTo(cx+f*28.6,cy-3.2);ctx.lineTo(cx+f*28.6,cy+.9);ctx.fill();
+ ctx.globalCompositeOperation='lighter';gl(cx+f*32,cy-1.2,9,'#7DD96A',.5*pu);ctx.globalCompositeOperation='source-over'}
+ctx.lineCap='butt';
+ctx.globalCompositeOperation='lighter';gl(cx+f*19,cy-.6,13,'#7DD96A',.22*pu);
+ctx.globalCompositeOperation='source-over';
+// Hand over the grip.
+ctx.fillStyle='#3a2a18';ctx.beginPath();ctx.arc(cx+f*3.4,cy+2.6,3.3,0,TAU);ctx.fill();
+ctx.fillStyle='#4a3420';ctx.beginPath();ctx.arc(cx+f*3,cy+2.2,2,0,TAU);ctx.fill()}
 // --- Player character: the Elementalist. ---
 // Purple robe, hood empty but for two lit eyes, cyan runes along the hem and
 // cuff, dark staff topped with a magenta crystal. Drawn as vector shapes so it
 // sits with the trees, rocks and foes rather than reading as pixel art.
-function drawChar(p,t){const f=p.face,X=p.x,y=p.y+Math.sin(t*3)*1.6,pu=.72+.28*Math.sin(t*2.6);
+function drawChar(p,t){if(p.cls==='ranger')return drawRanger(p,t);
+const f=p.face,X=p.x,y=p.y+Math.sin(t*3)*1.6,pu=.72+.28*Math.sin(t*2.6);
 ctx.fillStyle='rgba(8,24,10,.34)';ctx.beginPath();ctx.ellipse(X,p.y+24,16,5,0,0,TAU);ctx.fill();
 // Staff.
 const bx=X+f*20,gx=bx+f*3,gy=y-28;
@@ -1865,7 +1952,7 @@ poly([[x+w,sy],[x,by],[x+tw*.2,ty]],P.l);
 poly([[x-tw,ty],[x+tw,ty],[x+tw*.55,sy],[x-tw*.55,sy]],P.l);
 poly([[x-tw,ty],[x,ty],[x-tw*.2,sy],[x-tw*.7,sy]],P.g)}
 function drawPlayer(){const p=G.p,t=performance.now()/1000;
-ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,p.glass?'#9ef1ff':'#8a6bff',.45);
+ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,p.glass?'#9ef1ff':p.cls==='ranger'?'#6bd86a':'#8a6bff',.45);
 ctx.globalCompositeOperation='source-over';
 if(p.asu>0){ctx.globalCompositeOperation='lighter';gl(p.x,p.y,92,'#FFD36E',.3+.1*Math.sin(t*8));
  for(let i=0;i<5;i++){const q=(t*.9+i*.2)%1;gl(p.x+Math.sin(t*2+i*2.1)*20,p.y+18-q*58,7,'#FFE9A8',(1-q)*.8)}
@@ -2416,10 +2503,11 @@ const hd=[['Class','Your class decides which powers can appear.'],['Name','Who w
 ctx.textAlign='left';ctx.font='700 '+Math.round(26*S0)+'px '+F;ctx.fillStyle='#E8C97A';ctx.fillText(hd[0],rx,py+pad+Math.round(26*S0));
 ctx.font='italic '+Math.round(15*S0)+'px '+F;ctx.fillStyle='#BFD3A8';ctx.fillText(hd[1],rx,py+pad+Math.round(50*S0));
 const y0=py+pad+Math.round(70*S0);
-if(setTab===0){const ih=Math.round(Math.min(104,(rh-70*S0-12)/2));
+if(setTab===0){const nc=Object.keys(CLASSES).length,ih=Math.round(Math.min(104,(rh-70*S0-12*(nc-1))/nc));
  Object.keys(CLASSES).forEach((id,i)=>{const c=CLASSES[id],y=y0+i*(ih+12),on=id===curCls,b={x:rx,y,w:rw,h:ih,id};clsBox.push(b);
   plaque(rx,y,rw,ih,{seed:60+i*40,acc:c.c,lit:on||hit(b),thorn:11,spine:i===0,top:'#5E4429',bot:'#33230f'});
-  icon(c.ic,rx+ih*.5,y+ih*.5,Math.round(44*S0),'center',ih*.7);
+  if(c.art){ctx.save();ctx.translate(rx+ih*.42,y+ih*.6);ctx.scale(ih/84,ih/84);drawChar({face:1,x:0,y:0,cls:id},tt);ctx.restore()}
+  else icon(c.ic,rx+ih*.5,y+ih*.5,Math.round(44*S0),'center',ih*.7);
   ctx.textAlign='left';ctx.font='700 '+Math.round(23*S0)+'px '+F;ctx.fillStyle=on?'#FFF6DF':'rgba(255,246,223,.75)';
   if(on){ctx.shadowColor=c.c;ctx.shadowBlur=14}ctx.fillText(c.n,rx+ih,y+ih*.33);ctx.shadowBlur=0;
   ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#CFE3B8';wrap(c.d,rx+ih,y+ih*.5,rw-ih-60,Math.round(18*S0));

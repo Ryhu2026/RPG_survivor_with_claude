@@ -1456,3 +1456,18 @@ On a small window the curse is close to nothing, and on a large one it is severe
 **Tested** (headless, real keys and clicks, no page errors): the five buttons exist and a bare click does nothing; Start Game and Enter open the Class tab; typing, Backspace, the 14-character cap and bad-character filter; Tab, Up and Down move tabs; Left and Right change difficulty and class; clicking a difficulty and a class selects it; Enter on the Empty Class does nothing and `clsGo` is null; Back and Esc return; Begin Run starts a run and saves name, difficulty and class.
 
 **Not done.** The prototypes (steps and single panel) stay in the design artifact for a later look; nothing of them is in the game. A first-run hint that opens on the Name tab was considered and left out.
+
+## D101: The Ranger is drawn, and is a class
+
+**What was asked.** A second playable-to-be class in the Elementalist's style: a Ranger, green, a hat with a slight feather, and a **crossbow** rather than a bow so he does not look like the usual archer. It was mocked up outside the game first (a drawing page with the Elementalist beside him, a fire animation, a class card), the player chose two colours on it (hat `#768705`, crossbow limbs `#d93d09`), and then asked for the design to go into the code while he works out the abilities.
+
+**What was built.**
+- `drawRanger(p,t)`, same construction as the Elementalist: flat vector shapes, a dark face under the brim with two lit amber eyes, a slow pulse, glowing leaf marks along the hem where the Elementalist has runes, a quiver on his back, a cream feather tipped green, an olive hat, a crossbow with red-orange limbs and a green-tipped bolt loaded. `drawChar` hands off to it when `p.cls==='ranger'`; the aura under the player is green for him.
+- `CLASSES.ranger` (🌿, `#7DD96A`, *The Ranger, a hunter of the deep wood who never misses twice*; the description is my placeholder). It owns no tagged upgrades, so by the D98 rule it is not playable: the card says *Cannot be played yet* and Begin Run is disabled. A developer run as the Ranger starts (the deliberate gap of D98) and shows him in the world.
+- **Class cards draw the character** instead of an emoji for classes marked `art` (the Elementalist and the Ranger); the Empty Class keeps its question mark. The card height now divides by the number of classes, so three fit.
+
+**Held back on purpose.** The mock-up's shot animation (recoil, muzzle flash, a bolt in flight) is not in the game: the Ranger has no ability to drive it, and the loaded pose is drawn still. `drawRanger` keeps `rc`, `loaded` and `slack` as constants, so an ability can drive them later.
+
+**Tested** (headless, no page errors): the class list shows three cards with the Ranger's drawn; selecting him disables Begin Run and Enter does nothing; a developer run as the Ranger reports `cls:'ranger'` and draws him with the green aura; the Elementalist still draws as before.
+
+**Not done.** His spells, passives and tags (the player is designing them), a damage spell to make him playable, and any change to the shared upgrades' wording.
