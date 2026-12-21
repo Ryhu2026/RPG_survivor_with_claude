@@ -1499,3 +1499,17 @@ On a small window the curse is close to nothing, and on a large one it is severe
 **Left for the player.** Balance in real play, the Ranger's passives and artifacts, and whether the same-target hit rule should change.
 
 **Reversal noted:** D101 said the Ranger could not be played until he had a damage spell. He now has one.
+
+## D103: Volley tightened, no trail, a stake for Impale; Blink is the Elementalist's
+
+The player played D102's build and asked for four changes.
+
+**A narrower fan.** The fan goes from 50° to **30°** (`VLARC`). The player asked for "narrower" without a number; 30° is my pick, so the gap between neighbouring bolts at rank 1 (three bolts) falls from 25° to 15°, and at rank 5 (five bolts) from 12.5° to 7.5°. Under Barrage (eight bolts) it is about 4.3°, which is a dense sheet; at the 780 px reach that is about 59 px between bolts at the far end. **Not measured:** whether 30° leaves the spell too forgiving up close or too narrow to hit a crowd that is spread out; it is one constant to move. A tighter fan also makes it likelier that several bolts strike the same foe, which D102 allowed and flagged to revisit.
+
+**No trail.** The green additive trail is gone. Playtesting said the bolt did not need one, and that the green read as *magic* for a class that is meant to be physical. The bolt keeps its pale shaft, steel tip and green fletching, which are solid, not glowing. The risk D102 named, that a bolt could be mistaken for a Quillback's arrow, now rests on the tip and the fletching alone; unmeasured.
+
+**Impale's icon.** 📌 looked like a thumbtack. There is no stake emoji; I chose 🪵 (a length of wood), which is the nearest thing. Alternatives I rejected: 🗡️ (Eviscerate's icon), 🔱 (reads as water or the sea), 📍 (still a pin). It is a single character in `BR.volley` if the player prefers another.
+
+**Blink is the Elementalist's.** `TAG.sp.blink` goes from `shared` to `elementalist`. The player saw the Ranger offered Blink and judged that it did not fit him. Arcane Shield stays shared, as do every passive and artifact. Consequences: the Ranger is never offered Blink; the `Shift` key still exists but does nothing without the spell, as for any class that has not taken it; and the developer run as the Empty Class no longer has Blink (D98 said it did; the sentence under D98 is left as written and is superseded by this one). **Not decided:** whether the Ranger should have a movement spell of his own later.
+
+**Documents.** `SPELLS.md` (Volley text, Classes table, Blink heading, the Empty Class sentence), `REFERENCE.md` (`VLARC`). The audit now checks 30°, the stake icon, the absence of a trail and Blink's tag, each with a mutation.

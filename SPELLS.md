@@ -113,7 +113,7 @@ Rank 5 forks:
 ### Volley — Common
 Forks at rank 5. **Ranger only** ([D102](DECISIONS.md#d102-volley-the-rangers-first-spell)).
 
-A fan of crossbow bolts loosed toward the cursor, whether or not anything stands there, as Fireball does. The fan is a fixed **50°** whatever the rank and the bolts are spread evenly across it, so more bolts means a denser fan, not a wider one. A bolt flies at 420 px/s for as far as an enemy arrow does (780 px), hits **one** foe and stops, and is also stopped by trees, rocks and logs. Several bolts may strike the same foe, so Volley is stronger up close than at range. The bolt is drawn small and shaped: a pale shaft, a steel tip, green fletching and a short green trail, solid so that it is never mistaken for a Quillback's brown arrow. The Ranger's crossbow recoils on each volley, the string goes slack, and he reloads before the next; there is no other effect on firing or landing, and no sound.
+A fan of crossbow bolts loosed toward the cursor, whether or not anything stands there, as Fireball does. The fan is a fixed **30°** whatever the rank and the bolts are spread evenly across it, so more bolts means a denser fan, not a wider one. A bolt flies at 420 px/s for as far as an enemy arrow does (780 px), hits **one** foe and stops, and is also stopped by trees, rocks and logs. Several bolts may strike the same foe, so Volley is stronger up close than at range. The bolt is drawn small and shaped: a pale shaft, a steel tip, green fletching and no trail, solid so that it is never mistaken for a Quillback's brown arrow. The Ranger's crossbow recoils on each volley, the string goes slack, and he reloads before the next; there is no other effect on firing or landing, and no sound.
 
 | Rank | Damage per bolt | Bolts |
 |---|---|---|
@@ -174,7 +174,7 @@ Bulwark reaches further than Nova and is the only way to buy space rather than t
 The old flat number is kept as a floor so the change is never a nerf against weak enemies, and the boss is capped so a ten-second cycle cannot out-damage a whole build. See [D50](DECISIONS.md#d50-aegis-nova-scaled-with-nothing).
 
 ### Blink — Uncommon
-Default `Shift`. Forks at rank 5.
+Default `Shift`. Forks at rank 5. **Elementalist only** ([D103](DECISIONS.md#d103-volley-tightened-no-trail-a-stake-for-impale-blink-is-the-elementalists)).
 
 A short teleport toward the cursor with a 3s cooldown at every rank, plus a brief moment of invulnerability on arrival. Collides with obstacles, so it will not put you inside a tree. **Neither path deals damage** — it is a mobility tool, and a damage rider on it was both weak and the wrong shape; see [D52](DECISIONS.md#d52-blink-forks-on-mobility-because-that-is-what-it-is).
 
@@ -414,13 +414,13 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 
 Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns one spell so far, **Volley**, a damage spell, which is what lets him be played ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
 
-**Choosing.** **Start Game** on the title (or Enter) opens the **Start Game screen**, and its **Class** tab is the first of three (then Name and Difficulty). It shows each class with its description and how many spells it owns. Click a class, or press Left or Right, then **Begin Run** or Enter; Esc or **Back** returns to the title. The choice is kept between visits. A class can be played only if it owns a **damage spell**, because the first pick offers only those: the Empty Class owns none, so its card says *Cannot be played yet* and it has no Begin button. In the **Developer Panel** the class row comes first; the spell, passive and artifact lists show only what that class can be offered, switching class drops any pick the new class could not have, and *Max everything* maxes only those, so a developer run as the Empty Class has Arcane Shield, Blink, the passives and the artifacts.
+**Choosing.** **Start Game** on the title (or Enter) opens the **Start Game screen**, and its **Class** tab is the first of three (then Name and Difficulty). It shows each class with its description and how many spells it owns. Click a class, or press Left or Right, then **Begin Run** or Enter; Esc or **Back** returns to the title. The choice is kept between visits. A class can be played only if it owns a **damage spell**, because the first pick offers only those: the Empty Class owns none, so its card says *Cannot be played yet* and it has no Begin button. In the **Developer Panel** the class row comes first; the spell, passive and artifact lists show only what that class can be offered, switching class drops any pick the new class could not have, and *Max everything* maxes only those, so a developer run as the Empty Class has Arcane Shield, the passives and the artifacts.
 
 | Tag | Upgrades |
 |---|---|
-| Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image |
+| Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image, Blink |
 | Ranger | Volley |
-| Shared | Arcane Shield, Blink; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
+| Shared | Arcane Shield; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
 
 These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. Shrines and potions have no tag: they are not offered as upgrades.
 
