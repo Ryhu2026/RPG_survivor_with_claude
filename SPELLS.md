@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. **All eleven fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
+What rank 5 *does* depends on the spell. **All fourteen fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -14,9 +14,9 @@ Run details, on the end screen, reports what each spell actually dealt in a run,
 
 ## Damage spells
 
-Only these six can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
+Only these eight can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
 
-Four of them cast on a cooldown and aim at the cursor (Fireball, Chain Lightning, Arcane Missile, Volley). Frost Cone is a permanent aura held toward the cursor, and Thorn Wreath orbits you with no aiming at all.
+Six of them cast on a cooldown: Fireball, Chain Lightning, Arcane Missile and Volley aim at the cursor, Arrow Rain lands on it, and Cloak and Dagger strikes whatever is nearest and needs no aiming. Frost Cone is a permanent aura held toward the cursor, and Thorn Wreath orbits you with no aiming at all.
 
 ### Fireball — Common
 Forks at rank 5.
@@ -132,13 +132,57 @@ Base cooldown 1.6s, 1.36s at rank 5. Arcane Power, Quick Cast and crits apply to
 
 Barrage widens the damage across the fan; Impale reaches into a crowd, hitting up to three foes per bolt along a line. Both paths are credited to Volley in the run details, with the path named beside it. Its card text reads "Fires a fan of bolts toward your cursor" at rank 1. Its rank 5 name, *Iron Hail*, is never shown, because it forks (every spell's second name is used only by a spell that does not).
 
+### Arrow Rain — Common
+Forks at rank 5. **Ranger only** ([D105](DECISIONS.md#d105-arrow-rain)).
+
+A volley of arrows called down on the cursor, the Ranger's counterpart to Fireball's meteors. A ring on the ground warns of it for **0.7s**; then shafts drop out of the sky into the circle and every foe inside takes the damage once, and a few arrows stay standing in the ground for a moment. It is physical: no blast, no glow, a puff of dust. Higher ranks add volleys, each landing 0.22s after the last, the first exactly on the cursor and the others up to 90 px from it, so a foe in the overlap takes several.
+
+| Rank | Damage per volley | Volleys | Radius |
+|---|---|---|---|
+| 1 | 30 | 1 | 76 |
+| 2 | 38 | 1 | 82 |
+| 3 | 46 | 2 | 88 |
+| 4 | 54 | 2 | 94 |
+| 5 | 62 | 3 | 100 |
+
+Base cooldown 2.8s, 2.38s at rank 5. Rank 5 forks (its rank 5 name, *Arrow Storm*, is never shown because the spell forks):
+
+| Path | Effect |
+|---|---|
+| 🐌 **Hobble** | Everything a volley hits is slowed to 45% of its speed for 2.5s |
+| 🩸 **Barbed Rain** | A foe a volley hits bleeds for 5s, losing 4% of its *current* health every 0.5s |
+
+Barbed Rain is Immolation's bleed: it scales with how tough the target is, cannot crit, cannot land a killing blow on its own, is refreshed rather than stacked by a second volley, and is credited to Arrow Rain. Bramblewrath does not bleed and, with Ironhide elites, is not slowed. Every volley still deals its damage to them.
+
+### Cloak and Dagger — Common
+Forks at rank 5. **Ranger only** ([D106](DECISIONS.md#d106-cloak-and-dagger)).
+
+A cloak of blades: each cast throws daggers from under the cloak, one at each of the nearest foes within **230 px**, nearest first. If there are fewer foes than daggers, the nearest takes the extra ones. A dagger lands the instant it is thrown and is drawn flying for a fraction of a second. If no foe is within reach it does not cast and **does not spend its cooldown**, so it strikes the moment one steps in. That makes it the close-range, protective spell: it kills what gets near, and it gets nothing from foes kept at a distance.
+
+| Rank | Damage per dagger | Daggers |
+|---|---|---|
+| 1 | 23 | 2 |
+| 2 | 28 | 2 |
+| 3 | 33 | 3 |
+| 4 | 38 | 3 |
+| 5 | 43 | 4 |
+
+Base cooldown 1.8s, 1.53s at rank 5. Rank 5 forks (its rank 5 name, *Dance of Blades*, is never shown because the spell forks):
+
+| Path | Effect |
+|---|---|
+| 🩹 **Lifetaker** | A dagger that deals the **killing blow** heals **1.5% of your maximum health**. A dagger that does not kill heals nothing |
+| 🏃 **Fleetfoot** | Every foe struck adds **4%** to your movement speed, up to **+50%**. All of it is lost 4s after the last strike |
+
+Both paths are credited to Cloak and Dagger in the run details; the healing shows under the spell's name in the healing column. Fleetfoot speeds only walking: Retreat's dash is not changed.
+
 ## Active abilities
 
 Triggered by the player. These stay as individual icons on the skill bar with their cooldown shading visible, and small pips under the character light up when one is ready.
 
 Second Heart borrows those pips even though nothing triggers it. It is the one artifact whose state cannot be read from the skill bar — the slot looks identical whether the life is still there or was spent ten minutes ago — so it gets a heart-shaped pip, lit while held and hollow once used, and its slot now reads "spent". It is **not** an active and stays in the Artifacts group; see [D41](DECISIONS.md#d41-second-heart-shows-whether-it-is-still-there).
 
-Blink (or Retreat, which shares its key), Mirror Image, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens, where the first is listed as *Blink / Retreat*. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
+Blink (or Retreat, which shares its key), Mirror Image (or Charged Shot, which shares its key), Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens, where the first is listed as *Blink / Retreat* and the second as *Mirror Image / Charged Shot*. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
 
 ### Arcane Shield — Uncommon
 Forks at rank 5.
@@ -228,6 +272,36 @@ Rank 5 forks on what the step leaves behind (its rank 5 name, *Lightstep*, is ne
 **Vanishing step.** Every foe on the screen when you step drops what it is doing and drifts in a random direction at **half speed** for half a second, marked with a small *?*. A foe that has lost you also deals no contact damage. Arrows and spit already loosed fly on regardless. Ironhide elites and Bramblewrath are not affected, as with every other control effect. The Ranger is drawn translucent and desaturated while it lasts.
 
 **Dangerous path.** A spike every **24 px** along the dash, the same spacing as a Scorcher's trail, so about fifteen at rank 5. A spike lasts **3s** and hurts any foe whose body touches it for **15 times Arcane Power**, which can crit and is boosted by Crystal Edge like any other hit. A foe takes at most one spike hit every **0.4s**, the tick the Scorcher's trail uses, however many spikes it stands on. Spikes hurt foes only. The damage is counted in the run statistics under **Retreat**, with the path named beside it. This is a damage rider on a mobility spell, which [D52](DECISIONS.md#d52-blink-forks-on-mobility-because-that-is-what-it-is) rejected for Blink; it is tried here on purpose, and D104 records what would make it wrong.
+
+### Charged Shot — Uncommon
+Default `Space`, the key Mirror Image uses. Forks at rank 5. **Ranger only** ([D107](DECISIONS.md#d107-charged-shot)). Never the opening pick, because nothing happens until the player holds the key.
+
+**Hold to charge, release to loose.** A ring fills around the Ranger and the crossbow draws back; he walks at **65%** speed while charging. Let go and a heavy bolt flies toward the cursor. How much it did depends on how full the ring was, from a tap (counted as 12%) to full (1.6s):
+
+| Charge | Damage | Reach | Foes pierced |
+|---|---|---|---|
+| a tap | 38% of full | 349 px | 1 |
+| half | 65% | 630 px | 2 |
+| full | 100% | 1000 px | 3 |
+
+Damage is full damage times (0.3 + 0.7 times the charge), reach is 260 + 740 times the charge, and foes pierced is 1 + two times the charge, rounded. Holding past full gives nothing more. The bolt is stopped by trees, rocks and logs. The cooldown starts when it is loosed: **1.0s**, 0.85s at rank 5, shortened by Quick Cast, and the key does nothing while it runs.
+
+| Rank | Full-charge damage |
+|---|---|
+| 1 | 165 |
+| 2 | 210 |
+| 3 | 255 |
+| 4 | 300 |
+| 5 | 345 |
+
+Rank 5 forks (its rank 5 name, *Dead Shot*, is never shown because the spell forks):
+
+| Path | Effect |
+|---|---|
+| ⏱️ **Quickdraw** | Full charge takes **0.9s** instead of 1.6s |
+| 👁️ **Dead Eye** | The last 0.2s of the charge is marked in gold on the ring. Release from **0.2s before full to 0.1s after it** and the shot is *perfect*: a **critical hit** on every foe it strikes, whether or not critical hits have been unlocked |
+
+A perfect shot is exactly a critical hit: **x1.5**, counted in the critical-hit statistics, boosted by Crystal Edge, and it does not stack with a normal critical hit, so with crits unlocked it still crits once. Releasing earlier than the window is a shot at less than full, and holding longer than the window is a full shot with no crit. Each path is credited to Charged Shot in the run details.
 
 ### Mirror Image — Rare
 Default `Space`. Forks at rank 5.
@@ -436,14 +510,14 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 
 ## Classes and tags
 
-Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns two spells so far, **Volley**, a damage spell, which is what lets him be played ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell)), and **Retreat**, a step back ([D104](DECISIONS.md#d104-retreat-the-rangers-step-back)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
+Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns five spells, the damage spells **Volley**, **Arrow Rain** and **Cloak and Dagger**, which is what lets him be played, the manual **Charged Shot** and the step back **Retreat** ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell), [D104](DECISIONS.md#d104-retreat-the-rangers-step-back), [D105](DECISIONS.md#d105-arrow-rain), [D106](DECISIONS.md#d106-cloak-and-dagger), [D107](DECISIONS.md#d107-charged-shot), [D108](DECISIONS.md#d108-the-ranger-is-finished)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
 
 **Choosing.** **Start Game** on the title (or Enter) opens the **Start Game screen**, and its **Class** tab is the first of three (then Name and Difficulty). It shows each class with its description and how many spells it owns. Click a class, or press Left or Right, then **Begin Run** or Enter; Esc or **Back** returns to the title. The choice is kept between visits. A class can be played only if it owns a **damage spell**, because the first pick offers only those: the Empty Class owns none, so its card says *Cannot be played yet* and it has no Begin button. In the **Developer Panel** the class row comes first; the spell, passive and artifact lists show only what that class can be offered, switching class drops any pick the new class could not have, and *Max everything* maxes only those, so a developer run as the Empty Class has Arcane Shield, the passives and the artifacts.
 
 | Tag | Upgrades |
 |---|---|
 | Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image, Blink |
-| Ranger | Volley, Retreat |
+| Ranger | Volley, Arrow Rain, Cloak and Dagger, Charged Shot, Retreat |
 | Shared | Arcane Shield; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
 
 These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. Shrines and potions have no tag: they are not offered as upgrades.
@@ -452,7 +526,7 @@ These are first assignments, made by me and not yet reviewed: they are one line 
 
 Upgrades come from level-ups, treasure chests — found in the world, or dropped by a slain elite where it fell — and a bonus power every 5 minutes. An elite's chest is an ordinary one: it waits on the ground, so claiming it is a second decision, taken on the most dangerous patch of the map ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)).
 
-The opening choice is restricted to the six damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
+The opening choice is restricted to the eight damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
 
 | Tier | Chance | Border |
 |---|---|---|

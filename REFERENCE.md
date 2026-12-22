@@ -8,7 +8,7 @@ Verified against the source by `node tools/doc-audit.js`.
 
 | Table | Holds |
 |---|---|
-| `SP` | The eleven spells: display name, colour, icon |
+| `SP` | The fourteen spells: display name, colour, icon |
 | `PS` | The seven passives: name, card text, icon |
 | `ART` | The five artifacts |
 | `BR` | Rank-5 fork paths, keyed by spell |
@@ -44,6 +44,9 @@ Verified against the source by `node tools/doc-audit.js`.
 | Arcane Missile | `#2BD9C4` |
 | Volley | `#7DD96A` |
 | Retreat | `#D9B36A` |
+| Arrow Rain | `#E07B39` |
+| Cloak and Dagger | `#B8C4D6` |
+| Charged Shot | `#F2C94C` |
 
 ### Enemies
 
@@ -151,6 +154,10 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `WINB` | 1.3 | Score multiplier for finishing |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
 | `PARAC` | 0.25 | Overload's chance to root an enemy it strikes. Was 0.40 |
+| `RNW` / `RND0` / `RND1` / `RNR0` / `RNR1` / `RNT` / `RNG` / `RNSP` / `RNSL` / `RNB` / `RNBP` / `RNBT` | `[1,1,2,2,3]` / 22 / 8 / 70 / 6 / 0.7 / 0.22 / 90 / 2.5 / 5 / 0.04 / 0.5 | Arrow Rain (D105): volleys by rank, damage `RND0+RND1*rank`, radius `RNR0+RNR1*rank`, warning delay, gap between volleys, how far a later volley may land from the cursor, Hobble's slow seconds, Barbed Rain's bleed seconds, share of current health per tick and tick gap |
+| `DGN` / `DGD0` / `DGD1` / `DGR` / `DGH` / `DGS` / `DGC` / `DGT` / `DGFX` | `[2,2,3,3,4]` / 18 / 5 / 230 / 0.015 / 0.04 / 0.5 / 4 / 0.14 | Cloak and Dagger (D106): daggers by rank, damage `DGD0+DGD1*rank`, reach, Lifetaker's share of maximum health, Fleetfoot's speed per foe struck, its cap, how long the stacks last, how long a dagger is drawn in flight |
+| `CHT` / `CHTQ` / `CHPW` / `CHPL` / `CHD0` / `CHD1` / `CHMIN` / `CHR0` / `CHR1` / `CHV` / `CHCD` / `CHSL` / `CHPI` | 1.6 / 0.9 / 0.2 / 0.1 / 120 / 45 / 0.12 / 260 / 1000 / 1500 / 1 / 0.65 / 3 | Charged Shot (D107): seconds to full charge (Quickdraw), Dead Eye's perfect window before and after full, full-charge damage `CHD0+CHD1*rank`, the smallest charge a tap counts as, reach at no charge and at full, bolt speed, cooldown, movement while charging, foes a full shot pierces |
+| `p.chg` / `p.ch` / `p.chT` / `p.chM` / `p.dgs` / `p.dgT` / `e.bd` / `e.bq` | 0 or 1 / seconds / seconds / seconds / 0 to 0.5 / seconds / seconds / seconds | Charging, seconds charged, cooldown left and its length (for the bar), Fleetfoot's speed bonus and the time left on it, a foe's remaining bleed and its tick timer. `chargeStart()` / `chargeRelease()` are called by the Mirror Image key's down and up; `rainLand(d)` resolves an Arrow Rain volley; `hurt(e,d,c,src,nc,fc)` takes `fc` to force a critical hit |
 | `RTD0` / `RTD1` / `RTCD` / `RTI` / `RTDS` / `RTVAN` / `RTSD` / `RTST` / `RTSP` / `RTSR` / `RTSL` | 100 / 50 / 3 / 0.3 / 0.15 / 0.5 / 15 / 0.4 / 24 / 20 / 3 | Retreat (D104): dash distance is `RTD0+RTD1*rank`, cooldown, safe time after the dash, dash duration, Vanishing step's wander time, a spike's damage (times Arcane Power), a foe's gap between spike hits, spike spacing, spike reach, a spike's lifetime |
 | `p.rd` / `p.vsT` / `G.rs` / `e.wn` / `e.rk` | dash state or 0 / seconds / array of spikes / seconds / seconds | Retreat: the dash in progress, the translucent time under Vanishing step, the spikes on the ground, a foe's remaining wander time and its spike cooldown. `retreat()` starts the dash and `retreatStep(dt)` moves it in 8 px steps so it cannot pass through scenery |
 | `BLKI` / `BLKR` / `BLKZ` | 1 / 150 / 0.2 | Blink: Phase Walk's invulnerability, Riftlock's radius and its hold |

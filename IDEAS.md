@@ -38,7 +38,8 @@ Worth doing before any balance change that depends on reading those numbers.
 
 ## More classes
 
-The tags and the class table exist ([D97](DECISIONS.md#d97-classes-and-tags)); the Ranger exists as a drawn class with no powers ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class)); no class but the Elementalist can be played. What it would take, found while tagging:
+The tags and the class table exist ([D97](DECISIONS.md#d97-classes-and-tags)); the Ranger is drawn ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class)) and finished with five spells ([D108](DECISIONS.md#d108-the-ranger-is-finished)); the Empty Class cannot be played. What it would take, found while tagging:
+- **Ranger passives and artifacts.** The Ranger uses every shared passive and artifact. A Ranger-only passive (more reach for Charged Shot, say) or artifact has not been designed.
 - **A first-pick pool.** The opening choice offers only damage spells (`DMGSP`) and the class's own tagged spells. A class with no damage spell tagged to it would be offered an empty first screen, so each class needs at least one.
 - **Art and text per class.** The Elementalist and the Ranger are drawn (`drawChar` picks by class); a third class needs its own drawing, and the Empty Class still shows a question mark.
 - **Fork text and artwork per class.** Forks follow their spell's tag, so a shared spell offers the same forks to every class.

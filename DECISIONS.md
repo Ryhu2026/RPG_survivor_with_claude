@@ -1541,3 +1541,105 @@ The player played D102's build and asked for four changes.
 **Tested** (headless, no page errors): distances 150 to 350 straight away from the cursor with a 3s cooldown; no second retreat during the cooldown; no retreat without the spell; safe for 0.45s in total; the dash stops at a tree; Vanishing step makes only on-screen, non-Ironhide, non-boss foes wander and ends after 0.5s; about fifteen spikes at rank 5, a foe on one taking 15 times Arcane Power at once and again after 0.4s; no spikes without the path; the Ranger can be offered Retreat and not Blink, the Elementalist the reverse.
 
 **Left for the player.** Real play on Hard for both paths; whether the Ranger should be drawn differently while dashing.
+
+## D105: Arrow Rain
+
+**What was asked.** "A volley that works a bit like Meteor Strike": it falls from the sky and does damage in the area it lands. One path slows everything it hits, the other applies a bleed like Immolation. The player left the numbers to me.
+
+**The spell.** It lands on the cursor, as Fireball's meteors do, after a **0.7s** warning ring (the meteors' delay). A volley hits every foe in its circle once for `22 + 8 x rank`, in a radius of `70 + 6 x rank`. Ranks 3 and 5 add a volley (1, 1, 2, 2, 3 volleys), each 0.22s after the last, the first on the cursor and the others up to 90 px away, so the volleys overlap rather than tile. Cooldown 2.8s. It is **Common** and a **damage spell**, so it can be the Ranger's opening pick. It is physical: shafts dropping out of the screen, no blast, no glow, dust on landing and the arrows left standing for 0.8s. Colour `#E07B39` (burnt orange, the family of the crossbow limbs) and 🌧️ are mine.
+
+**Hobble** slows everything a volley hits to 45% speed for 2.5s (the game's own slow, `e.sl`), which Ironhide elites and Bramblewrath already ignore. **Barbed Rain** is Immolation's mechanism with different numbers: 4% of *current* health every 0.5s, for **5s** (Immolation lasts 4s), no crit, Bramblewrath exempt. I chose 5s because a volley every 2.8s keeps it running; the same 4% means a 5s bleed takes 33% of a foe's health where Immolation's 4s takes 28%. D44 found Immolation weaker than it reads (the burn shrinks with the pool), so I did not make it fiercer than the original.
+
+**Measured first, trimmed once.** The bot on Hard, rank 5, the standing mid-game passives, 120s window, 3 seeds (damage applied per second, same-clock rows from the same runs):
+
+| | 300s | 720s |
+|---|---|---|
+| Fireball + Meteor Strike | 970 | 2,732 |
+| Fireball + Immolation | 839 | 1,261 |
+| **Arrow Rain + Barbed Rain** (first numbers) | 628 | 907 |
+| **Arrow Rain + Hobble** (first numbers) | 545 | 596 |
+| Chain Lightning + Paralysis | 447 | 423 |
+| Volley + Impale | 378 | 315 |
+| Arcane Missile + Multishot | 301 | 105 |
+
+At rank 1 the same bot measured Arrow Rain at **81** against 41 for Volley, 45 for Cloak and Dagger and 40 for Arcane Missile at the 90s clock, second only to Thorn Wreath. That is Fireball's damage per second per foe in a circle 2.4 times the area, so I trimmed it: damage `28 + 8 x rank` became `22 + 8 x rank` and radius `80 + 6 x rank` became `70 + 6 x rank`. Remeasured at rank 5: Barbed Rain 582 / 1,008, Hobble 470 / 702, against Chain Lightning 420 / 328. **It is still the strongest Ranger spell against a crowd and well below Fireball with Meteor Strike.** Single target, no passives, rank 5: 81 damage per second. The rank 1 figure was not remeasured after the trim.
+
+**Not measured.** Whether the 0.7s delay is too long for fast foes (the circle is sized to forgive it); how the bleed behaves on elites; whether Hobble's slow is worth the path (470 against 582 says the bleed is simply more damage, and slows are what the bot values least).
+
+## D106: Cloak and Dagger
+
+**What was asked.** A protective spell in which daggers hit the nearest enemies, a safety tool that is *primarily* a damage spell. One path heals when a dagger lands the killing blow; the other gives stacking movement speed per foe hit, to a cap ("let's say 50"). The name was left as *Cloak and Dagger* or *Hidden Dagger*; I kept the first.
+
+**The spell.** Each cast throws `2, 2, 3, 3, 4` daggers by rank, each at one of the nearest foes within **230 px**, nearest first (extras go to the nearest when foes are few), for `18 + 5 x rank`. The hit is instant, so the killing blow, and everything that depends on it, is known at once; a dagger is drawn flying for 0.14s. **Cooldown 1.8s, but it does not cast and does not spend the cooldown when nothing is within 230 px**, so the daggers leave the moment a foe steps close. That is what makes it protective: it answers whatever reaches you and does nothing for one that stays away. **Common** and a damage spell, so it can be an opening pick. Colour `#B8C4D6` (steel) and 🔪 are mine, because 🗡️ is Eviscerate's.
+
+**Lifetaker.** A dagger that kills heals **1.5% of maximum health**; one that does not kill heals nothing. Fleetfoot, in contrast: **each foe struck adds 4% movement speed up to +50%**, every stack lost 4s after the last strike. "Let's say 50" read as **+50%**, not +50 px/s; at the base speed of 170 that is +85. The two numbers 1.5% and 4% are mine. Fleetfoot is applied where the Ranger walks, not by changing `p.spd`, so Swift Boots and Ascension, which both scale `p.spd`, compose with it in any order.
+
+**Measured.** Bot, Hard, rank 5, standing passives, `hug` 150 so the bot stays in dagger range (it normally kites at 340, which starves a close-range spell). Horde damage per second: 235 at 300s and 217 at 720s with Fleetfoot, 235 and 183 with Lifetaker, against Arcane Missile's 301 and 105 and Volley Barrage's 262 and 197: **the same band, and it takes more damage than the others because it has to stand in the crowd**. Rank 1: 45 and 56 at the 90s and 300s clocks, against Volley's 41 and 50. Single target, no passives: 115 per second at rank 5, 26 at rank 1.
+
+In `floor` mode (health held at half, `top` is the damage the build could not absorb or heal):
+
+| | `top` at 300s | at 720s | healed over 120s |
+|---|---|---|---|
+| Cloak and Dagger, no path | 502 | 1,130 | 22 |
+| + Lifetaker | 258 | 461 | 397 and 494 |
+| + Fleetfoot | 589 | 124 | 30 and 41 |
+
+Lifetaker halves the damage the build fails to absorb. Fleetfoot is mixed: worse at 300s, and at 720s the bot simply outruns the crowd (damage taken fell to 216, but its own damage per second fell to 110, since fast it stops standing in dagger range). **Fleetfoot is the one to watch in human play.** A person will use the speed to stay in dagger range while moving, which the bot does not.
+
+## D107: Charged Shot
+
+**What was asked.** Hold `Space` to charge; a longer hold does more damage and travels further, a shorter one less of both. One path shortens the time to full charge. The other adds a *perfect shot*, whose success is a critical hit, "exactly as a critical strike, even if the player does not yet have crits."
+
+**The key.** Mirror Image already owns `Space`, and the Ranger is never offered Mirror Image (it is the Elementalist's), so Charged Shot **shares its binding**, as Retreat shares Blink's: `KB.mirror` keeps its id, so saved bindings survive, and its label reads *Mirror Image / Charged Shot*. Key down starts a charge (`chargeStart`); key up looses it (`chargeRelease`). If the game is not in play when the key comes up (a level-up screen opened during the charge), the charge is cancelled instead, so nothing fires from a menu.
+
+**The shot.** Full charge takes 1.6s. Damage is `(120 + 45 x rank) x (0.3 + 0.7 x charge)` times Arcane Power, reach `260 + 740 x charge` px, and a bolt pierces `1 + round(2 x charge)` foes, so a full shot passes through three. A tap counts as 12% charge (38% damage, 349 px), so the key never does nothing. The bolt flies at 1500 px/s, is stopped by scenery and is drawn solid, with no glow or particles, like Volley's. The cooldown (1.0s, 0.85s at rank 5, and Quick Cast shortens it) starts at release, not at the press, and the key does nothing while it runs. **Uncommon**; **not a damage spell in the opening-pick list**, because a run that began with it would do nothing until the player found the hold. Colour `#F2C94C` and 🎯 are mine; gold is the perfect shot's colour too.
+
+**A cost, which I added.** The Ranger walks at **65%** while charging. The player did not ask for it. A spell that makes you stand and aim should cost something, and this cost is a cost of choice: the player may charge partly, or charge while retreating. It is `CHSL`. If it feels wrong in play it is one constant.
+
+**Quickdraw** cuts the full-charge time to 0.9s. **Dead Eye** makes the final 0.2s of the charge a gold zone on the ring; releasing from **0.2s before full to 0.1s after** is perfect, and a perfect shot passes `fc` to `hurt()`, which treats it as a critical hit on every foe the bolt strikes: x1.5, counted in the critical statistics, boosted by Crystal Edge, and once only (a player who has crits unlocked does not crit twice). The window is 0.3s: long enough to be fair, since the ring is a visible gold arc, short enough that the key must be released as the ring fills. The numbers 0.2s and 0.1s are mine; the 0.1s of slack after full is there so that a late press is a near miss, not a cliff.
+
+**Measured, and what the first measurement got wrong.** The first numbers were 70 + 25 x rank damage and a 1.4s cooldown, and the bot (which holds until the ring is full and looses at the fullest cluster) put Charged Shot at **133 and 92** damage per second at the 300s clock, the weakest spell tested. Raised to `120 + 45 x rank` and 1.0s: Quickdraw **234 / 207**, Dead Eye **136 / 135**. The honest reading is that **the horde figure undersells it**. The statistics count damage applied, not damage dealt, and at these clocks most foes die to a fraction of a full shot, so a shot of 700 spends most of itself as overkill on a 40-health foe; Dead Eye's crit is almost entirely overkill there. Against one tough target, with no passives, rank 5, 30s, the bot measured:
+
+| | per second |
+|---|---|
+| Charged Shot, no path | 136 |
+| + Quickdraw | 199 |
+| + Dead Eye (12 of 12 shots perfect) | 204 |
+| Fireball + Meteor Strike | 177 |
+| Volley, no path / Impale | 66 |
+| Volley + Barrage | 132 |
+| Arrow Rain | 81 |
+| Cloak and Dagger | 115 |
+| Arcane Missile | 41 |
+| Chain Lightning | 36 |
+
+At rank 1 it is 60 against Volley's 11, Arrow Rain's 11 and Cloak and Dagger's 26. **It is the Ranger's single-target spell, an elite and boss killer, and a weak one against a crowd.** That is deliberate: it asks the most of the player and costs the most movement, and a spell like that should pay on the one target worth the risk. It is also *probably too strong at rank 1 against a single target* (60 against Volley's 11), which the bot cannot judge because it never fights a boss that way. **To be played.**
+
+**Not measured.** Anything about whether the window feels fair to a human (the bot releases at 0.05s before full every time); whether 65% is too slow; whether Dead Eye is worth the longer charge against Quickdraw (the dummy says they are even: 204 against 199).
+
+## D108: The Ranger is finished
+
+**What was asked.** "Finalize the Ranger class", with three more spells to add and the choice of numbers left to me, and a playtest to follow.
+
+**What the Ranger has now.** Five spells: **Volley** (a fan of bolts, D102), **Arrow Rain** (D105), **Cloak and Dagger** (D106), **Charged Shot** (D107) and **Retreat** (D104), plus every shared passive, artifact and Arcane Shield. Three are damage spells and can open a run (Volley, Arrow Rain, Cloak and Dagger); Charged Shot and Retreat cannot. **Fourteen spells now fork, twenty-eight paths in all**. Blink and Mirror Image stay the Elementalist's, and the Ranger's two keyed spells take over their keys.
+
+**The class card.** The description was a placeholder of mine from D101 ("a hunter of the deep wood who never misses twice"). It now says what the class is: *A hunter of the deep wood. Bolts, arrows and blades: every spell is steel, and none of it is magic.* The play-testing rule the player set for Volley holds for all five: **nothing a Ranger spell does draws a halo, a glow or a trail**, because the Ranger is physical. Charged Shot's perfect shot is told apart by gold, solid, and not by light.
+
+**Comparison, bot, Hard, rank 5, the standing mid-game passives.** The Ranger's spells sit between Chain Lightning and Fireball, which is where a second class's spells should sit if it is to be playable without being strictly better or worse:
+
+| Damage per second against the horde at 300s / 720s | |
+|---|---|
+| Arrow Rain + Barbed Rain | 582 / 1,008 |
+| Arrow Rain + Hobble | 470 / 702 |
+| Volley + Impale | 378 / 315 |
+| Volley + Barrage | 262 / 197 |
+| Cloak and Dagger | 235 / 217 |
+| Charged Shot + Quickdraw | 234 / 207 |
+
+The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way above all of them. **That gap was not closed and I did not try to close it.** Meteor Strike is an outlier that the Elementalist's own spells also sit well under; closing it from the Ranger's side would have made Arrow Rain, a spell that is already the strongest Ranger spell against a crowd, stronger than any spell but one.
+
+**What the bot cannot tell us, and what I did not measure.** Whether a Ranger run survives to the boss: no full runs were made, only the drop-in windows above, which cannot compare runs (D30). The Ranger's survival tools (Retreat, Lifetaker, Fleetfoot, Hobble) were measured, where they were measured at all, as isolated spells and not as a build. **The first human run is the first test of the class as a whole.** Retreat's two paths were designed in D104 and have not been measured either.
+
+**Left for the player.** Real play on Hard. A Ranger-only passive or artifact, which has not been designed (IDEAS). Whether Charged Shot at rank 1 is too good against one target.
+
+**Reversal noted under D101:** D101 left the Ranger unable to be played until he had a damage spell; D102 gave him one, and he now has five spells.

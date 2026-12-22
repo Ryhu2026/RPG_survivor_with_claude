@@ -3,7 +3,7 @@
 // panics, but it also positions worse than a person and does not plan. Treat
 // its survival times as a consistent yardstick, not an absolute.
 (()=>{
-const DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1};
+const DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1,volley:1,rain:1,dagger:1};
 
 // The play loop. `onLevel` resolves an upgrade screen; `each` runs per frame.
 function drive(d,opts){
@@ -70,6 +70,10 @@ function drive(d,opts){
   // --- actives ---
   if(nd<165&&p.sp.blink&&p.blT<=0){
    const m=Math.hypot(nx,ny)||1;d.mx=-nx/m*300+d.W/2;d.my=-ny/m*300+d.H/2;d.blink()}
+  // The Ranger's step back goes away from the cursor, so aim at the foe that is too close.
+  if(nd<165&&p.sp.retreat&&p.blT<=0){const m=Math.hypot(nx,ny)||1;d.mx=nx/m*300+d.W/2;d.my=ny/m*300+d.H/2;d.retreat()}
+  // Charged Shot: hold until the ring is full, loose it at the fullest cluster. 0.05 s early is inside Dead Eye's window.
+  if(p.sp.charge){if(!p.chg){if(p.chT<=0&&best)d.chargeStart()}else if(p.ch>=d.chFull()-.05)d.chargeRelease()}
   if(p.sp.mirror&&p.miT<=0)d.mirror();
   if(p.hv>0&&G.gm.length>25)d.harvest();
   if(p.ev>0&&p.hp<p.mhp*0.45)d.eviscerate();
@@ -177,7 +181,7 @@ window.__spellRun=(c)=>{
    if(G.t>=start+c.len)d.S='over'}});
  const secs=G.t-start,st=G.st,tot=Object.values(st.dmg).reduce((a,x)=>a+x,0),samp=Math.max(1,Math.floor(fr/15));
  return {secs:+secs.toFixed(1),died:secs<c.len-1?1:0,kills:G.kills-k0,dmg:Object.fromEntries(Object.entries(st.dmg).map(([k,v])=>[k,Math.round(v)])),
-  total:Math.round(tot),dps:+(tot/secs).toFixed(1),taken:Math.round(st.taken),top:Math.round(top),
+  total:Math.round(tot),crits:st.crits,dps:+(tot/secs).toFixed(1),taken:Math.round(st.taken),top:Math.round(top),
   healed:Math.round(Object.values(st.heal).reduce((a,x)=>a+x,0)),heal:Object.fromEntries(Object.entries(st.heal).map(([k,v])=>[k,Math.round(v)])),
   xp:st.xp,contactAvg:+(contact/samp).toFixed(2),contactPct:+(100*any/samp).toFixed(0),enAvg:+(enSum/samp).toFixed(1)};
 };

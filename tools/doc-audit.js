@@ -206,18 +206,18 @@ check('start screen: the choice is saved and restored, a run starts as the chose
 check('start screen: documents describe it, and the difficulty lines read as chosen',/Start Game screen/.test(docs['README.md'])&&/setupScreen\(\)/.test(docs['REFERENCE.md'])&&/## D100: The start menu and the Start Game screen/.test(docs['DECISIONS.md'])&&/d:'Sturdier foes'/.test(src)&&/d:'Thicker, faster, and even less forgiving of a hit'/.test(src));
 check('ranger: drawn and selectable, playable only through the damage spell tagged to him, and the game draws him by class',
  Object.keys(table('CLASSES')).includes('ranger')&&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,/.test(src)&&/function drawChar\(p,t\)\{if\(p\.cls==='ranger'\)return drawRanger\(p,t\);/.test(src)&&/function drawRanger\(p,t\)/.test(src)&&/#768705/.test(src)&&/#d93d09/.test(src)&&/p\.cls==='ranger'\?'#6bd86a':'#8a6bff'/.test(src)&&/if\(c\.art\)\{ctx\.save\(\);/.test(src)&&/ih=Math\.round\(Math\.min\(104,\(rh-70\*S0-12\*\(nc-1\)\)\/nc\)\)/.test(src)
- &&(src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/'ranger'/g)||[]).length===2&&/const TAG=\{sp:\{volley:'ranger',retreat:'ranger',/.test(src)&&/DMGSP=\{[^}]*volley:1/.test(src));
+ &&(src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/'ranger'/g)||[]).length===5&&/const TAG=\{sp:\{volley:'ranger',retreat:'ranger',rain:'ranger',dagger:'ranger',charge:'ranger',/.test(src)&&/DMGSP=\{[^}]*volley:1/.test(src));
 check('volley: the Ranger\'s spell, fixed 50-degree fan of bolts toward the cursor, stopped by scenery, one foe each unless Impale, drawn and animated',
  SP.volley&&SP.volley.ic==='\u{1F3F9}'&&SP.volley.c==='#7DD96A'&&/BASE=\{[^}]*volley:1\.6/.test(src)&&/const VLN=\[3,3,4,4,5\],VLBR=8,VLARC=30\*Math\.PI\/180,VLSP=420,VLD=15,VLDR=3,VLPI=3;/.test(src)
  &&/else if\(k==='volley'\)\{const n=ev&&HF\('volley','barrage'\)\?VLBR:VLN\[L-1\],a=AIM\(\),pi=ev&&HF\('volley','impale'\)\?VLPI:1;/.test(src)
  &&/const q=a\+\(i-\(n-1\)\/2\)\*VLARC\/\(n-1\);/.test(src)&&/d:\(VLD\+VLDR\*L\)\*D,pi,src:SRC/.test(src)&&/l:ARC\.reach\/VLSP/.test(src)
- &&/if\(b\.k==='vol'&&collide\(b,2\)\)\{b\.l=-1;continue\}/.test(src)&&/else if\(b\.k!=='vol'\)e\.sl=1\.5;/.test(src)
- &&/if\(!o\)p\.shot=0;/.test(src)&&/p\.inv-=dt;p\.shot\+=dt;/.test(src)&&/for\(const k of\['fire','bolt','grav','missile','volley'\]\)/.test(src)
- &&/const shot=p\.shot===undefined\?99:p\.shot,rc=shot<\.35\?Math\.pow\(1-shot\/\.35,2\)\*4:0,loaded=shot>\.55,slack=shot<\.12;/.test(src)&&/if\(shot<\.12\)gl\(cx\+f\*35/.test(src)&&/if\(b\.k==='vol'\)\{ctx\.save\(\);/.test(src)
+ &&/if\(b\.k==='vol'&&collide\(b,2\)\)\{b\.l=-1;continue\}/.test(src)&&/else if\(b\.k!=='vol'&&b\.k!=='chs'\)e\.sl=1\.5;/.test(src)
+ &&/if\(!o\)p\.shot=0;/.test(src)&&/p\.inv-=dt;p\.shot\+=dt;/.test(src)&&/for\(const k of\['fire','bolt','grav','missile','volley','rain','dagger'\]\)/.test(src)
+ &&/const shot=p\.shot===undefined\?99:p\.shot,cgf=p\.chg\?Math\.min\(1,p\.ch\/chFull\(\)\):0,rc=Math\.max\(shot<\.35\?Math\.pow\(1-shot\/\.35,2\)\*4:0,cgf\*3\),loaded=shot>\.55,slack=shot<\.12;/.test(src)&&/if\(shot<\.12\)gl\(cx\+f\*35/.test(src)&&/if\(b\.k==='vol'\)\{ctx\.save\(\);/.test(src)
  &&BR.volley.map(x=>x[0]).join()==='barrage,impale'&&BR.volley[1][2]==='\u{1FAB5}'
  &&/if\(b\.k==='vol'\)\{ctx\.save\(\);/.test(src)&&!/if\(b\.k==='vol'\)\{ctx\.save\(\);[\s\S]{0,700}?continue\}[\s\S]{0,0}/.exec(src)[0].includes('createLinearGradient')&&/blink:'elementalist'\}/.test(src.match(/const TAG=[^\n]*/)[0])
- &&/if\(b\.k!=='vol'&&Math\.random\(\)<\.5\)G\.pt\.push\(/.test(src)&&/for\(const b of G\.pr\)if\(b\.k!=='vol'\)gl\(b\.x,b\.y,/.test(src));
-check('volley: documents describe it',/### Volley — Common/.test(docs['SPELLS.md'])&&/\*\*Barrage\*\*/.test(docs['SPELLS.md'])&&/Iron Hail/.test(docs['SPELLS.md'])&&/`VLN`/.test(docs['REFERENCE.md'])&&/`p\.shot`/.test(docs['REFERENCE.md'])&&/## D102: Volley, the Ranger's first spell/.test(docs['DECISIONS.md'])&&/Only these six can appear/.test(docs['SPELLS.md'])&&/## D103: Volley tightened/.test(docs['DECISIONS.md'])&&/\*\*Elementalist only\*\*/.test(docs['SPELLS.md'])&&/Mirror Image, Blink \|/.test(docs['SPELLS.md'])&&/ 8 \/ 30° \//.test(docs['REFERENCE.md'])&&/\| Ranger \| Volley, Retreat \|/.test(docs['SPELLS.md']));
+ &&/if\(b\.k!=='vol'&&b\.k!=='chs'&&Math\.random\(\)<\.5\)G\.pt\.push\(/.test(src)&&/for\(const b of G\.pr\)if\(b\.k!=='vol'&&b\.k!=='chs'\)gl\(b\.x,b\.y,/.test(src));
+check('volley: documents describe it',/### Volley — Common/.test(docs['SPELLS.md'])&&/\*\*Barrage\*\*/.test(docs['SPELLS.md'])&&/Iron Hail/.test(docs['SPELLS.md'])&&/`VLN`/.test(docs['REFERENCE.md'])&&/`p\.shot`/.test(docs['REFERENCE.md'])&&/## D102: Volley, the Ranger's first spell/.test(docs['DECISIONS.md'])&&/Only these eight can appear/.test(docs['SPELLS.md'])&&/## D103: Volley tightened/.test(docs['DECISIONS.md'])&&/\*\*Elementalist only\*\*/.test(docs['SPELLS.md'])&&/Mirror Image, Blink \|/.test(docs['SPELLS.md'])&&/ 8 \/ 30° \//.test(docs['REFERENCE.md'])&&/\| Ranger \| Volley, Arrow Rain, Cloak and Dagger, Charged Shot, Retreat \|/.test(docs['SPELLS.md']));
 check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that scenery stops, safe for 0.3 s, forks into a vanish and a spike path',
  SP.retreat&&SP.retreat.ic==='\u{1F97E}'&&SP.retreat.c==='#D9B36A'&&SP.retreat.ev==='Lightstep'&&/RAR=\{[^}]*retreat:'u'/.test(src)&&!/DMGSP=\{[^}]*retreat/.test(src)
  &&/const RTD0=100,RTD1=50,RTCD=3,RTI=\.3,RTDS=\.15,RTVAN=\.5,RTSD=15,RTST=\.4,RTSP=24,RTSR=20,RTSL=3;/.test(src)
@@ -232,11 +232,59 @@ check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that 
  &&/if\(p\.rd\)retreatStep\(dt\);if\(p\.vsT>0\)p\.vsT-=dt;/.test(src)
  &&/e\.rk=\(e\.rk\|\|0\)-dt;if\(e\.rk>0\)continue;/.test(src)&&/e\.rk=RTST;hurt\(e,RTSD\*p\.dmg,'#D9B36A','retreat'\)/.test(src)
  &&/for\(const s of G\.rs\)s\.t-=dt;G\.rs=G\.rs\.filter\(s=>s\.t>0\);/.test(src)
- &&/if\(e\.wn>0\)\{e\.wn-=dt;e\.x\+=Math\.cos\(e\.wa\)\*e\.spd\*\.5\*dt;/.test(src)&&/if\(AFH\(e,'iron'\)\)\{e\.sl=0;e\.gt=0;e\.pz=0;e\.wn=0\}/.test(src)&&/e\.bn=0;e\.wn=0\}/.test(src)
- &&/kmatch\(e\.code,KB\.blink\)\)\{blink\(\);retreat\(\)\}/.test(src)&&/for\(const k of\['blink','retreat','mirror'\]\)if\(p\.sp\[k\]\)rp\.push/.test(src)
- &&/if\(it\.k==='blink'\|\|it\.k==='retreat'\)return Math\.max/.test(src)&&/const ACTS=\{shield:1,blink:1,retreat:1,mirror:1\};/.test(src)&&/\['shield','blink','retreat','mirror','grav'\]/.test(src)
- &&/\['blink','Blink \/ Retreat',/.test(src)&&/if\(p\.vsT>0\)\{ctx\.globalAlpha=\.4;ctx\.filter='saturate\(\.35\)'\}else if\(p\.rd\)ctx\.globalAlpha=\.45;/.test(src)&&/drawSpikes\(\);drawTrail\(tm\)/.test(src));
+ &&/if\(e\.wn>0\)\{e\.wn-=dt;e\.x\+=Math\.cos\(e\.wa\)\*e\.spd\*\.5\*dt;/.test(src)&&/if\(AFH\(e,'iron'\)\)\{e\.sl=0;e\.gt=0;e\.pz=0;e\.wn=0\}/.test(src)&&/e\.bn=0;e\.bd=0;e\.wn=0\}/.test(src)
+ &&/kmatch\(e\.code,KB\.blink\)\)\{blink\(\);retreat\(\)\}/.test(src)&&/for\(const k of\['blink','retreat','charge','mirror'\]\)if\(p\.sp\[k\]\)rp\.push/.test(src)
+ &&/if\(it\.k==='blink'\|\|it\.k==='retreat'\)return Math\.max/.test(src)&&/const ACTS=\{shield:1,blink:1,retreat:1,charge:1,mirror:1\};/.test(src)&&/\['shield','blink','retreat','charge','mirror','grav'\]/.test(src)
+ &&/\['blink','Blink \/ Retreat',/.test(src)&&/if\(p\.vsT>0\)\{ctx\.globalAlpha=\.4;ctx\.filter='saturate\(\.35\)'\}else if\(p\.rd\)ctx\.globalAlpha=\.45;/.test(src)&&/drawSpikes\(\);drawRain\(\);drawTrail\(tm\)/.test(src));
 check('retreat: documents describe it',/### Retreat — Uncommon/.test(docs['SPELLS.md'])&&/\*\*Vanishing step\.\*\*/.test(docs['SPELLS.md'])&&/\*\*Dangerous path\.\*\*/.test(docs['SPELLS.md'])&&/\| Retreat \| `#D9B36A` \|/.test(docs['REFERENCE.md'])&&/`RTD0`/.test(docs['REFERENCE.md'])&&/## D104: Retreat, the Ranger's step back/.test(docs['DECISIONS.md'])&&/Blink \(Elementalist\) or Retreat \(Ranger\)/.test(docs['README.md']));
+check('arrow rain: lands on the cursor after a warning, in a circle, every foe inside once, then slow or bleed; physical and drawn falling',
+ SP.rain&&SP.rain.ic==='\u{1F327}\uFE0F'&&SP.rain.c==='#E07B39'&&SP.rain.ev==='Arrow Storm'&&/BASE=\{[^}]*rain:2\.8/.test(src)&&/DMGSP=\{[^}]*rain:1/.test(src)&&/RAR=\{[^}]*rain:'c'/.test(src)
+ &&/const RNW=\[1,1,2,2,3\],RND0=22,RND1=8,RNR0=70,RNR1=6,RNT=\.7,RNG=\.22,RNSP=90,RNSL=2\.5,RNB=5,RNBP=\.04,RNBT=\.5;/.test(src)
+ &&BR.rain.map(x=>x[0]).join()==='hobble,barbed'&&BR.rain[0][2]==='\u{1F40C}'&&BR.rain[1][2]==='\u{1FA78}'
+ &&/else if\(k==='rain'\)\{const n=RNW\[L-1\],m0=PT\(\),sl=ev&&HF\('rain','hobble'\),bd=ev&&HF\('rain','barbed'\);/.test(src)
+ &&/const a=rnd\(0,TAU\),q=i\?rnd\(\.35,1\)\*RNSP:0;/.test(src)&&/G\.dl\.push\(\{t:RNT\+i\*RNG,m:RNT\+i\*RNG,x:m0\.x\+Math\.cos\(a\)\*q,y:m0\.y\+Math\.sin\(a\)\*q,r:RNR0\+RNR1\*L,d:\(RND0\+RND1\*L\)\*D,/.test(src)
+ &&/function rainLand\(d\)\{for\(const e of G\.en\)\{if\(e\.dead\)continue;if\(\(e\.x-d\.x\)\*\*2\+\(e\.y-d\.y\)\*\*2<\(d\.r\+e\.r\)\*\*2\)\{hurt\(e,d\.d,d\.c,d\.src\);/.test(src)
+ &&/if\(d\.sl\)e\.sl=Math\.max\(e\.sl,RNSL\);if\(d\.bd&&!e\.dead\)\{e\.bd=RNB;e\.bq=0\}/.test(src)
+ &&/if\(d\.ar\)rainLand\(d\);else boom\(/.test(src)
+ &&/if\(e\.bd>0\)\{e\.bd-=dt;e\.bq-=dt;if\(e\.bq<=0\)\{e\.bq=RNBT;hurt\(e,e\.hp\*RNBP,'#b3261e','rain',1\);/.test(src)
+ &&/for\(const d of G\.dl\)\{if\(d\.ar\)\{ctx\.strokeStyle='#E07B39';/.test(src)&&/function drawRain\(\)\{ctx\.lineCap='round';for\(const d of G\.dl\)\{if\(!d\.ar\|\|d\.t>\.45\)continue;/.test(src)
+ &&/else if\(f\.k==='stick'\)\{/.test(src)&&/if\(e\.bd>0\)\{ctx\.strokeStyle='rgba\(190,40,40,\.6\)'/.test(src));
+check('cloak and dagger: daggers at the nearest foes in reach, no cast and no cooldown with none, heal only on a killing blow, stacking speed to a cap',
+ SP.dagger&&SP.dagger.ic==='\u{1F52A}'&&SP.dagger.c==='#B8C4D6'&&SP.dagger.ev==='Dance of Blades'&&/BASE=\{[^}]*dagger:1\.8/.test(src)&&/DMGSP=\{[^}]*dagger:1/.test(src)&&/RAR=\{[^}]*dagger:'c'/.test(src)
+ &&/const DGN=\[2,2,3,3,4\],DGD0=18,DGD1=5,DGR=230,DGH=\.015,DGS=\.04,DGC=\.5,DGT=4,DGFX=\.14;/.test(src)
+ &&BR.dagger.map(x=>x[0]).join()==='lifetaker,fleet'&&BR.dagger[0][2]==='\u{1FA79}'&&BR.dagger[1][2]==='\u{1F3C3}'
+ &&/else if\(k==='dagger'\)\{const near=G\.en\.filter\(e=>!e\.dead&&\(e\.x-O\.x\)\*\*2\+\(e\.y-O\.y\)\*\*2<DGR\*DGR\)\.sort\(\(u,v\)=>\(u\.x-O\.x\)\*\*2\+\(u\.y-O\.y\)\*\*2-\(\(v\.x-O\.x\)\*\*2\+\(v\.y-O\.y\)\*\*2\)\);/.test(src)
+ &&/if\(!near\.length\)return false;/.test(src)&&/if\(cast\(k,L\)===false\)continue;/.test(src)
+ &&/for\(let i=0;i<DGN\[L-1\];i\+\+\)\{let t=null;for\(let j=0;j<near\.length;j\+\+\)\{const c=near\[\(i\+j\)%near\.length\];if\(!c\.dead\)\{t=c;break\}\}if\(!t\)break;/.test(src)
+ &&/hurt\(t,\(DGD0\+DGD1\*L\)\*D,'#B8C4D6',SRC\);/.test(src)
+ &&/if\(!o\)\{if\(t\.dead&&lt\)\{const h=Math\.min\(p\.mhp-p\.hp,p\.mhp\*DGH\);if\(h>0\)\{p\.hp\+=h;G\.st\.heal\.dagger=\(G\.st\.heal\.dagger\|\|0\)\+h\}\}/.test(src)
+ &&/if\(ft\)\{p\.dgs=Math\.min\(DGC,p\.dgs\+DGS\);p\.dgT=DGT\}/.test(src)
+ &&/mm=\(1\+p\.dgs\)\*\(p\.chg\?CHSL:1\);p\.x\+=dx\/m\*p\.spd\*mm\*dt;/.test(src)&&/if\(p\.dgT>0\)\{p\.dgT-=dt;if\(p\.dgT<=0\)p\.dgs=0\}/.test(src)
+ &&/else if\(f\.k==='dag'\)\{/.test(src));
+check('charged shot: hold the Mirror Image key, damage and reach by charge, pierces, slow while charging, quickdraw, and a perfect release is a certain crit',
+ SP.charge&&SP.charge.ic==='\u{1F3AF}'&&SP.charge.c==='#F2C94C'&&SP.charge.ev==='Dead Shot'&&/RAR=\{[^}]*charge:'u'/.test(src)&&!/DMGSP=\{[^}]*charge/.test(src)&&!/BASE=\{[^}]*charge/.test(src)
+ &&/const CHT=1\.6,CHTQ=\.9,CHPW=\.2,CHPL=\.1,CHD0=120,CHD1=45,CHMIN=\.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=\.65,CHPI=3;/.test(src)
+ &&BR.charge.map(x=>x[0]).join()==='quick,deadeye'&&BR.charge[0][2]==='\u23F1\uFE0F'&&BR.charge[1][2]==='\u{1F441}\uFE0F'
+ &&/const chFull=\(\)=>\{const p=G\.p;return p\.sp\.charge>=5&&HF\('charge','quick'\)\?CHTQ:CHT\};/.test(src)&&/const chDead=\(\)=>\{const p=G\.p;return p\.sp\.charge>=5&&HF\('charge','deadeye'\)\};/.test(src)
+ &&/function chargeStart\(\)\{const p=G\.p;if\(!p\.sp\.charge\|\|p\.chg\|\|p\.chT>0\|\|p\.rd\)return;p\.chg=1;p\.ch=0\}/.test(src)
+ &&/const T=chFull\(\),fr=Math\.max\(CHMIN,Math\.min\(1,p\.ch\/T\)\),pf=chDead\(\)&&p\.ch>=T-CHPW&&p\.ch<=T\+CHPL,a=aim\(\);/.test(src)
+ &&/d:\(CHD0\+CHD1\*L\)\*p\.dmg\*\(\.3\+\.7\*fr\),pi:1\+Math\.round\(fr\*\(CHPI-1\)\),src:'charge'/.test(src)&&/l:\(CHR0\+\(CHR1-CHR0\)\*fr\)\/CHV,h:new Set\(\),fc:pf\}/.test(src)
+ &&/p\.chM=CHCD\*Math\.max\(CDRF,Math\.pow\(CDRB,p\.cdr\)\)\*\(L>=5\?\.85:1\);p\.chT=p\.chM;/.test(src)
+ &&/kmatch\(e\.code,KB\.mirror\)\)\{mirror\(\);chargeStart\(\)\}/.test(src)&&/if\(G&&G\.p&&G\.p\.chg&&kmatch\(e\.code,KB\.mirror\)\)\{if\(S==='play'\)chargeRelease\(\);else G\.p\.chg=0\}/.test(src)
+ &&/p\.chT-=dt;if\(p\.chg\)p\.ch=Math\.min\(p\.ch\+dt,chFull\(\)\+1\);/.test(src)
+ &&/if\(b\.k==='chs'&&collide\(b,3\)\)\{b\.l=-1;continue\}/.test(src)&&/hurt\(e,b\.d,b\.c,b\.src,0,b\.fc\)/.test(src)
+ &&/if\(it\.k==='charge'\)return Math\.max\(0,Math\.min\(1,p\.chT\/p\.chM\)\);/.test(src)&&/\['mirror','Mirror Image \/ Charged Shot',/.test(src)
+ &&/if\(b\.k==='chs'\)\{ctx\.save\(\);/.test(src)&&/if\(p\.chg\)\{const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,a0=-Math\.PI\/2;/.test(src)&&/if\(chDead\(\)\)\{ctx\.strokeStyle='rgba\(242,201,76,\.55\)'/.test(src));
+check('the Ranger: five spells, three of which can open a run, and a description that says what he is',
+ (src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/:'ranger'/g)||[]).length===5
+ &&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,d:'A hunter of the deep wood\. Bolts, arrows and blades: every spell is steel, and none of it is magic'\}/.test(src)
+ &&['volley','rain','dagger'].every(k=>new RegExp('DMGSP=\\{[^}]*'+k+':1').test(src)));
+check('arrow rain, cloak and dagger, charged shot: documents describe them',/### Arrow Rain — Common/.test(docs['SPELLS.md'])&&/### Cloak and Dagger — Common/.test(docs['SPELLS.md'])&&/### Charged Shot — Uncommon/.test(docs['SPELLS.md'])
+ &&/\*\*Hobble\*\*/.test(docs['SPELLS.md'])&&/\*\*Barbed Rain\*\*/.test(docs['SPELLS.md'])&&/\*\*Lifetaker\*\*/.test(docs['SPELLS.md'])&&/\*\*Fleetfoot\*\*/.test(docs['SPELLS.md'])&&/\*\*Quickdraw\*\*/.test(docs['SPELLS.md'])&&/\*\*Dead Eye\*\*/.test(docs['SPELLS.md'])
+ &&/`RNW`/.test(docs['REFERENCE.md'])&&/`DGN`/.test(docs['REFERENCE.md'])&&/`CHT`/.test(docs['REFERENCE.md'])&&/`chargeRelease\(\)`/.test(docs['REFERENCE.md'])
+ &&/\| Arrow Rain \| `#E07B39` \|/.test(docs['REFERENCE.md'])&&/\| Cloak and Dagger \| `#B8C4D6` \|/.test(docs['REFERENCE.md'])&&/\| Charged Shot \| `#F2C94C` \|/.test(docs['REFERENCE.md'])
+ &&/## D105: Arrow Rain/.test(docs['DECISIONS.md'])&&/## D106: Cloak and Dagger/.test(docs['DECISIONS.md'])&&/## D107: Charged Shot/.test(docs['DECISIONS.md'])&&/## D108: The Ranger is finished/.test(docs['DECISIONS.md'])
+ &&/Mirror Image \(Elementalist\) or Charged Shot \(Ranger/.test(docs['README.md'])&&/five spells: Volley, Arrow Rain, Cloak and Dagger, Charged Shot and Retreat/.test(docs['README.md']));
 check('ranger: documents describe it',/## D101: The Ranger is drawn, and is a class/.test(docs['DECISIONS.md'])&&/`drawRanger\(p,t\)`/.test(docs['REFERENCE.md']));
 check('class screen: a class is playable only if it owns a damage spell, and the Empty Class owns nothing',
  /const clsPlayable=c=>Object\.keys\(SP\)\.some\(k=>TAG\.sp\[k\]===c&&DMGSP\[k\]\)/.test(src)&&Object.keys(table('CLASSES')).includes('empty')&&!/'empty'/.test(src.match(/const TAG=[\s\S]*?const tagOk/)[0]));
@@ -308,7 +356,7 @@ check('thorn wreath: the forks are in the documents (D82)',/## D82: /.test(docs[
 check('shrines: four kinds, each a boon and a curse with a name and a short name for its badge',['twin','crit','roads','ascend'].every(k=>new RegExp("\\b"+k+":\\{n:'Shrine of [^']+',s:'[^']+',ic:.+?boon:'[^']+',curse:'[^']+'","s").test(src.slice(src.indexOf('const SHR='),src.indexOf('const SHRT=')))));
 const CC=num(/CRITC=([\d.]+)/),CM=num(/CRITM=([\d.]+)/);
 check('critical hits: 20% chance for x1.5, as documented',CC==='.2'&&CM==='1.5'&&/\*\*20%\*\*/.test(docs['SPELLS.md'])&&/\*\*50% more\*\*/.test(docs['SPELLS.md']),CC+' '+CM);
-check('critical hits: rolled and applied in hurt(), only once the bargain is taken',/const cr=G\.cs\.crit&&!nc&&Math\.random\(\)<CRITC;if\(cr\)d\*=CRITM;/.test(src));
+check('critical hits: rolled and applied in hurt(), only once the bargain is taken',/const cr=!nc&&\(fc\|\|\(G\.cs\.crit&&Math\.random\(\)<CRITC\)\);if\(cr\)d\*=CRITM;/.test(src));
 check('critical hits: health-pegged hits never crit (execute, shield burst, burn tick)',/'#ff3b5c','evisc',1\)/.test(src)&&/'#FFC24D','shield',1\)/.test(src)&&/'#ff7a3d','fire',1\)/.test(src)&&/execute/i.test(docs['SPELLS.md']));
 check('critical hits: counted, with the extra damage they added, and shown in Run details',/G\.st\.crits\+\+;G\.st\.critX\+=Math\.min\(d,e\.hp\)\*\(1-1\/CRITM\)/.test(src)&&/if\(G\.cs\.crit\)cy=statRow\(lx,cy,lw,ly,lh,'Critical hits'/.test(src));
 check('Keen Edges curse: the 5-minute artifact no longer surfaces, the clock still runs',/G\.boon\+=300;if\(!G\.cs\.crit\)\{G\.msg=\{s:'An artifact surfaces',t:3\};offer\('art'\)\}/.test(src));
@@ -323,19 +371,19 @@ check('choice screens: input is ignored for a moment after one opens, by mouse a
 check('choice screens: every way of opening one goes through the lock',!/S='level'/.test(src.replace(/const lvOpen=\(\)=>\{S='level';/,'')),'a bare S=\'level\' bypasses lvOpen');
 check('choice screens: the second-path cards are shown through showChoices, so their paths are discovered',/G\.twin=1;showChoices\(\);return 1\}/.test(src)&&/LVLOCK/.test(docs['REFERENCE.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
-check('11 spells',Object.keys(SP).length===11,Object.keys(SP).length);
+check('14 spells',Object.keys(SP).length===14,Object.keys(SP).length);
 check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
 check('6 artifacts',Object.keys(ART).length===6,Object.keys(ART).length);
 check('docs say three of the six',/[Tt]hree of the six/.test(all));
 check('6 affixes',Object.keys(AFF).length===6,Object.keys(AFF).length);
 check('docs say six affixes',/one of six affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['README.md']));
 // Every spell forks now, so this is also a check that none has lost its paths.
-check('11 forks, 22 paths',Object.keys(BR).length===11&&paths===22,Object.keys(BR).length+'/'+paths);
+check('14 forks, 28 paths',Object.keys(BR).length===14&&paths===28,Object.keys(BR).length+'/'+paths);
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
  Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.
-check('docs say all eleven fork',/[Aa]ll eleven fork/.test(all)&&!/[Aa]ll ten fork/.test(all)
- &&!/[Ss]even of the eleven fork/.test(all)&&!/[Ee]ight of the eleven fork/.test(all));
+check('docs say all fourteen fork',/[Aa]ll fourteen fork/.test(all)&&!/[Aa]ll eleven fork/.test(all)
+ &&!/[Ss]even of the fourteen fork/.test(all)&&!/[Ee]ight of the fourteen fork/.test(all));
 check('M mutes on the title screen',/else if\(e\.code==='KeyM'\)toggleMute\(\)/.test(src));
 check('Quillback has its own spawn budget, not tier weight',
  TIERS.some(x=>x[1]==='archer'&&x[2]===0)&&/G\.as<=0&&G\.t>=ARCT/.test(src));
