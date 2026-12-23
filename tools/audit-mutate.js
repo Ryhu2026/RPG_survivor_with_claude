@@ -403,7 +403,7 @@ const M=[
  ['spikes: they are not drawn', s=>s.replace("drawSpikes();drawTraps();drawRain();","drawSpikes();drawRain();")],
  ['spikes: it can only be chosen as the second spell', s=>s.replace("rain:1,dagger:1,trap:1}","rain:1,dagger:1}")],
  ['spikes: the Elementalist is offered it', s=>s.replace("trap:'ranger',","trap:'shared',")],
- ['spikes: it has no cooldown', s=>s.replace("rain:2.8,dagger:1.8,trap:1.2}","rain:2.8,dagger:1.8}")],
+ ['spikes: it has no cooldown', s=>s.replace("rain:2.8,dagger:1.8,trap:1.8}","rain:2.8,dagger:1.8}")],
  ['charge: the buff is undone', s=>s.replace("CHD0=120,CHD1=50,","CHD0=120,CHD1=45,")],
  ['rapid: the key does nothing', s=>s.replace("else if(S==='play'&&kmatch(e.code,KB.rapid))rapidStart();","")],
  ['rapid: it fires with no cooldown check', s=>s.replace("if(!L||p.rf||p.rfT>0)return;const n=RFN0","if(!L||p.rf)return;const n=RFN0")],
