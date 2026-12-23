@@ -3,7 +3,7 @@
 // panics, but it also positions worse than a person and does not plan. Treat
 // its survival times as a consistent yardstick, not an absolute.
 (()=>{
-const DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1,volley:1,rain:1,dagger:1};
+const DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1,volley:1,rain:1,dagger:1,trap:1};
 
 // The play loop. `onLevel` resolves an upgrade screen; `each` runs per frame.
 function drive(d,opts){
