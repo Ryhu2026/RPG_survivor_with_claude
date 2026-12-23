@@ -12,6 +12,7 @@ Open `index.html` in a browser and play. No build step, no dependencies. The onl
 | Mouse | Aim |
 | `Shift` | Blink (Elementalist) or Retreat (Ranger) |
 | `Space` | Mirror Image (Elementalist) or Charged Shot (Ranger): hold to charge, release to loose |
+| `R` | Rapid Fire (Ranger): a burst of bolts, on a long cooldown |
 | `E` | Soul Harvest |
 | `Q` | Eviscerate |
 | `F` | Potion: tap to drink the one you hold, hold for half a second to swap it for one lying within two character lengths |
@@ -20,11 +21,11 @@ Open `index.html` in a browser and play. No build step, no dependencies. The onl
 
 Right-click is disabled inside the game: the browser's context menu used to open, swallowed the key-up of whatever was held, and the wizard kept walking ([D68](DECISIONS.md#d68-the-death-event-right-click-and-a-boss-that-can-be-caught)).
 
-The title is a menu: **Start Game**, **Controls**, **Key bindings**, **Glossary** and **Developer Panel**. Enter, or clicking **Start Game**, opens the **Start Game screen**, one panel with three tabs: **Class**, **Name** and **Difficulty**, a live summary line (*Wanderer the Elementalist on Hard*) and one **Begin Run** button. Click a tab, or use Up, Down or Tab; Left and Right change the value on the Class and Difficulty tabs; on the Name tab just type (14 characters, letters, numbers, spaces and `. _ ' -`); Enter begins, Esc goes back. M mutes on the title. The Class tab shows each class as a drawn character; the Ranger is playable, with six spells: Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot and Retreat. Class, name and difficulty are all remembered ([`SPELLS.md`](SPELLS.md#classes-and-tags), [D100](DECISIONS.md#d100-the-start-menu-and-the-start-game-screen)).
+The title is a menu: **Start Game**, **Controls**, **Key bindings**, **Glossary** and **Developer Panel**. Enter, or clicking **Start Game**, opens the **Start Game screen**, one panel with three tabs: **Class**, **Name** and **Difficulty**, a live summary line (*Wanderer the Elementalist on Hard*) and one **Begin Run** button. Click a tab, or use Up, Down or Tab; Left and Right change the value on the Class and Difficulty tabs; on the Name tab just type (14 characters, letters, numbers, spaces and `. _ ' -`); Enter begins, Esc goes back. M mutes on the title. The Class tab shows each class as a drawn character; the Ranger is playable, with seven spells: Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire and Retreat. Class, name and difficulty are all remembered ([`SPELLS.md`](SPELLS.md#classes-and-tags), [D100](DECISIONS.md#d100-the-start-menu-and-the-start-game-screen)).
 
 **Controls**, on the title screen, shows this table in the game. It exists so the title screen is art rather than a list of instructions, which is where these used to live.
 
-The five ability keys (the four actives and the potion) are rebindable from **Key bindings**, on both the title and pause screens. Pause also offers **Restart run**, which keeps your difficulty and deals three fresh opening spells, and **Retire run**, which scores and ends it.
+The six ability keys (the five actives and the potion) are rebindable from **Key bindings**, on both the title and pause screens. Pause also offers **Restart run**, which keeps your difficulty and deals three fresh opening spells, and **Retire run**, which scores and ends it.
 
 **Glossary**, beside it on both screens, lists every power in the game — spells, actives, passives, artifacts and the rank-5 paths. Anything you have not been offered yet stays locked, so the slot is visible but its contents are not.
 
@@ -42,7 +43,7 @@ Pick one of three damage spells and survive. Level-ups and treasure chests offer
 
 At **28 minutes** the horde thins and **Bramblewrath** arrives — a root colossus that flattens the forest as it walks. **Killing it is the win**, worth a 30% score bonus and a ★ on the board. The clock does not end the run: from 29 minutes the boss enrages instead, and at 30 it reaches full fury, so a build strong enough finishes the fight and one too weak loses it.
 
-Spells rank up to 5. All fifteen fork there into a choice of two permanent paths.
+Spells rank up to 5. All sixteen fork there into a choice of two permanent paths.
 
 Enemies arrive in tiers — slimes through to trolls, plus the **Quillback**, an archer that holds its distance and shoots — growing tougher and more numerous as the clock runs. They also grow faster, up to a hard cap below your own speed: nothing can ever catch you by outrunning you. Every 150 seconds — 120 on Impossible — an **elite** arrives carrying one of six affixes that changes how the fight is fought, and killing it drops a chest where it fell.
 

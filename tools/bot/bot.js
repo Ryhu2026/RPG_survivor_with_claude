@@ -74,6 +74,10 @@ function drive(d,opts){
   if(nd<165&&p.sp.retreat&&p.blT<=0){const m=Math.hypot(nx,ny)||1;d.mx=nx/m*300+d.W/2;d.my=ny/m*300+d.H/2;d.retreat()}
   // Charged Shot: hold until the ring is full, loose it at the fullest cluster. 0.05 s early is inside Dead Eye's window.
   if(p.sp.charge){if(!p.chg){if(p.chT<=0&&best)d.chargeStart()}else if(p.ch>=d.chFull()-.05)d.chargeRelease()}
+  // Rapid Fire: a person saves it for a pack, so fire when six or more foes stand in a narrow lane toward the target.
+  if(p.sp.rapid&&!p.rf&&p.rfT<=0&&best){const ba=Math.atan2(best.y-p.y,best.x-p.x);let c=0;
+   for(const e of G.en){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y;if(dx*dx+dy*dy>480*480)continue;let df=Math.abs(Math.atan2(dy,dx)-ba);if(df>Math.PI)df=2*Math.PI-df;if(df<.25)c++}
+   if(c>=6)d.rapidStart()}
   if(p.sp.mirror&&p.miT<=0)d.mirror();
   if(p.hv>0&&G.gm.length>25)d.harvest();
   if(p.ev>0&&p.hp<p.mhp*0.45)d.eviscerate();

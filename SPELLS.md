@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. **All fifteen fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
+What rank 5 *does* depends on the spell. **All sixteen fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -204,7 +204,7 @@ Triggered by the player. These stay as individual icons on the skill bar with th
 
 Second Heart borrows those pips even though nothing triggers it. It is the one artifact whose state cannot be read from the skill bar — the slot looks identical whether the life is still there or was spent ten minutes ago — so it gets a heart-shaped pip, lit while held and hollow once used, and its slot now reads "spent". It is **not** an active and stays in the Artifacts group; see [D41](DECISIONS.md#d41-second-heart-shows-whether-it-is-still-there).
 
-Blink (or Retreat, which shares its key), Mirror Image (or Charged Shot, which shares its key), Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens, where the first is listed as *Blink / Retreat* and the second as *Mirror Image / Charged Shot*. Defaults are `Shift`, `Space`, `E` and `Q`; the two artifacts only appear once you hold a charge.
+Blink (or Retreat, which shares its key), Mirror Image (or Charged Shot, which shares its key), Rapid Fire, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens, where the first is listed as *Blink / Retreat* and the second as *Mirror Image / Charged Shot*. Defaults are `Shift`, `Space`, `R`, `E` and `Q`; the two artifacts only appear once you hold a charge.
 
 ### Arcane Shield — Uncommon
 Forks at rank 5.
@@ -324,6 +324,28 @@ Rank 5 forks (its rank 5 name, *Dead Shot*, is never shown because the spell for
 | 👁️ **Dead Eye** | The last 0.2s of the charge is marked in gold on the ring. Release from **0.2s before full to 0.1s after it** and the shot is *perfect*: a **critical hit** on every foe it strikes, whether or not critical hits have been unlocked |
 
 A perfect shot is exactly a critical hit: **x1.5**, counted in the critical-hit statistics, boosted by Crystal Edge, and it does not stack with a normal critical hit, so with crits unlocked it still crits once. Releasing earlier than the window is a shot at less than full, and holding longer than the window is a full shot with no crit. Each path is credited to Charged Shot in the run details.
+
+### Rapid Fire — Uncommon
+Default `R`. Forks at rank 5. **Ranger only** ([D111](DECISIONS.md#d111-rapid-fire)). Never the opening pick: it is on a 45 second cooldown and the player must press the key.
+
+The Ranger's burst. Press the key and the crossbow looses a long stream of bolts at the cursor for **2 seconds**; the cursor is followed, not fixed at the moment you press, and each bolt leaves with up to **5°** of random spread either side. The bolts are Volley's bolts (solid, no glow or trail, stopped by trees, rocks and logs, one foe each), counted under their own name. You can keep moving but at **65% speed** until the burst ends, and you cannot fire again while it runs. It is ready the moment you take it, and the cooldown **starts when you press the key**.
+
+| Rank | Bolts | Damage per bolt | If every bolt lands | Cooldown |
+|---|---|---|---|---|
+| 1 | 40 | 40 | 1,600 | 45s |
+| 2 | 44 | 45 | 1,980 | 43s |
+| 3 | 48 | 50 | 2,400 | 41s |
+| 4 | 52 | 55 | 2,860 | 39s |
+| 5 | 56 | 60 | 3,360 | 37s |
+
+The cooldown has no rank 5 reduction of its own; cooldown-reduction passives apply. Damage passives and critical hits apply to every bolt. Rank 5 forks (its rank 5 name, *Storm of Steel*, is never shown because the spell forks):
+
+| Path | Effect |
+|---|---|
+| 🔀 **Dancing Bolts** | A bolt that hits a foe turns on the **nearest foe it has not hit within 160 px**, up to **twice**, each bounce for **70%** of the damage before it. A bolt with nothing near it ends there |
+| 🕳️ **Hollow Points** | A bolt passes through a **second foe**, and loses **25%** of its damage with each foe it hits |
+
+The skill bar shows a ready pip and the key, like every other active.
 
 ### Mirror Image — Rare
 Default `Space`. Forks at rank 5.
@@ -483,7 +505,7 @@ Three flasks lie about the map. You can hold **one**, shown in a slot at the bot
 | Yellow | **Shield Potion** | Brings your shield up **at once**. With the Aegis spell it is the ordinary shield, recharging as usual afterwards. Without Aegis it is **one block that does not return** |
 | Blue | **Frost Potion** | Sends a wave out from you, growing to **450 px** at 480 px/s. Every foe it crosses is **chilled for 2 seconds** (about half speed, the game's usual chill), once per wave. Bosses and Iron-affix foes are immune, as to every chill |
 
-**Keys.** `F` by default, rebindable in **Key bindings** with the four actives. One key, three meanings: with no flask within reach, a tap **drinks** what you hold. With one lying within **110 px** (two character lengths), an empty-handed tap **picks it up**; with a potion already in hand, a tap still drinks it, and **holding for half a second swaps**, which throws the one you held away. A ring fills around you while you hold, and a label over the flask on the ground says which. If your saved keys already use `F` for something else, the potion takes the first free key of `G H V C X Z`.
+**Keys.** `F` by default, rebindable in **Key bindings** with the five actives. One key, three meanings: with no flask within reach, a tap **drinks** what you hold. With one lying within **110 px** (two character lengths), an empty-handed tap **picks it up**; with a potion already in hand, a tap still drinks it, and **holding for half a second swaps**, which throws the one you held away. A ring fills around you while you hold, and a label over the flask on the ground says which. If your saved keys already use `F` for something else, the potion takes the first free key of `G H V C X Z`.
 
 **Refused, not wasted.** A drink that would do nothing is not drunk: the flask stays in hand and a line says why. That is a Health Potion at full health or under **Crystal Edge** (health no longer matters), and a Shield Potion while a shield is already up. A Frost Potion is always drunk.
 
@@ -532,14 +554,14 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 
 ## Classes and tags
 
-Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns six spells, the damage spells **Volley**, **Arrow Rain**, **Spikes** and **Cloak and Dagger**, which is what lets him be played, the manual **Charged Shot** and the step back **Retreat** ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell), [D104](DECISIONS.md#d104-retreat-the-rangers-step-back), [D105](DECISIONS.md#d105-arrow-rain), [D106](DECISIONS.md#d106-cloak-and-dagger), [D107](DECISIONS.md#d107-charged-shot), [D108](DECISIONS.md#d108-the-ranger-is-finished), [D109](DECISIONS.md#d109-spikes)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
+Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns seven spells, the damage spells **Volley**, **Arrow Rain**, **Spikes** and **Cloak and Dagger**, which is what lets him be played, the manual **Charged Shot** and **Rapid Fire** and the step back **Retreat** ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell), [D104](DECISIONS.md#d104-retreat-the-rangers-step-back), [D105](DECISIONS.md#d105-arrow-rain), [D106](DECISIONS.md#d106-cloak-and-dagger), [D107](DECISIONS.md#d107-charged-shot), [D108](DECISIONS.md#d108-the-ranger-is-finished), [D109](DECISIONS.md#d109-spikes), [D111](DECISIONS.md#d111-rapid-fire)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
 
 **Choosing.** **Start Game** on the title (or Enter) opens the **Start Game screen**, and its **Class** tab is the first of three (then Name and Difficulty). It shows each class with its description and how many spells it owns. Click a class, or press Left or Right, then **Begin Run** or Enter; Esc or **Back** returns to the title. The choice is kept between visits. A class can be played only if it owns a **damage spell**, because the first pick offers only those: the Empty Class owns none, so its card says *Cannot be played yet* and it has no Begin button. In the **Developer Panel** the class row comes first; the spell, passive and artifact lists show only what that class can be offered, switching class drops any pick the new class could not have, and *Max everything* maxes only those, so a developer run as the Empty Class has Arcane Shield, the passives and the artifacts.
 
 | Tag | Upgrades |
 |---|---|
 | Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image, Blink |
-| Ranger | Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Retreat |
+| Ranger | Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire, Retreat |
 | Shared | Arcane Shield; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
 
 These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. Shrines and potions have no tag: they are not offered as upgrades.

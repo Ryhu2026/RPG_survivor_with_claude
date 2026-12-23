@@ -108,10 +108,10 @@ const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and 
 {k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Thicker, faster, and even less forgiving of a hit',m:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:6,as:1.15,ad:.85}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
-const BINDS=[['blink','Blink / Retreat','💨'],['mirror','Mirror Image / Charged Shot','👥'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️'],['potion','Potion','🧪']];
+const BINDS=[['blink','Blink / Retreat','💨'],['mirror','Mirror Image / Charged Shot','👥'],['rapid','Rapid Fire','🌠'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️'],['potion','Potion','🧪']];
 const CHG={harvest:'hv',evisc:'ev'};   // artifact -> charge counter on the player
 const RESERVED={KeyM:1,KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Digit1:1,Digit2:1,Digit3:1,Digit4:1,KeyP:1,Escape:1,Enter:1,Backspace:1,Tab:1};
-let KB={blink:'ShiftLeft',mirror:'Space',harvest:'KeyE',evisc:'KeyQ',potion:'KeyF'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null,restartBtn=null,retireBtn=null;
+let KB={blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',harvest:'KeyE',evisc:'KeyQ',potion:'KeyF'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null,restartBtn=null,retireBtn=null;
 const keyName=c=>!c?'—':c.startsWith('Shift')?'Shift':c.startsWith('Control')?'Ctrl':c.startsWith('Alt')?'Alt':c.startsWith('Meta')?'Meta':c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num'+c.slice(6):c.startsWith('Arrow')?c.slice(5):c;
 const kmatch=(c,b)=>c===b||(/^(Shift|Control|Alt|Meta)/.test(b)&&c.startsWith(b.replace(/(Left|Right)$/,'')));
 function setBind(slot,code){if(RESERVED[code]){kbMsg=keyName(code)+' is already used by the game';return}
@@ -219,7 +219,7 @@ const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const 
 {const used=new Set(Object.keys(KB).filter(k=>k!=='potion').map(k=>KB[k]));if(used.has(KB.potion))KB.potion=['KeyF','KeyG','KeyH','KeyV','KeyC','KeyX','KeyZ'].find(c=>!used.has(c))}
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',rs);
-const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Walk',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'},volley:{n:'Volley',ev:'Iron Hail',c:'#7DD96A',ic:'🏹'},retreat:{n:'Retreat',ev:'Lightstep',c:'#D9B36A',ic:'🥾'},rain:{n:'Arrow Rain',ev:'Arrow Storm',c:'#E07B39',ic:'🌧️'},trap:{n:'Spikes',ev:'Caltrops',c:'#36454F',ic:'🪡'},dagger:{n:'Cloak and Dagger',ev:'Dance of Blades',c:'#B8C4D6',ic:'🔪'},charge:{n:'Charged Shot',ev:'Dead Shot',c:'#F2C94C',ic:'🎯'}};
+const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Walk',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'},volley:{n:'Volley',ev:'Iron Hail',c:'#7DD96A',ic:'🏹'},retreat:{n:'Retreat',ev:'Lightstep',c:'#D9B36A',ic:'🥾'},rain:{n:'Arrow Rain',ev:'Arrow Storm',c:'#E07B39',ic:'🌧️'},rapid:{n:'Rapid Fire',ev:'Storm of Steel',c:'#D1495B',ic:'🌠'},trap:{n:'Spikes',ev:'Caltrops',c:'#36454F',ic:'🪡'},dagger:{n:'Cloak and Dagger',ev:'Dance of Blades',c:'#B8C4D6',ic:'🔪'},charge:{n:'Charged Shot',ev:'Dead Shot',c:'#F2C94C',ic:'🎯'}};
 // Keep every line short enough for two lines on an upgrade card, or it
 // collides with the hotkey badge. Full detail lives in SPELLS.md.
 const DESC={fire:['Explodes on impact','+1 fireball, bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain down on your foes'],
@@ -232,13 +232,14 @@ mirror:['Summons a decoy that draws enemies','Lasts longer, tougher, hits harder
 grav:['A well that slows everything inside it','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Opens a path at rank 5'],
 missile:['Homes in on the sturdiest foe nearby','More damage','More damage','More damage','Opens a path at rank 5'],
 rain:['Arrows fall where your cursor points','More damage, wider rain','+1 volley, more damage','More damage, wider rain','+1 volley, opens a path at rank 5'],
+rapid:['Press R for a burst of bolts','More bolts, more damage','More bolts, more damage','More bolts, more damage','More bolts, more damage, opens a path at rank 5'],
 trap:['Throw down spikes','More damage','+2 spikes','More damage','More damage, opens a path at rank 5'],
 dagger:['Daggers strike the nearest foes','More damage','+1 dagger, more damage','More damage','+1 dagger, opens a path at rank 5'],
 charge:['Hold Space to charge a piercing shot','More damage','More damage','More damage','More damage, opens a path at rank 5'],
 retreat:['A quick step back, away from your cursor','Retreat farther','Retreat farther','Retreat farther','Retreat farther, opens a path at rank 5'],
 volley:['Fires a fan of bolts toward your cursor','More damage','+1 bolt, more damage','More damage','+1 bolt, opens a path at rank 5']};
 const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🧿']};
-const RAR={volley:'c',rain:'c',dagger:'c',trap:'c',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
+const RAR={volley:'c',rain:'c',dagger:'c',trap:'c',rapid:'u',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare'],a:['#C8203C','Artifact']},RCH={r:.12,u:.35};
 // Artifact cards get a white-burgundy-red sweep rather than a flat border.
 function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);
@@ -263,7 +264,7 @@ empty:{n:'Empty Class',ic:'\u2754',c:'#9AA3AD',d:'A placeholder with no spells o
 let curCls=CLS0;try{const c=localStorage.getItem('arcaneClass');if(CLASSES[c])curCls=c}catch(e){}
 const setCls=id=>{curCls=id;try{localStorage.setItem('arcaneClass',id)}catch(e){}};
 const clsPlayable=c=>Object.keys(SP).some(k=>TAG.sp[k]===c&&DMGSP[k]);
-const TAG={sp:{volley:'ranger',retreat:'ranger',rain:'ranger',dagger:'ranger',trap:'ranger',charge:'ranger',fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'elementalist'},
+const TAG={sp:{volley:'ranger',retreat:'ranger',rain:'ranger',dagger:'ranger',trap:'ranger',rapid:'ranger',charge:'ranger',fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'elementalist'},
 ps:{dmg:'shared',spd:'shared',mag:'shared',cdr:'shared',hp:'shared',regen:'shared',armor:'shared'},
 ar:{harvest:'shared',evisc:'shared',heart:'shared',avarice:'shared',heart2:'shared',edge:'shared'}};
 const tagOk=(t,k,c)=>{const g=TAG[t][k];return g==='shared'||g===c};
@@ -709,6 +710,7 @@ retreat:[['vanish','Vanishing step','🥷','Every foe on screen loses you for ha
 ['spikes','Dangerous path','🪤','The ground you cross is strewn with spikes']],
 rain:[['hobble','Hobble','🐌','Everything the rain touches is slowed'],
 ['barbed','Barbed Rain','🩸','The arrows leave foes bleeding']],
+rapid:[['dancing','Dancing Bolts','🔀','Every bolt glances off to the nearest foe, twice'],['hollow','Hollow Points','🕳️','Bolts pass through a second foe, a little weaker']],
 trap:[['death','Death from Below','☠️','Every spike that bites leaves a foe bleeding'],['broken','Broken Feet','🦴','Foes that cross a spike are slowed']],
 dagger:[['lifetaker','Lifetaker','🩹','A dagger that kills returns a little health'],
 ['fleet','Fleetfoot','🏃','Every foe struck makes you faster']],
@@ -725,7 +727,7 @@ bolt:[['para','Overload','🎆','Strikes have a chance to root a foe in place'],
 // --- Glossary. Every power in the game, with anything not yet met kept
 // behind a lock, so the first sight of a card is still a discovery. ---
 const GLS=[['Damage spells',()=>Object.keys(DMGSP)],
-['Active abilities',()=>['shield','blink','retreat','charge','mirror','grav']],
+['Active abilities',()=>['shield','blink','retreat','charge','rapid','mirror','grav']],
 ['Passives',()=>Object.keys(PS)],
 ['Artifacts',()=>Object.keys(ART)]];
 const glName=k=>SP[k]?SP[k].n:PS[k]?PS[k][0]:ART[k][0];
@@ -753,7 +755,7 @@ return cy+rh}
 // line of instructions across the bottom of the art.
 const CTRLS=[['Move','WASD or the arrow keys'],['Aim','Move the mouse — spells fire toward the cursor'],
  ['Cast','Automatic. Every spell fires on its own cooldown'],
- ['Actives','Blink or Retreat, Mirror Image or Charged Shot (hold to charge), Soul Harvest, Eviscerate'],
+ ['Actives','Blink or Retreat, Mirror Image or Charged Shot (hold to charge), Rapid Fire, Soul Harvest, Eviscerate'],
  ['Potion','F: tap to drink, hold to swap with one nearby'],
  ['Pause','P, or Escape'],['Mute','M'],['Begin','Enter']];
 function ctrlPanel(){const w=Math.min(560,W-40),rh=46,h=92+CTRLS.length*rh+58,x=W/2-w/2,y=H/2-h/2;
@@ -1004,7 +1006,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();RAWC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rd:0,vsT:0,chg:0,ch:0,chT:0,chM:1,dgs:0,dgT:0,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],rs:[],tp:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rd:0,vsT:0,chg:0,ch:0,chT:0,chM:1,dgs:0,dgT:0,rf:null,rfT:0,rfM:1,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],rs:[],tp:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -1230,6 +1232,11 @@ const CHT=1.6,CHTQ=.9,CHPW=.2,CHPL=.1,CHD0=120,CHD1=50,CHMIN=.12,CHR0=260,CHR1=1
 // Spikes (D109): each cast scatters TPN[rank] spikes at random around you, TPR0 to TPR1 px out, in any direction. A spike arms after
 // TPA s and lasts TPL s whether or not anything crosses it. Every foe touching one takes TPD[rank] (a foe is hurt by a given spike at most
 // once per TPT s). Death from Below leaves a bleed (TPBP of current health every TPBT s for TPBD s, boss immune); Broken Feet slows for TPSL s.
+// Rapid Fire (D111): the R key looses RFN0+RFN1*rank bolts over RFT s, aimed at the cursor with RFJ of random spread, each for RFD0+RFD1*rank
+// damage; the cooldown is RFC0-RFC1*rank s and starts when it is pressed. You walk at RFSL speed while it runs. Dancing Bolts: a bolt that
+// hits turns on the nearest unhit foe within DBR px, up to DBN times, each for DBF of the damage before. Hollow Points: a bolt pierces RFHN
+// foes and loses RFHF of its damage with each one.
+const RFN0=36,RFN1=4,RFD0=35,RFD1=5,RFT=2,RFC0=47,RFC1=2,RFSL=.65,RFSP=520,RFJ=5*Math.PI/180,DBN=2,DBF=.7,DBR=160,RFHN=2,RFHF=.75;
 const TPN=[4,4,6,6,6],TPD=[8,10,10,11,12],TPR0=30,TPR1=[115,115,150,150,150],TPL=5,TPA=.15,TPT=.75,TPW=10,TPBP=.025,TPBD=3,TPBT=.5,TPSL=1;
 const RTD0=100,RTD1=50,RTCD=3,RTI=.3,RTDS=.15,RTVAN=.5,RTSD=15,RTST=.4,RTSP=24,RTSR=20,RTSL=3;
 // Lance's beam (D91). Instant: every living foe whose centre lies within its own radius plus LNW of the segment
@@ -1290,9 +1297,9 @@ if(el&&ne.af&&G.cs.twin){const o=AFFK.filter(q=>q!==ne.af);ne.af2=o[Math.floor(M
 G.en.push(ne);return ne}
 function update(dt){const p=G.p;G.t+=dt;if(G.t>=G.nts)sample();
 const dx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),dy=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0);
-if(dx||dy){const m=Math.hypot(dx,dy),mm=(1+p.dgs)*(p.chg?CHSL:1);p.x+=dx/m*p.spd*mm*dt;p.y+=dy/m*p.spd*mm*dt;if(dx)p.face=dx;p.mv=Math.atan2(dy,dx)}collide(p,12);
+if(dx||dy){const m=Math.hypot(dx,dy),mm=(1+p.dgs)*(p.chg?CHSL:1)*(p.rf?RFSL:1);p.x+=dx/m*p.spd*mm*dt;p.y+=dy/m*p.spd*mm*dt;if(dx)p.face=dx;p.mv=Math.atan2(dy,dx)}collide(p,12);
 p.inv-=dt;p.shot+=dt;p.blT-=dt;if(p.rd)retreatStep(dt);if(p.vsT>0)p.vsT-=dt;
-p.chT-=dt;if(p.chg)p.ch=Math.min(p.ch+dt,chFull()+1);if(p.dgT>0){p.dgT-=dt;if(p.dgT<=0)p.dgs=0}if(p.sp.shield&&!p.sh){p.shT-=dt;if(p.shT<=0)p.sh=1}
+p.chT-=dt;p.rfT-=dt;if(p.rf)rapidStep(dt);if(p.chg)p.ch=Math.min(p.ch+dt,chFull()+1);if(p.dgT>0){p.dgT-=dt;if(p.dgT<=0)p.dgs=0}if(p.sp.shield&&!p.sh){p.shT-=dt;if(p.shT<=0)p.sh=1}
 p.rgT-=dt;if(p.ps.regen&&p.rgT<=0){const h=Math.min(p.mhp-p.hp,.2*p.ps.regen*dt);p.hp+=h;G.st.heal.regen=(G.st.heal.regen||0)+h}
 tickClones(dt);
 for(const c of G.cl){c.t-=dt;c.nx-=dt;
@@ -1355,7 +1362,7 @@ if(b.k==='vol'&&collide(b,2)){b.l=-1;continue}
 if(b.k==='chs'&&collide(b,3)){b.l=-1;continue}
 if(b.k==='fire'){let hit=0;for(const e of G.en)if(!e.dead&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){hit=1;break}
 if(hit||b.l<=0){boom(b.x,b.y,b.ex,b.d,b.c,b.bn,b.src);b.l=-1}}
-else for(const e of G.en)if(!e.dead&&!b.h.has(e)&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){b.h.add(e);hurt(e,b.d,b.c,b.src,0,b.fc);if(b.k==='msl'){b.tgt=null;burst(b.x,b.y,b.c,6,120)}else if(b.k!=='vol'&&b.k!=='chs')e.sl=1.5;if(--b.pi<=0){b.l=-1;break}}}
+else for(const e of G.en)if(!e.dead&&!b.h.has(e)&&(e.x-b.x)**2+(e.y-b.y)**2<(e.r+b.r)**2){b.h.add(e);hurt(e,b.d,b.c,b.src,0,b.fc);if(b.k==='msl'){b.tgt=null;burst(b.x,b.y,b.c,6,120)}else if(b.k!=='vol'&&b.k!=='chs')e.sl=1.5;if(b.fo)b.d*=b.fo;if(b.rb>0&&ricochet(b)){b.rb--;b.d*=DBF;break}if(--b.pi<=0){b.l=-1;break}}}
 G.pr=G.pr.filter(b=>b.l>0);
 // Arrows: no homing, aimed where you stood when it loosed, and stopped by
 // anything solid - so the trees and rocks finally mean something.
@@ -1599,6 +1606,14 @@ G.fx.push({k:'stick',x:d.x,y:d.y,pts:d.pts,r:d.r,l:.8,m:.8});burst(d.x,d.y,'#cdb
 // Charged Shot (D107): the key goes down to start charging and up to loose. Quickdraw shortens the wait; Dead Eye marks the last CHPW s.
 const chFull=()=>{const p=G.p;return p.sp.charge>=5&&HF('charge','quick')?CHTQ:CHT};
 const chDead=()=>{const p=G.p;return p.sp.charge>=5&&HF('charge','deadeye')};
+function rapidStart(){const p=G.p,L=p.sp.rapid;if(!L||p.rf||p.rfT>0)return;const n=RFN0+RFN1*L;
+p.rf={left:n,n,acc:0};p.rfM=(RFC0-RFC1*L)*Math.max(CDRF,Math.pow(CDRB,p.cdr));p.rfT=p.rfM}
+function rapidStep(dt){const p=G.p,r=p.rf,L=p.sp.rapid;r.acc+=dt*r.n/RFT;
+while(r.acc>=1&&r.left>0){r.acc--;r.left--;const a=aim()+rnd(-RFJ,RFJ),hl=L>=5&&HF('rapid','hollow'),dn=L>=5&&HF('rapid','dancing');
+G.pr.push({k:'vol',x:p.x,y:p.y,vx:Math.cos(a)*RFSP,vy:Math.sin(a)*RFSP,r:5,d:(RFD0+RFD1*L)*p.dmg,pi:hl?RFHN:1,src:'rapid',c:'#D1495B',l:ARC.reach/RFSP,h:new Set(),rb:dn?DBN:0,fo:hl?RFHF:0});p.shot=0}
+if(r.left<=0)p.rf=null}
+function ricochet(b){let t=null,bd=DBR*DBR;for(const e of G.en){if(e.dead||b.h.has(e))continue;const d=(e.x-b.x)**2+(e.y-b.y)**2;if(d<bd){bd=d;t=e}}
+if(!t)return false;const a=Math.atan2(t.y-b.y,t.x-b.x);b.vx=Math.cos(a)*RFSP;b.vy=Math.sin(a)*RFSP;b.l=Math.max(b.l,Math.sqrt(bd)/RFSP+.2);return true}
 function chargeStart(){const p=G.p;if(!p.sp.charge||p.chg||p.chT>0||p.rd)return;p.chg=1;p.ch=0}
 function chargeRelease(){const p=G.p,L=p.sp.charge;if(!p.chg)return;p.chg=0;
 const T=chFull(),fr=Math.max(CHMIN,Math.min(1,p.ch/T)),pf=chDead()&&p.ch>=T-CHPW&&p.ch<=T+CHPL,a=aim();
@@ -1650,6 +1665,7 @@ else if(S==='play'&&kmatch(e.code,KB.harvest))harvest();
 else if(S==='play'&&kmatch(e.code,KB.evisc))eviscerate();
 else if(S==='play'&&kmatch(e.code,KB.mirror)){mirror();chargeStart()}
 else if(S==='play'&&kmatch(e.code,KB.blink)){blink();retreat()}
+else if(S==='play'&&kmatch(e.code,KB.rapid))rapidStart();
 else if(S==='play'&&kmatch(e.code,KB.potion)&&!e.repeat)potionKey();
 else if((S==='play'||S==='pause')&&e.code==='KeyM')toggleMute();
 else if(S==='play'&&(e.code==='KeyP'||e.code==='Escape'))S='pause';
@@ -2098,7 +2114,7 @@ if(p.glass){ctx.fillStyle='rgba(255,255,255,.55)';
  for(let i=0;i<4;i++)ctx.fillRect(p.x-18+i*9+3.5,p.y+24,1.6,5)}
 // Small readiness pips under the player: lit when an active can be used.
 // Deliberately tiny, since this is where the player's eye already is.
-const rp=[];for(const k of['blink','retreat','charge','mirror'])if(p.sp[k])rp.push({k,L:p.sp[k]});
+const rp=[];for(const k of['blink','retreat','charge','rapid','mirror'])if(p.sp[k])rp.push({k,L:p.sp[k]});
 if(p.ar)for(const k in CHG)if(p.ar[k])rp.push({k,L:p[CHG[k]]});
 // Second Heart is not an active and must not join CHG, which would move it
 // out of the Artifacts group. It gets a pip of its own because the skill bar
@@ -2294,7 +2310,7 @@ ctx.fillStyle='#FFE6A1';ctx.font='700 21px '+F;ctx.textAlign='center';
 ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=5;ctx.fillText(G.msg.s,W/2+ix,78);
 ctx.shadowBlur=0;ctx.globalAlpha=1}
 drawBar()}
-const ACTS={shield:1,blink:1,retreat:1,charge:1,mirror:1};
+const ACTS={shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1};
 const bpath=k=>{const b=G.p.br[k];return b?BR[k].find(o=>o[0]===b):null};
 const bpath2=k=>{const b=G.p.br2&&G.p.br2[k];return b?BR[k].find(o=>o[0]===b):null};
 const g1=o=>(o[2].match(GLY)||[o[2]])[0];
@@ -2330,6 +2346,7 @@ if(CHG[it.k])return p[CHG[it.k]]>0?0:1;
 if(it.k==='heart2')return p.rev>0?0:1;
 if(it.k==='blink'||it.k==='retreat')return Math.max(0,Math.min(1,p.blT/3));
 if(it.k==='charge')return Math.max(0,Math.min(1,p.chT/p.chM));
+if(it.k==='rapid')return Math.max(0,Math.min(1,p.rfT/p.rfM));
 if(it.k==='mirror')return Math.max(0,Math.min(1,p.miT/(18-2*L)));
 if(it.k==='shield'&&!p.sh)return Math.max(0,Math.min(1,p.shT/(35-5*L)));return 0}
 function drawSlot(it){const x=it.x,y=it.y,col=icol(it);

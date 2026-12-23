@@ -1680,3 +1680,38 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **Measurement.** None, and none was needed to apply the arithmetic: a full-charge test (170, 220, 270, 320, 370) passes. I did not re-run the balance windows because five per rank moves a spell that was measured at 130 to 200 on one target by a few percent, which is inside the noise of those windows (D107 recorded readings that varied by that much between seeds).
 
 **Why the buff is small, and what it does not fix.** The complaint was that a spell you must hold a key for is not worth it at its current power. Five per rank is the size the player chose, and it is a real but small change. What makes Charged Shot feel weak is the structure: one bolt per second at best, nothing against a crowd, a 65% slow while charging. If it still feels weak after the playtest, the lever to pull is the charge time or the cooldown, not another five damage.
+
+## D111: Rapid Fire
+
+**What was asked.** "A damage spell that works differently to our other abilities": **Rapid Fire**, a large number of bolts in quick succession, triggered by the player with a key, "strong at level 1 already", scaling evenly, with a long cooldown, "starting 45 seconds and reducing by 2 seconds per rank", interacting with every passive, a burst "similar to Volley in impact". Fork 1 *Dancing Bolts*, a ricochet; fork 2 for me to propose. My proposal was approved with these answers: the key is `R` ("the player can change it"), the second fork is **Hollow Points**, and the Ranger **walks at a reduced speed** while it fires ("standing still is basically a death sentence").
+
+**What was built.** Press `R`: for 2 seconds the crossbow looses bolts at the cursor, which is followed throughout, each with up to 5° of random spread. The bolts are Volley's (kind `vol`: solid, no glow and no trail, stopped by scenery, one foe each), so nothing about drawing or hitting is new; only the source name, `rapid`. The cooldown is 45s at rank 1 and 37s at rank 5 (`47 − 2×rank`), scaled by cooldown passives, and **starts when the key is pressed**; the spell is ready the moment it is taken. While firing the Ranger walks at 65%, the figure Charged Shot already uses, and the two stack if both are in progress. It is an active, so it appears in the skill bar's actives group with its key and a ready pip, in the glossary's active abilities, in the Controls text, and in **Key bindings** as a sixth row. It cannot open a run (nothing happens until the key is pressed) and it is **uncommon**, like Retreat and Charged Shot. It is Ranger-only.
+
+**Dancing Bolts** needed code that did not exist: Volley has no ricochet (its forks are Barrage and Impale, which pierces), which I said before building. A bolt that hits turns toward the **nearest foe it has not hit within 160px**, up to **twice**, each for 70% of the damage of the hit before; with no foe in reach it ends. **Hollow Points:** a bolt passes through one more foe and loses 25% of its damage with each foe it hits (so the second foe takes 75%).
+
+**Numbers, and why they changed once.** My first proposal was 36 bolts at 25 damage at rank 1 (900 if every bolt lands) to 52 bolts at 37 (1,924) at rank 5, which the player approved. I then measured it before building on it, as with Spikes, and it was too weak for "very strong at level 1": against the horde at rank 1 (Hard, 120s windows at 90s and 300s, three seeds) it did **22 / 19** against Volley's **43 / 55** and Frost Cone's **10 / 23**, and at rank 5 it did **65 / 43** against Frost Cone's **103 / 101**. The shipped numbers are about 1.8 times the first: **40 bolts × 40 at rank 1 (1,600), 56 × 60 at rank 5 (3,360)**, linear in both bolts and damage, so the full burst grows by a factor of 2.1 from rank 1 to 5 and the cooldown shortens by 18% on top. That keeps it even, as asked.
+
+**Measurement, with the bot taught to use it like a player.** The bot's first rule was to fire whenever it had a target, which wasted a 45s cooldown on one foe; a person saves it for a pack, so the bot now fires when six or more foes stand within about 14° of its target and inside 480px. Results (damage applied per second, Hard, standing passives, three seeds, 120s windows):
+
+| Arm | at 90s | at 300s | at 720s |
+|---|---|---|---|
+| Rapid Fire rank 1 | 30 | 37 | |
+| Volley rank 1 | 44 | 49 | |
+| Frost Cone rank 1 | 13 | 19 | |
+| Rapid Fire rank 5, no fork | | 52 | 39 |
+| Rapid Fire + Hollow Points | | 98 | 65 |
+| Rapid Fire + Dancing Bolts | | 157 | 45 |
+| Volley + Impale | | 356 | 325 |
+| Frost Cone | | 69 to 103 | 80 to 101 |
+
+**How to read it.** *Full burst on one target* (a test with a foe 300px away, every bolt landing) is **1,600 at rank 1 and 3,360 at rank 5 within two seconds**, which is far more than any other Ranger spell does in the same time and is what this spell is for: a boss, an elite or a pack in a lane. *Averaged over a minute, against a horde*, the base spell is below Volley and, at rank 5, **below Frost Cone**: a burst of one-foe-per-bolt shots in a 10° lane cannot hit most of a crowd, and the long cooldown means a late-game horde of thousands of health outlasts it. The forks help the horde, with Dancing Bolts the stronger at 300s and Hollow Points steadier at 720s; the readings vary a good deal between seeds (Dancing Bolts at 720s is 45 with a spread of 40), so I would not rank them on three seeds. **What I did not do:** raise the numbers again to match Volley. A 45 second cooldown that has to be aimed does not have to match an always-on spell by this measure, and the player asked for a burst, but **if it does not feel strong enough in play, the first thing to change is the bolt count at rank 5**, then the cooldown. The rank 5 base spell is the one to watch.
+
+**Decisions inside the brief.**
+- *Rarity.* Uncommon, like the other Ranger actives; it could reasonably be rare.
+- *The aim follows the cursor,* because a burst that fixes its direction at the press is hard to use on anything that moves. The cost is that a moving player drags the stream.
+- *Spread.* ±5° keeps the burst a stream rather than a shotgun; at 300px that is about ±26px.
+- *Not an opening pick,* because it does nothing until the key is pressed; it is not in `DMGSP`.
+- *Colour `#D1495B`, icon 🌠.* The bolts keep Volley's drawing, so the colour is only in the run statistics and the skill bar. The forks use 🔀 and 🕳️.
+- *Overkill is not counted.* The statistics credit damage actually dealt, so a burst into a weak crowd reads lower than its nominal numbers.
+
+**Not measured.** A full Ranger run with it; whether the 2s burst at 65% speed is survivable at depth; whether R is comfortable beside Space and Shift; interactions with Charged Shot (both slow you); how Dancing Bolts looks with 56 bolts bouncing at once on a human machine.

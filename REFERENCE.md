@@ -8,7 +8,7 @@ Verified against the source by `node tools/doc-audit.js`.
 
 | Table | Holds |
 |---|---|
-| `SP` | The fifteen spells: display name, colour, icon |
+| `SP` | The sixteen spells: display name, colour, icon |
 | `PS` | The seven passives: name, card text, icon |
 | `ART` | The five artifacts |
 | `BR` | Rank-5 fork paths, keyed by spell |
@@ -21,7 +21,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | Field ground | `#2D6032` centre to `#16381F` edge, plus a dark edge vignette | The title's forest hue (`#1B4026`) kept slightly lighter so foes read. Tufts `#1C4A27` / `#5F9A48`, flowers muted, tree canopies `#143F22`–`#4C9150` (D63) |
 | `F` / `FN` | `Georgia` serif stack / `system-ui` sans | `F` for words; `FN` for pure figures (timer, scores, HP, key numerals) and text of 11px or less, because Georgia's numerals are old-style (D62) |
 | `DIFFS` | Difficulty multipliers and score weights |
-| `BINDS` / `KB` / `RESERVED` | Rebindable actives and the potion, default keys (the potion is `KeyF`), keys that cannot be bound |
+| `BINDS` / `KB` / `RESERVED` | Rebindable actives and the potion, default keys (the potion is `KeyF`, Rapid Fire `KeyR`), keys that cannot be bound |
 | `POT` / `POTK` | The three potions (D86): name, short name `s`, description, and the colours `c` (liquid), `hi` (lit surface), `lo` (bottom); `POTK` is their order |
 | `DMGSP` | The spells allowed as an opening choice |
 | `BASE` | Base cast interval per spell |
@@ -48,6 +48,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | Spikes | `#36454F` |
 | Cloak and Dagger | `#B8C4D6` |
 | Charged Shot | `#F2C94C` |
+| Rapid Fire | `#D1495B` |
 
 ### Enemies
 
@@ -155,6 +156,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `WINB` | 1.3 | Score multiplier for finishing |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
 | `PARAC` | 0.25 | Overload's chance to root an enemy it strikes. Was 0.40 |
+| `RFN0` / `RFN1` / `RFD0` / `RFD1` / `RFT` / `RFC0` / `RFC1` / `RFSL` / `RFSP` / `RFJ` / `DBN` / `DBF` / `DBR` / `RFHN` / `RFHF` | 36 / 4 / 35 / 5 / 2 / 47 / 2 / 0.65 / 520 / 5° (in radians) / 2 / 0.7 / 160 / 2 / 0.75 | Rapid Fire (D111): bolts `RFN0+RFN1*rank`, damage per bolt `RFD0+RFD1*rank`, seconds the burst lasts, cooldown `RFC0-RFC1*rank` seconds, movement while it runs, bolt speed and spread; Dancing Bolts' bounces, the damage kept on each and the reach for the next foe; Hollow Points' foes pierced and the damage kept after each |
+| `p.rf` / `p.rfT` / `p.rfM` / `b.rb` / `b.fo` | `{left,n,acc}` or null / seconds / seconds / bounces left / damage kept per foe or 0 | The burst in progress (bolts left, bolts in all, the fraction owed), cooldown left and its length (for the bar); on a Rapid Fire bolt, the bounces it has left and the Hollow Points falloff. `rapidStart()` is called by the R key, `rapidStep(dt)` looses the bolts, `ricochet(b)` turns a bolt on the next foe |
 | `TPN` / `TPD` / `TPR0` / `TPR1` / `TPL` / `TPA` / `TPT` / `TPW` / `TPBP` / `TPBD` / `TPBT` / `TPSL` | `[4,4,6,6,6]` / `[8,10,10,11,12]` / 30 / `[115,115,150,150,150]` / 5 / 0.15 / 0.75 / 10 / 0.025 / 3 / 0.5 / 1 | Spikes (D109): spikes per cast and damage per spike by rank, the ring they land in (inner px, outer px by rank), seconds a spike lasts, seconds before it arms, seconds before the same spike can hurt the same foe again, its reach beyond a foe's radius, Death from Below's share of current health per tick, how long the bleed lasts, its tick, and Broken Feet's slow |
 | `G.tp` / `e.sb` / `e.sq` | array of spikes / seconds / seconds | The live spikes (`x,y,t,d,bl,sl`, and `h`, a map of foe to the time it may be hurt again), a foe's remaining Death from Below bleed and its tick timer. `drawTraps()` draws them |
 | `RNW` / `RND0` / `RND1` / `RNR0` / `RNR1` / `RNT` / `RNG` / `RNSP` / `RNSL` / `RNB` / `RNBP` / `RNBT` | `[1,1,2,2,3]` / 22 / 8 / 70 / 6 / 0.7 / 0.22 / 90 / 2.5 / 5 / 0.04 / 0.5 | Arrow Rain (D105): volleys by rank, damage `RND0+RND1*rank`, radius `RNR0+RNR1*rank`, warning delay, gap between volleys, how far a later volley may land from the cursor, Hobble's slow seconds, Barbed Rain's bleed seconds, share of current health per tick and tick gap |
