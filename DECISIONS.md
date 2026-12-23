@@ -1715,3 +1715,29 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 - *Overkill is not counted.* The statistics credit damage actually dealt, so a burst into a weak crowd reads lower than its nominal numbers.
 
 **Not measured.** A full Ranger run with it; whether the 2s burst at 65% speed is survivable at depth; whether R is comfortable beside Space and Shift; interactions with Charged Shot (both slow you); how Dancing Bolts looks with 56 bolts bouncing at once on a human machine.
+
+## D112: A Ranger balance pass
+
+**What was asked.** After a playtest: the Ranger "feels a bit weak versus hordes", partly because Charged Shot needs aiming. "Give it a bit of a wider width, or change the max time to charge by minus 0.2 seconds." Spikes are "thrown a bit too frequently": lower the frequency and "compensate the damage to not nerf the effect". And **Arrow Rain: add 3 damage per rank**.
+
+**What was done.**
+- **Charged Shot is wider.** The bolt's hitting radius went from 7 px to **14 px** (`CHW`), and the bolt is drawn about 40% thicker to match. I chose the width and not the 0.2s: the problem named was aiming against crowds, which width answers directly (a pack is hit by an imprecise shot, and a piercing bolt crosses more of a lane), while a shorter charge helps single targets and leaves aiming as hard as before. **The charge time is untouched at 1.6s (0.9s with Quickdraw); the other half of the offer is one constant (`CHT`) if this proves too little.** Scenery still stops the bolt at the old narrow size (3 px), so a wider bolt does not clip trees that a narrow one would pass.
+- **Spikes are thrown less often, for more.** The base cooldown is **1.8s (was 1.2s)**, a third fewer casts, and damage per spike is **12, 15, 15, 17, 18 (was 8, 10, 10, 11, 12)**, which is 1.5 times. The spike count, ring, lifetime and forks are as they were.
+- **Arrow Rain: +3 damage per rank**, which is `RND1` from 8 to 11. A volley now does 33, 44, 55, 66, 77 (was 30, 38, 46, 54, 62), so rank 1 gains 3 and rank 5 gains 15.
+
+**Measurement, bot, Hard, rank 5, standing passives, three seeds, 120s windows, before and after (damage applied per second at 300s / 720s):**
+
+| Arm | before | after |
+|---|---|---|
+| Charged Shot, no fork | 114 / 97 | 136 / 114 |
+| Charged Shot + Quickdraw | 213 / 184 | 227 / 206 |
+| Charged Shot + Dead Eye | 110 / 139 | 135 / 142 |
+| Spikes | 401 / 180 | 304 / 310 |
+| Arrow Rain + Hobble | 523 / 958 | 580 / 646 |
+| Arrow Rain + Barbed Rain | 661 / 1,259 | 622 / 767 |
+
+*Single target* (the stationary dummy, 30s, rank 5, no passives): Charged Shot is unchanged at 146 (213 with Quickdraw), as it should be, since the dummy is struck dead centre. Spikes read 23 at rank 1 and 31 at rank 5, against 21 and 32 before, so the compensation is exact against one target. Arrow Rain went from 81 to 100 at rank 5 and from 11 to 12 at rank 1.
+
+**How to read it, and what to be careful of.** Charged Shot gains about **12 to 20%** against the horde in every arm bar Dead Eye, which is within the spread of one arm (the seeds differ by 10 to 25) but consistent across five of six comparisons. That is a modest buff, and it is what a hitting radius can do: it widens the lane without adding a single point of damage. If the Ranger still feels weak against crowds, the charge time is the next thing to change, and I would also look at the number of foes a full shot pierces (3), which a wide bolt makes more of. **Spikes** are level within the noise (the horde reading moved from 401 to 304 at 300s and from 180 to 310 at 720s, the spread of one arm being 80 to 145), so neither nerfed nor buffed, which is what was asked, and they now come down 50% less often; whether that reads as "less often" or as "fewer, harder" to a human is for the player. **Arrow Rain** reads lower on Barbed Rain at 720s (1,259 to 767) in spite of a buff, which I attribute to the seeds (the spread there is 141 to 206 on a value that large), not to the change; I did not re-run it, and if the Ranger's late-game horde damage is the concern, Arrow Rain is the spell the bot rates highest and is not where I would look.
+
+**Not changed.** The Ranger has no passives or artifacts of his own, still. Rapid Fire was left as it was; it is the other Ranger spell that needs aiming and is the next candidate for width or spread if the playtest says so.

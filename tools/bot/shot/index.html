@@ -690,7 +690,7 @@ const LNDMG=.8,LNLEN=800,LNW=14;
 // burst's peak reach and is NOT scaled with it, because the Quillback stands at 300 outside every aura.
 // LTH is the share of maximum health each thorn hit restores under Bramble Tithe.
 const LFR=1.3,LFP=207,LTH=.003;
-const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3,volley:1.6,rain:2.8,dagger:1.8,trap:1.2},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1,volley:1,rain:1,dagger:1,trap:1};
+const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3,volley:1.6,rain:2.8,dagger:1.8,trap:1.8},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1,volley:1,rain:1,dagger:1,trap:1};
 // Volley (D102), the Ranger's first spell: a fixed fan of crossbow bolts toward the cursor. VLN is the bolts per rank
 // (VLBR under Barrage), VLARC the whole fan, which does not widen with rank, VLPI how many foes an Impale bolt may hit
 // (the last one stops it). A bolt flies as far as an enemy arrow does (ARC.reach) and is stopped by scenery.
@@ -1224,14 +1224,14 @@ const BLKI=1,BLKR=150,BLKZ=.2;
 // Arrow Rain (D105): RNW volleys by rank land RNT s after the cast (each RNG s after the last, the first on the cursor and the
 // others up to RNSP px from it) in a circle of RNR0+RNR1*rank px, each for RND0+RND1*rank. Hobble slows what a volley hits for RNSL s;
 // Barbed Rain makes it bleed for RNB s, RNBP of its current health every RNBT s.
-const RNW=[1,1,2,2,3],RND0=22,RND1=8,RNR0=70,RNR1=6,RNT=.7,RNG=.22,RNSP=90,RNSL=2.5,RNB=5,RNBP=.04,RNBT=.5;
+const RNW=[1,1,2,2,3],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=.7,RNG=.22,RNSP=90,RNSL=2.5,RNB=5,RNBP=.04,RNBT=.5;
 // Cloak and Dagger (D106): DGN daggers by rank each strike one of the nearest foes within DGR px for DGD0+DGD1*rank. Lifetaker heals
 // DGH of maximum health when a dagger kills; Fleetfoot adds DGS to movement speed per foe struck, to a cap of DGC, lost DGT s after the last.
 const DGN=[2,2,3,3,4],DGD0=18,DGD1=5,DGR=230,DGH=.015,DGS=.04,DGC=.5,DGT=4,DGFX=.14;
 // Charged Shot (D107): hold the Mirror Image key. Full charge takes CHT s (CHTQ s with Quickdraw); damage is (CHD0+CHD1*rank) times
 // CHMIN-to-1 charge scaled from .3 to 1, reach CHR0 to CHR1 px, and a full shot pierces CHPI foes. Movement is CHSL times as fast while
 // charging. Dead Eye: a release from CHPW s before full to CHPL s after it is perfect, a certain critical hit.
-const CHT=1.6,CHTQ=.9,CHPW=.2,CHPL=.1,CHD0=120,CHD1=50,CHMIN=.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=.65,CHPI=3;
+const CHT=1.6,CHTQ=.9,CHPW=.2,CHPL=.1,CHD0=120,CHD1=50,CHMIN=.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=.65,CHPI=3,CHW=14;
 // Spikes (D109): each cast scatters TPN[rank] spikes at random around you, TPR0 to TPR1 px out, in any direction. A spike arms after
 // TPA s and lasts TPL s whether or not anything crosses it. Every foe touching one takes TPD[rank] (a foe is hurt by a given spike at most
 // once per TPT s). Death from Below leaves a bleed (TPBP of current health every TPBT s for TPBD s, boss immune); Broken Feet slows for TPSL s.
@@ -1240,7 +1240,7 @@ const CHT=1.6,CHTQ=.9,CHPW=.2,CHPL=.1,CHD0=120,CHD1=50,CHMIN=.12,CHR0=260,CHR1=1
 // hits turns on the nearest unhit foe within DBR px, up to DBN times, each for DBF of the damage before. Hollow Points: a bolt pierces RFHN
 // foes and loses RFHF of its damage with each one.
 const RFN0=36,RFN1=4,RFD0=35,RFD1=5,RFT=2,RFC0=47,RFC1=2,RFSL=.65,RFSP=520,RFJ=5*Math.PI/180,DBN=2,DBF=.7,DBR=160,RFHN=2,RFHF=.75;
-const TPN=[4,4,6,6,6],TPD=[8,10,10,11,12],TPR0=30,TPR1=[115,115,150,150,150],TPL=5,TPA=.15,TPT=.75,TPW=10,TPBP=.025,TPBD=3,TPBT=.5,TPSL=1;
+const TPN=[4,4,6,6,6],TPD=[12,15,15,17,18],TPR0=30,TPR1=[115,115,150,150,150],TPL=5,TPA=.15,TPT=.75,TPW=10,TPBP=.025,TPBD=3,TPBT=.5,TPSL=1;
 const RTD0=100,RTD1=50,RTCD=3,RTI=.3,RTDS=.15,RTVAN=.5,RTSD=15,RTST=.4,RTSP=24,RTSR=20,RTSL=3;
 // Lance's beam (D91). Instant: every living foe whose centre lies within its own radius plus LNW of the segment
 // takes the damage once. Walking a copy of the list, because a kill can add foes (an elite Troll splits).
@@ -1620,7 +1620,7 @@ if(!t)return false;const a=Math.atan2(t.y-b.y,t.x-b.x);b.vx=Math.cos(a)*RFSP;b.v
 function chargeStart(){const p=G.p;if(!p.sp.charge||p.chg||p.chT>0||p.rd)return;p.chg=1;p.ch=0}
 function chargeRelease(){const p=G.p,L=p.sp.charge;if(!p.chg)return;p.chg=0;
 const T=chFull(),fr=Math.max(CHMIN,Math.min(1,p.ch/T)),pf=chDead()&&p.ch>=T-CHPW&&p.ch<=T+CHPL,a=aim();
-G.pr.push({k:'chs',x:p.x,y:p.y,vx:Math.cos(a)*CHV,vy:Math.sin(a)*CHV,r:7,d:(CHD0+CHD1*L)*p.dmg*(.3+.7*fr),pi:1+Math.round(fr*(CHPI-1)),src:'charge',c:pf?'#F2C94C':'#dfe8dc',l:(CHR0+(CHR1-CHR0)*fr)/CHV,h:new Set(),fc:pf});
+G.pr.push({k:'chs',x:p.x,y:p.y,vx:Math.cos(a)*CHV,vy:Math.sin(a)*CHV,r:CHW,d:(CHD0+CHD1*L)*p.dmg*(.3+.7*fr),pi:1+Math.round(fr*(CHPI-1)),src:'charge',c:pf?'#F2C94C':'#dfe8dc',l:(CHR0+(CHR1-CHR0)*fr)/CHV,h:new Set(),fc:pf});
 p.shot=0;p.chM=CHCD*Math.max(CDRF,Math.pow(CDRB,p.cdr))*(L>=5?.85:1);p.chT=p.chM;p.ch=0;
 if(pf){burst(p.x,p.y,'#F2C94C',16,240);G.fx.push({k:'ring',x:p.x,y:p.y,r:46,l:.35,m:.35,c:'#F2C94C'})}}
 function retreat(){const p=G.p,L=p.sp.retreat;if(!L||p.blT>0||p.rd)return;p.blT=RTCD;
@@ -2184,9 +2184,9 @@ if(b.k==='vol'){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.v
  ctx.fillStyle='#dfe8dc';ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-.6,-2.4);ctx.lineTo(-.6,2.4);ctx.fill();
  ctx.fillStyle='#7DD96A';ctx.beginPath();ctx.moveTo(-15,0);ctx.lineTo(-18.6,-2.8);ctx.lineTo(-18.8,2.4);ctx.fill();ctx.restore();continue}
 if(b.k==='chs'){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));
- ctx.strokeStyle=b.fc?'#f6e08a':'#cdbf92';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-26,0);ctx.lineTo(2,0);ctx.stroke();
- ctx.fillStyle=b.fc?'#fff3b8':'#dfe8dc';ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(1,-4.6);ctx.lineTo(1,4.6);ctx.fill();
- ctx.fillStyle=b.fc?'#F2C94C':'#7DD96A';ctx.beginPath();ctx.moveTo(-26,0);ctx.lineTo(-32,-5);ctx.lineTo(-32,5);ctx.fill();ctx.restore();continue}
+ ctx.strokeStyle=b.fc?'#f6e08a':'#cdbf92';ctx.lineWidth=4.6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-26,0);ctx.lineTo(2,0);ctx.stroke();
+ ctx.fillStyle=b.fc?'#fff3b8':'#dfe8dc';ctx.beginPath();ctx.moveTo(17,0);ctx.lineTo(1,-6.6);ctx.lineTo(1,6.6);ctx.fill();
+ ctx.fillStyle=b.fc?'#F2C94C':'#7DD96A';ctx.beginPath();ctx.moveTo(-26,0);ctx.lineTo(-33,-7);ctx.lineTo(-33,7);ctx.fill();ctx.restore();continue}
 ctx.fillStyle=b.c;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,TAU);ctx.fill();
 ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(b.x-b.r*.25,b.y-b.r*.25,b.r*.4,0,TAU);ctx.fill()}
 // Enemy arrows: a solid wooden shaft, not a glow, so they never read as the

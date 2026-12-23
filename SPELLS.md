@@ -139,11 +139,11 @@ A volley of arrows called down on the cursor, the Ranger's counterpart to Fireba
 
 | Rank | Damage per volley | Volleys | Radius |
 |---|---|---|---|
-| 1 | 30 | 1 | 76 |
-| 2 | 38 | 1 | 82 |
-| 3 | 46 | 2 | 88 |
-| 4 | 54 | 2 | 94 |
-| 5 | 62 | 3 | 100 |
+| 1 | 33 | 1 | 76 |
+| 2 | 44 | 1 | 82 |
+| 3 | 55 | 2 | 88 |
+| 4 | 66 | 2 | 94 |
+| 5 | 77 | 3 | 100 |
 
 Base cooldown 2.8s, 2.38s at rank 5. Rank 5 forks (its rank 5 name, *Arrow Storm*, is never shown because the spell forks):
 
@@ -183,13 +183,13 @@ The Ranger's trap: no aiming, no key. Each cast **scatters spikes on the ground 
 
 | Rank | Damage per spike | Spikes per cast |
 |---|---|---|
-| 1 | 8 | 4 |
-| 2 | 10 | 4 |
-| 3 | 10 | 6 |
-| 4 | 11 | 6 |
-| 5 | 12 | 6 |
+| 1 | 12 | 4 |
+| 2 | 15 | 4 |
+| 3 | 15 | 6 |
+| 4 | 17 | 6 |
+| 5 | 18 | 6 |
 
-Base cooldown 1.2s, 1.02s at rank 5. The damage follows your damage passives and can crit. Rank 5 forks (its rank 5 name, *Caltrops*, is never shown because the spell forks):
+Base cooldown 1.8s, 1.53s at rank 5. The damage follows your damage passives and can crit. Rank 5 forks (its rank 5 name, *Caltrops*, is never shown because the spell forks):
 
 | Path | Effect |
 |---|---|
@@ -306,7 +306,7 @@ Default `Space`, the key Mirror Image uses. Forks at rank 5. **Ranger only** ([D
 | half | 65% | 630 px | 2 |
 | full | 100% | 1000 px | 3 |
 
-Damage is full damage times (0.3 + 0.7 times the charge), reach is 260 + 740 times the charge, and foes pierced is 1 + two times the charge, rounded. Holding past full gives nothing more. The bolt is stopped by trees, rocks and logs. The cooldown starts when it is loosed: **1.0s**, 0.85s at rank 5, shortened by Quick Cast, and the key does nothing while it runs.
+Damage is full damage times (0.3 + 0.7 times the charge), reach is 260 + 740 times the charge, and foes pierced is 1 + two times the charge, rounded. Holding past full gives nothing more. The bolt is stopped by trees, rocks and logs. It is **wide**: a foe is struck when its edge comes within **14 px** of the bolt's line, so a shot does not have to be exact to hit a pack (D112). The cooldown starts when it is loosed: **1.0s**, 0.85s at rank 5, shortened by Quick Cast, and the key does nothing while it runs.
 
 | Rank | Full-charge damage |
 |---|---|

@@ -239,7 +239,7 @@ check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that 
 check('retreat: documents describe it',/### Retreat — Uncommon/.test(docs['SPELLS.md'])&&/\*\*Vanishing step\.\*\*/.test(docs['SPELLS.md'])&&/\*\*Dangerous path\.\*\*/.test(docs['SPELLS.md'])&&/\| Retreat \| `#D9B36A` \|/.test(docs['REFERENCE.md'])&&/`RTD0`/.test(docs['REFERENCE.md'])&&/## D104: Retreat, the Ranger's step back/.test(docs['DECISIONS.md'])&&/Blink \(Elementalist\) or Retreat \(Ranger\)/.test(docs['README.md']));
 check('arrow rain: lands on the cursor after a warning, in a circle, every foe inside once, then slow or bleed; physical and drawn falling',
  SP.rain&&SP.rain.ic==='\u{1F327}\uFE0F'&&SP.rain.c==='#E07B39'&&SP.rain.ev==='Arrow Storm'&&/BASE=\{[^}]*rain:2\.8/.test(src)&&/DMGSP=\{[^}]*rain:1/.test(src)&&/RAR=\{[^}]*rain:'c'/.test(src)
- &&/const RNW=\[1,1,2,2,3\],RND0=22,RND1=8,RNR0=70,RNR1=6,RNT=\.7,RNG=\.22,RNSP=90,RNSL=2\.5,RNB=5,RNBP=\.04,RNBT=\.5;/.test(src)
+ &&/const RNW=\[1,1,2,2,3\],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=\.7,RNG=\.22,RNSP=90,RNSL=2\.5,RNB=5,RNBP=\.04,RNBT=\.5;/.test(src)
  &&BR.rain.map(x=>x[0]).join()==='hobble,barbed'&&BR.rain[0][2]==='\u{1F40C}'&&BR.rain[1][2]==='\u{1FA78}'
  &&/else if\(k==='rain'\)\{const n=RNW\[L-1\],m0=PT\(\),sl=ev&&HF\('rain','hobble'\),bd=ev&&HF\('rain','barbed'\);/.test(src)
  &&/const a=rnd\(0,TAU\),q=i\?rnd\(\.35,1\)\*RNSP:0;/.test(src)&&/G\.dl\.push\(\{t:RNT\+i\*RNG,m:RNT\+i\*RNG,x:m0\.x\+Math\.cos\(a\)\*q,y:m0\.y\+Math\.sin\(a\)\*q,r:RNR0\+RNR1\*L,d:\(RND0\+RND1\*L\)\*D,/.test(src)
@@ -263,12 +263,12 @@ check('cloak and dagger: daggers at the nearest foes in reach, no cast and no co
  &&/else if\(f\.k==='dag'\)\{/.test(src));
 check('charged shot: hold the Mirror Image key, damage and reach by charge, pierces, slow while charging, quickdraw, and a perfect release is a certain crit',
  SP.charge&&SP.charge.ic==='\u{1F3AF}'&&SP.charge.c==='#F2C94C'&&SP.charge.ev==='Dead Shot'&&/RAR=\{[^}]*charge:'u'/.test(src)&&!/DMGSP=\{[^}]*charge/.test(src)&&!/BASE=\{[^}]*charge/.test(src)
- &&/const CHT=1\.6,CHTQ=\.9,CHPW=\.2,CHPL=\.1,CHD0=120,CHD1=50,CHMIN=\.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=\.65,CHPI=3;/.test(src)
+ &&/const CHT=1\.6,CHTQ=\.9,CHPW=\.2,CHPL=\.1,CHD0=120,CHD1=50,CHMIN=\.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=\.65,CHPI=3,CHW=14;/.test(src)
  &&BR.charge.map(x=>x[0]).join()==='quick,deadeye'&&BR.charge[0][2]==='\u23F1\uFE0F'&&BR.charge[1][2]==='\u{1F441}\uFE0F'
  &&/const chFull=\(\)=>\{const p=G\.p;return p\.sp\.charge>=5&&HF\('charge','quick'\)\?CHTQ:CHT\};/.test(src)&&/const chDead=\(\)=>\{const p=G\.p;return p\.sp\.charge>=5&&HF\('charge','deadeye'\)\};/.test(src)
  &&/function chargeStart\(\)\{const p=G\.p;if\(!p\.sp\.charge\|\|p\.chg\|\|p\.chT>0\|\|p\.rd\)return;p\.chg=1;p\.ch=0\}/.test(src)
  &&/const T=chFull\(\),fr=Math\.max\(CHMIN,Math\.min\(1,p\.ch\/T\)\),pf=chDead\(\)&&p\.ch>=T-CHPW&&p\.ch<=T\+CHPL,a=aim\(\);/.test(src)
- &&/d:\(CHD0\+CHD1\*L\)\*p\.dmg\*\(\.3\+\.7\*fr\),pi:1\+Math\.round\(fr\*\(CHPI-1\)\),src:'charge'/.test(src)&&/l:\(CHR0\+\(CHR1-CHR0\)\*fr\)\/CHV,h:new Set\(\),fc:pf\}/.test(src)
+ &&/vy:Math\.sin\(a\)\*CHV,r:CHW,d:\(CHD0\+CHD1\*L\)\*p\.dmg\*\(\.3\+\.7\*fr\),pi:1\+Math\.round\(fr\*\(CHPI-1\)\),src:'charge'/.test(src)&&/l:\(CHR0\+\(CHR1-CHR0\)\*fr\)\/CHV,h:new Set\(\),fc:pf\}/.test(src)
  &&/p\.chM=CHCD\*Math\.max\(CDRF,Math\.pow\(CDRB,p\.cdr\)\)\*\(L>=5\?\.85:1\);p\.chT=p\.chM;/.test(src)
  &&/kmatch\(e\.code,KB\.mirror\)\)\{mirror\(\);chargeStart\(\)\}/.test(src)&&/if\(G&&G\.p&&G\.p\.chg&&kmatch\(e\.code,KB\.mirror\)\)\{if\(S==='play'\)chargeRelease\(\);else G\.p\.chg=0\}/.test(src)
  &&/p\.chT-=dt;p\.rfT-=dt;if\(p\.rf\)rapidStep\(dt\);if\(p\.chg\)p\.ch=Math\.min\(p\.ch\+dt,chFull\(\)\+1\);/.test(src)
@@ -276,8 +276,8 @@ check('charged shot: hold the Mirror Image key, damage and reach by charge, pier
  &&/if\(it\.k==='charge'\)return Math\.max\(0,Math\.min\(1,p\.chT\/p\.chM\)\);/.test(src)&&/\['mirror','Mirror Image \/ Charged Shot',/.test(src)
  &&/if\(b\.k==='chs'\)\{ctx\.save\(\);/.test(src)&&/if\(p\.chg\)\{const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,a0=-Math\.PI\/2;/.test(src)&&/if\(chDead\(\)\)\{ctx\.strokeStyle='rgba\(242,201,76,\.55\)'/.test(src));
 check('spikes: scattered around you in every direction, arm then last a fixed time, each spike hurts a foe once per tick and is not used up; bleed or slow by fork; drawn in slate with a white tip',
- SP.trap&&SP.trap.ic==='\u{1FAA1}'&&SP.trap.c==='#36454F'&&SP.trap.ev==='Caltrops'&&/BASE=\{[^}]*trap:1\.2/.test(src)&&/DMGSP=\{[^}]*trap:1/.test(src)&&/RAR=\{[^}]*trap:'c'/.test(src)
- &&/const TPN=\[4,4,6,6,6\],TPD=\[8,10,10,11,12\],TPR0=30,TPR1=\[115,115,150,150,150\],TPL=5,TPA=\.15,TPT=\.75,TPW=10,TPBP=\.025,TPBD=3,TPBT=\.5,TPSL=1;/.test(src)
+ SP.trap&&SP.trap.ic==='\u{1FAA1}'&&SP.trap.c==='#36454F'&&SP.trap.ev==='Caltrops'&&/BASE=\{[^}]*trap:1\.8/.test(src)&&/DMGSP=\{[^}]*trap:1/.test(src)&&/RAR=\{[^}]*trap:'c'/.test(src)
+ &&/const TPN=\[4,4,6,6,6\],TPD=\[12,15,15,17,18\],TPR0=30,TPR1=\[115,115,150,150,150\],TPL=5,TPA=\.15,TPT=\.75,TPW=10,TPBP=\.025,TPBD=3,TPBT=\.5,TPSL=1;/.test(src)
  &&BR.trap.map(x=>x[0]).join()==='death,broken'&&BR.trap[0][2]==='\u2620\uFE0F'&&BR.trap[1][2]==='\u{1F9B4}'
  &&/for\(const k of\['fire','bolt','grav','missile','volley','rain','dagger','trap'\]\)/.test(src)
  &&/else if\(k==='trap'\)\{const n=TPN\[L-1\],bl=ev&&HF\('trap','death'\),sl=ev&&HF\('trap','broken'\);/.test(src)
@@ -314,7 +314,7 @@ check('arrow rain, cloak and dagger, charged shot: documents describe them',/###
  &&/## D105: Arrow Rain/.test(docs['DECISIONS.md'])&&/## D106: Cloak and Dagger/.test(docs['DECISIONS.md'])&&/## D107: Charged Shot/.test(docs['DECISIONS.md'])&&/## D108: The Ranger is finished/.test(docs['DECISIONS.md'])
  &&/Mirror Image \(Elementalist\) or Charged Shot \(Ranger/.test(docs['README.md'])&&/seven spells: Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire and Retreat/.test(docs['README.md']));
 check('spikes and the charged shot buff: documents describe them',/### Spikes — Common/.test(docs['SPELLS.md'])&&/\*\*Death from Below\*\*/.test(docs['SPELLS.md'])&&/\*\*Broken Feet\*\*/.test(docs['SPELLS.md'])
- &&/\| 5 \| 12 \| 6 \|/.test(docs['SPELLS.md'])&&/\| 5 \| 370 \|/.test(docs['SPELLS.md'])&&/\| Spikes \| `#36454F` \|/.test(docs['REFERENCE.md'])&&/`TPN`/.test(docs['REFERENCE.md'])&&/`drawTraps\(\)`/.test(docs['REFERENCE.md'])
+ &&/\| 5 \| 18 \| 6 \|/.test(docs['SPELLS.md'])&&/\| 5 \| 77 \| 3 \| 100 \|/.test(docs['SPELLS.md'])&&/Base cooldown 1\.8s, 1\.53s at rank 5\. The damage follows/.test(docs['SPELLS.md'])&&/## D112: A Ranger balance pass/.test(docs['DECISIONS.md'])&&/\| 5 \| 370 \|/.test(docs['SPELLS.md'])&&/\| Spikes \| `#36454F` \|/.test(docs['REFERENCE.md'])&&/`TPN`/.test(docs['REFERENCE.md'])&&/`drawTraps\(\)`/.test(docs['REFERENCE.md'])
  &&/## D109: Spikes/.test(docs['DECISIONS.md'])&&/## D110: Charged Shot, five more damage per rank/.test(docs['DECISIONS.md']));
 check('ranger: documents describe it',/## D101: The Ranger is drawn, and is a class/.test(docs['DECISIONS.md'])&&/`drawRanger\(p,t\)`/.test(docs['REFERENCE.md']));
 check('class screen: a class is playable only if it owns a damage spell, and the Empty Class owns nothing',
