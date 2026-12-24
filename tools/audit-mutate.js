@@ -467,7 +467,7 @@ const M=[
  ['classes: artifacts are offered whatever their tag', s=>s.replace(".filter(k=>canTake('ar',k))","")],
  ['classes: nothing is ever class-restricted', s=>s.replace("return g==='shared'||g===c};","return true};")],
  ['classes: a spell has no tag', s=>s.replace("grav:'elementalist',missile:'elementalist',","missile:'elementalist',")],
- ['classes: a passive has a tag for a class that does not exist', s=>s.replace("armor:'shared'},\nar:","armor:'wizard'},\nar:")],
+ ['classes: a passive has a tag for a class that does not exist', s=>s.replace("armor:'shared',mark:'ranger'},\nar:","armor:'shared',mark:'wizard'},\nar:")],
  ['classes: the player has no class', s=>s.replace("shot:99,cls:curCls,face:1","shot:99,face:1")],
  ['classes: the export forgets the class', s=>s.replace("v:1,cls:p.cls,diff:","v:1,diff:")],
  // --- The Shrine of Ascension (D94): each deletes behaviour rather than changing a number.
