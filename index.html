@@ -261,9 +261,10 @@ for(const k in ART)RAR[k]='a';
 // Classes (D97). Every spell, passive and artifact carries a tag: a class id (only that class is offered it) or
 // 'shared' (every class is). Forks belong to the spell they fork from. The Elementalist is the
 // player character; a new class is a row in CLASSES, its own tagged upgrades, and a player whose p.cls is its id.
-const CLASSES={elementalist:{n:'Elementalist',ic:'\u{1F52E}',c:'#B38CFF',art:1,d:'The Elementalist, master of fire, frost, nature and lightning'},
-ranger:{n:'Ranger',ic:'\u{1F33F}',c:'#7DD96A',art:1,d:'A hunter of the deep wood. Bolts, arrows and blades: every spell is steel, and none of it is magic'},
-empty:{n:'Empty Class',ic:'\u2754',c:'#9AA3AD',d:'A placeholder with no spells of its own. It cannot be played yet.'}},CLS0='elementalist';
+// hp and spd are the class's starting health and speed (D116). Every class is 100 and 170 today; a row's own numbers are the tuning knob.
+const CLASSES={elementalist:{n:'Elementalist',ic:'\u{1F52E}',c:'#B38CFF',art:1,hp:100,spd:170,d:'The Elementalist, master of fire, frost, nature and lightning'},
+ranger:{n:'Ranger',ic:'\u{1F33F}',c:'#7DD96A',art:1,hp:100,spd:170,d:'A hunter of the deep wood. Bolts, arrows and blades: every spell is steel, and none of it is magic'},
+empty:{n:'Empty Class',ic:'\u2754',c:'#9AA3AD',hp:100,spd:170,d:'A placeholder with no spells of its own. It cannot be played yet.'}},CLS0='elementalist';
 // The class the next run is played as, chosen on the class screen (D98) and kept between visits. A class can be
 // played only if it has a damage spell of its own, because the first pick offers nothing else.
 let curCls=CLS0;try{const c=localStorage.getItem('arcaneClass');if(CLASSES[c])curCls=c}catch(e){}
@@ -1012,7 +1013,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();RAWC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:100,mhp:100,spd:170,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rd:0,vsT:0,chg:0,ch:0,chT:0,chM:1,dgs:0,dgT:0,rf:null,rfT:0,rfM:1,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],rs:[],tp:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:(CLASSES[curCls]||CLASSES[CLS0]).hp,mhp:(CLASSES[curCls]||CLASSES[CLS0]).hp,spd:(CLASSES[curCls]||CLASSES[CLS0]).spd,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rd:0,vsT:0,chg:0,ch:0,chT:0,chM:1,dgs:0,dgT:0,rf:null,rfT:0,rfM:1,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],rs:[],tp:[],boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}

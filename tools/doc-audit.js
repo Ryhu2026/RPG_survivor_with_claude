@@ -305,7 +305,7 @@ check('rapid fire: documents describe it',/### Rapid Fire — Rare/.test(docs['S
  &&/## D111: Rapid Fire/.test(docs['DECISIONS.md'])&&/\| `R` \| Rapid Fire/.test(docs['README.md']));
 check('the Ranger: five spells, three of which can open a run, and a description that says what he is',
  (src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/:'ranger'/g)||[]).length===7
- &&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,d:'A hunter of the deep wood\. Bolts, arrows and blades: every spell is steel, and none of it is magic'\}/.test(src)
+ &&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,hp:100,spd:170,d:'A hunter of the deep wood\. Bolts, arrows and blades: every spell is steel, and none of it is magic'\}/.test(src)
  &&['volley','rain','dagger','trap'].every(k=>new RegExp('DMGSP=\\{[^}]*'+k+':1').test(src)));
 check('arrow rain, cloak and dagger, charged shot: documents describe them',/### Arrow Rain — Common/.test(docs['SPELLS.md'])&&/### Cloak and Dagger — Common/.test(docs['SPELLS.md'])&&/### Charged Shot — Uncommon/.test(docs['SPELLS.md'])
  &&/\*\*Hobble\*\*/.test(docs['SPELLS.md'])&&/\*\*Barbed Rain\*\*/.test(docs['SPELLS.md'])&&/\*\*Lifetaker\*\*/.test(docs['SPELLS.md'])&&/\*\*Fleetfoot\*\*/.test(docs['SPELLS.md'])&&/\*\*Quickdraw\*\*/.test(docs['SPELLS.md'])&&/\*\*Dead Eye\*\*/.test(docs['SPELLS.md'])
@@ -414,6 +414,8 @@ check('17 forks (16 spells, 1 passive), 34 paths',Object.keys(BR).length===17&&O
 check('Marked for Death: Ranger only, uncommon, capped at 5, paths keyed on the passive',/ps:\{[^}]*mark:'ranger'/.test(src)&&/const RAR=\{[^}]*mark:'u'/.test(src)&&/PSMAX=\{mark:5,/.test(src)&&BR.mark&&BR.mark.map(o=>o[0]).join()==='slayer,horde'&&/applyPs\(c\.k\);if\(BR\[c\.k\]&&p\.ps\[c\.k\]===PSMAX\[c\.k\]&&!p\.br\[c\.k\]\)\{p\.inv=1;G\.tr=0;G\.art=0;G\.brFor=c\.k;/.test(src));
 check('Marked for Death: the bonus is 1% of max health per rank, doubled by the path, on the first hit only, never on a boss',/const MKP=\.01,MKD=2,/.test(src)&&/if\(!e\.mk\)\{e\.mk=1;if\(G\.p\.ps\.mark&&!e\.boss&&!e\.dead\)hurt\(e,e\.mhp\*MKP\*G\.p\.ps\.mark\*\(\(e\.el\?HF\('mark','slayer'\):HF\('mark','horde'\)\)\?MKD:1\),'#E04F5F','mark',1\)\}/.test(src)&&/const FKS=k=>SP\[k\]\|\|\{n:PS\[k\]\[0\]/.test(src)&&/MKP/.test(docs['REFERENCE.md'])&&/MKD/.test(docs['REFERENCE.md'])&&/#E04F5F/.test(docs['REFERENCE.md'])&&/Bramblewrath is immune/.test(docs['SPELLS.md']));
 check('docs say four passives have a ceiling',/Four passives have a ceiling/.test(docs['SPELLS.md'])&&!/Three passives have a ceiling/.test(all)&&/The eight passives/.test(docs['REFERENCE.md'])&&!/The seven passives/.test(all));
+// Class starting stats (D116): the player is built from the class row, not from literals.
+check('classes carry their own starting health and speed, and a new run reads them',Object.values(table('CLASSES')).every(c=>c.hp>0&&c.spd>0)&&/p:\{x:0,y:0,hp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,mhp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,spd:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.spd,/.test(src)&&/Class starting health/.test(docs['REFERENCE.md'])&&/Class starting speed/.test(docs['REFERENCE.md']));
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
  Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.

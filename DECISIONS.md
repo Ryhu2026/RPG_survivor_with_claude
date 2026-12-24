@@ -1783,3 +1783,16 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **Why it fits.** Rapid Fire is the Ranger's strongest burst, a 45-second active with two paths, and the measurements in D111 put one burst well above any ordinary spell; a rarer card keeps it from appearing in most runs.
 
 **Not measured.** How much less often it now turns up in a Ranger run. The Rare slot is shared with Mirror Image, which only Elementalists see, so for a Ranger the Rare slot now holds Rapid Fire alone.
+
+## D116: Classes carry their own starting health and speed
+
+**What was asked.** Preparation for tuning, with no values changed. The Ranger feels a little weak in real play, partly because Charged Shot needs a charge and a player navigating the field often forgets it; a class's own speed or health is a lever for that later. For now, every class must be able to differ without a change to the code.
+
+**What was done.** Each row of `CLASSES` gained `hp` and `spd`, both **100 and 170 for every class, the values the game always used**. A new run builds the player from its class's row (`CLASSES[curCls]`, falling back to the first class if the saved one is unknown) instead of from literals. Nothing else moves: Swiftness, the Ascension shrine, Cloak and Dagger, Charged Shot's slow and Rapid Fire's slow all scale from whatever the player starts with.
+
+**What to watch when a value is changed.**
+- *The enemy speed cap.* `SPDCAP` is 158, 93% of 170, so that no foe outruns a moving player. A class above 170 stays out of reach; a class below 170 lets the fastest foes close on it, and below about 158 they match it. That is a balance decision to make with the speed, not a bug, and the cap is not scaled per class.
+- *Health.* `mhp` and `hp` start from the class row, so every health figure that scales with maximum health, such as Regeneration, potions and the Ascension shrine's cut, follows it.
+- *Documents.* A class's own numbers belong in `REFERENCE.md` beside the base values, and a change in them belongs in `DECISIONS.md` with the measurement behind it.
+
+**Verification.** The doc audit reads the table: every class has a positive `hp` and `spd` and the run's setup line reads them. Three mutations delete the behaviour: a run that ignores the class speed, one that ignores the class health, and a row without a speed. No value was changed, so a Hard bot run of both classes is unchanged by construction.

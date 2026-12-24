@@ -184,8 +184,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `DSC` | `{easy: 1, hard: 1.8, imp: 3}` | Score multiplier per tier |
 | Elite multipliers | ×8 HP, ×10 XP, ×1.7 radius, ×1.3 damage | in `spawnE` |
 | Enemy cap | 350 | live enemies |
-| Player base speed | 170 | |
-| Player base health | 100 | |
+| Class starting speed | 170 | `spd` in the class's row of `CLASSES`; every class has 170 today, and a new run reads it. Enemy speed is capped against 170 (`SPDCAP`), so a faster class outruns the cap and a slower one closes on it ([D116](DECISIONS.md#d116-classes-carry-their-own-starting-health-and-speed)) |
+| Class starting health | 100 | `hp` in the class's row of `CLASSES`; every class has 100 today |
 
 ## Formulas
 
