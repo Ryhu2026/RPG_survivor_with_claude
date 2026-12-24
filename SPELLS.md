@@ -135,12 +135,12 @@ Barrage widens the damage across the fan; Impale reaches into a crowd, hitting u
 ### Arrow Rain — Common
 Forks at rank 5. **Ranger only** ([D105](DECISIONS.md#d105-arrow-rain)).
 
-A volley of arrows called down on the cursor, the Ranger's counterpart to Fireball's meteors. A ring on the ground warns of it for **0.7s**; then shafts drop out of the sky into the circle and every foe inside takes the damage once, and a few arrows stay standing in the ground for a moment. It is physical: no blast, no glow, a puff of dust. Higher ranks add volleys, each landing 0.22s after the last, the first exactly on the cursor and the others up to 90 px from it, so a foe in the overlap takes several.
+A volley of arrows called down on the cursor, the Ranger's counterpart to Fireball's meteors. A ring on the ground warns of it for **0.7s**; then shafts drop out of the sky into the circle and every foe inside takes the damage once, and a few arrows stay standing in the ground for a moment. It is physical: no blast, no glow, a puff of dust. It opens with two volleys and rank 5 adds a third, each landing 0.22s after the last, the first exactly on the cursor and the others up to 90 px from it, so a foe in the overlap takes several.
 
 | Rank | Damage per volley | Volleys | Radius |
 |---|---|---|---|
-| 1 | 33 | 1 | 76 |
-| 2 | 44 | 1 | 82 |
+| 1 | 33 | 2 | 76 |
+| 2 | 44 | 2 | 82 |
 | 3 | 55 | 2 | 88 |
 | 4 | 66 | 2 | 94 |
 | 5 | 77 | 3 | 100 |
@@ -161,11 +161,11 @@ A cloak of blades: each cast throws daggers from under the cloak, one at each of
 
 | Rank | Damage per dagger | Daggers |
 |---|---|---|
-| 1 | 23 | 2 |
-| 2 | 28 | 2 |
-| 3 | 33 | 3 |
-| 4 | 38 | 3 |
-| 5 | 43 | 4 |
+| 1 | 23 | 3 |
+| 2 | 28 | 3 |
+| 3 | 33 | 4 |
+| 4 | 38 | 4 |
+| 5 | 43 | 5 |
 
 Base cooldown 1.8s, 1.53s at rank 5. Rank 5 forks (its rank 5 name, *Dance of Blades*, is never shown because the spell forks):
 

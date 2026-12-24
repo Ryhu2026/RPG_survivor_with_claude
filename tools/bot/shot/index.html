@@ -234,7 +234,7 @@ blink:['Short teleport toward the cursor','Blink farther','Blink farther','Blink
 mirror:['Summons a decoy that draws enemies','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Lasts longer, tougher, hits harder','Summons two decoys at once'],
 grav:['A well that slows everything inside it','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Wider, stronger, lasts longer','Opens a path at rank 5'],
 missile:['Homes in on the sturdiest foe nearby','More damage','More damage','More damage','Opens a path at rank 5'],
-rain:['Arrows fall where your cursor points','More damage, wider rain','+1 volley, more damage','More damage, wider rain','+1 volley, opens a path at rank 5'],
+rain:['Arrows fall where your cursor points','More damage, wider rain','More damage, wider rain','More damage, wider rain','+1 volley, opens a path at rank 5'],
 rapid:['Press R for a burst of bolts','More bolts, more damage','More bolts, more damage','More bolts, more damage','More bolts, more damage, opens a path at rank 5'],
 trap:['Throw down spikes','More damage','+2 spikes','More damage','More damage, opens a path at rank 5'],
 dagger:['Daggers strike the nearest foes','More damage','+1 dagger, more damage','More damage','+1 dagger, opens a path at rank 5'],
@@ -1231,10 +1231,10 @@ const BLKI=1,BLKR=150,BLKZ=.2;
 // Arrow Rain (D105): RNW volleys by rank land RNT s after the cast (each RNG s after the last, the first on the cursor and the
 // others up to RNSP px from it) in a circle of RNR0+RNR1*rank px, each for RND0+RND1*rank. Hobble slows what a volley hits for RNSL s;
 // Barbed Rain makes it bleed for RNB s, RNBP of its current health every RNBT s.
-const RNW=[1,1,2,2,3],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=.7,RNG=.22,RNSP=90,RNSL=2.5,RNB=5,RNBP=.04,RNBT=.5;
+const RNW=[2,2,2,2,3],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=.7,RNG=.22,RNSP=90,RNSL=2.5,RNB=5,RNBP=.04,RNBT=.5;
 // Cloak and Dagger (D106): DGN daggers by rank each strike one of the nearest foes within DGR px for DGD0+DGD1*rank. Lifetaker heals
 // DGH of maximum health when a dagger kills; Fleetfoot adds DGS to movement speed per foe struck, to a cap of DGC, lost DGT s after the last.
-const DGN=[2,2,3,3,4],DGD0=18,DGD1=5,DGR=230,DGH=.015,DGS=.04,DGC=.5,DGT=4,DGFX=.14;
+const DGN=[3,3,4,4,5],DGD0=18,DGD1=5,DGR=230,DGH=.015,DGS=.04,DGC=.5,DGT=4,DGFX=.14;
 // Charged Shot (D107): hold the Mirror Image key. Full charge takes CHT s (CHTQ s with Quickdraw); damage is (CHD0+CHD1*rank) times
 // CHMIN-to-1 charge scaled from .3 to 1, reach CHR0 to CHR1 px, and a full shot pierces CHPI foes. Movement is CHSL times as fast while
 // charging. Dead Eye: a release from CHPW s before full to CHPL s after it is perfect, a certain critical hit.

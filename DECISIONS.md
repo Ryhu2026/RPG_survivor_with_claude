@@ -1761,3 +1761,15 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **Reading it.** At rank 5, with a path, it is worth about as much as one rank of Arcane Power against the horde and less against elites. That is deliberate for a passive that takes five picks and then a sixth for a path. Elite Slayer is the weaker path on the numbers; it is the one that helps against the tough foes, which the share does not show.
 
 **Not measured.** A full Ranger run with it; its value on a short-lived foe such as the first hit of a barrage, where overkill makes the bonus real damage only up to the foe's remaining health; its interaction with Spikes (a spike's first bite counts as the first hit) and Rapid Fire.
+
+## D114: Arrow Rain opens with two volleys, Cloak and Dagger with three daggers
+
+**What was asked.** From a Hard Ranger run export (died at 466s, level 13): Arrow Rain felt too weak and Cloak and Dagger should have "one additional dagger from the start".
+
+**What was done.**
+- **Cloak and Dagger:** daggers by rank 2, 2, 3, 3, 4 became **3, 3, 4, 4, 5** (`DGN`). Rank card text is unchanged: the extra dagger still arrives at ranks 3 and 5.
+- **Arrow Rain:** volleys by rank 1, 1, 2, 2, 3 became **2, 2, 2, 2, 3** (`RNW`). I proposed this over the alternative 2, 2, 3, 3, 4 and the player asked for the changes to be committed without choosing the alternative, so this is the version built. The rank 3 card said "+1 volley", which is no longer true, so it now says "More damage, wider rain".
+
+**Why.** In that run Arrow Rain supplied 41% of the damage, but only after rank 3; at ranks 1 and 2 a single volley was weak. Two volleys from the start fixes the early game and leaves rank 5 unchanged at three.
+
+**Not measured.** No sweep was run with these numbers; the change follows the run export and the request. Rank 5 Arrow Rain is unchanged, rank 5 Cloak and Dagger gains one dagger. If Arrow Rain still lags at ranks 1 to 2, the alternative is 2, 2, 3, 3, 4.

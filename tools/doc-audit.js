@@ -239,7 +239,7 @@ check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that 
 check('retreat: documents describe it',/### Retreat — Uncommon/.test(docs['SPELLS.md'])&&/\*\*Vanishing step\.\*\*/.test(docs['SPELLS.md'])&&/\*\*Dangerous path\.\*\*/.test(docs['SPELLS.md'])&&/\| Retreat \| `#D9B36A` \|/.test(docs['REFERENCE.md'])&&/`RTD0`/.test(docs['REFERENCE.md'])&&/## D104: Retreat, the Ranger's step back/.test(docs['DECISIONS.md'])&&/Blink \(Elementalist\) or Retreat \(Ranger\)/.test(docs['README.md']));
 check('arrow rain: lands on the cursor after a warning, in a circle, every foe inside once, then slow or bleed; physical and drawn falling',
  SP.rain&&SP.rain.ic==='\u{1F327}\uFE0F'&&SP.rain.c==='#E07B39'&&SP.rain.ev==='Arrow Storm'&&/BASE=\{[^}]*rain:2\.8/.test(src)&&/DMGSP=\{[^}]*rain:1/.test(src)&&/RAR=\{[^}]*rain:'c'/.test(src)
- &&/const RNW=\[1,1,2,2,3\],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=\.7,RNG=\.22,RNSP=90,RNSL=2\.5,RNB=5,RNBP=\.04,RNBT=\.5;/.test(src)
+ &&/const RNW=\[2,2,2,2,3\],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=\.7,RNG=\.22,RNSP=90,RNSL=2\.5,RNB=5,RNBP=\.04,RNBT=\.5;/.test(src)
  &&BR.rain.map(x=>x[0]).join()==='hobble,barbed'&&BR.rain[0][2]==='\u{1F40C}'&&BR.rain[1][2]==='\u{1FA78}'
  &&/else if\(k==='rain'\)\{const n=RNW\[L-1\],m0=PT\(\),sl=ev&&HF\('rain','hobble'\),bd=ev&&HF\('rain','barbed'\);/.test(src)
  &&/const a=rnd\(0,TAU\),q=i\?rnd\(\.35,1\)\*RNSP:0;/.test(src)&&/G\.dl\.push\(\{t:RNT\+i\*RNG,m:RNT\+i\*RNG,x:m0\.x\+Math\.cos\(a\)\*q,y:m0\.y\+Math\.sin\(a\)\*q,r:RNR0\+RNR1\*L,d:\(RND0\+RND1\*L\)\*D,/.test(src)
@@ -251,7 +251,7 @@ check('arrow rain: lands on the cursor after a warning, in a circle, every foe i
  &&/else if\(f\.k==='stick'\)\{/.test(src)&&/if\(e\.bd>0\|\|e\.sb>0\)\{ctx\.strokeStyle='rgba\(190,40,40,\.6\)'/.test(src));
 check('cloak and dagger: daggers at the nearest foes in reach, no cast and no cooldown with none, heal only on a killing blow, stacking speed to a cap',
  SP.dagger&&SP.dagger.ic==='\u{1F52A}'&&SP.dagger.c==='#B8C4D6'&&SP.dagger.ev==='Dance of Blades'&&/BASE=\{[^}]*dagger:1\.8/.test(src)&&/DMGSP=\{[^}]*dagger:1/.test(src)&&/RAR=\{[^}]*dagger:'c'/.test(src)
- &&/const DGN=\[2,2,3,3,4\],DGD0=18,DGD1=5,DGR=230,DGH=\.015,DGS=\.04,DGC=\.5,DGT=4,DGFX=\.14;/.test(src)
+ &&/const DGN=\[3,3,4,4,5\],DGD0=18,DGD1=5,DGR=230,DGH=\.015,DGS=\.04,DGC=\.5,DGT=4,DGFX=\.14;/.test(src)
  &&BR.dagger.map(x=>x[0]).join()==='lifetaker,fleet'&&BR.dagger[0][2]==='\u{1FA79}'&&BR.dagger[1][2]==='\u{1F3C3}'
  &&/else if\(k==='dagger'\)\{const near=G\.en\.filter\(e=>!e\.dead&&\(e\.x-O\.x\)\*\*2\+\(e\.y-O\.y\)\*\*2<DGR\*DGR\)\.sort\(\(u,v\)=>\(u\.x-O\.x\)\*\*2\+\(u\.y-O\.y\)\*\*2-\(\(v\.x-O\.x\)\*\*2\+\(v\.y-O\.y\)\*\*2\)\);/.test(src)
  &&/if\(!near\.length\)return false;/.test(src)&&/if\(cast\(k,L\)===false\)continue;/.test(src)
