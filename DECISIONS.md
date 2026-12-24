@@ -1808,3 +1808,14 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **Why these two.** D112 chose width over a shorter charge when the first complaint was that the shot needs aiming; this complaint is the other half, that the charge is long enough to forget. Both are now applied, so any result confounds the two. That is accepted for a first pass.
 
 **Not measured.** No bot run: the bot's Charged Shot rule is not how a player forgets it, so it would not test the complaint. The check that matters is a human playtest of a Ranger run, looking at whether full-charge shots now land and whether Charged Shot's share of the damage in the run statistics moves. If it is now too strong, the width is the first thing to ease back.
+
+## D118: Charged Shot is green and the shield ring moves out
+
+**What was asked.** Charged Shot's colour was gold, the same as Arcane Shield's ring, which distracted; and a Ranger holding a charge under a shield saw the two circles overlap (two screenshots). Charged Shot to **#50C878**, and the shield ring further out so they never touch.
+
+**What was done.**
+- `SP.charge.c`, the charge ring (filling, full and the Dead Eye window), the perfect-shot burst and ring, and the perfect bolt's colours moved from gold to green: the filling ring is a pale green `#9fd3b0`, full is `#50C878`, the live perfect window is a light mint `#d9fbe6`, and the Dead Eye window is `rgba(80,200,120,.55)`. The ordinary bolt keeps its tan and green; only a perfect one changes, as before.
+- The shield ring went from **38 to 50 px** (`SHR_R`), its inner thin line from 7 to 5 px inside it. The charge ring has radius 34 and is drawn 6 px above the player, so it reaches **43 px** above at most (its live width is 6); the shield's inner line is now at 45 px and its outer ring at 50, so there is a gap at every angle. The shield is purely cosmetic in size: what it absorbs is unchanged.
+- The statistics, the skill bar and the timeline take the colour from `SP.charge.c`, so they follow.
+
+**Not measured.** Looked at in the harness only; the real check is a Ranger holding a charge while shielded.

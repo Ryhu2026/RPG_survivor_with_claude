@@ -262,7 +262,7 @@ check('cloak and dagger: daggers at the nearest foes in reach, no cast and no co
  &&/mm=\(1\+p\.dgs\)\*\(p\.chg\?CHSL:1\)\*\(p\.rf\?RFSL:1\);p\.x\+=dx\/m\*p\.spd\*mm\*dt;/.test(src)&&/if\(p\.dgT>0\)\{p\.dgT-=dt;if\(p\.dgT<=0\)p\.dgs=0\}/.test(src)
  &&/else if\(f\.k==='dag'\)\{/.test(src));
 check('charged shot: hold the Mirror Image key, damage and reach by charge, pierces, slow while charging, quickdraw, and a perfect release is a certain crit',
- SP.charge&&SP.charge.ic==='\u{1F3AF}'&&SP.charge.c==='#F2C94C'&&SP.charge.ev==='Dead Shot'&&/RAR=\{[^}]*charge:'u'/.test(src)&&!/DMGSP=\{[^}]*charge/.test(src)&&!/BASE=\{[^}]*charge/.test(src)
+ SP.charge&&SP.charge.ic==='\u{1F3AF}'&&SP.charge.c==='#50C878'&&SP.charge.ev==='Dead Shot'&&/RAR=\{[^}]*charge:'u'/.test(src)&&!/DMGSP=\{[^}]*charge/.test(src)&&!/BASE=\{[^}]*charge/.test(src)
  &&/const CHT=1\.3,CHTQ=\.9,CHPW=\.2,CHPL=\.1,CHD0=120,CHD1=50,CHMIN=\.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=\.65,CHPI=3,CHW=21;/.test(src)
  &&BR.charge.map(x=>x[0]).join()==='quick,deadeye'&&BR.charge[0][2]==='\u23F1\uFE0F'&&BR.charge[1][2]==='\u{1F441}\uFE0F'
  &&/const chFull=\(\)=>\{const p=G\.p;return p\.sp\.charge>=5&&HF\('charge','quick'\)\?CHTQ:CHT\};/.test(src)&&/const chDead=\(\)=>\{const p=G\.p;return p\.sp\.charge>=5&&HF\('charge','deadeye'\)\};/.test(src)
@@ -274,7 +274,7 @@ check('charged shot: hold the Mirror Image key, damage and reach by charge, pier
  &&/p\.chT-=dt;p\.rfT-=dt;if\(p\.rf\)rapidStep\(dt\);if\(p\.chg\)p\.ch=Math\.min\(p\.ch\+dt,chFull\(\)\+1\);/.test(src)
  &&/if\(b\.k==='chs'&&collide\(b,3\)\)\{b\.l=-1;continue\}/.test(src)&&/hurt\(e,b\.d,b\.c,b\.src,0,b\.fc\)/.test(src)
  &&/if\(it\.k==='charge'\)return Math\.max\(0,Math\.min\(1,p\.chT\/p\.chM\)\);/.test(src)&&/\['mirror','Mirror Image \/ Charged Shot',/.test(src)
- &&/if\(b\.k==='chs'\)\{ctx\.save\(\);/.test(src)&&/if\(p\.chg\)\{const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,a0=-Math\.PI\/2;/.test(src)&&/if\(chDead\(\)\)\{ctx\.strokeStyle='rgba\(242,201,76,\.55\)'/.test(src));
+ &&/if\(b\.k==='chs'\)\{ctx\.save\(\);/.test(src)&&/if\(p\.chg\)\{const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,a0=-Math\.PI\/2;/.test(src)&&/if\(chDead\(\)\)\{ctx\.strokeStyle='rgba\(80,200,120,\.55\)'/.test(src));
 check('spikes: scattered around you in every direction, arm then last a fixed time, each spike hurts a foe once per tick and is not used up; bleed or slow by fork; drawn in slate with a white tip',
  SP.trap&&SP.trap.ic==='\u{1FAA1}'&&SP.trap.c==='#36454F'&&SP.trap.ev==='Caltrops'&&/BASE=\{[^}]*trap:1\.8/.test(src)&&/DMGSP=\{[^}]*trap:1/.test(src)&&/RAR=\{[^}]*trap:'c'/.test(src)
  &&/const TPN=\[4,4,6,6,6\],TPD=\[12,15,15,17,18\],TPR0=30,TPR1=\[115,115,150,150,150\],TPL=5,TPA=\.15,TPT=\.75,TPW=10,TPBP=\.025,TPBD=3,TPBT=\.5,TPSL=1;/.test(src)
@@ -310,7 +310,7 @@ check('the Ranger: five spells, three of which can open a run, and a description
 check('arrow rain, cloak and dagger, charged shot: documents describe them',/### Arrow Rain — Common/.test(docs['SPELLS.md'])&&/### Cloak and Dagger — Common/.test(docs['SPELLS.md'])&&/### Charged Shot — Uncommon/.test(docs['SPELLS.md'])
  &&/\*\*Hobble\*\*/.test(docs['SPELLS.md'])&&/\*\*Barbed Rain\*\*/.test(docs['SPELLS.md'])&&/\*\*Lifetaker\*\*/.test(docs['SPELLS.md'])&&/\*\*Fleetfoot\*\*/.test(docs['SPELLS.md'])&&/\*\*Quickdraw\*\*/.test(docs['SPELLS.md'])&&/\*\*Dead Eye\*\*/.test(docs['SPELLS.md'])
  &&/`RNW`/.test(docs['REFERENCE.md'])&&/`DGN`/.test(docs['REFERENCE.md'])&&/`CHT`/.test(docs['REFERENCE.md'])&&/`chargeRelease\(\)`/.test(docs['REFERENCE.md'])
- &&/\| Arrow Rain \| `#E07B39` \|/.test(docs['REFERENCE.md'])&&/\| Cloak and Dagger \| `#B8C4D6` \|/.test(docs['REFERENCE.md'])&&/\| Charged Shot \| `#F2C94C` \|/.test(docs['REFERENCE.md'])
+ &&/\| Arrow Rain \| `#E07B39` \|/.test(docs['REFERENCE.md'])&&/\| Cloak and Dagger \| `#B8C4D6` \|/.test(docs['REFERENCE.md'])&&/\| Charged Shot \| `#50C878` \|/.test(docs['REFERENCE.md'])
  &&/## D105: Arrow Rain/.test(docs['DECISIONS.md'])&&/## D106: Cloak and Dagger/.test(docs['DECISIONS.md'])&&/## D107: Charged Shot/.test(docs['DECISIONS.md'])&&/## D108: The Ranger is finished/.test(docs['DECISIONS.md'])
  &&/Mirror Image \(Elementalist\) or Charged Shot \(Ranger/.test(docs['README.md'])&&/seven spells: Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire and Retreat/.test(docs['README.md']));
 check('spikes and the charged shot buff: documents describe them',/### Spikes — Common/.test(docs['SPELLS.md'])&&/\*\*Death from Below\*\*/.test(docs['SPELLS.md'])&&/\*\*Broken Feet\*\*/.test(docs['SPELLS.md'])
@@ -417,6 +417,7 @@ check('docs say four passives have a ceiling',/Four passives have a ceiling/.tes
 // Class starting stats (D116): the player is built from the class row, not from literals.
 check('classes carry their own starting health and speed, and a new run reads them',Object.values(table('CLASSES')).every(c=>c.hp>0&&c.spd>0)&&/p:\{x:0,y:0,hp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,mhp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,spd:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.spd,/.test(src)&&/Class starting health/.test(docs['REFERENCE.md'])&&/Class starting speed/.test(docs['REFERENCE.md']));
 check('Charged Shot: the bolt is drawn as wide as it hits (hit radius 21, drawn 1.5 times across)',/CHW=21;/.test(src)&&/if\(b\.k==='chs'\)\{ctx\.save\(\);ctx\.translate\(b\.x,b\.y\);ctx\.rotate\(Math\.atan2\(b\.vy,b\.vx\)\);ctx\.scale\(1,1\.5\);/.test(src)&&/within \*\*21 px\*\*/.test(docs['SPELLS.md']));
+check('Charged Shot is green and the shield ring sits outside its charge ring',/const SHR_R=50;/.test(src)&&/if\(p\.sh\)\{const pr=SHR_R,/.test(src)&&/const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,/.test(src)&&/`SHR_R`/.test(docs['REFERENCE.md'])&&/ctx\.strokeStyle=live\?'#d9fbe6':f>=1\?'#50C878':'#9fd3b0'/.test(src)&&/marked in green/.test(docs['SPELLS.md']));
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
  Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.

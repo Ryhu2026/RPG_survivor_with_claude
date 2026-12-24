@@ -209,7 +209,7 @@ Blink (or Retreat, which shares its key), Mirror Image (or Charged Shot, which s
 ### Arcane Shield — Uncommon
 Forks at rank 5.
 
-Absorbs one hit entirely, then recharges. No key needed; it blocks automatically while up, and shows as a gold ring around the player.
+Absorbs one hit entirely, then recharges. No key needed; it blocks automatically while up, and shows as a gold ring around the player, 50 px out, clear of the Ranger's Charged Shot ring.
 
 | Rank | Recharge |
 |---|---|
@@ -321,7 +321,7 @@ Rank 5 forks (its rank 5 name, *Dead Shot*, is never shown because the spell for
 | Path | Effect |
 |---|---|
 | ⏱️ **Quickdraw** | Full charge takes **0.9s** instead of 1.3s |
-| 👁️ **Dead Eye** | The last 0.2s of the charge is marked in gold on the ring. Release from **0.2s before full to 0.1s after it** and the shot is *perfect*: a **critical hit** on every foe it strikes, whether or not critical hits have been unlocked |
+| 👁️ **Dead Eye** | The last 0.2s of the charge is marked in green on the ring. Release from **0.2s before full to 0.1s after it** and the shot is *perfect*: a **critical hit** on every foe it strikes, whether or not critical hits have been unlocked |
 
 A perfect shot is exactly a critical hit: **x1.5**, counted in the critical-hit statistics, boosted by Crystal Edge, and it does not stack with a normal critical hit, so with crits unlocked it still crits once. Releasing earlier than the window is a shot at less than full, and holding longer than the window is a full shot with no crit. Each path is credited to Charged Shot in the run details.
 
