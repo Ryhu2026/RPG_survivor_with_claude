@@ -1796,3 +1796,15 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 - *Documents.* A class's own numbers belong in `REFERENCE.md` beside the base values, and a change in them belongs in `DECISIONS.md` with the measurement behind it.
 
 **Verification.** The doc audit reads the table: every class has a positive `hp` and `spd` and the run's setup line reads them. Three mutations delete the behaviour: a run that ignores the class speed, one that ignores the class health, and a row without a speed. No value was changed, so a Hard bot run of both classes is unchanged by construction.
+
+## D117: Charged Shot charges in 1.3 s and its bolt is half as wide again
+
+**What was asked.** In real play Charged Shot rarely delivers its full effect: a player steering through a crowd forgets to hold it, and the bolt often misses. Two changes, "and then we can see where it lands": the full charge **1.6 s → 1.3 s**, and the hitting radius **×1.5**.
+
+**What was done.**
+- `CHT` 1.6 → **1.3**. Quickdraw is unchanged at **0.9 s** (`CHTQ`), so its saving is now 0.4 s and not 0.7 s; I did not touch it, because the request named the base time only. If Quickdraw should keep its old margin it needs its own decision. Dead Eye's perfect window is measured from full charge, so it moves with the shorter charge and keeps its size.
+- `CHW` 14 → **21**, which is 1.5 times the old value. The bolt is also drawn 1.5 times across (`ctx.scale(1,1.5)` on the bolt), so what a player sees matches what it hits, as D112 did for 7 → 14. A foe is struck when its edge comes within 21 px of the bolt's line.
+
+**Why these two.** D112 chose width over a shorter charge when the first complaint was that the shot needs aiming; this complaint is the other half, that the charge is long enough to forget. Both are now applied, so any result confounds the two. That is accepted for a first pass.
+
+**Not measured.** No bot run: the bot's Charged Shot rule is not how a player forgets it, so it would not test the complaint. The check that matters is a human playtest of a Ranger run, looking at whether full-charge shots now land and whether Charged Shot's share of the damage in the run statistics moves. If it is now too strong, the width is the first thing to ease back.

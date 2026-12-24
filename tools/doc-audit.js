@@ -263,7 +263,7 @@ check('cloak and dagger: daggers at the nearest foes in reach, no cast and no co
  &&/else if\(f\.k==='dag'\)\{/.test(src));
 check('charged shot: hold the Mirror Image key, damage and reach by charge, pierces, slow while charging, quickdraw, and a perfect release is a certain crit',
  SP.charge&&SP.charge.ic==='\u{1F3AF}'&&SP.charge.c==='#F2C94C'&&SP.charge.ev==='Dead Shot'&&/RAR=\{[^}]*charge:'u'/.test(src)&&!/DMGSP=\{[^}]*charge/.test(src)&&!/BASE=\{[^}]*charge/.test(src)
- &&/const CHT=1\.6,CHTQ=\.9,CHPW=\.2,CHPL=\.1,CHD0=120,CHD1=50,CHMIN=\.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=\.65,CHPI=3,CHW=14;/.test(src)
+ &&/const CHT=1\.3,CHTQ=\.9,CHPW=\.2,CHPL=\.1,CHD0=120,CHD1=50,CHMIN=\.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=\.65,CHPI=3,CHW=21;/.test(src)
  &&BR.charge.map(x=>x[0]).join()==='quick,deadeye'&&BR.charge[0][2]==='\u23F1\uFE0F'&&BR.charge[1][2]==='\u{1F441}\uFE0F'
  &&/const chFull=\(\)=>\{const p=G\.p;return p\.sp\.charge>=5&&HF\('charge','quick'\)\?CHTQ:CHT\};/.test(src)&&/const chDead=\(\)=>\{const p=G\.p;return p\.sp\.charge>=5&&HF\('charge','deadeye'\)\};/.test(src)
  &&/function chargeStart\(\)\{const p=G\.p;if\(!p\.sp\.charge\|\|p\.chg\|\|p\.chT>0\|\|p\.rd\)return;p\.chg=1;p\.ch=0\}/.test(src)
@@ -416,6 +416,7 @@ check('Marked for Death: the bonus is 1% of max health per rank, doubled by the 
 check('docs say four passives have a ceiling',/Four passives have a ceiling/.test(docs['SPELLS.md'])&&!/Three passives have a ceiling/.test(all)&&/The eight passives/.test(docs['REFERENCE.md'])&&!/The seven passives/.test(all));
 // Class starting stats (D116): the player is built from the class row, not from literals.
 check('classes carry their own starting health and speed, and a new run reads them',Object.values(table('CLASSES')).every(c=>c.hp>0&&c.spd>0)&&/p:\{x:0,y:0,hp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,mhp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,spd:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.spd,/.test(src)&&/Class starting health/.test(docs['REFERENCE.md'])&&/Class starting speed/.test(docs['REFERENCE.md']));
+check('Charged Shot: the bolt is drawn as wide as it hits (hit radius 21, drawn 1.5 times across)',/CHW=21;/.test(src)&&/if\(b\.k==='chs'\)\{ctx\.save\(\);ctx\.translate\(b\.x,b\.y\);ctx\.rotate\(Math\.atan2\(b\.vy,b\.vx\)\);ctx\.scale\(1,1\.5\);/.test(src)&&/within \*\*21 px\*\*/.test(docs['SPELLS.md']));
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
  Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.

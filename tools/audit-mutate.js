@@ -435,6 +435,7 @@ const M=[
  ['rapid: the Elementalist is offered it', s=>s.replace("rapid:'ranger',","rapid:'shared',")],
  ['rapid: it can open a run', s=>s.replace("rain:1,dagger:1,trap:1}","rain:1,dagger:1,trap:1,rapid:1}")],
  ['rapid: no key binding row', s=>s.replace("['rapid','Rapid Fire','🌠'],","")],
+ ['charge: the bolt is drawn thin again', s=>s.replace("ctx.rotate(Math.atan2(b.vy,b.vx));ctx.scale(1,1.5);","ctx.rotate(Math.atan2(b.vy,b.vx));")],
  ['charge: the bolt is narrow again', s=>s.replace("vy:Math.sin(a)*CHV,r:CHW,d:","vy:Math.sin(a)*CHV,r:7,d:")],
  ['spikes: they are thrown as often as before', s=>s.replace("rain:2.8,dagger:1.8,trap:1.8}","rain:2.8,dagger:1.8,trap:1.2}")],
  ['spikes: the damage is not compensated', s=>s.replace("TPD=[12,15,15,17,18]","TPD=[8,10,10,11,12]")],

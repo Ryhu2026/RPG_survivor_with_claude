@@ -298,7 +298,7 @@ Rank 5 forks on what the step leaves behind (its rank 5 name, *Lightstep*, is ne
 ### Charged Shot — Uncommon
 Default `Space`, the key Mirror Image uses. Forks at rank 5. **Ranger only** ([D107](DECISIONS.md#d107-charged-shot)). Never the opening pick, because nothing happens until the player holds the key.
 
-**Hold to charge, release to loose.** A ring fills around the Ranger and the crossbow draws back; he walks at **65%** speed while charging. Let go and a heavy bolt flies toward the cursor. How much it did depends on how full the ring was, from a tap (counted as 12%) to full (1.6s):
+**Hold to charge, release to loose.** A ring fills around the Ranger and the crossbow draws back; he walks at **65%** speed while charging. Let go and a heavy bolt flies toward the cursor. How much it did depends on how full the ring was, from a tap (counted as 12%) to full (1.3s):
 
 | Charge | Damage | Reach | Foes pierced |
 |---|---|---|---|
@@ -306,7 +306,7 @@ Default `Space`, the key Mirror Image uses. Forks at rank 5. **Ranger only** ([D
 | half | 65% | 630 px | 2 |
 | full | 100% | 1000 px | 3 |
 
-Damage is full damage times (0.3 + 0.7 times the charge), reach is 260 + 740 times the charge, and foes pierced is 1 + two times the charge, rounded. Holding past full gives nothing more. The bolt is stopped by trees, rocks and logs. It is **wide**: a foe is struck when its edge comes within **14 px** of the bolt's line, so a shot does not have to be exact to hit a pack (D112). The cooldown starts when it is loosed: **1.0s**, 0.85s at rank 5, shortened by Quick Cast, and the key does nothing while it runs.
+Damage is full damage times (0.3 + 0.7 times the charge), reach is 260 + 740 times the charge, and foes pierced is 1 + two times the charge, rounded. Holding past full gives nothing more. The bolt is stopped by trees, rocks and logs. It is **wide**: a foe is struck when its edge comes within **21 px** of the bolt's line, so a shot does not have to be exact to hit a pack (D112, D117). The cooldown starts when it is loosed: **1.0s**, 0.85s at rank 5, shortened by Quick Cast, and the key does nothing while it runs.
 
 | Rank | Full-charge damage |
 |---|---|
@@ -320,7 +320,7 @@ Rank 5 forks (its rank 5 name, *Dead Shot*, is never shown because the spell for
 
 | Path | Effect |
 |---|---|
-| ⏱️ **Quickdraw** | Full charge takes **0.9s** instead of 1.6s |
+| ⏱️ **Quickdraw** | Full charge takes **0.9s** instead of 1.3s |
 | 👁️ **Dead Eye** | The last 0.2s of the charge is marked in gold on the ring. Release from **0.2s before full to 0.1s after it** and the shot is *perfect*: a **critical hit** on every foe it strikes, whether or not critical hits have been unlocked |
 
 A perfect shot is exactly a critical hit: **x1.5**, counted in the critical-hit statistics, boosted by Crystal Edge, and it does not stack with a normal critical hit, so with crits unlocked it still crits once. Releasing earlier than the window is a shot at less than full, and holding longer than the window is a full shot with no crit. Each path is credited to Charged Shot in the run details.
