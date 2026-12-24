@@ -325,7 +325,7 @@ Rank 5 forks (its rank 5 name, *Dead Shot*, is never shown because the spell for
 
 A perfect shot is exactly a critical hit: **x1.5**, counted in the critical-hit statistics, boosted by Crystal Edge, and it does not stack with a normal critical hit, so with crits unlocked it still crits once. Releasing earlier than the window is a shot at less than full, and holding longer than the window is a full shot with no crit. Each path is credited to Charged Shot in the run details.
 
-### Rapid Fire — Uncommon
+### Rapid Fire — Rare
 Default `R`. Forks at rank 5. **Ranger only** ([D111](DECISIONS.md#d111-rapid-fire)). Never the opening pick: it is on a 45 second cooldown and the player must press the key.
 
 The Ranger's burst. Press the key and the crossbow looses a long stream of bolts at the cursor for **2 seconds**; the cursor is followed, not fixed at the moment you press, and each bolt leaves with up to **5°** of random spread either side. The bolts are Volley's bolts (solid, no glow or trail, stopped by trees, rocks and logs, one foe each), counted under their own name. You can keep moving but at **65% speed** until the burst ends, and you cannot fire again while it runs. It is ready the moment you take it, and the cooldown **starts when you press the key**.

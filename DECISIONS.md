@@ -1773,3 +1773,13 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **Why.** In that run Arrow Rain supplied 41% of the damage, but only after rank 3; at ranks 1 and 2 a single volley was weak. Two volleys from the start fixes the early game and leaves rank 5 unchanged at three.
 
 **Not measured.** No sweep was run with these numbers; the change follows the run export and the request. Rank 5 Arrow Rain is unchanged, rank 5 Cloak and Dagger gains one dagger. If Arrow Rain still lags at ranks 1 to 2, the alternative is 2, 2, 3, 3, 4.
+
+## D115: Rapid Fire is Rare
+
+**What was asked.** Rapid Fire moves from Uncommon to **Rare**.
+
+**What it changes.** Only how often the card is offered: `RAR.rapid` is `'r'`, so it rolls in the 12% Rare slot and no longer in the 35% Uncommon one, and its border is blue. Nothing about the spell itself changes. Mirror Image was the only other Rare.
+
+**Why it fits.** Rapid Fire is the Ranger's strongest burst, a 45-second active with two paths, and the measurements in D111 put one burst well above any ordinary spell; a rarer card keeps it from appearing in most runs.
+
+**Not measured.** How much less often it now turns up in a Ranger run. The Rare slot is shared with Mirror Image, which only Elementalists see, so for a Ranger the Rare slot now holds Rapid Fire alone.

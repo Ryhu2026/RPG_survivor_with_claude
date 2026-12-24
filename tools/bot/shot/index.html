@@ -247,7 +247,7 @@ mark:['Marked for Death','The first hit on a foe also deals 1% of its max health
 // the boss. Elite Slayer doubles it against elites (MKD), Decimate the Horde against every foe that is not one. The only passive with paths.
 const MKP=.01,MKD=2,MKC='#E04F5F',PSD={mark:L=>'The first hit on a foe also deals '+L+'% of its max health'+(L===5?', then choose a path':'')};
 const FKS=k=>SP[k]||{n:PS[k][0],c:MKC,ic:PS[k][2]};
-const RAR={volley:'c',rain:'c',dagger:'c',trap:'c',rapid:'u',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',mark:'u',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
+const RAR={volley:'c',rain:'c',dagger:'c',trap:'c',rapid:'r',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',mark:'u',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare'],a:['#C8203C','Artifact']},RCH={r:.12,u:.35};
 // Artifact cards get a white-burgundy-red sweep rather than a flat border.
 function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);

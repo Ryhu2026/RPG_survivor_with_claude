@@ -439,6 +439,7 @@ const M=[
  ['spikes: they are thrown as often as before', s=>s.replace("rain:2.8,dagger:1.8,trap:1.8}","rain:2.8,dagger:1.8,trap:1.2}")],
  ['spikes: the damage is not compensated', s=>s.replace("TPD=[12,15,15,17,18]","TPD=[8,10,10,11,12]")],
  ['rain: the extra damage per rank is lost', s=>s.replace("RND0=22,RND1=11,","RND0=22,RND1=8,")],
+ ["rapid fire: rarity back to uncommon", s=>s.replace("rapid:'r',charge:'u'","rapid:'u',charge:'u'")],
  ["mark: no bonus at all", s=>s.replace("if(!e.mk){e.mk=1;if(G.p.ps.mark&&!e.boss&&!e.dead)hurt(e,e.mhp*MKP*G.p.ps.mark*((e.el?HF('mark','slayer'):HF('mark','horde'))?MKD:1),'#E04F5F','mark',1)}","")],
  ["mark: bonus on every hit, not the first", s=>s.replace("if(!e.mk){e.mk=1;if(G.p.ps.mark&&!e.boss&&!e.dead)hurt(e,e.mhp*MKP*G.p.ps.mark*((e.el?HF('mark','slayer'):HF('mark','horde'))?MKD:1),'#E04F5F','mark',1)}","{if(G.p.ps.mark&&!e.boss&&!e.dead)hurt(e,e.mhp*MKP*G.p.ps.mark*((e.el?HF('mark','slayer'):HF('mark','horde'))?MKD:1),'#E04F5F','mark',1)}")],
  ["mark: boss not immune", s=>s.replace("if(!e.mk){e.mk=1;if(G.p.ps.mark&&!e.boss&&!e.dead)hurt(e,e.mhp*MKP*G.p.ps.mark*((e.el?HF('mark','slayer'):HF('mark','horde'))?MKD:1),'#E04F5F','mark',1)}","if(!e.mk){e.mk=1;if(G.p.ps.mark&&!e.dead)hurt(e,e.mhp*MKP*G.p.ps.mark*((e.el?HF('mark','slayer'):HF('mark','horde'))?MKD:1),'#E04F5F','mark',1)}")],
