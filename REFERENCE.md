@@ -9,7 +9,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | Table | Holds |
 |---|---|
 | `SP` | The sixteen spells: display name, colour, icon |
-| `PS` | The seven passives: name, card text, icon |
+| `PS` | The eight passives: name, card text, icon |
 | `ART` | The five artifacts |
 | `BR` | Rank-5 fork paths, keyed by spell |
 | `RAR` / `RC` / `RCH` | Rarity of each node, tier colours and names, roll chances |
@@ -154,6 +154,9 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `G.chT` | 40s | Between timed chests, capped at three on the ground. Elite drops ignore both |
 | `DIFFS.wspent` | 0.9 / 0.8 | Dire wolf recovery after a lunge, in **seconds, not a multiplier** — 0.9 to 0.8 is not a ratio worth reading, so the tier carries the value itself. It was removed from `WLF` rather than left there as a second copy to drift |
 | `WINB` | 1.3 | Score multiplier for finishing |
+| `MKP` / `MKD` / `MKC` | 0.01 / 2 / `#E04F5F` | Marked for Death: share of max health per rank on a foe's first hit, the multiplier a path gives, and the colour of its statistics row and of the passive's fork cards ([D113](DECISIONS.md#d113-marked-for-death)) |
+| `e.mk` | flag | Set on a foe the first time anything damages it, so Marked for Death fires once |
+| `FKS(k)` / `PSD` | helper / table | `FKS` gives the name, colour and icon of a skill that has paths, spell or passive; `PSD` gives a passive's card text by rank where it varies |
 | `ARMPR` / `ARMCAP` | 0.05 / 0.6 | Armor: damage turned per rank, and its ceiling |
 | `PARAC` | 0.25 | Overload's chance to root an enemy it strikes. Was 0.40 |
 | `RFN0` / `RFN1` / `RFD0` / `RFD1` / `RFT` / `RFC0` / `RFC1` / `RFSL` / `RFSP` / `RFJ` / `DBN` / `DBF` / `DBR` / `RFHN` / `RFHF` | 36 / 4 / 35 / 5 / 2 / 47 / 2 / 0.65 / 520 / 5° (in radians) / 2 / 0.7 / 160 / 2 / 0.75 | Rapid Fire (D111): bolts `RFN0+RFN1*rank`, damage per bolt `RFD0+RFD1*rank`, seconds the burst lasts, cooldown `RFC0-RFC1*rank` seconds, movement while it runs, bolt speed and spread; Dancing Bolts' bounces, the damage kept on each and the reach for the next foe; Hollow Points' foes pierced and the damage kept after each |
@@ -172,7 +175,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `c.ec` | 0 / 0.2 / 0.5 | An image's casting power. 0 means the pre-rank-5 bolt instead |
 | `NOVAR` / `NOVAF` / `NOVAP` / `NOVAB` | 150 / 40 / 0.30 / 0.012 | Aegis Nova: radius, the flat floor (× spell damage), the share of maximum health it takes, and the boss's capped share |
 | `CDRB` / `CDRF` | 0.9 / 0.3 | Quick Cast multiplies each cooldown by `CDRB` per rank, floored at `CDRF` of base |
-| `PSMAX` | regen 5, armor 12, cdr 12 | Last rank of each capped passive that still changes anything. **Derived** from `ARMCAP/ARMPR` and `log(CDRF)/log(CDRB)`, so the offer pool follows the caps automatically |
+| `PSMAX` | mark 5, regen 5, armor 12, cdr 12 | Last rank of each capped passive that still changes anything. **Derived** from `ARMCAP/ARMPR` and `log(CDRF)/log(CDRB)`, so the offer pool follows the caps automatically |
 | `WARD_R` | 220 | Warder dome radius |
 | `CHIEF_R` | 200 | Warchief aura radius |
 | `SCD` / `SCT` / `SCL` / `SCN` | 10 / .4 / 2.5 / 40 | Scorcher (D92, D96): burn damage per tick (× the tier's damage), seconds between ticks, seconds a point lasts once cut off from its elite or orphaned by its death, and the points an elite keeps burning (40 × 24 px = 960 px of trail) |

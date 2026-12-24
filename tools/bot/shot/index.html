@@ -241,8 +241,13 @@ dagger:['Daggers strike the nearest foes','More damage','+1 dagger, more damage'
 charge:['Hold Space to charge a piercing shot','More damage','More damage','More damage','More damage, opens a path at rank 5'],
 retreat:['A quick step back, away from your cursor','Retreat farther','Retreat farther','Retreat farther','Retreat farther, opens a path at rank 5'],
 volley:['Fires a fan of bolts toward your cursor','More damage','+1 bolt, more damage','More damage','+1 bolt, opens a path at rank 5']};
-const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🧿']};
-const RAR={volley:'c',rain:'c',dagger:'c',trap:'c',rapid:'u',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
+const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🧿'],
+mark:['Marked for Death','The first hit on a foe also deals 1% of its max health','📍']};
+// Marked for Death (D113), the Ranger's passive: the first time a foe is damaged it takes MKP of its max health per rank on top, unless it is
+// the boss. Elite Slayer doubles it against elites (MKD), Decimate the Horde against every foe that is not one. The only passive with paths.
+const MKP=.01,MKD=2,MKC='#E04F5F',PSD={mark:L=>'The first hit on a foe also deals '+L+'% of its max health'+(L===5?', then choose a path':'')};
+const FKS=k=>SP[k]||{n:PS[k][0],c:MKC,ic:PS[k][2]};
+const RAR={volley:'c',rain:'c',dagger:'c',trap:'c',rapid:'u',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',mark:'u',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare'],a:['#C8203C','Artifact']},RCH={r:.12,u:.35};
 // Artifact cards get a white-burgundy-red sweep rather than a flat border.
 function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);
@@ -268,7 +273,7 @@ let curCls=CLS0;try{const c=localStorage.getItem('arcaneClass');if(CLASSES[c])cu
 const setCls=id=>{curCls=id;try{localStorage.setItem('arcaneClass',id)}catch(e){}};
 const clsPlayable=c=>Object.keys(SP).some(k=>TAG.sp[k]===c&&DMGSP[k]);
 const TAG={sp:{volley:'ranger',retreat:'ranger',rain:'ranger',dagger:'ranger',trap:'ranger',rapid:'ranger',charge:'ranger',fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'elementalist'},
-ps:{dmg:'shared',spd:'shared',mag:'shared',cdr:'shared',hp:'shared',regen:'shared',armor:'shared'},
+ps:{dmg:'shared',spd:'shared',mag:'shared',cdr:'shared',hp:'shared',regen:'shared',armor:'shared',mark:'ranger'},
 ar:{harvest:'shared',evisc:'shared',heart:'shared',avarice:'shared',heart2:'shared',edge:'shared'}};
 const tagOk=(t,k,c)=>{const g=TAG[t][k];return g==='shared'||g===c};
 const canTake=(t,k)=>tagOk(t,k,G.p.cls);
@@ -714,6 +719,7 @@ retreat:[['vanish','Vanishing step','🥷','Every foe on screen loses you for ha
 rain:[['hobble','Hobble','🐌','Everything the rain touches is slowed'],
 ['barbed','Barbed Rain','🩸','The arrows leave foes bleeding']],
 rapid:[['dancing','Dancing Bolts','🔀','Every bolt glances off to the nearest foe, twice'],['hollow','Hollow Points','🕳️','Bolts pass through a second foe, a little weaker']],
+mark:[['slayer','Elite Slayer','👑','Marked for Death is doubled against elites'],['horde','Decimate the Horde','🪓','Marked for Death is doubled against ordinary foes']],
 trap:[['death','Death from Below','☠️','Every spike that bites leaves a foe bleeding'],['broken','Broken Feet','🦴','Foes that cross a spike are slowed']],
 dagger:[['lifetaker','Lifetaker','🩹','A dagger that kills returns a little health'],
 ['fleet','Fleetfoot','🏃','Every foe struck makes you faster']],
@@ -805,8 +811,8 @@ ctx.beginPath();ctx.roundRect(glClose.x,fy,cw,32,8);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 13px '+F;ctx.fillText('Close',W/2,fy+21)}
 // --- Run details, and the developer panel. Both reuse the glossary's
 // clipped scrolling list and its Close button. ---
-const srcName=k=>SP[k]?SP[k].n:ART[k]?ART[k][0]:k;
-const srcCol=k=>SP[k]?SP[k].c:'#C8203C';
+const srcName=k=>SP[k]?SP[k].n:ART[k]?ART[k][0]:PS[k]?PS[k][0]:k;
+const srcCol=k=>SP[k]?SP[k].c:PS[k]?MKC:'#C8203C';
 const HLN={regen:'Regeneration',hp:'Vitality',heart:'Heart of the Grove',heart2:'Second Heart',tithe:'Bramble Tithe',potion:'Health Potion'};
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 function statRow(lx,cy,lw,ly,lh,label,val,col,frac,sub){
@@ -932,7 +938,7 @@ ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.fillStyle=on?col:'#CFCB9E';ctx.font=(on?'700 ':'')+'12px '+F;
 ctx.fillText(label,x+w/2,y+h/2+4)}
 function dvRow(lx,cy,lw,ly,lh,k,lvl,cap,kind){
-const paths=kind==='sp'&&lvl>=5&&BR[k],rh=paths?70:42;
+const paths=(kind==='sp'||kind==='ps')&&lvl>=5&&BR[k],rh=paths?70:42;
 if(cy<ly+lh&&cy+rh>ly){
 const col=kind==='sp'?SP[k].c:kind==='ar'?'#C8203C':'#CFCB9E',
 nm=kind==='sp'?SP[k].n:kind==='ps'?PS[k][0]:ART[k][0],
@@ -991,17 +997,17 @@ function dvAct(a){const cl=(o,k,c)=>{o[k]=Math.max(0,Math.min(c,(o[k]||0)+a.d));
 if(a.t==='time')dvT=a.v;
 else if(a.t==='god')dvGod=!dvGod;
 else if(a.t==='clear'){dvSp={};dvPs={};dvAr={};dvBr={}}
-else if(a.t==='max'){for(const k in SP)if(tagOk('sp',k,curCls))dvSp[k]=5;for(const k in PS)if(tagOk('ps',k,curCls))dvPs[k]=8;for(const k in ART)if(tagOk('ar',k,curCls))dvAr[k]=1}
+else if(a.t==='max'){for(const k in SP)if(tagOk('sp',k,curCls))dvSp[k]=5;for(const k in PS)if(tagOk('ps',k,curCls))dvPs[k]=Math.min(8,PSMAX[k]||8);for(const k in ART)if(tagOk('ar',k,curCls))dvAr[k]=1}
 else if(a.t==='cls'){setCls(a.v);for(const k in dvSp)if(!tagOk('sp',k,curCls)){delete dvSp[k];delete dvBr[k]}for(const k in dvPs)if(!tagOk('ps',k,curCls))delete dvPs[k];for(const k in dvAr)if(!tagOk('ar',k,curCls))delete dvAr[k];dvScroll=0}
 else if(a.t==='br')dvBr[a.k]=a.b;
 else if(a.t==='sp')cl(dvSp,a.k,5);
-else if(a.t==='ps')cl(dvPs,a.k,10);
+else if(a.t==='ps')cl(dvPs,a.k,PSMAX[a.k]||10);
 else if(a.t==='ar')cl(dvAr,a.k,3)}
 function devStart(){musicPlay();reset();devRun=1;const p=G.p;
 G.t=dvT;G.elite=dvT+60;
 for(const k in dvSp){p.sp[k]=dvSp[k];if(k==='shield')p.sh=1;
 if(dvSp[k]>=5&&BR[k])p.br[k]=dvBr[k]||BR[k][0][0]}
-for(const k in dvPs)for(let i=0;i<dvPs[k];i++)applyPs(k);
+for(const k in dvPs){for(let i=0;i<dvPs[k];i++)applyPs(k);if(dvPs[k]>=5&&BR[k])p.br[k]=dvBr[k]||BR[k][0][0]}
 for(const k in dvAr)for(let i=0;i<dvAr[k];i++){p.ar[k]=(p.ar[k]||0)+1;applyArt(k)}
 p.hp=p.mhp;p.god=dvGod?1:0;
 // Carry the level the loadout implies, so the XP curve is not nonsense.
@@ -1185,7 +1191,8 @@ if(AFH(e,'regen'))e.rg=1.5;
 if(src)G.st.dmg[src]=(G.st.dmg[src]||0)+Math.min(d,e.hp);
 if(cr){G.st.crits++;G.st.critX+=Math.min(d,e.hp)*(1-1/CRITM);burst(e.x,e.y,'#FFE27A',3,170)}
 e.hp-=d;e.fl=.08;if(e.hp<=0){e.dead=1;G.kills++;G.gm.push({x:e.x,y:e.y,v:e.xp});burst(e.x,e.y,c||e.col,8);
-if(e.af)eliteDown(e)}}
+if(e.af)eliteDown(e)}
+if(!e.mk){e.mk=1;if(G.p.ps.mark&&!e.boss&&!e.dead)hurt(e,e.mhp*MKP*G.p.ps.mark*((e.el?HF('mark','slayer'):HF('mark','horde'))?MKD:1),'#E04F5F','mark',1)}}
 // An elite is an encounter, so killing one pays like a chest. A Splitter also
 // leaves four of its own kind behind at a little over half size.
 function eliteDown(e){
@@ -1528,7 +1535,7 @@ function exShow(s){let o=document.getElementById('exo');if(o)o.remove();
 // The last rank of each passive that still changes anything. Derived, not
 // typed: Armor flattens once ARMCAP/ARMPR ranks are in, and Quick Cast once
 // CDRB^n reaches the CDRF floor. Offering either past that is a dead card.
-const PSMAX={regen:5,armor:Math.round(ARMCAP/ARMPR),cdr:Math.ceil(Math.log(CDRF)/Math.log(CDRB))};
+const PSMAX={mark:5,regen:5,armor:Math.round(ARMCAP/ARMPR),cdr:Math.ceil(Math.log(CDRF)/Math.log(CDRB))};
 function offer(mode){const p=G.p,pool=[];
 if(mode==='art'){const a=Object.keys(ART).filter(k=>canTake('ar',k)).sort(()=>Math.random()-.5).slice(0,CHN());
 choices=a.map(k=>({t:'ar',k}));G.art=1;showChoices();return}
@@ -1546,13 +1553,13 @@ showChoices()}
 function applyPs(k){const p=G.p;p.ps[k]=(p.ps[k]||0)+1;
 ({dmg:()=>p.dmg*=1.2,spd:()=>p.spd*=1.08,mag:()=>p.mag+=.4,cdr:()=>p.cdr++,
 hp:()=>{p.mhp+=25;const h=Math.min(p.mhp-p.hp,25);p.hp+=h;G.st.heal.hp=(G.st.heal.hp||0)+h},
-regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}},armor:()=>{}})[k]()}
+regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}},armor:()=>{},mark:()=>{}})[k]()}
 // The boon half of Twin Paths. A skill that already has one path can take its
 // other now; if none has, the token waits and the next path choice takes both.
 // Skills the bargain can still pay out on: a first path chosen, no second yet.
 // A shrine neither appears nor answers until there is one, so the boon is
 // always a choice among paths already taken, never a promise for later.
-const twinPool=()=>{const p=G.p;return Object.keys(BR).filter(k=>(p.sp[k]||0)>=5&&p.br[k]&&!p.br2[k])};
+const twinPool=()=>{const p=G.p;return Object.keys(BR).filter(k=>((p.sp[k]||0)>=5||(p.ps[k]||0)>=5)&&p.br[k]&&!p.br2[k])};
 function twinOffer(){const p=G.p,el=twinPool();
 choices=el.map(k=>({t:'br2',k,b:BR[k].find(o=>o[0]!==p.br[k])[0]}));G.twin=1;showChoices();return 1}
 // The run's story: one entry per pick that changes how the build plays, with the
@@ -1566,14 +1573,15 @@ if(c.t==='shA'){G.cs[c.k]=1;mark('sh',SHR[c.k].n.replace('Shrine of ',''),SHR[c.
  if(c.k==='ascend'){p.mhp=Math.round(p.mhp*ASHP);p.hp=Math.max(1,Math.min(p.mhp,p.hp*ASHP))}
  if(c.k==='twin'){twinOffer();return}}
 else if(c.t==='shR'){if(G.shr)G.shr.lock=1;G.shr=null}
-else if(c.t==='br2'){p.br2[c.k]=c.b;{const o=BR[c.k].find(q=>q[0]===c.b);mark('br',o[1],o[2])}G.twin=0;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' \u2014 both paths of '+SP[c.k].n,t:4}}
+else if(c.t==='br2'){p.br2[c.k]=c.b;{const o=BR[c.k].find(q=>q[0]===c.b);mark('br',o[1],o[2])}G.twin=0;G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' \u2014 both paths of '+FKS(c.k).n,t:4}}
 else if(c.t==='ar'){p.ar[c.k]=(p.ar[c.k]||0)+1;mark('ar',ART[c.k][0],ART[c.k][2]);applyArt(c.k)}
 else if(c.t==='br'){p.br[c.k]=c.b;G.brFor=null;{const o=BR[c.k].find(q=>q[0]===c.b);mark('br',o[1],o[2])}G.msg={s:BR[c.k].find(o=>o[0]===c.b)[1]+' chosen',t:3};
 }
 else if(c.t==='sp'){if(!p.sp[c.k])mark('sp',SP[c.k].n,SP[c.k].ic);p.sp[c.k]=(p.sp[c.k]||0)+1;if(p.sp[c.k]===5&&!BR[c.k])mark('ev',SP[c.k].ev,SP[c.k].ic);if(c.k==='shield'&&p.sp.shield===1)p.sh=1;
 if(p.sp[c.k]===5&&BR[c.k]&&!p.br[c.k]){p.inv=1;G.tr=0;G.art=0;G.brFor=c.k;
 choices=BR[c.k].map(o=>({t:'br',k:c.k,b:o[0]}));showChoices();return}}
-else applyPs(c.k);
+else{applyPs(c.k);if(BR[c.k]&&p.ps[c.k]===PSMAX[c.k]&&!p.br[c.k]){p.inv=1;G.tr=0;G.art=0;G.brFor=c.k;
+choices=BR[c.k].map(o=>({t:'br',k:c.k,b:o[0]}));showChoices();return}}
 p.inv=1;G.tr=0;G.art=0;S='play'}
 function mirror(){const p=G.p,L=p.sp.mirror;if(!L||p.miT>0)return;p.miT=18-2*L;
 // Two images at a fifth of your power, or one at half. Before rank 5 they
@@ -2317,9 +2325,9 @@ const ACTS={shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1};
 const bpath=k=>{const b=G.p.br[k];return b?BR[k].find(o=>o[0]===b):null};
 const bpath2=k=>{const b=G.p.br2&&G.p.br2[k];return b?BR[k].find(o=>o[0]===b):null};
 const g1=o=>(o[2].match(GLY)||[o[2]])[0];
-const iname=it=>{if(it.t==='ar')return ART[it.k][0];if(it.t!=='sp')return PS[it.k][0];
+const iname=it=>{if(it.t==='ar')return ART[it.k][0];if(it.t==='ps'){const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?b[1]+(b2?' + '+b2[1]:''):PS[it.k][0]}if(it.t!=='sp')return PS[it.k][0];
 if(it.L<5)return SP[it.k].n;const b=bpath(it.k);const b2=b&&bpath2(it.k);return b?b[1]+(b2?' + '+b2[1]:''):BR[it.k]?SP[it.k].n:SP[it.k].ev};
-const iicon=it=>{if(it.t==='ar')return ART[it.k][2];if(it.t!=='sp')return PS[it.k][2];
+const iicon=it=>{if(it.t==='ar')return ART[it.k][2];if(it.t==='ps'){const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?(b2?g1(b)+g1(b2):b[2]):PS[it.k][2]}if(it.t!=='sp')return PS[it.k][2];
 const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?(b2?g1(b)+g1(b2):b[2]):SP[it.k].ic};
 // A newly taken active names its key, which is rebindable, so build it live.
 function dtext(k,L){const d=DESC[k][Math.min(4,L-1)];
@@ -2332,18 +2340,19 @@ mag:L=>'+'+40*L+'% pickup range',
 cdr:L=>pc(1-Math.pow(.9,L))+'% faster casting',
 hp:L=>'+'+25*L+' max health',
 regen:L=>'+'+(.2*L).toFixed(1)+' health per second',
-armor:L=>pc(Math.min(ARMCAP,L*ARMPR))+'% less damage per hit'+(L*ARMPR>=ARMCAP?' (capped)':'')};
+armor:L=>pc(Math.min(ARMCAP,L*ARMPR))+'% less damage per hit'+(L*ARMPR>=ARMCAP?' (capped)':''),
+mark:L=>'The first hit on a foe also deals '+L+'% of its max health'};
 // One line per description: a skill holding two paths has two, and gluing them
 // into a single run-on sentence is what once clipped the tooltip and the flyout.
 const idescs=it=>{if(it.t==='ar')return[ART[it.k][1]];
-if(it.t!=='sp')return[(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':'')];
+if(it.t!=='sp'){const t=(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':''),b=it.t==='ps'&&it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?(b2?[t,b[3],b2[3]]:[t,b[3]]):[t]}
 const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?(b2?[b[3],b2[3]]:[b[3]]):[dtext(it.k,it.L)]};
 const idesc=it=>idescs(it).join(' ');
 // Text cut to a width, with an ellipsis, in whatever font is set.
 function fitT(t,w){if(ctx.measureText(t).width<=w)return t;while(t.length>1&&ctx.measureText(t+'\u2026').width>w)t=t.slice(0,-1);return t+'\u2026'}
 function wrapL(t,w){const o=[];let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){o.push(l);l=wd}else l=n}o.push(l);return o}
 const icol=it=>it.t==='sp'&&it.L>=5?'#ffd36e':RC[RAR[it.k]][0];
-const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.k==='heart2'?(G.p.rev>0?(G.p.rev>1?'×'+G.p.rev:'Artifact'):'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Artifact'):it.L>=5&&it.t==='sp'?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
+const ilab=it=>CHG[it.k]?(G.p[CHG[it.k]]>0?'×'+G.p[CHG[it.k]]:'spent'):it.k==='heart2'?(G.p.rev>0?(G.p.rev>1?'×'+G.p.rev:'Artifact'):'spent'):it.t==='ar'?(it.L>1?'×'+it.L:'Artifact'):it.L>=5&&(it.t==='sp'||BR[it.k])?(BR[it.k]?'★ PATH':'★ MAX'):'Lv '+it.L;
 function slotCD(it){const p=G.p,L=it.L;
 if(CHG[it.k])return p[CHG[it.k]]>0?0:1;
 if(it.k==='heart2')return p.rev>0?0:1;
@@ -2418,8 +2427,8 @@ if(G.bs)dot(G.bs.x,G.bs.y,'#A8FF4D',1);for(const h of G.ch)dot(h.x,h.y,'#ffd36e'
 ctx.fillStyle='#fff';ctx.strokeStyle='#8fe8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,4,0,TAU);ctx.fill();ctx.stroke();ctx.restore()}
 function wrap(t,x,y,w,lh){let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){ctx.fillText(l,x,y);y+=lh;l=wd}else l=n}ctx.fillText(l,x,y);return y+lh}
 function card(i,c){const[x,y,w,h]=cr(i),p=G.p,hov=mx>=x&&mx<=x+w&&my>=y&&my<=y+h;let col,ic,name,sub,desc;
-if(c.t==='br'){const o=BR[c.k].find(q=>q[0]===c.b);col=SP[c.k].c;ic=o[2];name=o[1];sub='Path';desc=o[3]}
-else if(c.t==='br2'){const o=BR[c.k].find(q=>q[0]===c.b);col=SP[c.k].c;ic=o[2];name=o[1];sub='Second path \u00B7 '+SP[c.k].n;desc=o[3]}
+if(c.t==='br'){const o=BR[c.k].find(q=>q[0]===c.b);col=FKS(c.k).c;ic=o[2];name=o[1];sub='Path';desc=o[3]}
+else if(c.t==='br2'){const o=BR[c.k].find(q=>q[0]===c.b);col=FKS(c.k).c;ic=o[2];name=o[1];sub='Second path \u00B7 '+FKS(c.k).n;desc=o[3]}
 else if(c.t==='shA'){const h=SHR[c.k];col=h.c;ic=h.ic;name='Take the bargain';sub='Boon & curse';desc=''}
 else if(c.t==='shR'){col='#9FAE86';ic='\u{1F6B6}';name='Leave it be';sub='Walk away';desc='The shrine stays where it is. You can come back to it.'}
 else if(c.t==='ar'){const a=ART[c.k];col='#C8203C';ic=a[2];name=a[0];sub=(p.ar[c.k]?'Again · ':'')+'Artifact';desc=a[1]}
@@ -2427,7 +2436,7 @@ else if(c.t==='sp'){const L=(p.sp[c.k]||0)+1,s=SP[c.k],fk=L===5&&BR[c.k];col=s.c
 name=fk?s.n:L===5?s.ev:s.n;
 sub=L===1?'New spell':fk?'★ Choose a path':L===5?'★ Evolution':'Level '+L;
 desc=fk?'Unlocks a choice of two permanent paths':dtext(c.k,L)}
-else{const s=PS[c.k];col='#9be063';ic=s[2];name=s[0];sub='Passive · Lv '+((p.ps[c.k]||0)+1);desc=s[1]}
+else{const s=PS[c.k];col='#9be063';ic=s[2];name=s[0];sub='Passive · Lv '+((p.ps[c.k]||0)+1);desc=PSD[c.k]?PSD[c.k]((p.ps[c.k]||0)+1):s[1]}
 ctx.save();ctx.translate(x+w/2,y+h/2);const sc=hov?1.06:1;ctx.scale(sc,sc);ctx.translate(-w/2,-h/2);
 const br=c.t==='br'||c.t==='br2'||c.t==='shA'||c.t==='shR',ar=RAR[c.k]==='a'&&!br,rc=br?col:RC[RAR[c.k]][0],rn=br?'':RC[RAR[c.k]][1];sub=ar||br?sub:rn+' · '+sub;
 const acc=ar?'#E8384F':rc;
@@ -2728,7 +2737,7 @@ if(best){ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#E8C97A';
  ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,ey+Math.round(54*S0))}
 if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();return}
 const p=G.p;world(p.x-W/2,p.y-H/2);hud();if(!G.cs.roads)minimap();if(S==='play')flyout();
-if(S==='level'){dim();ctx.fillStyle='#fff';title(G.shr?SHR[G.shr.k].n:G.twin?'Twin Paths — claim a second path':G.brFor?SP[G.brFor].n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
+if(S==='level'){dim();ctx.fillStyle='#fff';title(G.shr?SHR[G.shr.k].n:G.twin?'Twin Paths — claim a second path':G.brFor?FKS(G.brFor).n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
 else if(S==='pause'){dim(.72);title('Paused',H/2-142,42);
 kbButton(H/2-96);
 restartBtn=btn(H/2-48,'Restart run','#7dff8a');

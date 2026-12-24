@@ -43,7 +43,7 @@ Pick one of three damage spells and survive. Level-ups and treasure chests offer
 
 At **28 minutes** the horde thins and **Bramblewrath** arrives — a root colossus that flattens the forest as it walks. **Killing it is the win**, worth a 30% score bonus and a ★ on the board. The clock does not end the run: from 29 minutes the boss enrages instead, and at 30 it reaches full fury, so a build strong enough finishes the fight and one too weak loses it.
 
-Spells rank up to 5. All sixteen fork there into a choice of two permanent paths.
+Spells rank up to 5. All sixteen fork there into a choice of two permanent paths, and so does the Ranger passive Marked for Death.
 
 Enemies arrive in tiers — slimes through to trolls, plus the **Quillback**, an archer that holds its distance and shoots — growing tougher and more numerous as the clock runs. They also grow faster, up to a hard cap below your own speed: nothing can ever catch you by outrunning you. Every 150 seconds — 120 on Impossible — an **elite** arrives carrying one of six affixes that changes how the fight is fought, and killing it drops a chest where it fell.
 

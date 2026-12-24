@@ -174,7 +174,7 @@ check('shrines spawn off-screen, one at a time, until the bargain is taken',/G\.
 check('touching a shrine asks, and a refused one stays locked until you leave',/d2<40\*40&&S==='play'&&shOk\(q\.k\)\)\{G\.shr=q/.test(src)&&/if\(q\.lock\)\{if\(d2>140\*140\)q\.lock=0\}/.test(src)&&/else if\(c\.t==='shR'\)\{if\(G\.shr\)G\.shr\.lock=1/.test(src));
 check('the price is charged: accepting sets the curse',/if\(c\.t==='shA'\)\{G\.cs\[c\.k\]=1;/.test(src));
 check('the boon is paid at once, as a choice among paths already taken',/else if\(c\.t==='br2'\)\{p\.br2\[c\.k\]=c\.b/.test(src)&&/el=twinPool\(\)/.test(src)&&/choices=el\.map\(k=>\(\{t:'br2'/.test(src)&&/twinOffer\(\);return\}/.test(src)&&!/\bp\.tw\b/.test(src));
-check('a shrine neither appears nor answers until a skill has one path',/const shOk=k=>!G\.cs\[k\]&&\(k!=='twin'\|\|twinPool\(\)\.length\)/.test(src)&&/S==='play'&&shOk\(q\.k\)\)\{G\.shr=q/.test(src)&&/Object\.keys\(BR\)\.filter\(k=>\(p\.sp\[k\]\|\|0\)>=5&&p\.br\[k\]&&!p\.br2\[k\]\)/.test(src)&&/until at least one skill has taken a path/.test(docs['SPELLS.md']));
+check('a shrine neither appears nor answers until a skill has one path',/const shOk=k=>!G\.cs\[k\]&&\(k!=='twin'\|\|twinPool\(\)\.length\)/.test(src)&&/S==='play'&&shOk\(q\.k\)\)\{G\.shr=q/.test(src)&&/Object\.keys\(BR\)\.filter\(k=>\(\(p\.sp\[k\]\|\|0\)>=5\|\|\(p\.ps\[k\]\|\|0\)>=5\)&&p\.br\[k\]&&!p\.br2\[k\]\)/.test(src)&&/until at least one skill has taken a path/.test(docs['SPELLS.md']));
 check('elites roll a different second affix under the curse',/if\(el&&ne\.af&&G\.cs\.twin\)\{const o=AFFK\.filter\(q=>q!==ne\.af\)/.test(src)&&/ne\.af2=o\[/.test(src));
 check('every fork read goes through HF, every affix read through AFH',!/\bp\.br\.\w+\s*===/.test(src)&&!/\b(e|w)\.af\s*===\s*'/.test(src)&&/const HF=/.test(src)&&/const AFH=/.test(src));
 check('Warchief is not an else-if behind Warder',!/else if\(AFH\(w,'chief'\)/.test(src)&&/if\(AFH\(w,'chief'\)\)for/.test(src));
@@ -217,7 +217,7 @@ check('volley: the Ranger\'s spell, fixed 50-degree fan of bolts toward the curs
  &&BR.volley.map(x=>x[0]).join()==='barrage,impale'&&BR.volley[1][2]==='\u{1FAB5}'
  &&/if\(b\.k==='vol'\)\{ctx\.save\(\);/.test(src)&&!/if\(b\.k==='vol'\)\{ctx\.save\(\);[\s\S]{0,700}?continue\}[\s\S]{0,0}/.exec(src)[0].includes('createLinearGradient')&&/blink:'elementalist'\}/.test(src.match(/const TAG=[^\n]*/)[0])
  &&/if\(b\.k!=='vol'&&b\.k!=='chs'&&Math\.random\(\)<\.5\)G\.pt\.push\(/.test(src)&&/for\(const b of G\.pr\)if\(b\.k!=='vol'&&b\.k!=='chs'\)gl\(b\.x,b\.y,/.test(src));
-check('volley: documents describe it',/### Volley — Common/.test(docs['SPELLS.md'])&&/\*\*Barrage\*\*/.test(docs['SPELLS.md'])&&/Iron Hail/.test(docs['SPELLS.md'])&&/`VLN`/.test(docs['REFERENCE.md'])&&/`p\.shot`/.test(docs['REFERENCE.md'])&&/## D102: Volley, the Ranger's first spell/.test(docs['DECISIONS.md'])&&/Only these nine can appear/.test(docs['SPELLS.md'])&&/## D103: Volley tightened/.test(docs['DECISIONS.md'])&&/\*\*Elementalist only\*\*/.test(docs['SPELLS.md'])&&/Mirror Image, Blink \|/.test(docs['SPELLS.md'])&&/ 8 \/ 30° \//.test(docs['REFERENCE.md'])&&/\| Ranger \| Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire, Retreat \|/.test(docs['SPELLS.md']));
+check('volley: documents describe it',/### Volley — Common/.test(docs['SPELLS.md'])&&/\*\*Barrage\*\*/.test(docs['SPELLS.md'])&&/Iron Hail/.test(docs['SPELLS.md'])&&/`VLN`/.test(docs['REFERENCE.md'])&&/`p\.shot`/.test(docs['REFERENCE.md'])&&/## D102: Volley, the Ranger's first spell/.test(docs['DECISIONS.md'])&&/Only these nine can appear/.test(docs['SPELLS.md'])&&/## D103: Volley tightened/.test(docs['DECISIONS.md'])&&/\*\*Elementalist only\*\*/.test(docs['SPELLS.md'])&&/Mirror Image, Blink \|/.test(docs['SPELLS.md'])&&/ 8 \/ 30° \//.test(docs['REFERENCE.md'])&&/\| Ranger \| Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire, Retreat; the passive Marked for Death \|/.test(docs['SPELLS.md']));
 check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that scenery stops, safe for 0.3 s, forks into a vanish and a spike path',
  SP.retreat&&SP.retreat.ic==='\u{1F97E}'&&SP.retreat.c==='#D9B36A'&&SP.retreat.ev==='Lightstep'&&/RAR=\{[^}]*retreat:'u'/.test(src)&&!/DMGSP=\{[^}]*retreat/.test(src)
  &&/const RTD0=100,RTD1=50,RTCD=3,RTI=\.3,RTDS=\.15,RTVAN=\.5,RTSD=15,RTST=\.4,RTSP=24,RTSR=20,RTSL=3;/.test(src)
@@ -403,13 +403,17 @@ check('choice screens: every way of opening one goes through the lock',!/S='leve
 check('choice screens: the second-path cards are shown through showChoices, so their paths are discovered',/G\.twin=1;showChoices\(\);return 1\}/.test(src)&&/LVLOCK/.test(docs['REFERENCE.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
 check('16 spells',Object.keys(SP).length===16,Object.keys(SP).length);
-check('7 passives',Object.keys(PS).length===7,Object.keys(PS).length);
+check('8 passives',Object.keys(PS).length===8,Object.keys(PS).length);
 check('6 artifacts',Object.keys(ART).length===6,Object.keys(ART).length);
 check('docs say three of the six',/[Tt]hree of the six/.test(all));
 check('6 affixes',Object.keys(AFF).length===6,Object.keys(AFF).length);
 check('docs say six affixes',/one of six affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['README.md']));
 // Every spell forks now, so this is also a check that none has lost its paths.
-check('16 forks, 32 paths',Object.keys(BR).length===16&&paths===32,Object.keys(BR).length+'/'+paths);
+check('17 forks (16 spells, 1 passive), 34 paths',Object.keys(BR).length===17&&Object.keys(BR).filter(k=>SP[k]).length===16&&paths===34,Object.keys(BR).length+'/'+paths);
+// Marked for Death (D113): the Ranger's passive, and the only passive with paths.
+check('Marked for Death: Ranger only, uncommon, capped at 5, paths keyed on the passive',/ps:\{[^}]*mark:'ranger'/.test(src)&&/const RAR=\{[^}]*mark:'u'/.test(src)&&/PSMAX=\{mark:5,/.test(src)&&BR.mark&&BR.mark.map(o=>o[0]).join()==='slayer,horde'&&/applyPs\(c\.k\);if\(BR\[c\.k\]&&p\.ps\[c\.k\]===PSMAX\[c\.k\]&&!p\.br\[c\.k\]\)\{p\.inv=1;G\.tr=0;G\.art=0;G\.brFor=c\.k;/.test(src));
+check('Marked for Death: the bonus is 1% of max health per rank, doubled by the path, on the first hit only, never on a boss',/const MKP=\.01,MKD=2,/.test(src)&&/if\(!e\.mk\)\{e\.mk=1;if\(G\.p\.ps\.mark&&!e\.boss&&!e\.dead\)hurt\(e,e\.mhp\*MKP\*G\.p\.ps\.mark\*\(\(e\.el\?HF\('mark','slayer'\):HF\('mark','horde'\)\)\?MKD:1\),'#E04F5F','mark',1\)\}/.test(src)&&/const FKS=k=>SP\[k\]\|\|\{n:PS\[k\]\[0\]/.test(src)&&/MKP/.test(docs['REFERENCE.md'])&&/MKD/.test(docs['REFERENCE.md'])&&/#E04F5F/.test(docs['REFERENCE.md'])&&/Bramblewrath is immune/.test(docs['SPELLS.md']));
+check('docs say four passives have a ceiling',/Four passives have a ceiling/.test(docs['SPELLS.md'])&&!/Three passives have a ceiling/.test(all)&&/The eight passives/.test(docs['REFERENCE.md'])&&!/The seven passives/.test(all));
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
  Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.
@@ -501,7 +505,7 @@ check('the caps are derived, not typed',
  /armor:Math\.round\(ARMCAP\/ARMPR\)/.test(src)&&/cdr:Math\.ceil\(Math\.log\(CDRF\)\/Math\.log\(CDRB\)\)/.test(src));
 check('Armor caps at rank 12',Math.round(.6/.05)===12);
 check('Quick Cast caps at rank 12',Math.ceil(Math.log(CDRF)/Math.log(CDRB))===12);
-check('the ceilings are documented',/Regeneration at rank 5, Armor at rank 12, Quick Cast at rank 12/.test(docs['SPELLS.md']));
+check('the ceilings are documented',/Regeneration at rank 5, Marked for Death at rank 5, Armor at rank 12, Quick Cast at rank 12/.test(docs['SPELLS.md']));
 // Bramblewrath. The boss is the win condition, so the things that could
 // silently undo it are each checked rather than trusted.
 const BT=num(/BOSST=(\d+)/),BE=num(/BOSSENR=(\d+)/),BE2=num(/BOSSENR2=(\d+)/),BH=num(/BOSSHP=(\d+)/);

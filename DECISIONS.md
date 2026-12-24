@@ -1741,3 +1741,23 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **How to read it, and what to be careful of.** Charged Shot gains about **12 to 20%** against the horde in every arm bar Dead Eye, which is within the spread of one arm (the seeds differ by 10 to 25) but consistent across five of six comparisons. That is a modest buff, and it is what a hitting radius can do: it widens the lane without adding a single point of damage. If the Ranger still feels weak against crowds, the charge time is the next thing to change, and I would also look at the number of foes a full shot pierces (3), which a wide bolt makes more of. **Spikes** are level within the noise (the horde reading moved from 401 to 304 at 300s and from 180 to 310 at 720s, the spread of one arm being 80 to 145), so neither nerfed nor buffed, which is what was asked, and they now come down 50% less often; whether that reads as "less often" or as "fewer, harder" to a human is for the player. **Arrow Rain** reads lower on Barbed Rain at 720s (1,259 to 767) in spite of a buff, which I attribute to the seeds (the spread there is 141 to 206 on a value that large), not to the change; I did not re-run it, and if the Ranger's late-game horde damage is the concern, Arrow Rain is the spell the bot rates highest and is not where I would look.
 
 **Not changed.** The Ranger has no passives or artifacts of his own, still. Rapid Fire was left as it was; it is the other Ranger spell that needs aiming and is the next candidate for width or spread if the playtest says so.
+
+## D113: Marked for Death
+
+**What was asked.** A passive only the Ranger can take: the **first time the Ranger damages a foe**, it takes extra damage of **1, 2, 3, 4, 5% of its max health** by rank. Two paths: **Elite Slayer**, where the effect is doubled against elites, and **Decimate the Horde**, where it is doubled against "the Horde".
+
+**Decisions inside the brief** (asked, and answered):
+- *The Horde is every foe that is not an elite.* Not a count of foes nearby. The path is then the simple mirror of Elite Slayer, and between them they cover every foe.
+- *Bramblewrath is immune.* A percentage of max health on a boss is the one place the effect would be enormous, so it does nothing there; the bonus is skipped for any foe with `boss` set.
+- *It caps at rank 5, then offers the paths*, as a spell does. That needed the fork machinery to work for a passive: `BR`, `brFor` and `p.br` are keyed on the id `mark`, `PSMAX.mark = 5` stops it being offered again, `twinPool` accepts a passive at rank 5, and `FKS` lets the cards and titles resolve a passive's name, colour and icon as they do a spell's.
+
+**Decisions of mine.**
+- *The bonus is a separate hit*, `hurt(e, mhp*1%*rank*(2 if the path applies), …, 'mark')`, so the statistics show it under its own name. It **never crits**, is **not multiplied by Arcane Power**, and is **skipped if the first hit already killed the foe**. A percentage of max health that Arcane Power also multiplied would stop being a percentage.
+- *Uncommon*, colour `#E04F5F`, icons 📍 for the passive, 👑 and 🪓 for the paths. Class tag `ranger`; Elementalist is never offered it.
+- *Dev mode* now shows path chips for a passive at rank 5, and `max` on a capped passive stops at its cap (this also fixes Regeneration, which dev `max` had been taking past rank 5).
+
+**Measurement.** Bot, Hard, rank 5 Arrow Rain / Volley / Spikes with standing passives, three seeds, 120s windows, 300s and 720s clocks. The share of damage that Marked for Death supplied at rank 5: **7% / 9%** with no path, **7% / 9%** with Elite Slayer (elites are few, so the path barely shows), **13% / 16%** with Decimate the Horde. Total damage per second moved between roughly 420 and 610 across arms and the seeds disagreed by more than the passive adds, so **the bot cannot tell the passive's effect from noise in total damage**; the share it supplies is the reliable number. For scale, one rank of Arcane Power is about 20%.
+
+**Reading it.** At rank 5, with a path, it is worth about as much as one rank of Arcane Power against the horde and less against elites. That is deliberate for a passive that takes five picks and then a sixth for a path. Elite Slayer is the weaker path on the numbers; it is the one that helps against the tough foes, which the share does not show.
+
+**Not measured.** A full Ranger run with it; its value on a short-lived foe such as the first hit of a barrage, where overkill makes the bonus real damage only up to the foe's remaining health; its interaction with Spikes (a spike's first bite counts as the first hit) and Rapid Fire.

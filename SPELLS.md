@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. **All sixteen fork**: taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
+What rank 5 *does* depends on the spell. **All sixteen spells fork**, and so does one passive, [Marked for Death](#passives): taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -429,7 +429,7 @@ Barrage's icon is the Arcane Missile's own, three times, so the fork reads as th
 
 ## Passives
 
-Three passives have a ceiling, and **none of them is offered once it is reached**: Regeneration at rank 5, Armor at rank 12, Quick Cast at rank 12. Arcane Power, Swift Boots, Gem Magnet and Vitality compound without limit and are always available. The cut-offs are computed from the ceilings themselves, so retuning `ARMCAP` or the cooldown floor cannot leave a card in the pool that does nothing — [D46](DECISIONS.md#d46-a-passive-at-its-ceiling-was-still-being-offered).
+Four passives have a ceiling, and **none of them is offered once it is reached**: Regeneration at rank 5, Marked for Death at rank 5, Armor at rank 12, Quick Cast at rank 12. Arcane Power, Swift Boots, Gem Magnet and Vitality compound without limit and are always available. The cut-offs are computed from the ceilings themselves, so retuning `ARMCAP` or the cooldown floor cannot leave a card in the pool that does nothing — [D46](DECISIONS.md#d46-a-passive-at-its-ceiling-was-still-being-offered).
 
 The skill bar flyout reports the **running total** a passive has reached, not what one more rank would add — two ranks of Swift Boots read as +16.6%, not +8%.
 
@@ -442,10 +442,20 @@ The skill bar flyout reports the **running total** a passive has reached, not wh
 | Vitality | Common | +25 max health, heals 25 | Additive |
 | Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
 | Armor | Common | Turns 5% of each hit | Additive, ceiling 60% at rank 12 |
+| Marked for Death | Uncommon | The first hit on a foe also deals 1% of its max health | Additive, caps at rank 5, then two paths. **Ranger only** |
 
 **Quick Cast reaches every spell**, including the two with no cast timer: it shortens Frost Cone's damage tick and speeds Thorn Wreath's orbit. It cannot take a cooldown below 30% of its base, which rank 12 reaches exactly; it is not offered after that.
 
 **Regeneration** pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health.
+
+**Marked for Death** ([D113](DECISIONS.md#d113-marked-for-death)) is the Ranger's passive, offered to no other class. The **first time a foe is damaged by you**, it takes a second hit worth **1%, 2%, 3%, 4% or 5% of its max health** at ranks 1 to 5. The bonus is a separate hit: it never crits, Arcane Power does not multiply it, it is skipped if the first hit already killed the foe, and **Bramblewrath is immune**. It is counted in the run statistics under **Marked for Death**. At rank 5 it stops being offered and the next pick opens two paths, as a spell does:
+
+| Path | Effect |
+|---|---|
+| Elite Slayer 👑 | Marked for Death is doubled against elites |
+| Decimate the Horde 🪓 | Marked for Death is doubled against ordinary foes, every foe that is not an elite |
+
+Twin Paths can add the other path, after which every foe takes double.
 
 **Armor** turns a share of each hit and never reduces one below 1 damage, so it cannot make you untouchable. It reaches its 60% ceiling at rank 12. Rank 12 is the last one offered.
 
@@ -561,7 +571,7 @@ Every **spell, passive and artifact** carries one tag: the id of a class, which 
 | Tag | Upgrades |
 |---|---|
 | Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image, Blink |
-| Ranger | Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire, Retreat |
+| Ranger | Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire, Retreat; the passive Marked for Death |
 | Shared | Arcane Shield; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
 
 These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. Shrines and potions have no tag: they are not offered as upgrades.
