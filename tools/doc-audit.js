@@ -277,7 +277,7 @@ check('charged shot: hold the Mirror Image key, damage and reach by charge, pier
  &&/if\(b\.k==='chs'\)\{ctx\.save\(\);/.test(src)&&/if\(p\.chg\)\{const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,a0=-Math\.PI\/2;/.test(src)&&/if\(chDead\(\)\)\{ctx\.strokeStyle='rgba\(80,200,120,\.55\)'/.test(src));
 check('spikes: scattered around you in every direction, arm then last a fixed time, each spike hurts a foe once per tick and is not used up; bleed or slow by fork; drawn in slate with a white tip',
  SP.trap&&SP.trap.ic==='\u{1FAA1}'&&SP.trap.c==='#36454F'&&SP.trap.ev==='Caltrops'&&/BASE=\{[^}]*trap:1\.8/.test(src)&&/DMGSP=\{[^}]*trap:1/.test(src)&&/RAR=\{[^}]*trap:'c'/.test(src)
- &&/const TPN=\[4,4,6,6,6\],TPD=\[12,15,15,17,18\],TPR0=30,TPR1=\[115,115,150,150,150\],TPL=5,TPA=\.15,TPT=\.75,TPW=10,TPBP=\.025,TPBD=3,TPBT=\.5,TPSL=1;/.test(src)
+ &&/const TPN=\[4,4,6,6,6\],TPD=\[14,19,21,25,28\],TPR0=30,TPR1=\[115,115,150,150,150\],TPL=5,TPA=\.15,TPT=\.75,TPW=10,TPBP=\.025,TPBD=3,TPBT=\.5,TPSL=1;/.test(src)
  &&BR.trap.map(x=>x[0]).join()==='death,broken'&&BR.trap[0][2]==='\u2620\uFE0F'&&BR.trap[1][2]==='\u{1F9B4}'
  &&/for\(const k of\['fire','bolt','grav','missile','volley','rain','dagger','trap'\]\)/.test(src)
  &&/else if\(k==='trap'\)\{const n=TPN\[L-1\],bl=ev&&HF\('trap','death'\),sl=ev&&HF\('trap','broken'\);/.test(src)
@@ -289,7 +289,7 @@ check('spikes: scattered around you in every direction, arm then last a fixed ti
  &&/function drawTraps\(\)\{for\(const s of G\.tp\)/.test(src)&&/ctx\.fillStyle='#36454F';ctx\.strokeStyle='rgba\(190,205,218,\.55\)'/.test(src)&&/ctx\.fillStyle='#f4f8fb'/.test(src));
 check('rapid fire: the R key looses a timed stream at the cursor, cooldown by rank starting on the press, slow while it runs; Dancing Bolts bounce, Hollow Points pierce',
  SP.rapid&&SP.rapid.ic==='\u{1F320}'&&SP.rapid.c==='#D1495B'&&SP.rapid.ev==='Storm of Steel'&&/RAR=\{[^}]*rapid:'r'/.test(src)&&!/DMGSP=\{[^}]*rapid/.test(src)&&!/BASE=\{[^}]*rapid/.test(src)
- &&/const RFN0=36,RFN1=4,RFD0=35,RFD1=5,RFT=2,RFC0=47,RFC1=2,RFSL=\.65,RFSP=520,RFJ=5\*Math\.PI\/180,DBN=2,DBF=\.7,DBR=160,RFHN=2,RFHF=\.75;/.test(src)
+ &&/const RFN0=36,RFN1=4,RFD0=35,RFD1=5,RFT=2,RFC0=42,RFC1=3,RFSL=\.65,RFSP=520,RFJ=5\*Math\.PI\/180,DBN=2,DBF=\.7,DBR=160,RFHN=2,RFHF=\.75;/.test(src)
  &&BR.rapid.map(x=>x[0]).join()==='dancing,hollow'&&BR.rapid[0][2]==='\u{1F500}'&&BR.rapid[1][2]==='\u{1F573}\uFE0F'
  &&/KB=\{blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',/.test(src)&&/\['rapid','Rapid Fire',/.test(src)&&/else if\(S==='play'&&kmatch\(e\.code,KB\.rapid\)\)rapidStart\(\);/.test(src)
  &&/function rapidStart\(\)\{const p=G\.p,L=p\.sp\.rapid;if\(!L\|\|p\.rf\|\|p\.rfT>0\)return;const n=RFN0\+RFN1\*L;/.test(src)
@@ -301,7 +301,7 @@ check('rapid fire: the R key looses a timed stream at the cursor, cooldown by ra
  &&/function ricochet\(b\)\{let t=null,bd=DBR\*DBR;for\(const e of G\.en\)\{if\(e\.dead\|\|b\.h\.has\(e\)\)continue;/.test(src)
  &&/if\(it\.k==='rapid'\)return Math\.max\(0,Math\.min\(1,p\.rfT\/p\.rfM\)\);/.test(src)&&/Rapid Fire, Soul Harvest, Eviscerate/.test(src));
 check('rapid fire: documents describe it',/### Rapid Fire — Rare/.test(docs['SPELLS.md'])&&/\*\*Dancing Bolts\*\*/.test(docs['SPELLS.md'])&&/\*\*Hollow Points\*\*/.test(docs['SPELLS.md'])
- &&/\| 5 \| 56 \| 60 \| 3,360 \| 37s \|/.test(docs['SPELLS.md'])&&/\| 1 \| 40 \| 40 \| 1,600 \| 45s \|/.test(docs['SPELLS.md'])&&/\| Rapid Fire \| `#D1495B` \|/.test(docs['REFERENCE.md'])&&/`RFN0`/.test(docs['REFERENCE.md'])&&/`ricochet\(b\)`/.test(docs['REFERENCE.md'])
+ &&/\| 5 \| 56 \| 60 \| 3,360 \| 27s \|/.test(docs['SPELLS.md'])&&/\| 1 \| 40 \| 40 \| 1,600 \| 39s \|/.test(docs['SPELLS.md'])&&/\| Rapid Fire \| `#D1495B` \|/.test(docs['REFERENCE.md'])&&/`RFN0`/.test(docs['REFERENCE.md'])&&/`ricochet\(b\)`/.test(docs['REFERENCE.md'])
  &&/## D111: Rapid Fire/.test(docs['DECISIONS.md'])&&/\| `R` \| Rapid Fire/.test(docs['README.md']));
 check('the Ranger: five spells, three of which can open a run, and a description that says what he is',
  (src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/:'ranger'/g)||[]).length===7
@@ -314,7 +314,7 @@ check('arrow rain, cloak and dagger, charged shot: documents describe them',/###
  &&/## D105: Arrow Rain/.test(docs['DECISIONS.md'])&&/## D106: Cloak and Dagger/.test(docs['DECISIONS.md'])&&/## D107: Charged Shot/.test(docs['DECISIONS.md'])&&/## D108: The Ranger is finished/.test(docs['DECISIONS.md'])
  &&/Mirror Image \(Elementalist\) or Charged Shot \(Ranger/.test(docs['README.md'])&&/seven spells: Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire and Retreat/.test(docs['README.md']));
 check('spikes and the charged shot buff: documents describe them',/### Spikes — Common/.test(docs['SPELLS.md'])&&/\*\*Death from Below\*\*/.test(docs['SPELLS.md'])&&/\*\*Broken Feet\*\*/.test(docs['SPELLS.md'])
- &&/\| 5 \| 18 \| 6 \|/.test(docs['SPELLS.md'])&&/\| 5 \| 77 \| 3 \| 100 \|/.test(docs['SPELLS.md'])&&/Base cooldown 1\.8s, 1\.53s at rank 5\. The damage follows/.test(docs['SPELLS.md'])&&/## D112: A Ranger balance pass/.test(docs['DECISIONS.md'])&&/\| 5 \| 370 \|/.test(docs['SPELLS.md'])&&/\| Spikes \| `#36454F` \|/.test(docs['REFERENCE.md'])&&/`TPN`/.test(docs['REFERENCE.md'])&&/`drawTraps\(\)`/.test(docs['REFERENCE.md'])
+ &&/\| 5 \| 28 \| 6 \|/.test(docs['SPELLS.md'])&&/\| 5 \| 77 \| 3 \| 100 \|/.test(docs['SPELLS.md'])&&/Base cooldown 1\.8s, 1\.53s at rank 5\. The damage follows/.test(docs['SPELLS.md'])&&/## D112: A Ranger balance pass/.test(docs['DECISIONS.md'])&&/\| 5 \| 370 \|/.test(docs['SPELLS.md'])&&/\| Spikes \| `#36454F` \|/.test(docs['REFERENCE.md'])&&/`TPN`/.test(docs['REFERENCE.md'])&&/`drawTraps\(\)`/.test(docs['REFERENCE.md'])
  &&/## D109: Spikes/.test(docs['DECISIONS.md'])&&/## D110: Charged Shot, five more damage per rank/.test(docs['DECISIONS.md']));
 check('ranger: documents describe it',/## D101: The Ranger is drawn, and is a class/.test(docs['DECISIONS.md'])&&/`drawRanger\(p,t\)`/.test(docs['REFERENCE.md']));
 check('class screen: a class is playable only if it owns a damage spell, and the Empty Class owns nothing',

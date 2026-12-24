@@ -183,11 +183,11 @@ The Ranger's trap: no aiming, no key. Each cast **scatters spikes on the ground 
 
 | Rank | Damage per spike | Spikes per cast |
 |---|---|---|
-| 1 | 12 | 4 |
-| 2 | 15 | 4 |
-| 3 | 15 | 6 |
-| 4 | 17 | 6 |
-| 5 | 18 | 6 |
+| 1 | 14 | 4 |
+| 2 | 19 | 4 |
+| 3 | 21 | 6 |
+| 4 | 25 | 6 |
+| 5 | 28 | 6 |
 
 Base cooldown 1.8s, 1.53s at rank 5. The damage follows your damage passives and can crit. Rank 5 forks (its rank 5 name, *Caltrops*, is never shown because the spell forks):
 
@@ -326,17 +326,17 @@ Rank 5 forks (its rank 5 name, *Dead Shot*, is never shown because the spell for
 A perfect shot is exactly a critical hit: **x1.5**, counted in the critical-hit statistics, boosted by Crystal Edge, and it does not stack with a normal critical hit, so with crits unlocked it still crits once. Releasing earlier than the window is a shot at less than full, and holding longer than the window is a full shot with no crit. Each path is credited to Charged Shot in the run details.
 
 ### Rapid Fire — Rare
-Default `R`. Forks at rank 5. **Ranger only** ([D111](DECISIONS.md#d111-rapid-fire)). Never the opening pick: it is on a 45 second cooldown and the player must press the key.
+Default `R`. Forks at rank 5. **Ranger only** ([D111](DECISIONS.md#d111-rapid-fire)). Never the opening pick: it is on a 39 second cooldown at rank 1 and the player must press the key.
 
 The Ranger's burst. Press the key and the crossbow looses a long stream of bolts at the cursor for **2 seconds**; the cursor is followed, not fixed at the moment you press, and each bolt leaves with up to **5°** of random spread either side. The bolts are Volley's bolts (solid, no glow or trail, stopped by trees, rocks and logs, one foe each), counted under their own name. You can keep moving but at **65% speed** until the burst ends, and you cannot fire again while it runs. It is ready the moment you take it, and the cooldown **starts when you press the key**.
 
 | Rank | Bolts | Damage per bolt | If every bolt lands | Cooldown |
 |---|---|---|---|---|
-| 1 | 40 | 40 | 1,600 | 45s |
-| 2 | 44 | 45 | 1,980 | 43s |
-| 3 | 48 | 50 | 2,400 | 41s |
-| 4 | 52 | 55 | 2,860 | 39s |
-| 5 | 56 | 60 | 3,360 | 37s |
+| 1 | 40 | 40 | 1,600 | 39s |
+| 2 | 44 | 45 | 1,980 | 36s |
+| 3 | 48 | 50 | 2,400 | 33s |
+| 4 | 52 | 55 | 2,860 | 30s |
+| 5 | 56 | 60 | 3,360 | 27s |
 
 The cooldown has no rank 5 reduction of its own; cooldown-reduction passives apply. Damage passives and critical hits apply to every bolt. Rank 5 forks (its rank 5 name, *Storm of Steel*, is never shown because the spell forks):
 

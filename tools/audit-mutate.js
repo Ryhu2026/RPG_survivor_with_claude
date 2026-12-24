@@ -441,7 +441,7 @@ const M=[
  ['charge: the spell colour is gold again', s=>s.replace("ev:'Dead Shot',c:'#50C878'","ev:'Dead Shot',c:'#F2C94C'")],
  ['charge: the bolt is narrow again', s=>s.replace("vy:Math.sin(a)*CHV,r:CHW,d:","vy:Math.sin(a)*CHV,r:7,d:")],
  ['spikes: they are thrown as often as before', s=>s.replace("rain:2.8,dagger:1.8,trap:1.8}","rain:2.8,dagger:1.8,trap:1.2}")],
- ['spikes: the damage is not compensated', s=>s.replace("TPD=[12,15,15,17,18]","TPD=[8,10,10,11,12]")],
+ ['spikes: the damage is not compensated', s=>s.replace("TPD=[14,19,21,25,28]","TPD=[8,10,10,11,12]")],
  ['rain: the extra damage per rank is lost', s=>s.replace("RND0=22,RND1=11,","RND0=22,RND1=8,")],
  ["class stats: a new run ignores the class speed", s=>s.replace("spd:(CLASSES[curCls]||CLASSES[CLS0]).spd,","spd:170,")],
  ["class stats: a new run ignores the class health", s=>s.replace("mhp:(CLASSES[curCls]||CLASSES[CLS0]).hp,","mhp:100,")],

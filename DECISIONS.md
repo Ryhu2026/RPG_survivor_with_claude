@@ -1819,3 +1819,15 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 - The statistics, the skill bar and the timeline take the colour from `SP.charge.c`, so they follow.
 
 **Not measured.** Looked at in the harness only; the real check is a Ranger holding a charge while shielded.
+
+## D119: Spikes hit harder; Rapid Fire comes back sooner
+
+**What was asked.** After a play session with the Charged Shot changes (D117, D118): Charged Shot feels better and its low damage is put down to player skill, but **Spikes felt weak** for a spell that arrives so early. Buff its damage by **2 per rank**. Cut Rapid Fire's **base cooldown by 5** and make **each rank remove one more second**.
+
+**What was done.**
+- *Spikes* `TPD` `[12,15,15,17,18]` → **`[14,19,21,25,28]`**, damage per spike. I read "2 per rank" the way "5 damage per rank" for Charged Shot (D110) and "3 damage per rank" for Arrow Rain (D112) were read: a slope, so rank *n* gains 2*n* (+2 at rank 1, +10 at rank 5). The other reading, +2 flat at every rank, would give `[14,17,17,19,20]` and is the one to take if this is too much. Spike count, radius and cooldown (1.8 s) are unchanged, so rank 5 does 28 per spike, 56% more than before, and rank 1 does 17% more.
+- *Rapid Fire* `RFC0` 47 → **42**, `RFC1` 2 → **3**: cooldown `42 − 3 × rank` seconds, so **39, 36, 33, 30, 27 s** at ranks 1 to 5 instead of 45, 43, 41, 39, 37. The burst itself is unchanged. Rapid Fire is Rare (D115), so it is seen rarely and used more often once taken.
+
+**What to watch.** Spikes' bleed path (Death from Below) takes a share of current health, not of spike damage, so it does not grow with this; Broken Feet is unchanged. The damage per spike and the paths now sit closer to Frost Cone: D109 aimed for slightly below it (about 30 against 39 on a single target at rank 5); **Measured** on the single-target dummy (stationary troll, 30 s, no passives): Spikes now 21 at rank 1 and 38 at rank 5, Frost Cone 20 and 39, so Spikes now matches Frost Cone instead of sitting under it. Rank 1 barely moved, as expected.
+
+**Not measured.** No horde run. The player's complaint is about feel in the early ranks, where the gain is smallest (+2 and +4 at ranks 1 and 2). If Spikes still feels weak early, the flat reading would help it less, not more; the fix is a higher rank 1 in the table, not the slope.
