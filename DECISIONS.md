@@ -1938,3 +1938,13 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Checked.** The menu rendered for all four classes (Elementalist, Ranger, Paladin and the unplayable Empty Class): every row names that class's own ability, the Elementalist's `R` row is dimmed and reads *Unused*, and nothing overruns its chip. The Empty Class, which owns nothing, reads *Unused* on all three shared keys.
 
+## D127: Greet the Dawn 15% more damage, Cloak and Dagger 1 more per rank
+
+**What was asked.** After more Paladin and Ranger play: Greet the Dawn "a bit" stronger, 15% more at each rank; Cloak and Dagger +1 damage at each rank.
+
+**Greet the Dawn.** `DWD0` 80 → **92** and `DWD1` 25 → **28.75**, which is exactly 1.15× at every rank: 105 / 130 / 155 / 180 / 205 became **120.75 / 149.5 / 178.25 / 207 / 235.75**. Scaling both parts of the formula keeps the 15% true at every rank rather than only at one, at the price of fractional damage figures, which the game already rounds for display. Zenith's ×1.5 and Eternal Noon's field are unchanged (the field has its own damage, `END0`/`END1`, and was not asked about).
+
+**Cloak and Dagger.** `DGD0` 18 → **19**: 23 / 28 / 33 / 38 / 43 became **24 / 29 / 34 / 39 / 44** per dagger. "1 on each rank" was read as a flat +1 at every rank, not as a steeper slope (`DGD1` 5 → 6 would give 24 / 30 / 36 / 42 / 48); it is one constant to change if the slope was meant, as it was for Spikes in D119.
+
+**Not measured.** Both are playtest-driven nudges; no dummy run was made, since +1 on 23 to 43 is 2 to 4% and the Dawn's burst is a once-per-cooldown hit on a crowd, not a figure the single-target dummy describes.
+

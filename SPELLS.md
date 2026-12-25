@@ -161,11 +161,11 @@ A cloak of blades: each cast throws daggers from under the cloak, one at each of
 
 | Rank | Damage per dagger | Daggers |
 |---|---|---|
-| 1 | 23 | 3 |
-| 2 | 28 | 3 |
-| 3 | 33 | 4 |
-| 4 | 38 | 4 |
-| 5 | 43 | 5 |
+| 1 | 24 | 3 |
+| 2 | 29 | 3 |
+| 3 | 34 | 4 |
+| 4 | 39 | 4 |
+| 5 | 44 | 5 |
 
 Base cooldown 1.8s, 1.53s at rank 5. Rank 5 forks (its rank 5 name, *Dance of Blades*, is never shown because the spell forks):
 
@@ -474,13 +474,13 @@ He plants his sword and **raises both arms**, and a sun rises over him for **2.5
 
 | Rank | Reach | Damage | Cooldown |
 |---|---|---|---|
-| 1 | 220 px | 105 | 42s |
-| 2 | 230 px | 130 | 39s |
-| 3 | 240 px | 155 | 36s |
-| 4 | 250 px | 180 | 33s |
-| 5 | 260 px | 205 | 30s |
+| 1 | 220 px | 120.75 | 42s |
+| 2 | 230 px | 149.5 | 39s |
+| 3 | 240 px | 178.25 | 36s |
+| 4 | 250 px | 207 | 33s |
+| 5 | 260 px | 235.75 | 30s |
 
-The reduction was 50% at first and was raised to 75% after the first playtest, because the crowd almost always reaches him while he stands ([D125](DECISIONS.md#d125-greet-the-dawn-takes-75-less-damage)). Rank 5 forks:
+The reduction was 50% at first and was raised to 75% after the first playtest, because the crowd almost always reaches him while he stands ([D125](DECISIONS.md#d125-greet-the-dawn-takes-75-less-damage)). The damage is 15% above its first figures (105 to 205) since the first playtest ([D127](DECISIONS.md#d127-greet-the-dawn-15-more-damage-cloak-and-dagger-1-more-per-rank)). Rank 5 forks:
 
 | Path | Effect |
 |---|---|

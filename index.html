@@ -1265,7 +1265,7 @@ const BLKI=1,BLKR=150,BLKZ=.2;
 const RNW=[2,2,2,2,3],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=.7,RNG=.22,RNSP=90,RNSL=2.5,RNB=5,RNBP=.04,RNBT=.5;
 // Cloak and Dagger (D106): DGN daggers by rank each strike one of the nearest foes within DGR px for DGD0+DGD1*rank. Lifetaker heals
 // DGH of maximum health when a dagger kills; Fleetfoot adds DGS to movement speed per foe struck, to a cap of DGC, lost DGT s after the last.
-const DGN=[3,3,4,4,5],DGD0=18,DGD1=5,DGR=230,DGH=.015,DGS=.04,DGC=.5,DGT=4,DGFX=.14;
+const DGN=[3,3,4,4,5],DGD0=19,DGD1=5,DGR=230,DGH=.015,DGS=.04,DGC=.5,DGT=4,DGFX=.14;
 // Charged Shot (D107): hold the Mirror Image key. Full charge takes CHT s (CHTQ s with Quickdraw); damage is (CHD0+CHD1*rank) times
 // CHMIN-to-1 charge scaled from .3 to 1, reach CHR0 to CHR1 px, and a full shot pierces CHPI foes. Movement is CHSL times as fast while
 // charging. Dead Eye: a release from CHPW s before full to CHPL s after it is perfect, a certain critical hit.
@@ -1315,7 +1315,7 @@ const BNH0=30,BNH1=10,BNC0=40,BNC1=2,BNM=1.6,BNMC=.3,BNMT=5,CFR=150,CFD0=40,CFD1
 // within DWR0+DWR1*rank px for DWD0+DWD1*rank and heals him DWH per foe struck, counting at most DWHN. The cooldown is DWC0-DWC1*rank s and
 // starts when it is pressed. Zenith: ZNR times as wide, ZND times the damage. Eternal Noon: a field of ENR px stays for ENT s where he
 // stood, hurting every foe inside for END0+END1*rank every ENT2 s.
-const DWT=2.5,DWDR=.75,DWR0=210,DWR1=10,DWD0=80,DWD1=25,DWH=3,DWHN=20,DWC0=45,DWC1=3,ZNR=1.35,ZND=1.5,ENR=170,ENT=6,ENT2=.5,END0=8,END1=2;
+const DWT=2.5,DWDR=.75,DWR0=210,DWR1=10,DWD0=92,DWD1=28.75,DWH=3,DWHN=20,DWC0=45,DWC1=3,ZNR=1.35,ZND=1.5,ENR=170,ENT=6,ENT2=.5,END0=8,END1=2;
 const cdf=()=>Math.max(CDRF,Math.pow(CDRB,G.p.cdr));
 const wardCap=()=>G.p.mhp*(WDB+WDP*(G.p.ps.radiant||0));
 // What reaches him after Armor: Consecration's share per foe inside, and Greet the Dawn's while he stands.
