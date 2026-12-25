@@ -36,12 +36,57 @@ Worth doing before any balance change that depends on reading those numbers.
 
 ---
 
+## The Paladin
+
+*Not built. Agreed as a concept on 25 December 2026 ([D122](DECISIONS.md#d122-the-paladin-is-agreed-as-a-concept)); no code for it exists.* Names are ours on purpose: the kit is inspired by the Dungeons & Dragons and World of Warcraft paladins, but no ability carries a name from either, except **Consecration** and **Divine Smite**, which the designer asked for by name.
+
+**Identity.** A melee class that fights in the middle of the crowd. Where the Elementalist and the Ranger keep away, the Paladin is rewarded for standing in the thick of it, and sustains itself there in three layers: innate tankiness, healing that overflows into a ward, and two panic buttons. Weapon: **sword and round shield** (the designer chose the sword over a hammer).
+
+**Look.** Ivory plate with crimson accents: a closed great-helm with a red brow band, a dark visor with two amber eyes, a red plume, a heavy crimson cape, a red sunburst on the chest, a round white-and-red sun shield, a gold-trimmed sword. The "Greet the Dawn" pose (both arms raised in a V, a sun overhead) is the Dark Souls "praise the sun" homage; the mood is borrowed, not a character's armour. Colours: ivory plate `#f1ece0`, shaded plate `#d8d1c2`, crimson `#c0262d`, cape `#8e1a20`, gold trim `#E8C97A`, eyes `#FFD36E`. A concept sheet was drawn in the game's own style; its drawing code lives outside the repository and is not part of the game.
+
+**Stats.** 140 health, speed 150, set in the class's own row ([D116](DECISIONS.md#d116-classes-carry-their-own-health-and-speed)). The speed is below the enemy cap of 158, so the fastest foes can catch him; that is the intended price, and speed bonuses (passives, artifacts) are the answer. The cap is deliberately not made per class.
+
+**Signature mechanic: Radiance.** Healing past full health becomes a golden **ward** that absorbs damage. Because his hits and Consecration heal a little, a fight at full health still builds the ward. It is shown as a gold ring or tint on the player; its size is capped by the class passive below.
+
+### Damage spells (tagged `paladin`, offered as an opening pick)
+
+| Spell | What it does | Forks (rank 5) |
+|---|---|---|
+| **Consecration** | An **aura that follows him**: foes inside take damage every ~0.5 s. He takes less damage for each foe inside it, up to a cap, which rewards being surrounded (this reading is ours; see the open question below) | **Hallowed Ground**: he regenerates while foes are in it. **Judged**: foes in it take extra damage from every source |
+| **Oathblade** | An automatic sword sweep in a wide arc at the nearest foe; hits heal a little and build Radiance | **Sunwheel**: every third swing is a full 360° spin. **Dawnsplitter**: every third swing is a heavy single-target cut, good against elites |
+| **Aegis Hurl** | He throws his shield; it bounces between nearby foes and returns. His only reach, so archers and Quillbacks (which stand off at 300) cannot ignore him | **Scattering Aegis**: more bounces. **Dazing Recall**: foes it hits are briefly stunned |
+| **Divine Smite** | A bolt of holy light that always strikes the toughest foe in range | **Merciless Smite**: extra damage to wounded foes. **Searing Smite**: splashes the foes around its target |
+
+### Actives
+
+| Active | Key | What it does | Forks (rank 5) |
+|---|---|---|---|
+| **Charge** | Shift | A dash into the fight that shoves foes aside | **Bulldoze**: it damages them. **Zealous Gallop**: a longer speed boost afterwards |
+| **Benediction** | Space | An instant, large heal; any overheal becomes ward | **Martyr's Light**: heals more, but costs health, paid back as a **damage over time** afterwards (rather than up front). **Cleansing Fire**: also burns the foes around him |
+| **Greet the Dawn** | R, Rare | He raises his arms and stands still ~2.5 s taking reduced damage (**50% to start**), then a burst of sunlight damages everything near him and heals him per foe hit; best used in the middle of a crowd | **Zenith**: a bigger burst. **Eternal Noon**: leaves a large field of holy ground behind |
+
+### Class passive
+
+**Radiant Ward** (Paladin only, ceiling rank 5): the ward from overhealing can reach 10, 20, 30, 40 or 50% of maximum health. Forks: **Bastion** (the ward does not fade and is sturdier) and **Retribution** (foes that hit him while he is warded take holy damage).
+
+### Open questions and risks
+
+- **Consecration now follows him**, so "he takes less damage inside it" is always true and would be a flat bonus. Proposed: the reduction scales with the number of foes inside, so the aura pays off exactly where the class wants to be. **Hallowed Ground** and **Judged** read the same way (their effect needs foes inside). Not yet confirmed.
+- **Greet the Dawn's 50%.** The designer doubts it will be enough late in the run. It is one number; measure it with the harness before changing it.
+- **Ranged foes.** Charge and Aegis Hurl are the whole answer to archers and Quillbacks. If they are not enough, that is where the class will feel weak.
+- **Too tanky.** If healing, ward and damage reduction stack well he could become unkillable and dull. The speed penalty and the short reach are the counterweights; the harness would show whether they hold.
+- **Wording of shared passives.** *Arcane Power* and *Quick Cast* speak of spells ([More classes](#more-classes)); they would have to apply to the Paladin's abilities, probably with a reworded card.
+- **Bot.** The headless bot kites, which is wrong for a melee class; measuring him needs a bot that stays in the crowd (the same "a bot is a floor" caution as D58).
+- **Tags and the opening pick.** The Paladin's tagged opening spells (above) satisfy the "each class needs a damage spell" rule from [More classes](#more-classes).
+
+---
+
 ## More classes
 
 The tags and the class table exist ([D97](DECISIONS.md#d97-classes-and-tags)); the Ranger is drawn ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class)) and finished with six spells ([D108](DECISIONS.md#d108-the-ranger-is-finished), [D109](DECISIONS.md#d109-spikes)); the Empty Class cannot be played. What it would take, found while tagging:
 - **Ranger passives and artifacts.** The Ranger uses every shared passive and artifact. A Ranger-only passive (more reach for Charged Shot, say) or artifact has not been designed.
 - **A first-pick pool.** The opening choice offers only damage spells (`DMGSP`) and the class's own tagged spells. A class with no damage spell tagged to it would be offered an empty first screen, so each class needs at least one.
-- **Art and text per class.** The Elementalist and the Ranger are drawn (`drawChar` picks by class); a third class needs its own drawing, and the Empty Class still shows a question mark.
+- **Art and text per class.** The Elementalist and the Ranger are drawn (`drawChar` picks by class); a third class needs its own drawing (the Paladin's is sketched in [The Paladin](#the-paladin)), and the Empty Class still shows a question mark.
 - **Fork text and artwork per class.** Forks follow their spell's tag, so a shared spell offers the same forks to every class.
 - **Wording.** *Arcane Power* and *Quick Cast* speak of spells.
 - **The dev panel and the documents** list every upgrade, whatever the class.

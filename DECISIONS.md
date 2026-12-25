@@ -1859,3 +1859,20 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **What was not changed.** Every rule keeps its decision number, the section numbering the audit relies on, and the traps table (reworded to method traps). Nothing in the game changed.
 
 **Not tested.** The incremental, card, puzzle and management instruments in the genre table are suggestions drawn from what each genre needs, not tools that have been built here; the table says so. The next game's first week is the test of whether the rest transfers, and what it learns belongs in this document with that game's decision numbers.
+
+## D122: The Paladin is agreed as a concept
+
+**What was asked.** A melee class in the spirit of the Dungeons & Dragons and World of Warcraft paladins: Consecration or something like it, sustained by innate tankiness, overheal, or a buildable shield, and a red-and-white look inspired by the Dark Souls "praise the sun" pose. Concept only, no code. After a first proposal the designer decided the points below and asked for them to be recorded.
+
+**Decided.**
+- **Sword and shield**, not hammer and shield. The concept sheet was redrawn.
+- **Speed 150, health 140** (using D116's per-class stats). The speed cap is left as it is: speed bonuses exist, and a slower, tankier archetype suits the class.
+- **Radiance** (overheal becomes a ward) is the signature mechanic, with **Radiant Ward** as the class passive.
+- **Consecration follows the Paladin as an aura**, not ground dropped where he stands. The designer rejected the World of Warcraft version on purpose; the class is meant to be in the crowd, and a following aura keeps it there.
+- **No World of Warcraft names** except the two the designer asked for: Crusader's Strike became **Oathblade**, Avenger's Shield **Aegis Hurl**, Hammer of Wrath **Divine Smite** (a D&D name, and the designer's pick), Lay on Hands **Benediction**, Divine Steed **Zealous Gallop**, and the forks of the first two were renamed (Sunwheel, Dawnsplitter, Scattering Aegis, Dazing Recall). **Consecration**, **Charge**, **Greet the Dawn**, **Martyr's Light** and **Cleansing Fire** stay. The new names are ours to propose and the designer can still change them.
+- **Martyr's Light** costs its health as a damage over time after the heal, not at once.
+- **Greet the Dawn** keeps its name as a homage and starts at 50% damage reduction; the designer expects to raise it if late runs show it is not enough, so it is recorded as one number to measure.
+
+**Why.** A melee class only works if staying close is rewarded and survivable; each choice above serves that. The aura keeps him in the crowd, Radiance and the panic buttons keep him alive in it, and the slower speed gives the enemies that outrun him a real cost to charge.
+
+**Not decided, and recorded in [IDEAS.md](IDEAS.md#the-paladin).** How Consecration's damage reduction works once it follows him (proposed: per foe inside), whether the caster-worded shared passives are reworded, and the numbers, none of which has been measured. Nothing in the game changed; the audit and the mutation test are unaffected.
