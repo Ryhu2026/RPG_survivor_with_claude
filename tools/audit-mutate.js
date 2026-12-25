@@ -535,6 +535,8 @@ const M=[
  ["paladin: Martyr's Light costs nothing", s=>s.replace("if(mt){p.mdot=BNMT;p.mdq=h*BNMC/BNMT}","")],
  ['paladin: the stance lets him walk', s=>s.replace("&&!p.dwc&&!p.rs)","&&!p.rs)")],
  ['paladin: the dawn never breaks', s=>s.replace("if(p.dwc<=0){p.dwc=0;dawnBurst()}","if(p.dwc<=0){p.dwc=0}")],
+ ['paladin: Charge passes through scenery', s=>s.replace('p.y+=r.dy*h;if(collide(p,12))blocked=true;','p.y+=r.dy*h;collide(p,12);')],
+ ['paladin: Charge is one big step', s=>s.replace('r=p.rs,L=p.sp.rush||1,st=Math.min(r.left,r.v*dt),n=Math.max(1,Math.ceil(st/8))','r=p.rs,L=p.sp.rush||1,st=Math.min(r.left,r.v*dt),n=1')],
  ['paladin: Bulldoze hurts nothing', s=>s.replace("if(r.bd)hurt(e,BDD*p.dmg,'#C0262D','rush')","")],
  ['paladin: drawn as the Elementalist', s=>s.replace("if(p.cls==='paladin')return drawPaladin(p,t);","")],
  ['paladin: speed back to 170', s=>s.replace("hp:140,spd:150,","hp:140,spd:170,")],

@@ -227,7 +227,7 @@ check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that 
  &&/left:RTD0\+RTD1\*L,v:\(RTD0\+RTD1\*L\)\/RTDS/.test(src)&&/spk:L>=5&&HF\('retreat','spikes'\)/.test(src)
  &&/p\.inv=Math\.max\(p\.inv,RTDS\+RTI\);/.test(src)
  &&/if\(e\.dead\|\|e\.boss\|\|AFH\(e,'iron'\)\)continue;/.test(src)&&/Math\.abs\(e\.x-p\.x\)<W\/2\+e\.r&&Math\.abs\(e\.y-p\.y\)<H\/2\+e\.r\)\{e\.wn=RTVAN;/.test(src)
- &&/n=Math\.max\(1,Math\.ceil\(st\/8\)\)/.test(src)&&/if\(collide\(p,12\)\)blocked=true/.test(src)
+ &&/r=p\.rd,st=Math\.min\(r\.left,r\.v\*dt\),n=Math\.max\(1,Math\.ceil\(st\/8\)\)/.test(src)&&/moved\+=h;if\(collide\(p,12\)\)blocked=true/.test(src)&&/r=p\.rs,L=p\.sp\.rush\|\|1,st=Math\.min\(r\.left,r\.v\*dt\),n=Math\.max\(1,Math\.ceil\(st\/8\)\)/.test(src)&&/p\.y\+=r\.dy\*h;if\(collide\(p,12\)\)blocked=true;/.test(src)
  &&/while\(r\.acc>=RTSP\)\{r\.acc-=RTSP;G\.rs\.push\(/.test(src)
  &&/if\(p\.rd\)retreatStep\(dt\);if\(p\.vsT>0\)p\.vsT-=dt;/.test(src)
  &&/e\.rk=\(e\.rk\|\|0\)-dt;if\(e\.rk>0\)continue;/.test(src)&&/e\.rk=RTST;hurt\(e,RTSD\*p\.dmg,'#D9B36A','retreat'\)/.test(src)
