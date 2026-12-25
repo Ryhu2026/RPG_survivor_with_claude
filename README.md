@@ -79,6 +79,7 @@ Five files, each with one job.
 | **[ENEMIES.md](ENEMIES.md)** | Enemy stats, scaling, spawning, elites, difficulty and scoring |
 | **[IDEAS.md](IDEAS.md)** | What is not built yet, how to build it, and in what order |
 | **[DECISIONS.md](DECISIONS.md)** | Why things are the way they are: what was measured, what was rejected, what was reversed |
+| **[PLAYBOOK.md](PLAYBOOK.md)** | How the game is built and how the next one should be: the rules, the tools to build first, the traps, with a decision number beside each |
 | **[REFERENCE.md](REFERENCE.md)** | Exact colours, constants, formulas and the code tables that hold them |
 
 The first three answer "what" and "what next". **DECISIONS** is the archive — nobody needs to read it start to finish, but when a number looks arbitrary, the reason is in there. **REFERENCE** is the lookup layer for editing the code.

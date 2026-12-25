@@ -1,5 +1,7 @@
 # Working on Thornfall
 
+How the game is built, and how a next game should be, is distilled in [PLAYBOOK.md](PLAYBOOK.md): the rules, the instruments to build first and the traps already walked into, each with a decision number. Read it before starting something new.
+
 ## The rule that matters most
 
 **Every change to the code must be reflected in the documentation, in the same commit.**

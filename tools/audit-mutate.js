@@ -533,5 +533,22 @@ for(const [name,fn] of M){
  else console.log('MISSED   '+name);
 }
 fs.writeFileSync('index.html',base);
-console.log('\n'+caught+' of '+M.length+' caught'+(dead?', '+dead+' DEAD':''));
-if(dead||caught+dead!==M.length)process.exit(1);
+// Mutations of the documents, for the checks that read them (D120). Each is restored.
+const DM=[
+ ['playbook cites a decision that does not exist','PLAYBOOK.md',s=>s.replace('(D31)','(D9999)')],
+ ['a decision heading is removed','DECISIONS.md',s=>s.replace('## D105: Arrow Rain','## Arrow Rain')],
+ ['README no longer lists the playbook','README.md',s=>s.replace('[PLAYBOOK.md](PLAYBOOK.md)','PLAYBOOK.md')],
+ ['CLAUDE.md no longer points to the playbook','CLAUDE.md',s=>s.replace('[PLAYBOOK.md](PLAYBOOK.md)','PLAYBOOK.md')],
+];
+for(const [name,file,fn] of DM){
+ const orig=fs.readFileSync(file,'utf8'),mutated=fn(orig);
+ if(mutated===orig){dead++;console.log('DEAD (pattern not found)  '+name);continue}
+ fs.writeFileSync(file,mutated);
+ let code=0;
+ try{cp.execSync('node tools/doc-audit.js 2>&1',{encoding:'utf8'})}catch(e){code=1}
+ fs.writeFileSync(file,orig);
+ if(code===1){caught++;console.log('caught   '+name)}else console.log('MISSED   '+name);
+}
+const TOTAL=M.length+DM.length;
+console.log('\n'+caught+' of '+TOTAL+' caught'+(dead?', '+dead+' DEAD':''));
+if(dead||caught+dead!==TOTAL)process.exit(1);

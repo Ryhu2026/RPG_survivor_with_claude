@@ -6,7 +6,7 @@
 const fs=require('fs');
 process.chdir(__dirname+'/..');
 const h=fs.readFileSync('index.html','utf8');
-const files=['README.md','SPELLS.md','ENEMIES.md','IDEAS.md','DECISIONS.md','REFERENCE.md','CLAUDE.md'];
+const files=['README.md','SPELLS.md','ENEMIES.md','IDEAS.md','DECISIONS.md','REFERENCE.md','CLAUDE.md','PLAYBOOK.md'];
 const docs=Object.fromEntries(files.map(f=>[f,fs.readFileSync(f,'utf8')]));
 const all=Object.values(docs).join('\n');
 const src=h.match(/<script>([\s\S]*)<\/script>/)[1];
@@ -418,6 +418,11 @@ check('docs say four passives have a ceiling',/Four passives have a ceiling/.tes
 check('classes carry their own starting health and speed, and a new run reads them',Object.values(table('CLASSES')).every(c=>c.hp>0&&c.spd>0)&&/p:\{x:0,y:0,hp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,mhp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,spd:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.spd,/.test(src)&&/Class starting health/.test(docs['REFERENCE.md'])&&/Class starting speed/.test(docs['REFERENCE.md']));
 check('Charged Shot: the bolt is drawn as wide as it hits (hit radius 21, drawn 1.5 times across)',/CHW=21;/.test(src)&&/if\(b\.k==='chs'\)\{ctx\.save\(\);ctx\.translate\(b\.x,b\.y\);ctx\.rotate\(Math\.atan2\(b\.vy,b\.vx\)\);ctx\.scale\(1,1\.5\);/.test(src)&&/within \*\*21 px\*\*/.test(docs['SPELLS.md']));
 check('Charged Shot is green and the shield ring sits outside its charge ring',/const SHR_R=50;/.test(src)&&/if\(p\.sh\)\{const pr=SHR_R,/.test(src)&&/const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,/.test(src)&&/`SHR_R`/.test(docs['REFERENCE.md'])&&/ctx\.strokeStyle=live\?'#d9fbe6':f>=1\?'#50C878':'#9fd3b0'/.test(src)&&/marked in green/.test(docs['SPELLS.md']));
+// The playbook (D120) cites decisions by number. Every citation must be a decision that exists, in every document.
+{const have=new Set([...docs['DECISIONS.md'].matchAll(/^#{2,3} (D\d+b?)[.:]/gm)].map(m=>m[1])),bad=new Set();
+ for(const f of files)for(const m of docs[f].matchAll(/\bD(\d+b?)\b/g))if(!have.has('D'+m[1]))bad.add(f+': D'+m[1]);
+ check('every decision number cited in a document exists in DECISIONS.md',have.size>=110&&bad.size===0,[...bad].slice(0,6).join(', '));
+ check('the playbook is in the file map and CLAUDE.md points to it',/\[PLAYBOOK\.md\]\(PLAYBOOK\.md\)/.test(docs['README.md'])&&/\[PLAYBOOK\.md\]\(PLAYBOOK\.md\)/.test(docs['CLAUDE.md'])&&/^## 3\. Build the instruments/m.test(docs['PLAYBOOK.md']));}
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
  Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.
