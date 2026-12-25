@@ -108,7 +108,9 @@ const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and 
 {k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Thicker, faster, and even less forgiving of a hit',m:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:6,as:1.15,ad:.85}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
-const BINDS=[['blink','Blink / Retreat / Charge','💨'],['mirror','Mirror Image / Charged Shot / Benediction','👥'],['rapid','Rapid Fire / Greet the Dawn','🌠'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️'],['potion','Potion','🧪']];
+// A row names the ability the chosen class binds to that key, not every class's (D126). A string is shared by all classes; a table is read by class,
+// and a class with nothing on that key gets '', drawn as a dimmed 'Unused' row that can still be rebound for the classes that do.
+const BINDS=[['blink',{elementalist:'Blink',ranger:'Retreat',paladin:'Charge'},'💨'],['mirror',{elementalist:'Mirror Image',ranger:'Charged Shot',paladin:'Benediction'},'👥'],['rapid',{ranger:'Rapid Fire',paladin:'Greet the Dawn'},'🌠'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️'],['potion','Potion','🧪']];
 const CHG={harvest:'hv',evisc:'ev'};   // artifact -> charge counter on the player
 const RESERVED={KeyM:1,KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Digit1:1,Digit2:1,Digit3:1,Digit4:1,KeyP:1,Escape:1,Enter:1,Backspace:1,Tab:1};
 let KB={blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',harvest:'KeyE',evisc:'KeyQ',potion:'KeyF'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null,restartBtn=null,retireBtn=null;
@@ -197,10 +199,14 @@ const hov=on||hit({x:x+18,y:ry,w:bw,h:46});
 ctx.fillStyle=on?'rgba(60,34,120,.95)':hov?'rgba(255,255,255,.09)':'rgba(255,255,255,.04)';
 ctx.strokeStyle=on?'#ffd36e':'rgba(255,255,255,.16)';ctx.lineWidth=on?2.5:1.5;
 ctx.beginPath();ctx.roundRect(x+18,ry,bw,46,9);ctx.fill();ctx.stroke();
+const own=bindName(it),nm=own||'Unused';ctx.globalAlpha=own?1:.45;
 ctx.textAlign='left';ctx.font='21px '+F;ctx.fillStyle='#fff';ctx.fillText(it[2],x+34,ry+31);
-ctx.font='700 15px '+F;ctx.fillText(it[1],x+68,ry+29);
 const kt=on?'press a key':keyName(KB[it[0]]);ctx.font='700 14px '+F;
 const kw=Math.max(70,ctx.measureText(kt).width+26);
+// The name shrinks rather than run under the key, whatever a later class calls its ability (D126).
+let fs=15;ctx.font='700 15px '+F;
+while(ctx.measureText(nm).width>w-112-kw&&fs>10){fs--;ctx.font='700 '+fs+'px '+F}
+ctx.fillText(nm,x+68,ry+29);ctx.globalAlpha=1;ctx.font='700 14px '+F;
 ctx.fillStyle=on?'rgba(255,211,110,.2)':'rgba(255,255,255,.1)';ctx.strokeStyle=on?'#ffd36e':'rgba(255,255,255,.28)';ctx.lineWidth=1.5;
 ctx.beginPath();ctx.roundRect(x+w-34-kw,ry+10,kw,26,7);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.fillStyle=on?'#ffd36e':'#fff';ctx.fillText(kt,x+w-34-kw/2,ry+28)});
@@ -282,6 +288,7 @@ empty:{n:'Empty Class',ic:'\u2754',c:'#9AA3AD',hp:100,spd:170,d:'A placeholder w
 let curCls=CLS0;try{const c=localStorage.getItem('arcaneClass');if(CLASSES[c])curCls=c}catch(e){}
 const setCls=id=>{curCls=id;try{localStorage.setItem('arcaneClass',id)}catch(e){}};
 const clsPlayable=c=>Object.keys(SP).some(k=>TAG.sp[k]===c&&DMGSP[k]);
+const bindName=it=>typeof it[1]==='string'?it[1]:it[1][curCls]||'';
 const TAG={sp:{volley:'ranger',retreat:'ranger',rain:'ranger',dagger:'ranger',trap:'ranger',rapid:'ranger',charge:'ranger',cons:'paladin',oath:'paladin',aegis:'paladin',smite:'paladin',rush:'paladin',bene:'paladin',dawn:'paladin',fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'elementalist'},
 ps:{dmg:'shared',spd:'shared',mag:'shared',cdr:'shared',hp:'shared',regen:'shared',armor:'shared',mark:'ranger',radiant:'paladin'},
 ar:{harvest:'shared',evisc:'shared',heart:'shared',avarice:'shared',heart2:'shared',edge:'shared'}};

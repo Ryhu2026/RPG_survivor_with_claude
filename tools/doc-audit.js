@@ -235,7 +235,7 @@ check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that 
  &&/if\(e\.wn>0\)\{e\.wn-=dt;e\.x\+=Math\.cos\(e\.wa\)\*e\.spd\*\.5\*dt;/.test(src)&&/if\(AFH\(e,'iron'\)\)\{e\.sl=0;e\.gt=0;e\.pz=0;e\.wn=0\}/.test(src)&&/e\.bn=0;e\.bd=0;e\.sb=0;e\.wn=0\}/.test(src)
  &&/kmatch\(e\.code,KB\.blink\)\)\{blink\(\);retreat\(\);rush\(\)\}/.test(src)&&/for\(const k of\['blink','retreat','charge','rapid','mirror','rush','bene','dawn'\]\)if\(p\.sp\[k\]\)rp\.push/.test(src)
  &&/if\(it\.k==='blink'\|\|it\.k==='retreat'\)return Math\.max/.test(src)&&/const ACTS=\{shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1,rush:1,bene:1,dawn:1\};/.test(src)&&/\['shield','blink','retreat','charge','rapid','mirror','grav','rush','bene','dawn'\]/.test(src)
- &&/\['blink','Blink \/ Retreat \/ Charge',/.test(src)&&/if\(p\.vsT>0\)\{ctx\.globalAlpha=\.4;ctx\.filter='saturate\(\.35\)'\}else if\(p\.rd\)ctx\.globalAlpha=\.45;/.test(src)&&/drawSpikes\(\);drawTraps\(\);drawRain\(\);drawTrail\(tm\)/.test(src));
+ &&/\['blink',\{elementalist:'Blink',ranger:'Retreat',paladin:'Charge'\},/.test(src)&&/if\(p\.vsT>0\)\{ctx\.globalAlpha=\.4;ctx\.filter='saturate\(\.35\)'\}else if\(p\.rd\)ctx\.globalAlpha=\.45;/.test(src)&&/drawSpikes\(\);drawTraps\(\);drawRain\(\);drawTrail\(tm\)/.test(src));
 check('retreat: documents describe it',/### Retreat — Uncommon/.test(docs['SPELLS.md'])&&/\*\*Vanishing step\.\*\*/.test(docs['SPELLS.md'])&&/\*\*Dangerous path\.\*\*/.test(docs['SPELLS.md'])&&/\| Retreat \| `#D9B36A` \|/.test(docs['REFERENCE.md'])&&/`RTD0`/.test(docs['REFERENCE.md'])&&/## D104: Retreat, the Ranger's step back/.test(docs['DECISIONS.md'])&&/Blink \(Elementalist\), Retreat \(Ranger\) or Charge \(Paladin\)/.test(docs['README.md']));
 check('arrow rain: lands on the cursor after a warning, in a circle, every foe inside once, then slow or bleed; physical and drawn falling',
  SP.rain&&SP.rain.ic==='\u{1F327}\uFE0F'&&SP.rain.c==='#E07B39'&&SP.rain.ev==='Arrow Storm'&&/BASE=\{[^}]*rain:2\.8/.test(src)&&/DMGSP=\{[^}]*rain:1/.test(src)&&/RAR=\{[^}]*rain:'c'/.test(src)
@@ -273,7 +273,7 @@ check('charged shot: hold the Mirror Image key, damage and reach by charge, pier
  &&/kmatch\(e\.code,KB\.mirror\)\)\{mirror\(\);chargeStart\(\);bene\(\)\}/.test(src)&&/if\(G&&G\.p&&G\.p\.chg&&kmatch\(e\.code,KB\.mirror\)\)\{if\(S==='play'\)chargeRelease\(\);else G\.p\.chg=0\}/.test(src)
  &&/p\.chT-=dt;p\.rfT-=dt;if\(p\.rf\)rapidStep\(dt\);if\(p\.chg\)p\.ch=Math\.min\(p\.ch\+dt,chFull\(\)\+1\);/.test(src)
  &&/if\(b\.k==='chs'&&collide\(b,3\)\)\{b\.l=-1;continue\}/.test(src)&&/hurt\(e,b\.d,b\.c,b\.src,0,b\.fc\)/.test(src)
- &&/if\(it\.k==='charge'\)return Math\.max\(0,Math\.min\(1,p\.chT\/p\.chM\)\);/.test(src)&&/\['mirror','Mirror Image \/ Charged Shot \/ Benediction',/.test(src)
+ &&/if\(it\.k==='charge'\)return Math\.max\(0,Math\.min\(1,p\.chT\/p\.chM\)\);/.test(src)&&/\['mirror',\{elementalist:'Mirror Image',ranger:'Charged Shot',paladin:'Benediction'\},/.test(src)
  &&/if\(b\.k==='chs'\)\{ctx\.save\(\);/.test(src)&&/if\(p\.chg\)\{const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,a0=-Math\.PI\/2;/.test(src)&&/if\(chDead\(\)\)\{ctx\.strokeStyle='rgba\(80,200,120,\.55\)'/.test(src));
 check('spikes: scattered around you in every direction, arm then last a fixed time, each spike hurts a foe once per tick and is not used up; bleed or slow by fork; drawn in slate with a white tip',
  SP.trap&&SP.trap.ic==='\u{1FAA1}'&&SP.trap.c==='#36454F'&&SP.trap.ev==='Caltrops'&&/BASE=\{[^}]*trap:1\.8/.test(src)&&/DMGSP=\{[^}]*trap:1/.test(src)&&/RAR=\{[^}]*trap:'c'/.test(src)
@@ -291,7 +291,7 @@ check('rapid fire: the R key looses a timed stream at the cursor, cooldown by ra
  SP.rapid&&SP.rapid.ic==='\u{1F320}'&&SP.rapid.c==='#D1495B'&&SP.rapid.ev==='Storm of Steel'&&/RAR=\{[^}]*rapid:'r'/.test(src)&&!/DMGSP=\{[^}]*rapid/.test(src)&&!/BASE=\{[^}]*rapid/.test(src)
  &&/const RFN0=36,RFN1=4,RFD0=35,RFD1=5,RFT=2,RFC0=42,RFC1=3,RFSL=\.65,RFSP=520,RFJ=5\*Math\.PI\/180,DBN=2,DBF=\.7,DBR=160,RFHN=2,RFHF=\.75;/.test(src)
  &&BR.rapid.map(x=>x[0]).join()==='dancing,hollow'&&BR.rapid[0][2]==='\u{1F500}'&&BR.rapid[1][2]==='\u{1F573}\uFE0F'
- &&/KB=\{blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',/.test(src)&&/\['rapid','Rapid Fire \/ Greet the Dawn',/.test(src)&&/else if\(S==='play'&&kmatch\(e\.code,KB\.rapid\)\)\{rapidStart\(\);dawnStart\(\)\}/.test(src)
+ &&/KB=\{blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',/.test(src)&&/\['rapid',\{ranger:'Rapid Fire',paladin:'Greet the Dawn'\},/.test(src)&&/else if\(S==='play'&&kmatch\(e\.code,KB\.rapid\)\)\{rapidStart\(\);dawnStart\(\)\}/.test(src)
  &&/function rapidStart\(\)\{const p=G\.p,L=p\.sp\.rapid;if\(!L\|\|p\.rf\|\|p\.rfT>0\)return;const n=RFN0\+RFN1\*L;/.test(src)
  &&/p\.rf=\{left:n,n,acc:0\};p\.rfM=\(RFC0-RFC1\*L\)\*Math\.max\(CDRF,Math\.pow\(CDRB,p\.cdr\)\);p\.rfT=p\.rfM\}/.test(src)
  &&/hl=L>=5&&HF\('rapid','hollow'\),dn=L>=5&&HF\('rapid','dancing'\);/.test(src)
@@ -446,6 +446,14 @@ check('paladin: Radiance turns overheal into ward up to its cap, and the ward is
 check('paladin: Consecration and the Dawn reduce what reaches him, after Armor',
  /let tk=Math\.max\(1,ta\*pdm\(\)\);/.test(src)&&/const pdm=\(\)=>\{const p=G\.p;return\(1-Math\.min\(CSDC,CSDR\*p\.csn\)\)\*\(p\.dwc>0\?1-DWDR:1\)\};/.test(src)
  &&/p\.csn=n;G\.csT-=dt;/.test(src)&&/if\(jd\)e\.jd=G\.t\+JDT;hurt\(e,D,'#FFD36E','cons'\);h\+\+/.test(src)&&/if\(e\.jd>G\.t\)d\*=JDM;/.test(src)&&/if\(hw&&h\)pheal\(HGH\*Math\.min\(h,HGN\),'cons'\)/.test(src));
+check('key bindings: a row names the chosen class\'s own ability, dims an unused key without taking away its row, and shrinks a name too wide (D126)',
+ /const bindName=it=>typeof it\[1\]==='string'\?it\[1\]:it\[1\]\[curCls\]\|\|'';/.test(src)
+ &&/const own=bindName\(it\),nm=own\|\|'Unused';ctx\.globalAlpha=own\?1:\.45;/.test(src)
+ &&/bw=w-36;kbox\.push\(/.test(src)
+ &&/while\(ctx\.measureText\(nm\)\.width>w-112-kw&&fs>10\)\{fs--;ctx\.font='700 '\+fs\+'px '\+F\}/.test(src)
+ &&/ctx\.fillText\(nm,x\+68,ry\+29\);ctx\.globalAlpha=1;/.test(src)
+ &&docs['SPELLS.md'].includes('**each row names only the ability your chosen class has on that key**')
+ &&/## D126: The key bindings menu names your own class/.test(docs['DECISIONS.md'])&&/`bindName\(it\)`/.test(docs['REFERENCE.md']));
 check('paladin: Oathblade picks its target by the hit\'s own test, and he regenerates into the ward (D124)',
  /let t=null,bd=1e9;for\(const e of G\.en\)\{if\(e\.dead\)continue;const d=Math\.hypot\(e\.x-p\.x,e\.y-p\.y\)-e\.r;if\(d<=R&&d<bd\)\{bd=d;t=e\}\}if\(!t\)return false;/.test(src)
  &&/if\(d>R\+e\.r\)continue;/.test(src)&&/BASE=\{[^}]*oath:1,/.test(src)&&docs['SPELLS.md'].includes('Base cooldown **1s**, 0.85s at rank 5')

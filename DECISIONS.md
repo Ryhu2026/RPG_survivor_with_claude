@@ -1926,3 +1926,15 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Not measured.** No bot plays him (D123), so this rests on the playtest alone.
 
+## D126: The key bindings menu names your own class's abilities
+
+**What was found.** Playing the Paladin, the designer sent a screenshot of the Key bindings menu: the second row read *Mirror Image / Charged Shot / Benediction* and ran straight under its `Space` chip. Three classes share three keys (D98, D109, D123), and every row listed all three names, so the row grew with each class added.
+
+**What changed.** A `BINDS` label is now either a string every class shares (Soul Harvest, Eviscerate, Potion) or a table read by the chosen class: `blink` is Blink / Retreat / Charge, `mirror` Mirror Image / Charged Shot / Benediction, `rapid` Rapid Fire / Greet the Dawn. `bindName(it)` reads `curCls`, which is the class of the run while one is being played, since `start()` builds the player from it. So a Paladin reads *Charge*, *Benediction*, *Greet the Dawn*.
+
+**The key a class does not use.** The Elementalist has nothing on `R`. Offered the choice, the designer picked a dimmed row reading **Unused** over hiding it or keeping the other classes' names: the row is still in `kbox`, so the key can be rebound for the classes that do use it, which would be impossible if the row disappeared.
+
+**A guard added at the same time.** The name now shrinks from 15px to at most 10px rather than run under the key chip. No label needs it today — *Greet the Dawn* is the longest and fits easily — but it is what the bug was, and it costs one line to stop it happening to the next class's long name. The mutation test deletes the shrink, the dim, the *Unused* fallback, the class lookup and the row's clickable box, and the audit catches all five.
+
+**Checked.** The menu rendered for all four classes (Elementalist, Ranger, Paladin and the unplayable Empty Class): every row names that class's own ability, the Elementalist's `R` row is dimmed and reads *Unused*, and nothing overruns its chip. The Empty Class, which owns nothing, reads *Unused* on all three shared keys.
+

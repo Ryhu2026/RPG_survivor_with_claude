@@ -21,7 +21,7 @@ Verified against the source by `node tools/doc-audit.js`.
 | Field ground | `#2D6032` centre to `#16381F` edge, plus a dark edge vignette | The title's forest hue (`#1B4026`) kept slightly lighter so foes read. Tufts `#1C4A27` / `#5F9A48`, flowers muted, tree canopies `#143F22`–`#4C9150` (D63) |
 | `F` / `FN` | `Georgia` serif stack / `system-ui` sans | `F` for words; `FN` for pure figures (timer, scores, HP, key numerals) and text of 11px or less, because Georgia's numerals are old-style (D62) |
 | `DIFFS` | Difficulty multipliers and score weights |
-| `BINDS` / `KB` / `RESERVED` | Rebindable actives and the potion, default keys (the potion is `KeyF`, Rapid Fire `KeyR`), keys that cannot be bound |
+| `BINDS` / `KB` / `RESERVED` | Rebindable actives and the potion, default keys (the potion is `KeyF`, Rapid Fire `KeyR`), keys that cannot be bound. A `BINDS` label is a string shared by every class, or a table read by `curCls` (`bindName(it)`); a class with nothing on that key gets `''`, drawn dimmed as *Unused* and still rebindable, and a name too wide for its row shrinks to 10px rather than run under the key (D126) |
 | `POT` / `POTK` | The three potions (D86): name, short name `s`, description, and the colours `c` (liquid), `hi` (lit surface), `lo` (bottom); `POTK` is their order |
 | `DMGSP` | The spells allowed as an opening choice |
 | `BASE` | Base cast interval per spell |
