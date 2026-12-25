@@ -1306,14 +1306,14 @@ const OBA=.95,OBR0=88,OBR1=6,OBD0=20,OBD1=6,OBH=.5,OBHN=6,SWM=1.2,DSM=3,DSE=1.5;
 const AGN=[3,3,4,4,5],AGD0=22,AGD1=7,AGV=560,AGR=420,AGB=230,AGX=3,AGZ=.6;
 // Divine Smite: the foe with the most health within SMR px takes SMD0+SMD1*rank. Merciless Smite: SMM times as much to a foe under half
 // health. Searing Smite: SMS of the damage to every other foe within SMSR px of it.
-const SMD0=32,SMD1=9,SMR=480,SMM=1.6,SMS=.5,SMSR=80;
+const SMD0=32,SMD1=9,SMR=480,SMM=1.6,SMS=.5,SMSR=80,SMW=.75;
 // Charge (Shift): a dash of RSD0+RSD1*rank px toward the cursor over RSDS s, safe while it lasts. Every foe within RSW px of his path is
 // shoved aside (RSK s of knockback; not the boss, not an Ironhide elite). The cooldown is RSC0-RSC1*rank s. Afterwards he is RSB faster for
 // RSBT s. Bulldoze: each foe shoved takes BDD. Zealous Gallop: ZGB faster for ZGT s instead.
 const RSD0=150,RSD1=25,RSDS=.22,RSW=26,RSK=.3,RSC0=7,RSC1=.5,RSB=.2,RSBT=1,BDD=40,ZGB=.4,ZGT=3;
 // Benediction (Space): heals BNH0+BNH1*rank at once; the cooldown is BNC0-BNC1*rank s. Martyr's Light: heals BNM times as much, then costs
-// BNMC of what it healed over BNMT s, never below 1 health. Cleansing Fire: every foe within CFR px takes CFD0+CFD1*rank.
-const BNH0=30,BNH1=10,BNC0=40,BNC1=2,BNM=1.6,BNMC=.3,BNMT=5,CFR=150,CFD0=40,CFD1=10;
+// BNMC of what it healed over BNMT s, never below 1 health. Cleansing Fire: every foe within CFR px takes CFP of his maximum health (D128).
+const BNH0=30,BNH1=10,BNC0=40,BNC1=2,BNM=1.6,BNMC=.3,BNMT=5,CFR=150,CFP=.25;
 // Greet the Dawn (R): he stands with his arms raised for DWT s, unable to move, taking DWDR less damage, then sunlight strikes every foe
 // within DWR0+DWR1*rank px for DWD0+DWD1*rank and heals him DWH per foe struck, counting at most DWHN. The cooldown is DWC0-DWC1*rank s and
 // starts when it is pressed. Zenith: ZNR times as wide, ZND times the damage. Eternal Noon: a field of ENR px stays for ENT s where he
@@ -1352,7 +1352,7 @@ for(const g of G.ag){g.life-=dt;g.a+=dt*14;if(g.life<=0){g.done=1;continue}
   if(--g.left<=0)g.ret=1;else{g.t=nearest(g.x,g.y,AGB,g.h);if(!g.t)g.ret=1}}}
 G.ag=G.ag.filter(g=>!g.done)}
 function smiteCast(L){const p=G.p;let t=null,bh=-1;for(const e of G.en){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<SMR*SMR&&e.hp>bh){bh=e.hp;t=e}}
-if(!t)return false;const ev=L>=5,sr=ev&&HF('smite','searing');let D=(SMD0+SMD1*L)*p.dmg;if(ev&&HF('smite','merciless')&&t.hp<t.mhp*.5)D*=SMM;
+if(!t)return false;const ev=L>=5,sr=ev&&HF('smite','searing');let D=(SMD0+SMD1*L)*p.dmg;if(ev&&HF('smite','merciless')&&t.hp<t.mhp*SMW)D*=SMM;
 const x=t.x,y=t.y;hurt(t,D,'#FFE9A8','smite');
 if(sr)for(const e of G.en.slice()){if(e===t||e.dead)continue;if((e.x-x)**2+(e.y-y)**2<(SMSR+e.r)**2)hurt(e,D*SMS,'#FFB347','smite')}
 G.fx.push({k:'smite',x,y,r:sr?SMSR:26,l:.35,m:.35});burst(x,y,'#FFE9A8',8,160)}
@@ -1363,6 +1363,8 @@ function rushStep(dt){const p=G.p,r=p.rs,L=p.sp.rush||1,st=Math.min(r.left,r.v*d
 for(let i=0;i<n&&!blocked;i++){p.x+=r.dx*h;p.y+=r.dy*h;if(collide(p,12))blocked=true;
  for(const e of G.en){if(e.dead||r.h.has(e))continue;const ex=e.x-p.x,ey=e.y-p.y;if(ex*ex+ey*ey>(e.r+RSW)**2)continue;r.h.add(e);
   if(!e.boss&&!AFH(e,'iron')){const sd=(r.dx*ey-r.dy*ex)>=0?1:-1;e.kx=-r.dy*sd;e.ky=r.dx*sd;e.kt=RSK}
+  // From rank 5 a charge kills every ordinary slime it touches, whatever its health has grown to (D128).
+  if(L>=5&&e.k==='slime'&&!e.el)hurt(e,e.hp,'#E5484D','rush',1);
   if(r.bd)hurt(e,BDD*p.dmg,'#C0262D','rush')}}
 burst(p.x,p.y,'#F1ECE0',2,80);r.left-=st;
 if(r.left<=.01||blocked){p.rs=0;const zg=L>=5&&HF('rush','gallop');p.gal=zg?ZGT:RSBT;p.galM=zg?ZGB:RSB;
@@ -1370,7 +1372,7 @@ if(r.left<=.01||blocked){p.rs=0;const zg=L>=5&&HF('rush','gallop');p.gal=zg?ZGT:
 function bene(){const p=G.p,L=p.sp.bene;if(!L||p.bnT>0)return;p.bnM=(BNC0-BNC1*L)*cdf();p.bnT=p.bnM;
 const ev=L>=5,mt=ev&&HF('bene','martyr'),h=(BNH0+BNH1*L)*(mt?BNM:1);pheal(h,'bene');
 if(mt){p.mdot=BNMT;p.mdq=h*BNMC/BNMT}
-if(ev&&HF('bene','cleanse')){for(const e of G.en.slice()){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<(CFR+e.r)**2)hurt(e,(CFD0+CFD1*L)*p.dmg,'#FF8A3D','bene')}
+if(ev&&HF('bene','cleanse')){for(const e of G.en.slice()){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<(CFR+e.r)**2)hurt(e,CFP*p.mhp,'#FF8A3D','bene',1)}
  G.fx.push({k:'ring',x:p.x,y:p.y,r:CFR,l:.4,m:.4,c:'#FF8A3D'})}
 burst(p.x,p.y,'#7DFFB0',18,200);G.fx.push({k:'ring',x:p.x,y:p.y,r:60,l:.45,m:.45,c:'#7DFFB0'})}
 function dawnStart(){const p=G.p,L=p.sp.dawn;if(!L||p.dwc>0||p.dwT>0||p.rs)return;p.dwc=DWT;p.dwM=(DWC0-DWC1*L)*cdf();p.dwT=p.dwM}

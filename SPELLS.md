@@ -275,7 +275,7 @@ Rank 5 forks:
 
 | Path | Effect |
 |---|---|
-| 🩸 **Merciless Smite** | **1.6×** the damage to a foe below half health |
+| 🩸 **Merciless Smite** | **1.6×** the damage to a foe below **75%** of its health |
 | 🔥 **Searing Smite** | Every other foe within **80 px** of the target takes **half** the damage |
 
 ## Active abilities
@@ -430,7 +430,7 @@ The skill bar shows a ready pip and the key, like every other active.
 ### Charge — Uncommon
 Default `Shift`, the key Blink and Retreat use. Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Never the opening pick.
 
-A dash **toward the cursor**, into the fight rather than out of it. It takes **0.22s**, stops at trees, rocks and logs, and he is untouchable for the dash and 0.15s after. Every foe within 26 px of his body as he passes is **shoved aside**, to the side of his path it was already on (not the boss, not an Ironhide elite). Afterwards he is **20% faster for 1s**. He cannot charge while he is greeting the dawn. **The ability itself deals no damage.**
+A dash **toward the cursor**, into the fight rather than out of it. It takes **0.22s**, stops at trees, rocks and logs, and he is untouchable for the dash and 0.15s after. Every foe within 26 px of his body as he passes is **shoved aside**, to the side of his path it was already on (not the boss, not an Ironhide elite). Afterwards he is **20% faster for 1s**. **At rank 5 every ordinary slime he shoves is killed outright**, however much health it has grown to; elite slimes and every other foe are only shoved. He cannot charge while he is greeting the dawn. **The ability itself deals no damage.**
 
 | Rank | Distance | Cooldown |
 |---|---|---|
@@ -465,7 +465,7 @@ The cooldown starts when it is pressed; Quick Cast shortens it. Rank 5 forks:
 | Path | Effect |
 |---|---|
 | 🕯️ **Martyr's Light** | Heals **1.6×** as much, then costs **30% of what it healed** over the next **5s**, as a damage over time. It never takes him below 1 health and the ward does not pay it |
-| 🔥 **Cleansing Fire** | Every foe within **150 px** also takes **40 + 10 per rank** damage (90 at rank 5) |
+| 🔥 **Cleansing Fire** | Every foe within **150 px** also takes **25% of his maximum health** as damage (35 at the starting 140; each Vitality adds 6.25). It never crits, and Arcane Power does not apply, since the damage already grows with his health |
 
 ### Greet the Dawn — Rare
 Default `R`, the key Rapid Fire uses. Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Never the opening pick.

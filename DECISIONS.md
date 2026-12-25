@@ -1948,3 +1948,15 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Not measured.** Both are playtest-driven nudges; no dummy run was made, since +1 on 23 to 43 is 2 to 4% and the Dawn's burst is a once-per-cooldown hit on a crowd, not a figure the single-target dummy describes.
 
+## D128: Merciless Smite at 75%, Cleansing Fire by health, Charge kills slimes
+
+**What was asked.** Three Paladin changes after play: Merciless Smite's bonus applies below 75% of a foe's health instead of half; Cleansing Fire deals 25% of the Paladin's maximum health instead of a fixed figure; at rank 5 Charge always kills slimes.
+
+**Merciless Smite.** New constant `SMW` = **.75** (the threshold was an inline `.5`); the 1.6× is unchanged. More foes are inside the window, and a foe a first Smite or Oathblade has taken a quarter off qualifies.
+
+**Cleansing Fire.** `CFD0`/`CFD1` (40 + 10 per rank) are gone; every foe within `CFR` takes **`CFP` = .25 of his maximum health**, flagged `nc` so it never crits. It is **not** multiplied by Arcane Power: the damage already grows with health (Vitality, Heart-type artifacts), and multiplying a second time would let one source count twice; that was my call, one factor to add if you want it. **This is a nerf at the starting health**: 25% of 140 is 35, against 90 before at rank 5. It matches the old figure at 360 maximum health (about nine Vitality ranks) and passes it beyond. The designer asked for exactly this; if low-health runs feel the fork is dead, `CFP` is the number, or a floor can be added.
+
+**Charge kills slimes.** From rank 5, whatever fork is taken, every ordinary slime a charge shoves is killed outright (`hurt` for its whole remaining health, credited to Charge, never a crit, so the statistic counts exactly what it took). Read as: slimes only, and **not elite slimes** — an elite has eight times the health and an affix, and instantly deleting one would bypass what makes it an elite. Splitter kids are ordinary slimes and do die. One condition to widen if elites were meant. Bulldoze runs after it and finds the slime already dead.
+
+**Gate.** Three constants and their documents were re-pointed; five mutations added (the Merciless threshold, Cleansing Fire's damage removed and made independent of health, Charge's kill removed, made rank 1, and made to kill any foe but a boss). Not measured by the dummy: all three are playtest-driven.
+

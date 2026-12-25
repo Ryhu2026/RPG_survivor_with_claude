@@ -414,7 +414,7 @@ check('25 forks (23 spells, 2 passives), 50 paths',Object.keys(BR).length===25&&
 // --- The Paladin (D122, D123). Each behaviour is asserted on the line that applies it; every constant in his REFERENCE rows is compared
 // with the code and must be read somewhere; the rank tables in SPELLS.md are recomputed from the constants.
 {const pv=n=>{const m=src.match(new RegExp('[,\\s]'+n+'=(\\[[^\\]]*\\]|[^,;]+)'));return m?m[1]:null};
- const PC=['PLRG','WDB','WDP','WDH','WDF','BSM','RBR','RBD','CSR0','CSR1','CST','CSD0','CSD1','CSDR','CSDC','HGH','HGN','JDM','JDT','OBA','OBR0','OBR1','OBD0','OBD1','OBH','OBHN','SWM','DSM','DSE','AGN','AGD0','AGD1','AGV','AGR','AGB','AGX','AGZ','SMD0','SMD1','SMR','SMM','SMS','SMSR','RSD0','RSD1','RSDS','RSW','RSK','RSC0','RSC1','RSB','RSBT','BDD','ZGB','ZGT','BNH0','BNH1','BNC0','BNC1','BNM','BNMC','BNMT','CFR','CFD0','CFD1','DWT','DWDR','DWR0','DWR1','DWD0','DWD1','DWH','DWHN','DWC0','DWC1','ZNR','ZND','ENR','ENT','ENT2','END0','END1'];
+ const PC=['PLRG','WDB','WDP','WDH','WDF','BSM','RBR','RBD','CSR0','CSR1','CST','CSD0','CSD1','CSDR','CSDC','HGH','HGN','JDM','JDT','OBA','OBR0','OBR1','OBD0','OBD1','OBH','OBHN','SWM','DSM','DSE','AGN','AGD0','AGD1','AGV','AGR','AGB','AGX','AGZ','SMD0','SMD1','SMR','SMM','SMS','SMSR','RSD0','RSD1','RSDS','RSW','RSK','RSC0','RSC1','RSB','RSBT','BDD','ZGB','ZGT','BNH0','BNH1','BNC0','BNC1','BNM','BNMC','BNMT','CFR','CFP','SMW','DWT','DWDR','DWR0','DWR1','DWD0','DWD1','DWH','DWHN','DWC0','DWC1','ZNR','ZND','ENR','ENT','ENT2','END0','END1'];
  const rows=docs['REFERENCE.md'].split('\n').filter(l=>/^\| `/.test(l)),norm=x=>String(x).replace(/ rad$/,'').replace(/[`\s]/g,'');
  for(const n of PC){const v=pv(n),row=rows.find(l=>l.split('|')[1].includes('`'+n+'`'));let d=null;
   if(row){const c=row.split('|'),names=(c[1].match(/`[^`]+`/g)||[]).map(x=>x.slice(1,-1)),vals=c[2].split(' / ');d=vals[names.indexOf(n)]}
@@ -462,7 +462,7 @@ check('paladin: his three cast spells cast, heal and fork',
  /else if\(k==='oath'\)return oathSwing\(L\);\nelse if\(k==='aegis'\)return aegisThrow\(L\);\nelse if\(k==='smite'\)return smiteCast\(L\);/.test(src)
  &&/pheal\(OBH\*Math\.min\(n,OBHN\),'oath'\)/.test(src)&&/hurt\(t,D\*DSM\*\(t\.el\?DSE:1\),'#F1ECE0','oath'\)/.test(src)
  &&/if\(g\.dz&&!e\.dead&&!e\.boss&&!AFH\(e,'iron'\)\)e\.pz=Math\.max\(e\.pz,AGZ\);/.test(src)&&/\naegisStep\(dt\);/.test(src)
- &&/if\(ev&&HF\('smite','merciless'\)&&t\.hp<t\.mhp\*\.5\)D\*=SMM;/.test(src));
+ &&/if\(ev&&HF\('smite','merciless'\)&&t\.hp<t\.mhp\*SMW\)D\*=SMM;/.test(src)&&/hurt\(e,CFP\*p\.mhp,'#FF8A3D','bene',1\)/.test(src)&&/if\(L>=5&&e\.k==='slime'&&!e\.el\)hurt\(e,e\.hp,'#E5484D','rush',1\);/.test(src));
 check('paladin: his actives share the other classes\' keys, and the stance holds him still',
  /\{blink\(\);retreat\(\);rush\(\)\}/.test(src)&&/\{mirror\(\);chargeStart\(\);bene\(\)\}/.test(src)&&/\{rapidStart\(\);dawnStart\(\)\}/.test(src)
  &&/if\(\(dx\|\|dy\)&&!p\.dwc&&!p\.rs\)/.test(src)&&/if\(p\.dwc>0\)\{p\.dwc-=dt;if\(p\.dwc<=0\)\{p\.dwc=0;dawnBurst\(\)\}\}/.test(src)
