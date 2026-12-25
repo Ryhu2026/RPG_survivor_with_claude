@@ -548,7 +548,7 @@ const M=[
  ['paladin: ward cap 10% -> 25%', s=>s.replace("const WDB=.1,","const WDB=.25,")],
  ['paladin: Aegis strikes [3,3,4,4,5] -> [3,4,5,6,7]', s=>s.replace("AGN=[3,3,4,4,5]","AGN=[3,4,5,6,7]")],
  ['paladin: a hit the ward took whole still kills under Crystal Edge', s=>s.replace('if(tk>0)if(p.glass){tk=p.hp;','if(p.glass){tk=p.hp;')],
- ['paladin: the dawn reduction 50% -> 80%', s=>s.replace(",DWDR=.5,",",DWDR=.8,")],
+ ['paladin: the dawn reduction 75% -> 50%', s=>s.replace(",DWDR=.75,",",DWDR=.5,")],
  ['paladin: a constant left unread', s=>s.replace("const pdm=()=>{const p=G.p;return(1-Math.min(CSDC,CSDR*p.csn))","const pdm=()=>{const p=G.p;return(1-Math.min(.3,CSDR*p.csn))")],
 ];
 let caught=0,dead=0;

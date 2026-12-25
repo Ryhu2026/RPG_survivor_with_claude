@@ -1918,3 +1918,11 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Measured.** Single-target dummy at 60 px: Oathblade's damage per second rose from 24 / 53 (rank 1 / 5) to **27 / 60**, which is the shorter delay alone (the dummy always stands in reach, so the targeting fix does not show there); that puts it about a sixth above Frost Cone (20 / 39) on one target, accepted for a melee-only spell; scripted rank-5 fights show no errors and the regeneration credited under its own name.
 
+## D125: Greet the Dawn takes 75% less damage
+
+**What was asked.** After the first playtest, raise the damage reduction while the Paladin stands with his arms raised: it is very likely the crowd reaches him during those 2.5 s, since he cannot move. The designer chose 75% from 50%, 65% and 90% offered.
+
+**What changed.** `DWDR` .5 → **.75**. It multiplies with Consecration's per-foe reduction and comes after Armor, so in a crowd of ten with Consecration he takes 0.7 × 0.25 = 17.5% of each hit while the sun rises. D122 had recorded the 50% as a first figure expected to be raised; this is that raise, from play rather than from a measurement.
+
+**Not measured.** No bot plays him (D123), so this rests on the playtest alone.
+

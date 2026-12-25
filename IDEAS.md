@@ -41,7 +41,7 @@ Worth doing before any balance change that depends on reading those numbers.
 He is playable ([D123](DECISIONS.md#d123-the-paladin-is-playable)); the concept is [D122](DECISIONS.md#d122-the-paladin-is-agreed-as-a-concept). Open:
 
 - **A bot that stays in the crowd.** The headless bot kites, which is the wrong play for him, so no bot number describes him yet. Every Paladin figure so far is the single-target dummy and scripted fights that only prove nothing breaks.
-- **Greet the Dawn's 50%.** The designer doubts it holds late in a run. One number (`DWDR`).
+- **Greet the Dawn's 75%.** Raised from 50% after the first playtest (D125); whether it holds late in a run is still open. One number (`DWDR`).
 - **Ranged foes.** Charge and Aegis Hurl are his whole answer to Quillbacks; if that is not enough, this is where he will feel weak.
 - **Too tanky, or not enough.** Consecration's reduction, the ward, Hallowed Ground and the heals stack. The slow speed and the short reach are meant to be the price; play will say.
 - **Radiance from every heal.** Only his own abilities' healing overflows into ward; Regeneration, Vitality and potions fill health only. Worth deciding on purpose.

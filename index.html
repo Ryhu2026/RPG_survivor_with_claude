@@ -1308,7 +1308,7 @@ const BNH0=30,BNH1=10,BNC0=40,BNC1=2,BNM=1.6,BNMC=.3,BNMT=5,CFR=150,CFD0=40,CFD1
 // within DWR0+DWR1*rank px for DWD0+DWD1*rank and heals him DWH per foe struck, counting at most DWHN. The cooldown is DWC0-DWC1*rank s and
 // starts when it is pressed. Zenith: ZNR times as wide, ZND times the damage. Eternal Noon: a field of ENR px stays for ENT s where he
 // stood, hurting every foe inside for END0+END1*rank every ENT2 s.
-const DWT=2.5,DWDR=.5,DWR0=210,DWR1=10,DWD0=80,DWD1=25,DWH=3,DWHN=20,DWC0=45,DWC1=3,ZNR=1.35,ZND=1.5,ENR=170,ENT=6,ENT2=.5,END0=8,END1=2;
+const DWT=2.5,DWDR=.75,DWR0=210,DWR1=10,DWD0=80,DWD1=25,DWH=3,DWHN=20,DWC0=45,DWC1=3,ZNR=1.35,ZND=1.5,ENR=170,ENT=6,ENT2=.5,END0=8,END1=2;
 const cdf=()=>Math.max(CDRF,Math.pow(CDRB,G.p.cdr));
 const wardCap=()=>G.p.mhp*(WDB+WDP*(G.p.ps.radiant||0));
 // What reaches him after Armor: Consecration's share per foe inside, and Greet the Dawn's while he stands.

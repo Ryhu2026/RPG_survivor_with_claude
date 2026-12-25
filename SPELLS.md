@@ -470,7 +470,7 @@ The cooldown starts when it is pressed; Quick Cast shortens it. Rank 5 forks:
 ### Greet the Dawn — Rare
 Default `R`, the key Rapid Fire uses. Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Never the opening pick.
 
-He plants his sword and **raises both arms**, and a sun rises over him for **2.5s**. While it rises he **cannot move** and takes **50% less damage**; a ring grows out to show how far the light will reach. Then sunlight strikes **every foe within reach** and heals him **3 health for each foe it struck**, counting at most 20. It is best used in the middle of a crowd. His automatic spells keep working throughout. The cooldown starts when it is pressed.
+He plants his sword and **raises both arms**, and a sun rises over him for **2.5s**. While it rises he **cannot move** and takes **75% less damage**; a ring grows out to show how far the light will reach. Then sunlight strikes **every foe within reach** and heals him **3 health for each foe it struck**, counting at most 20. It is best used in the middle of a crowd. His automatic spells keep working throughout. The cooldown starts when it is pressed.
 
 | Rank | Reach | Damage | Cooldown |
 |---|---|---|---|
@@ -480,7 +480,7 @@ He plants his sword and **raises both arms**, and a sun rises over him for **2.5
 | 4 | 250 px | 180 | 33s |
 | 5 | 260 px | 205 | 30s |
 
-The 50% is a first figure, recorded as one number to raise if it proves too little late in a run ([D122](DECISIONS.md#d122-the-paladin-is-agreed-as-a-concept)). Rank 5 forks:
+The reduction was 50% at first and was raised to 75% after the first playtest, because the crowd almost always reaches him while he stands ([D125](DECISIONS.md#d125-greet-the-dawn-takes-75-less-damage)). Rank 5 forks:
 
 | Path | Effect |
 |---|---|
