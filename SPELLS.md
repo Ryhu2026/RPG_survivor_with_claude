@@ -4,7 +4,7 @@ What every power does now. Why it works that way is in [DECISIONS.md](DECISIONS.
 
 Every spell ranks up to 5, and rank 5 cuts its cooldown by 15%.
 
-What rank 5 *does* depends on the spell. **All sixteen spells fork**, and so does one passive, [Marked for Death](#passives): taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
+What rank 5 *does* depends on the spell. **All twenty-three spells fork**, and so do two passives, [Marked for Death](#passives) and [Radiant Ward](#passives): taking a fifth rank opens a choice of two paths, and the one you pick is permanent for that run.
 
 Damage figures are per hit before your Arcane Power multiplier, which starts at 1.0 and multiplies by 1.2 with each rank of that passive.
 
@@ -14,9 +14,9 @@ Run details, on the end screen, reports what each spell actually dealt in a run,
 
 ## Damage spells
 
-Only these nine can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
+Only these thirteen can appear as your opening choice — a run that started with a utility spell could kill nothing, earn no XP, and never be offered a second spell.
 
-Seven of them cast on a cooldown: Fireball, Chain Lightning, Arcane Missile and Volley aim at the cursor, Arrow Rain lands on it, and Cloak and Dagger and Spikes need no aiming (Cloak and Dagger strikes whatever is nearest, Spikes scatter around you). Frost Cone is a permanent aura held toward the cursor, and Thorn Wreath orbits you with no aiming at all.
+Seven of them cast on a cooldown: Fireball, Chain Lightning, Arcane Missile and Volley aim at the cursor, Arrow Rain lands on it, and Cloak and Dagger and Spikes need no aiming (Cloak and Dagger strikes whatever is nearest, Spikes scatter around you). Frost Cone is a permanent aura held toward the cursor, and Thorn Wreath orbits you with no aiming at all. The Paladin's four aim at nothing: Consecration is an aura around him, Oathblade swings at whatever is nearest, Aegis Hurl is thrown at the nearest foe and Divine Smite falls on the toughest.
 
 ### Fireball — Common
 Forks at rank 5.
@@ -198,13 +198,93 @@ Base cooldown 1.8s, 1.53s at rank 5. The damage follows your damage passives and
 
 Spike hits and the bleed are both credited to **Spikes** in the run details. The bleed ring on a foe is the same red ring Barbed Rain draws.
 
+### Consecration — Common
+Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Can be the opening pick.
+
+Holy ground that **follows the Paladin**: a soft gold circle with turning marks at its edge, centred on him wherever he walks. Every foe whose body is inside takes the damage every **0.5s** (Quick Cast shortens the tick, as it does Frost Cone's). It also protects him: he takes **3% less damage for every foe inside it**, up to **30%** (ten foes), on top of Armor. With no foe inside it does nothing for him, so it pays exactly where the class wants to stand.
+
+| Rank | Radius | Damage per tick |
+|---|---|---|
+| 1 | 101 px | 7.5 |
+| 2 | 107 px | 10 |
+| 3 | 113 px | 12.5 |
+| 4 | 119 px | 15 |
+| 5 | 125 px | 17.5 |
+
+The damage follows your damage passives and can crit; the reduction is counted in the run statistics as *Turned by Consecration and the Dawn*. Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| 🕊️ **Hallowed Ground** | Each tick heals him **0.25 health for every foe it hurt**, counting at most 8 (2 health a tick). Past full health it becomes ward |
+| ⚖️ **Judged** | A foe the tick touches takes **20% more damage from every source** for 0.6s, so it stays marked while it stays inside |
+
+### Oathblade — Common
+Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Can be the opening pick.
+
+The Paladin's sword. When a foe is in reach, he sweeps an arc of **108°** (54° either side) toward the nearest one, and every foe in the arc takes the damage. Each swing **heals him 0.5 health per foe struck**, counting at most 6; past full health it becomes ward. With nobody in reach he does not swing, and the next swing comes the moment someone steps in. Base cooldown **1.1s**, 0.935s at rank 5.
+
+| Rank | Damage | Reach |
+|---|---|---|
+| 1 | 26 | 94 px |
+| 2 | 32 | 100 px |
+| 3 | 38 | 106 px |
+| 4 | 44 | 112 px |
+| 5 | 50 | 118 px |
+
+Rank 5 forks; both change **every third swing**:
+
+| Path | Effect |
+|---|---|
+| ☀️ **Sunwheel** | The third swing is a **full circle**, 20% farther |
+| 🗡️ **Dawnsplitter** | The third swing is **one heavy cut** on the nearest foe for **3×** the damage, **4.5×** against an elite |
+
+### Aegis Hurl — Common
+Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Can be the opening pick.
+
+His only reach. The Paladin throws his shield at the **nearest foe within 420 px**; it flies at 560 px/s, strikes, turns to the **nearest foe it has not struck within 230 px**, and so on until it has struck its number of foes or finds nobody, then flies back to him. It is not stopped by scenery. This is what lets a melee class answer Quillbacks and archers that stand off at 300. Base cooldown **2.4s**, 2.04s at rank 5; a second shield can be in flight while the first returns.
+
+| Rank | Damage per strike | Foes struck |
+|---|---|---|
+| 1 | 29 | 3 |
+| 2 | 36 | 3 |
+| 3 | 43 | 4 |
+| 4 | 50 | 4 |
+| 5 | 57 | 5 |
+
+Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| 💠 **Scattering Aegis** | The shield strikes **three more foes** (8 at rank 5) |
+| 💫 **Dazing Recall** | Every foe it strikes is **stunned for 0.6s**. Ironhide elites and bosses are not |
+
+### Divine Smite — Common
+Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Can be the opening pick.
+
+A column of light falls on the foe with the **most health within 480 px**: the Paladin's answer to the one big thing in the crowd, as Arcane Missile is the Elementalist's. It cannot miss. Base cooldown **2s**, 1.7s at rank 5.
+
+| Rank | Damage |
+|---|---|
+| 1 | 41 |
+| 2 | 50 |
+| 3 | 59 |
+| 4 | 68 |
+| 5 | 77 |
+
+Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| 🩸 **Merciless Smite** | **1.6×** the damage to a foe below half health |
+| 🔥 **Searing Smite** | Every other foe within **80 px** of the target takes **half** the damage |
+
 ## Active abilities
 
 Triggered by the player. These stay as individual icons on the skill bar with their cooldown shading visible, and small pips under the character light up when one is ready.
 
 Second Heart borrows those pips even though nothing triggers it. It is the one artifact whose state cannot be read from the skill bar — the slot looks identical whether the life is still there or was spent ten minutes ago — so it gets a heart-shaped pip, lit while held and hollow once used, and its slot now reads "spent". It is **not** an active and stays in the Artifacts group; see [D41](DECISIONS.md#d41-second-heart-shows-whether-it-is-still-there).
 
-Blink (or Retreat, which shares its key), Mirror Image (or Charged Shot, which shares its key), Rapid Fire, Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens, where the first is listed as *Blink / Retreat* and the second as *Mirror Image / Charged Shot*. Defaults are `Shift`, `Space`, `R`, `E` and `Q`; the two artifacts only appear once you hold a charge.
+Blink (or Retreat or Charge, which share its key), Mirror Image (or Charged Shot or Benediction, which share its key), Rapid Fire (or Greet the Dawn, which shares its key), Soul Harvest and Eviscerate are rebindable from the **Key bindings** menu on the title and pause screens, where the first three are listed as *Blink / Retreat / Charge*, *Mirror Image / Charged Shot / Benediction* and *Rapid Fire / Greet the Dawn*. Defaults are `Shift`, `Space`, `R`, `E` and `Q`; the two artifacts only appear once you hold a charge.
 
 ### Arcane Shield — Uncommon
 Forks at rank 5.
@@ -347,6 +427,66 @@ The cooldown has no rank 5 reduction of its own; cooldown-reduction passives app
 
 The skill bar shows a ready pip and the key, like every other active.
 
+### Charge — Uncommon
+Default `Shift`, the key Blink and Retreat use. Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Never the opening pick.
+
+A dash **toward the cursor**, into the fight rather than out of it. It takes **0.22s**, stops at trees, rocks and logs, and he is untouchable for the dash and 0.15s after. Every foe within 26 px of his body as he passes is **shoved aside**, to the side of his path it was already on (not the boss, not an Ironhide elite). Afterwards he is **20% faster for 1s**. He cannot charge while he is greeting the dawn. **The ability itself deals no damage.**
+
+| Rank | Distance | Cooldown |
+|---|---|---|
+| 1 | 175 px | 6.5s |
+| 2 | 200 px | 6s |
+| 3 | 225 px | 5.5s |
+| 4 | 250 px | 5s |
+| 5 | 275 px | 4.5s |
+
+Quick Cast shortens the cooldown. Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| 🐂 **Bulldoze** | Every foe he shoves takes **40** damage |
+| 🏇 **Zealous Gallop** | Afterwards he is **40% faster for 3s** instead |
+
+### Benediction — Uncommon
+Default `Space`, the key Mirror Image and Charged Shot use. Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Never the opening pick.
+
+An instant heal. Whatever would take him past full health becomes **ward** (see [Radiance](#radiance-the-paladins-ward)), so it is never wasted.
+
+| Rank | Heals | Cooldown |
+|---|---|---|
+| 1 | 40 | 38s |
+| 2 | 50 | 36s |
+| 3 | 60 | 34s |
+| 4 | 70 | 32s |
+| 5 | 80 | 30s |
+
+The cooldown starts when it is pressed; Quick Cast shortens it. Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| 🕯️ **Martyr's Light** | Heals **1.6×** as much, then costs **30% of what it healed** over the next **5s**, as a damage over time. It never takes him below 1 health and the ward does not pay it |
+| 🔥 **Cleansing Fire** | Every foe within **150 px** also takes **40 + 10 per rank** damage (90 at rank 5) |
+
+### Greet the Dawn — Rare
+Default `R`, the key Rapid Fire uses. Forks at rank 5. **Paladin only** ([D123](DECISIONS.md#d123-the-paladin-is-playable)). Never the opening pick.
+
+He plants his sword and **raises both arms**, and a sun rises over him for **2.5s**. While it rises he **cannot move** and takes **50% less damage**; a ring grows out to show how far the light will reach. Then sunlight strikes **every foe within reach** and heals him **3 health for each foe it struck**, counting at most 20. It is best used in the middle of a crowd. His automatic spells keep working throughout. The cooldown starts when it is pressed.
+
+| Rank | Reach | Damage | Cooldown |
+|---|---|---|---|
+| 1 | 220 px | 105 | 42s |
+| 2 | 230 px | 130 | 39s |
+| 3 | 240 px | 155 | 36s |
+| 4 | 250 px | 180 | 33s |
+| 5 | 260 px | 205 | 30s |
+
+The 50% is a first figure, recorded as one number to raise if it proves too little late in a run ([D122](DECISIONS.md#d122-the-paladin-is-agreed-as-a-concept)). Rank 5 forks:
+
+| Path | Effect |
+|---|---|
+| 🌞 **Zenith** | The light reaches **1.35×** as far and deals **1.5×** the damage |
+| ⛪ **Eternal Noon** | A field of holy ground **170 px** across stays where he stood for **6s**, hurting every foe inside for **8 + 2 per rank** every 0.5s |
+
 ### Mirror Image — Rare
 Default `Space`. Forks at rank 5.
 
@@ -429,7 +569,7 @@ Barrage's icon is the Arcane Missile's own, three times, so the fork reads as th
 
 ## Passives
 
-Four passives have a ceiling, and **none of them is offered once it is reached**: Regeneration at rank 5, Marked for Death at rank 5, Armor at rank 12, Quick Cast at rank 12. Arcane Power, Swift Boots, Gem Magnet and Vitality compound without limit and are always available. The cut-offs are computed from the ceilings themselves, so retuning `ARMCAP` or the cooldown floor cannot leave a card in the pool that does nothing — [D46](DECISIONS.md#d46-a-passive-at-its-ceiling-was-still-being-offered).
+Five passives have a ceiling, and **none of them is offered once it is reached**: Regeneration at rank 5, Marked for Death at rank 5, Radiant Ward at rank 5, Armor at rank 12, Quick Cast at rank 12. Arcane Power, Swift Boots, Gem Magnet and Vitality compound without limit and are always available. The cut-offs are computed from the ceilings themselves, so retuning `ARMCAP` or the cooldown floor cannot leave a card in the pool that does nothing — [D46](DECISIONS.md#d46-a-passive-at-its-ceiling-was-still-being-offered).
 
 The skill bar flyout reports the **running total** a passive has reached, not what one more rank would add — two ranks of Swift Boots read as +16.6%, not +8%.
 
@@ -443,6 +583,7 @@ The skill bar flyout reports the **running total** a passive has reached, not wh
 | Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
 | Armor | Common | Turns 5% of each hit | Additive, ceiling 60% at rank 12 |
 | Marked for Death | Uncommon | The first hit on a foe also deals 1% of its max health | Additive, caps at rank 5, then two paths. **Ranger only** |
+| Radiant Ward | Uncommon | The ward can hold 10% more of max health | Additive, caps at rank 5, then two paths. **Paladin only** |
 
 **Quick Cast reaches every spell**, including the two with no cast timer: it shortens Frost Cone's damage tick and speeds Thorn Wreath's orbit. It cannot take a cooldown below 30% of its base, which rank 12 reaches exactly; it is not offered after that.
 
@@ -456,6 +597,17 @@ The skill bar flyout reports the **running total** a passive has reached, not wh
 | Decimate the Horde 🪓 | Marked for Death is doubled against ordinary foes, every foe that is not an elite |
 
 Twin Paths can add the other path, after which every foe takes double.
+
+### Radiance, the Paladin's ward
+
+Healing from the Paladin's own abilities (Oathblade, Hallowed Ground, Benediction, Greet the Dawn) that would take him **past full health becomes a golden ward**, drawn as a gold ring around him and a thin gold bar under his health. The ward takes damage **before his health**, after Armor and Consecration's reduction; a hit it absorbs whole does not touch his health at all. It can hold **10% of his max health** from the start. It starts to fade **4s** after it last grew, by 3% of his max health each second. Other healing (Regeneration, Vitality, potions) fills health only. What it absorbed is counted in the run statistics as *Absorbed by the ward*.
+
+**Radiant Ward** ([D123](DECISIONS.md#d123-the-paladin-is-playable)) is the Paladin's passive, offered to no other class: each rank lets the ward hold **10% more of his max health**, so 20%, 30%, 40%, 50% and 60% at ranks 1 to 5. At rank 5 it stops being offered and the next pick opens two paths:
+
+| Path | Effect |
+|---|---|
+| Bastion 🏰 | The ward **never fades**, and damage costs it only **75%** of its size |
+| Retribution ⚡ | A hit the ward absorbs strikes **every foe within 110 px** for **30** damage (Arcane Power applies) |
 
 **Armor** turns a share of each hit and never reduces one below 1 damage, so it cannot make you untouchable. It reaches its 60% ceiling at rank 12. Rank 12 is the last one offered.
 
@@ -564,7 +716,7 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 
 ## Classes and tags
 
-Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are three classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns seven spells, the damage spells **Volley**, **Arrow Rain**, **Spikes** and **Cloak and Dagger**, which is what lets him be played, the manual **Charged Shot** and **Rapid Fire** and the step back **Retreat** ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell), [D104](DECISIONS.md#d104-retreat-the-rangers-step-back), [D105](DECISIONS.md#d105-arrow-rain), [D106](DECISIONS.md#d106-cloak-and-dagger), [D107](DECISIONS.md#d107-charged-shot), [D108](DECISIONS.md#d108-the-ranger-is-finished), [D109](DECISIONS.md#d109-spikes), [D111](DECISIONS.md#d111-rapid-fire)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
+Every **spell, passive and artifact** carries one tag: the id of a class, which means only that class is ever offered it, or **shared**, which means every class is. A fork belongs to the spell it forks from and has no tag of its own. There are four classes: the **Elementalist**, the player character, master of fire, frost, nature and lightning, who is offered everything and plays exactly as before, the **Ranger**, a hooded hunter in an olive hat with a crossbow, who is drawn, and who owns seven spells, the damage spells **Volley**, **Arrow Rain**, **Spikes** and **Cloak and Dagger**, which is what lets him be played, the manual **Charged Shot** and **Rapid Fire** and the step back **Retreat** ([D101](DECISIONS.md#d101-the-ranger-is-drawn-and-is-a-class), [D102](DECISIONS.md#d102-volley-the-rangers-first-spell), [D104](DECISIONS.md#d104-retreat-the-rangers-step-back), [D105](DECISIONS.md#d105-arrow-rain), [D106](DECISIONS.md#d106-cloak-and-dagger), [D107](DECISIONS.md#d107-charged-shot), [D108](DECISIONS.md#d108-the-ranger-is-finished), [D109](DECISIONS.md#d109-spikes), [D111](DECISIONS.md#d111-rapid-fire)), the **Paladin**, a knight in ivory plate with a crimson cape, sword and sun shield, who fights in the crowd with **140 health and speed 150** where the others have 100 and 170, and owns seven spells, the damage spells **Consecration**, **Oathblade**, **Aegis Hurl** and **Divine Smite**, the actives **Charge**, **Benediction** and **Greet the Dawn**, and the passive **Radiant Ward** ([D122](DECISIONS.md#d122-the-paladin-is-agreed-as-a-concept), [D123](DECISIONS.md#d123-the-paladin-is-playable)), and the **Empty Class**, a placeholder with no spells of its own, there to prove class selection works ([D97](DECISIONS.md#d97-classes-and-tags), [D98](DECISIONS.md#d98-the-class-screen-and-the-empty-class)).
 
 **Choosing.** **Start Game** on the title (or Enter) opens the **Start Game screen**, and its **Class** tab is the first of three (then Name and Difficulty). It shows each class with its description and how many spells it owns. Click a class, or press Left or Right, then **Begin Run** or Enter; Esc or **Back** returns to the title. The choice is kept between visits. A class can be played only if it owns a **damage spell**, because the first pick offers only those: the Empty Class owns none, so its card says *Cannot be played yet* and it has no Begin button. In the **Developer Panel** the class row comes first; the spell, passive and artifact lists show only what that class can be offered, switching class drops any pick the new class could not have, and *Max everything* maxes only those, so a developer run as the Empty Class has Arcane Shield, the passives and the artifacts.
 
@@ -572,15 +724,16 @@ Every **spell, passive and artifact** carries one tag: the id of a class, which 
 |---|---|
 | Elementalist | Fireball, Frost Cone, Chain Lightning, Thorn Wreath, Gravity Well, Arcane Missile, Mirror Image, Blink |
 | Ranger | Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire, Retreat; the passive Marked for Death |
+| Paladin | Consecration, Oathblade, Aegis Hurl, Divine Smite, Charge, Benediction, Greet the Dawn; the passive Radiant Ward |
 | Shared | Arcane Shield; every passive (Arcane Power, Swift Boots, Gem Magnet, Quick Cast, Vitality, Regeneration, Armor); every artifact (Soul Harvest, Eviscerate, Heart of the Grove, Avarice, Second Heart, Crystal Edge) |
 
-These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. Shrines and potions have no tag: they are not offered as upgrades.
+These are first assignments, made by me and not yet reviewed: they are one line each to change in the `TAG` table. Two shared passives are worded for a caster, *Arcane Power* ("spell damage") and *Quick Cast* ("spells cast faster"), and would need a thought when a class without spells exists. The Paladin takes both, and they apply to his abilities as to anyone's spells; the card wording is unchanged for now. Shrines and potions have no tag: they are not offered as upgrades.
 
 ## How upgrades are offered
 
 Upgrades come from level-ups, treasure chests — found in the world, or dropped by a slain elite where it fell — and a bonus power every 5 minutes. An elite's chest is an ordinary one: it waits on the ground, so claiming it is a second decision, taken on the most dangerous patch of the map ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)).
 
-The opening choice is restricted to the nine damage spells. After that, each of the three choice slots rolls its rarity independently and in order:
+The opening choice is restricted to the thirteen damage spells, of which each class is offered its own. After that, each of the three choice slots rolls its rarity independently and in order:
 
 | Tier | Chance | Border |
 |---|---|---|

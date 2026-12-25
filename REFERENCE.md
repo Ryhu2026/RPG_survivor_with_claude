@@ -8,8 +8,8 @@ Verified against the source by `node tools/doc-audit.js`.
 
 | Table | Holds |
 |---|---|
-| `SP` | The sixteen spells: display name, colour, icon |
-| `PS` | The eight passives: name, card text, icon |
+| `SP` | The twenty-three spells: display name, colour, icon |
+| `PS` | The nine passives: name, card text, icon |
 | `ART` | The five artifacts |
 | `BR` | Rank-5 fork paths, keyed by spell |
 | `RAR` / `RC` / `RCH` | Rarity of each node, tier colours and names, roll chances |
@@ -49,6 +49,15 @@ Verified against the source by `node tools/doc-audit.js`.
 | Cloak and Dagger | `#B8C4D6` |
 | Charged Shot | `#50C878` |
 | Rapid Fire | `#D1495B` |
+| Consecration | `#FFD36E` (the aura and the ward share it) |
+| Oathblade | `#F1ECE0` |
+| Aegis Hurl | `#E5484D` |
+| Divine Smite | `#FFE9A8` |
+| Charge | `#C0262D` |
+| Benediction | `#7DFFB0` |
+| Greet the Dawn | `#FFB347` |
+
+The Paladin's figure: ivory plate `#f1ece0`, shaded plate `#d8d1c2`, crimson `#c0262d`, cape `#8e1a20`, gold trim `#E8C97A`, eyes `#FFD36E`. Radiant Ward's fork cards and statistics row use `#FFD36E` (`PSC`).
 
 ### Enemies
 
@@ -80,7 +89,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 
 | Name | Value | What it is |
 |---|---|---|
-| `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170 |
+| `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170. The Paladin's 150 is below it on purpose (D122), so the fastest foes can catch him |
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
 | `SHR` | `twin` `🗿` `#E8C766`, `crit` `🎯` `#FFE27A`, `roads` `🧭` `#C7A6FF`, `ascend` `🌅` `#FFA45E`: name, short name `s` (the badge), icon, colour, boon and curse text | The table of shrines. A new one is a row here plus its effect and a sigil in `drawShrine` (D69, D79) |
@@ -102,7 +111,23 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `startBtn` | — | The title menu's Start Game button; Controls, Key bindings, Glossary and Developer Panel keep `ctBtn`, `kbBtn`, `glBtn`, `dvBtn` |
 | `VLN` / `VLBR` / `VLARC` / `VLSP` / `VLD` / `VLDR` / `VLPI` | `[3,3,4,4,5]` / 8 / 30° / 420 / 15 / 3 / 3 | Volley (D102): bolts per rank, bolts under Barrage, the whole fan (does not widen), bolt speed, damage `VLD+VLDR*rank` per bolt, foes an Impale bolt may hit. A bolt's life is `ARC.reach/VLSP`, so it flies as far as an enemy arrow. `BASE.volley` is 1.6 |
 | `p.shot` | seconds since the last volley | The Ranger's crossbow: `drawRanger` reads it for recoil (under .35), a slack string (under .12), the flash (under .12) and the reload (the bolt shows again after .55). Set to 0 by a player's volley, 99 at the start of a run |
-| `drawChar(p,t)` / `drawRanger(p,t)` | — | The player's drawing, chosen by `p.cls`: the Elementalist unless the class is `ranger`. `CLASSES[id].art` marks a class that is drawn rather than shown as an emoji; the class card calls `drawChar` for it. The Ranger's aura in `drawPlayer` is green |
+| `drawChar(p,t)` / `drawRanger(p,t)` / `drawPaladin(p,t)` | — | The player's drawing, chosen by `p.cls`: the Elementalist unless the class is `ranger` or `paladin`. The Paladin's pose is `'dawn'` while `p.dwc` runs, `'swing'` while `p.swT` runs, otherwise `'idle'` (`drawPaladinA(X,Y,f,t,pose)`); his aura is gold `#FFD36E`. `CLASSES[id].art` marks a class that is drawn rather than shown as an emoji; the class card calls `drawChar` for it. The Ranger's aura in `drawPlayer` is green |
+| `WDB` / `WDP` / `WDH` / `WDF` | .1 / .1 / 4 / .03 | Radiance (D123): the ward's cap as a share of max health with no Radiant Ward, and added per rank (`wardCap()`); seconds after it last grew before it fades; fade per second as a share of max health |
+| `BSM` / `RBR` / `RBD` | .75 / 110 / 30 | Bastion: what one point of damage costs the ward. Retribution: reach and damage (× Arcane Power) of the strike when the ward absorbs a hit (`retribution()`) |
+| `p.wd` / `p.wdG` / `pheal(h,src)` / `pdm()` | ward points / seconds since it grew / — / multiplier | The ward, its fade timer, the Paladin's healing (health first, the rest into ward up to `wardCap()`, healing credited to `G.st.heal[src]`, ward gathered to `G.st.wardG`), and what reaches him after Armor: `(1 − min(CSDC, CSDR × p.csn)) × (1 − DWDR while p.dwc)`. `playerHit` applies `pdm()`, then the ward (`G.st.ward`), then Crystal Edge; the reduction is `G.st.blkP` |
+| `CSR0` / `CSR1` / `CST` / `CSD0` / `CSD1` | 95 / 6 / .5 / 5 / 2.5 | Consecration: radius `CSR0 + CSR1·L` around the player, tick `CST` s (× Quick Cast, `cdf()`), damage `CSD0 + CSD1·L` per tick to every foe inside. Run in `palTick` with the timer `G.csT`; `p.csn` is the count of foes inside, every frame |
+| `CSDR` / `CSDC` / `HGH` / `HGN` / `JDM` / `JDT` | .03 / .3 / .25 / 8 / 1.2 / .6 | Damage reduction per foe inside and its cap; Hallowed Ground's heal per foe hurt and the most counted; Judged's damage multiple and duration (`e.jd` holds the game time it ends, read in `hurt()`) |
+| `OBA` / `OBR0` / `OBR1` / `OBD0` / `OBD1` / `OBH` / `OBHN` | .95 rad / 88 / 6 / 20 / 6 / .5 / 6 | Oathblade (`oathSwing(L)`, `BASE` 1.1): half the arc, reach `OBR0 + OBR1·L`, damage `OBD0 + OBD1·L`, heal per foe struck and the most counted. No foe in reach returns `false`, so it waits. `p.obn` counts swings, `p.swT` / `p.swA` drive the pose |
+| `SWM` / `DSM` / `DSE` | 1.2 / 3 / 1.5 | Every third swing at rank 5: Sunwheel's reach multiple for its full circle; Dawnsplitter's damage multiple and the further multiple against an elite |
+| `AGN` / `AGD0` / `AGD1` / `AGV` / `AGR` / `AGB` / `AGX` / `AGZ` | `[3,3,4,4,5]` / 22 / 7 / 560 / 420 / 230 / 3 / .6 | Aegis Hurl (`aegisThrow(L)`, `BASE` 2.4; flight in `aegisStep(dt)`, shields in `G.ag`, drawn by `drawAegis`): foes struck per rank, damage, speed, first reach, bounce reach, Scattering Aegis's extra strikes, Dazing Recall's stun (`e.pz`) |
+| `SMD0` / `SMD1` / `SMR` / `SMM` / `SMS` / `SMSR` | 32 / 9 / 480 / 1.6 / .5 / 80 | Divine Smite (`smiteCast(L)`, `BASE` 2): damage, reach, Merciless Smite's multiple under half health, Searing Smite's share and splash radius |
+| `RSD0` / `RSD1` / `RSDS` / `RSW` / `RSK` / `RSC0` / `RSC1` | 150 / 25 / .22 / 26 / .3 / 7 / .5 | Charge (`rush()`, `rushStep(dt)`, state `p.rs`, cooldown `p.rsT` of `p.rsM`): distance, dash time, shove reach past a foe's radius, knockback seconds (`e.kt`), cooldown `RSC0 − RSC1·L` × Quick Cast |
+| `RSB` / `RSBT` / `BDD` / `ZGB` / `ZGT` | .2 / 1 / 40 / .4 / 3 | Speed after a charge (`p.galM` for `p.gal` s), Bulldoze's damage, Zealous Gallop's speed and seconds |
+| `BNH0` / `BNH1` / `BNC0` / `BNC1` | 30 / 10 / 40 / 2 | Benediction (`bene()`, cooldown `p.bnT` of `p.bnM`): heal `BNH0 + BNH1·L`, cooldown `BNC0 − BNC1·L` × Quick Cast |
+| `BNM` / `BNMC` / `BNMT` / `CFR` / `CFD0` / `CFD1` | 1.6 / .3 / 5 / 150 / 40 / 10 | Martyr's Light's heal multiple, the share it costs and over how long (`p.mdot`, `p.mdq`); Cleansing Fire's reach and damage |
+| `DWT` / `DWDR` / `DWR0` / `DWR1` / `DWD0` / `DWD1` / `DWH` / `DWHN` | 2.5 / .5 / 210 / 10 / 80 / 25 / 3 / 20 | Greet the Dawn (`dawnStart()`, `dawnBurst()`; `p.dwc` counts the stance down, cooldown `p.dwT` of `p.dwM`): stance seconds, damage reduction while it lasts, reach, damage, heal per foe struck and the most counted |
+| `DWC0` / `DWC1` / `ZNR` / `ZND` / `ENR` / `ENT` / `ENT2` / `END0` / `END1` | 45 / 3 / 1.35 / 1.5 / 170 / 6 / .5 / 8 / 2 | Its cooldown `DWC0 − DWC1·L` × Quick Cast from the press; Zenith's reach and damage multiples; Eternal Noon's field (`G.hg`): radius, seconds, tick, damage |
+| `palTick(dt)` / `drawHoly(tm)` / `palFx(f,k)` / `drawWard(t)` / `cdf()` | — | The Paladin's frame (only when `p.cls==='paladin'`: timers, the dash, the stance, Martyr's cost, Consecration, Eternal Noon, the shield, the ward's fade); the ground under him (Consecration, Eternal Noon, the stance's growing ring); the `swing` and `smite` effects; the ward's ring; the Quick Cast factor |
 | `tagOk(t,k,c)` | — | True if the item is shared or tagged `c`; `canTake` is `tagOk` for the player's class, and the dev panel uses `tagOk` with `curCls` |
 | `TAG` / `canTake(t,k)` | `{sp,ps,ar}` | Each spell, passive and artifact id mapped to a class id or `'shared'`; `canTake` is true for shared ones and for the player's own class, and `offer()` uses it for spells, passives and artifacts. The run export's `cls` field carries the class |
 | `CHN()` | 3, or 4 once `G.cs.roads` | How many cards every offer holds. Read in `offer()` for upgrades, chests and artifacts (D79) |
@@ -185,8 +210,8 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `DSC` | `{easy: 1, hard: 1.8, imp: 3}` | Score multiplier per tier |
 | Elite multipliers | ×8 HP, ×10 XP, ×1.7 radius, ×1.3 damage | in `spawnE` |
 | Enemy cap | 350 | live enemies |
-| Class starting speed | 170 | `spd` in the class's row of `CLASSES`; every class has 170 today, and a new run reads it. Enemy speed is capped against 170 (`SPDCAP`), so a faster class outruns the cap and a slower one closes on it ([D116](DECISIONS.md#d116-classes-carry-their-own-starting-health-and-speed)) |
-| Class starting health | 100 | `hp` in the class's row of `CLASSES`; every class has 100 today |
+| Class starting speed | 170 | `spd` in the class's row of `CLASSES`: 170 for the Elementalist and the Ranger, **150 for the Paladin** (D123), and a new run reads it. Enemy speed is capped against 170 (`SPDCAP`), so a faster class outruns the cap and a slower one closes on it ([D116](DECISIONS.md#d116-classes-carry-their-own-starting-health-and-speed)) |
+| Class starting health | 100 | `hp` in the class's row of `CLASSES`: 100 for the Elementalist and the Ranger, **140 for the Paladin** (D123) |
 
 ## Formulas
 
@@ -224,6 +249,11 @@ then divided by `difficulty.spawn`.
 | Thorn Wreath | `6 + 3L`, leaves `2 + L`, orbit radius `70 + 4L` (× `LFR` with Thornburst) |
 | Arcane Missile | `16 + 6L` |
 | Gravity Well (Crush) | `8 + 2.4L` every 0.5s |
+| Consecration | `5 + 2.5L` every 0.5s, radius `95 + 6L` |
+| Oathblade | `20 + 6L`, reach `88 + 6L`, arc 108° |
+| Aegis Hurl | `22 + 7L` per strike, strikes 3, 3, 4, 4, 5 |
+| Divine Smite | `32 + 9L` |
+| Greet the Dawn | `80 + 25L`, reach `210 + 10L` |
 
 Rank 5 multiplies that spell's cast interval by 0.85.
 
@@ -238,6 +268,7 @@ Rank 5 multiplies that spell's cast interval by 0.85.
 | Vitality | `+25` max health, heals 25 |
 | Regeneration | `+0.2` health per second, pauses 3s after a hit, caps at rank 5 (+15 max health) |
 | Armor | `×(1 − min(0.6, 0.05 × rank))` on each hit, never below 1 damage |
+| Radiant Ward | ward cap `(0.1 + 0.1 × rank) × max health`, caps at rank 5 |
 
 ### Scoring and levelling
 

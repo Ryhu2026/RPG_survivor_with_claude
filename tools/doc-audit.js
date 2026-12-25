@@ -205,19 +205,19 @@ check('start screen: the choice is saved and restored, a run starts as the chose
  /const setCls=id=>\{curCls=id;try\{localStorage\.setItem\('arcaneClass',id\)\}/.test(src)&&/const c=localStorage\.getItem\('arcaneClass'\);if\(CLASSES\[c\]\)curCls=c/.test(src)&&/localStorage\.setItem\('arcaneName',pname\);localStorage\.setItem\('arcaneDiff',diff\)/.test(src));
 check('start screen: documents describe it, and the difficulty lines read as chosen',/Start Game screen/.test(docs['README.md'])&&/setupScreen\(\)/.test(docs['REFERENCE.md'])&&/## D100: The start menu and the Start Game screen/.test(docs['DECISIONS.md'])&&/d:'Sturdier foes'/.test(src)&&/d:'Thicker, faster, and even less forgiving of a hit'/.test(src));
 check('ranger: drawn and selectable, playable only through the damage spell tagged to him, and the game draws him by class',
- Object.keys(table('CLASSES')).includes('ranger')&&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,/.test(src)&&/function drawChar\(p,t\)\{if\(p\.cls==='ranger'\)return drawRanger\(p,t\);/.test(src)&&/function drawRanger\(p,t\)/.test(src)&&/#768705/.test(src)&&/#d93d09/.test(src)&&/p\.cls==='ranger'\?'#6bd86a':'#8a6bff'/.test(src)&&/if\(c\.art\)\{ctx\.save\(\);/.test(src)&&/ih=Math\.round\(Math\.min\(104,\(rh-70\*S0-12\*\(nc-1\)\)\/nc\)\)/.test(src)
+ Object.keys(table('CLASSES')).includes('ranger')&&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,/.test(src)&&/function drawChar\(p,t\)\{if\(p\.cls==='ranger'\)return drawRanger\(p,t\);/.test(src)&&/function drawRanger\(p,t\)/.test(src)&&/#768705/.test(src)&&/#d93d09/.test(src)&&/p\.cls==='ranger'\?'#6bd86a':p\.cls==='paladin'\?'#FFD36E':'#8a6bff'/.test(src)&&/if\(c\.art\)\{ctx\.save\(\);/.test(src)&&/ih=Math\.round\(Math\.min\(104,\(rh-70\*S0-12\*\(nc-1\)\)\/nc\)\)/.test(src)
  &&(src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/'ranger'/g)||[]).length===7&&/const TAG=\{sp:\{volley:'ranger',retreat:'ranger',rain:'ranger',dagger:'ranger',trap:'ranger',rapid:'ranger',charge:'ranger',/.test(src)&&/DMGSP=\{[^}]*volley:1/.test(src));
 check('volley: the Ranger\'s spell, fixed 50-degree fan of bolts toward the cursor, stopped by scenery, one foe each unless Impale, drawn and animated',
  SP.volley&&SP.volley.ic==='\u{1F3F9}'&&SP.volley.c==='#7DD96A'&&/BASE=\{[^}]*volley:1\.6/.test(src)&&/const VLN=\[3,3,4,4,5\],VLBR=8,VLARC=30\*Math\.PI\/180,VLSP=420,VLD=15,VLDR=3,VLPI=3;/.test(src)
  &&/else if\(k==='volley'\)\{const n=ev&&HF\('volley','barrage'\)\?VLBR:VLN\[L-1\],a=AIM\(\),pi=ev&&HF\('volley','impale'\)\?VLPI:1;/.test(src)
  &&/const q=a\+\(i-\(n-1\)\/2\)\*VLARC\/\(n-1\);/.test(src)&&/d:\(VLD\+VLDR\*L\)\*D,pi,src:SRC/.test(src)&&/l:ARC\.reach\/VLSP/.test(src)
  &&/if\(b\.k==='vol'&&collide\(b,2\)\)\{b\.l=-1;continue\}/.test(src)&&/else if\(b\.k!=='vol'&&b\.k!=='chs'\)e\.sl=1\.5;/.test(src)
- &&/if\(!o\)p\.shot=0;/.test(src)&&/p\.inv-=dt;p\.shot\+=dt;/.test(src)&&/for\(const k of\['fire','bolt','grav','missile','volley','rain','dagger','trap'\]\)/.test(src)
+ &&/if\(!o\)p\.shot=0;/.test(src)&&/p\.inv-=dt;p\.shot\+=dt;/.test(src)&&/for\(const k of\['fire','bolt','grav','missile','volley','rain','dagger','trap','oath','aegis','smite'\]\)/.test(src)
  &&/const shot=p\.shot===undefined\?99:p\.shot,cgf=p\.chg\?Math\.min\(1,p\.ch\/chFull\(\)\):0,rc=Math\.max\(shot<\.35\?Math\.pow\(1-shot\/\.35,2\)\*4:0,cgf\*3\),loaded=shot>\.55,slack=shot<\.12;/.test(src)&&/if\(shot<\.12\)gl\(cx\+f\*35/.test(src)&&/if\(b\.k==='vol'\)\{ctx\.save\(\);/.test(src)
  &&BR.volley.map(x=>x[0]).join()==='barrage,impale'&&BR.volley[1][2]==='\u{1FAB5}'
  &&/if\(b\.k==='vol'\)\{ctx\.save\(\);/.test(src)&&!/if\(b\.k==='vol'\)\{ctx\.save\(\);[\s\S]{0,700}?continue\}[\s\S]{0,0}/.exec(src)[0].includes('createLinearGradient')&&/blink:'elementalist'\}/.test(src.match(/const TAG=[^\n]*/)[0])
  &&/if\(b\.k!=='vol'&&b\.k!=='chs'&&Math\.random\(\)<\.5\)G\.pt\.push\(/.test(src)&&/for\(const b of G\.pr\)if\(b\.k!=='vol'&&b\.k!=='chs'\)gl\(b\.x,b\.y,/.test(src));
-check('volley: documents describe it',/### Volley — Common/.test(docs['SPELLS.md'])&&/\*\*Barrage\*\*/.test(docs['SPELLS.md'])&&/Iron Hail/.test(docs['SPELLS.md'])&&/`VLN`/.test(docs['REFERENCE.md'])&&/`p\.shot`/.test(docs['REFERENCE.md'])&&/## D102: Volley, the Ranger's first spell/.test(docs['DECISIONS.md'])&&/Only these nine can appear/.test(docs['SPELLS.md'])&&/## D103: Volley tightened/.test(docs['DECISIONS.md'])&&/\*\*Elementalist only\*\*/.test(docs['SPELLS.md'])&&/Mirror Image, Blink \|/.test(docs['SPELLS.md'])&&/ 8 \/ 30° \//.test(docs['REFERENCE.md'])&&/\| Ranger \| Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire, Retreat; the passive Marked for Death \|/.test(docs['SPELLS.md']));
+check('volley: documents describe it',/### Volley — Common/.test(docs['SPELLS.md'])&&/\*\*Barrage\*\*/.test(docs['SPELLS.md'])&&/Iron Hail/.test(docs['SPELLS.md'])&&/`VLN`/.test(docs['REFERENCE.md'])&&/`p\.shot`/.test(docs['REFERENCE.md'])&&/## D102: Volley, the Ranger's first spell/.test(docs['DECISIONS.md'])&&/Only these thirteen can appear/.test(docs['SPELLS.md'])&&/## D103: Volley tightened/.test(docs['DECISIONS.md'])&&/\*\*Elementalist only\*\*/.test(docs['SPELLS.md'])&&/Mirror Image, Blink \|/.test(docs['SPELLS.md'])&&/ 8 \/ 30° \//.test(docs['REFERENCE.md'])&&/\| Ranger \| Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire, Retreat; the passive Marked for Death \|/.test(docs['SPELLS.md']));
 check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that scenery stops, safe for 0.3 s, forks into a vanish and a spike path',
  SP.retreat&&SP.retreat.ic==='\u{1F97E}'&&SP.retreat.c==='#D9B36A'&&SP.retreat.ev==='Lightstep'&&/RAR=\{[^}]*retreat:'u'/.test(src)&&!/DMGSP=\{[^}]*retreat/.test(src)
  &&/const RTD0=100,RTD1=50,RTCD=3,RTI=\.3,RTDS=\.15,RTVAN=\.5,RTSD=15,RTST=\.4,RTSP=24,RTSR=20,RTSL=3;/.test(src)
@@ -233,10 +233,10 @@ check('retreat: the Ranger\'s step back, away from the cursor, a fast dash that 
  &&/e\.rk=\(e\.rk\|\|0\)-dt;if\(e\.rk>0\)continue;/.test(src)&&/e\.rk=RTST;hurt\(e,RTSD\*p\.dmg,'#D9B36A','retreat'\)/.test(src)
  &&/for\(const s of G\.rs\)s\.t-=dt;G\.rs=G\.rs\.filter\(s=>s\.t>0\);/.test(src)
  &&/if\(e\.wn>0\)\{e\.wn-=dt;e\.x\+=Math\.cos\(e\.wa\)\*e\.spd\*\.5\*dt;/.test(src)&&/if\(AFH\(e,'iron'\)\)\{e\.sl=0;e\.gt=0;e\.pz=0;e\.wn=0\}/.test(src)&&/e\.bn=0;e\.bd=0;e\.sb=0;e\.wn=0\}/.test(src)
- &&/kmatch\(e\.code,KB\.blink\)\)\{blink\(\);retreat\(\)\}/.test(src)&&/for\(const k of\['blink','retreat','charge','rapid','mirror'\]\)if\(p\.sp\[k\]\)rp\.push/.test(src)
- &&/if\(it\.k==='blink'\|\|it\.k==='retreat'\)return Math\.max/.test(src)&&/const ACTS=\{shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1\};/.test(src)&&/\['shield','blink','retreat','charge','rapid','mirror','grav'\]/.test(src)
- &&/\['blink','Blink \/ Retreat',/.test(src)&&/if\(p\.vsT>0\)\{ctx\.globalAlpha=\.4;ctx\.filter='saturate\(\.35\)'\}else if\(p\.rd\)ctx\.globalAlpha=\.45;/.test(src)&&/drawSpikes\(\);drawTraps\(\);drawRain\(\);drawTrail\(tm\)/.test(src));
-check('retreat: documents describe it',/### Retreat — Uncommon/.test(docs['SPELLS.md'])&&/\*\*Vanishing step\.\*\*/.test(docs['SPELLS.md'])&&/\*\*Dangerous path\.\*\*/.test(docs['SPELLS.md'])&&/\| Retreat \| `#D9B36A` \|/.test(docs['REFERENCE.md'])&&/`RTD0`/.test(docs['REFERENCE.md'])&&/## D104: Retreat, the Ranger's step back/.test(docs['DECISIONS.md'])&&/Blink \(Elementalist\) or Retreat \(Ranger\)/.test(docs['README.md']));
+ &&/kmatch\(e\.code,KB\.blink\)\)\{blink\(\);retreat\(\);rush\(\)\}/.test(src)&&/for\(const k of\['blink','retreat','charge','rapid','mirror','rush','bene','dawn'\]\)if\(p\.sp\[k\]\)rp\.push/.test(src)
+ &&/if\(it\.k==='blink'\|\|it\.k==='retreat'\)return Math\.max/.test(src)&&/const ACTS=\{shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1,rush:1,bene:1,dawn:1\};/.test(src)&&/\['shield','blink','retreat','charge','rapid','mirror','grav','rush','bene','dawn'\]/.test(src)
+ &&/\['blink','Blink \/ Retreat \/ Charge',/.test(src)&&/if\(p\.vsT>0\)\{ctx\.globalAlpha=\.4;ctx\.filter='saturate\(\.35\)'\}else if\(p\.rd\)ctx\.globalAlpha=\.45;/.test(src)&&/drawSpikes\(\);drawTraps\(\);drawRain\(\);drawTrail\(tm\)/.test(src));
+check('retreat: documents describe it',/### Retreat — Uncommon/.test(docs['SPELLS.md'])&&/\*\*Vanishing step\.\*\*/.test(docs['SPELLS.md'])&&/\*\*Dangerous path\.\*\*/.test(docs['SPELLS.md'])&&/\| Retreat \| `#D9B36A` \|/.test(docs['REFERENCE.md'])&&/`RTD0`/.test(docs['REFERENCE.md'])&&/## D104: Retreat, the Ranger's step back/.test(docs['DECISIONS.md'])&&/Blink \(Elementalist\), Retreat \(Ranger\) or Charge \(Paladin\)/.test(docs['README.md']));
 check('arrow rain: lands on the cursor after a warning, in a circle, every foe inside once, then slow or bleed; physical and drawn falling',
  SP.rain&&SP.rain.ic==='\u{1F327}\uFE0F'&&SP.rain.c==='#E07B39'&&SP.rain.ev==='Arrow Storm'&&/BASE=\{[^}]*rain:2\.8/.test(src)&&/DMGSP=\{[^}]*rain:1/.test(src)&&/RAR=\{[^}]*rain:'c'/.test(src)
  &&/const RNW=\[2,2,2,2,3\],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=\.7,RNG=\.22,RNSP=90,RNSL=2\.5,RNB=5,RNBP=\.04,RNBT=\.5;/.test(src)
@@ -259,7 +259,7 @@ check('cloak and dagger: daggers at the nearest foes in reach, no cast and no co
  &&/hurt\(t,\(DGD0\+DGD1\*L\)\*D,'#B8C4D6',SRC\);/.test(src)
  &&/if\(!o\)\{if\(t\.dead&&lt\)\{const h=Math\.min\(p\.mhp-p\.hp,p\.mhp\*DGH\);if\(h>0\)\{p\.hp\+=h;G\.st\.heal\.dagger=\(G\.st\.heal\.dagger\|\|0\)\+h\}\}/.test(src)
  &&/if\(ft\)\{p\.dgs=Math\.min\(DGC,p\.dgs\+DGS\);p\.dgT=DGT\}/.test(src)
- &&/mm=\(1\+p\.dgs\)\*\(p\.chg\?CHSL:1\)\*\(p\.rf\?RFSL:1\);p\.x\+=dx\/m\*p\.spd\*mm\*dt;/.test(src)&&/if\(p\.dgT>0\)\{p\.dgT-=dt;if\(p\.dgT<=0\)p\.dgs=0\}/.test(src)
+ &&/mm=\(1\+p\.dgs\)\*\(p\.chg\?CHSL:1\)\*\(p\.rf\?RFSL:1\)\*\(p\.gal>0\?1\+p\.galM:1\);p\.x\+=dx\/m\*p\.spd\*mm\*dt;/.test(src)&&/if\(p\.dgT>0\)\{p\.dgT-=dt;if\(p\.dgT<=0\)p\.dgs=0\}/.test(src)
  &&/else if\(f\.k==='dag'\)\{/.test(src));
 check('charged shot: hold the Mirror Image key, damage and reach by charge, pierces, slow while charging, quickdraw, and a perfect release is a certain crit',
  SP.charge&&SP.charge.ic==='\u{1F3AF}'&&SP.charge.c==='#50C878'&&SP.charge.ev==='Dead Shot'&&/RAR=\{[^}]*charge:'u'/.test(src)&&!/DMGSP=\{[^}]*charge/.test(src)&&!/BASE=\{[^}]*charge/.test(src)
@@ -270,16 +270,16 @@ check('charged shot: hold the Mirror Image key, damage and reach by charge, pier
  &&/const T=chFull\(\),fr=Math\.max\(CHMIN,Math\.min\(1,p\.ch\/T\)\),pf=chDead\(\)&&p\.ch>=T-CHPW&&p\.ch<=T\+CHPL,a=aim\(\);/.test(src)
  &&/vy:Math\.sin\(a\)\*CHV,r:CHW,d:\(CHD0\+CHD1\*L\)\*p\.dmg\*\(\.3\+\.7\*fr\),pi:1\+Math\.round\(fr\*\(CHPI-1\)\),src:'charge'/.test(src)&&/l:\(CHR0\+\(CHR1-CHR0\)\*fr\)\/CHV,h:new Set\(\),fc:pf\}/.test(src)
  &&/p\.chM=CHCD\*Math\.max\(CDRF,Math\.pow\(CDRB,p\.cdr\)\)\*\(L>=5\?\.85:1\);p\.chT=p\.chM;/.test(src)
- &&/kmatch\(e\.code,KB\.mirror\)\)\{mirror\(\);chargeStart\(\)\}/.test(src)&&/if\(G&&G\.p&&G\.p\.chg&&kmatch\(e\.code,KB\.mirror\)\)\{if\(S==='play'\)chargeRelease\(\);else G\.p\.chg=0\}/.test(src)
+ &&/kmatch\(e\.code,KB\.mirror\)\)\{mirror\(\);chargeStart\(\);bene\(\)\}/.test(src)&&/if\(G&&G\.p&&G\.p\.chg&&kmatch\(e\.code,KB\.mirror\)\)\{if\(S==='play'\)chargeRelease\(\);else G\.p\.chg=0\}/.test(src)
  &&/p\.chT-=dt;p\.rfT-=dt;if\(p\.rf\)rapidStep\(dt\);if\(p\.chg\)p\.ch=Math\.min\(p\.ch\+dt,chFull\(\)\+1\);/.test(src)
  &&/if\(b\.k==='chs'&&collide\(b,3\)\)\{b\.l=-1;continue\}/.test(src)&&/hurt\(e,b\.d,b\.c,b\.src,0,b\.fc\)/.test(src)
- &&/if\(it\.k==='charge'\)return Math\.max\(0,Math\.min\(1,p\.chT\/p\.chM\)\);/.test(src)&&/\['mirror','Mirror Image \/ Charged Shot',/.test(src)
+ &&/if\(it\.k==='charge'\)return Math\.max\(0,Math\.min\(1,p\.chT\/p\.chM\)\);/.test(src)&&/\['mirror','Mirror Image \/ Charged Shot \/ Benediction',/.test(src)
  &&/if\(b\.k==='chs'\)\{ctx\.save\(\);/.test(src)&&/if\(p\.chg\)\{const T=chFull\(\),f=Math\.min\(1,p\.ch\/T\),R=34,a0=-Math\.PI\/2;/.test(src)&&/if\(chDead\(\)\)\{ctx\.strokeStyle='rgba\(80,200,120,\.55\)'/.test(src));
 check('spikes: scattered around you in every direction, arm then last a fixed time, each spike hurts a foe once per tick and is not used up; bleed or slow by fork; drawn in slate with a white tip',
  SP.trap&&SP.trap.ic==='\u{1FAA1}'&&SP.trap.c==='#36454F'&&SP.trap.ev==='Caltrops'&&/BASE=\{[^}]*trap:1\.8/.test(src)&&/DMGSP=\{[^}]*trap:1/.test(src)&&/RAR=\{[^}]*trap:'c'/.test(src)
  &&/const TPN=\[4,4,6,6,6\],TPD=\[14,19,21,25,28\],TPR0=30,TPR1=\[115,115,150,150,150\],TPL=5,TPA=\.15,TPT=\.75,TPW=10,TPBP=\.025,TPBD=3,TPBT=\.5,TPSL=1;/.test(src)
  &&BR.trap.map(x=>x[0]).join()==='death,broken'&&BR.trap[0][2]==='\u2620\uFE0F'&&BR.trap[1][2]==='\u{1F9B4}'
- &&/for\(const k of\['fire','bolt','grav','missile','volley','rain','dagger','trap'\]\)/.test(src)
+ &&/for\(const k of\['fire','bolt','grav','missile','volley','rain','dagger','trap','oath','aegis','smite'\]\)/.test(src)
  &&/else if\(k==='trap'\)\{const n=TPN\[L-1\],bl=ev&&HF\('trap','death'\),sl=ev&&HF\('trap','broken'\);/.test(src)
  &&/const a=rnd\(0,TAU\),q=TPR0\+Math\.sqrt\(Math\.random\(\)\)\*\(TPR1\[L-1\]-TPR0\);/.test(src)&&/G\.tp\.push\(\{x:O\.x\+Math\.cos\(a\)\*q,y:O\.y\+Math\.sin\(a\)\*q,ox:O\.x,oy:O\.y,t:TPL,d:TPD\[L-1\]\*D,bl,sl,h:new Map\(\)/.test(src)
  &&/for\(const s of G\.tp\)s\.t-=dt;G\.tp=G\.tp\.filter\(s=>s\.t>0\);/.test(src)
@@ -291,7 +291,7 @@ check('rapid fire: the R key looses a timed stream at the cursor, cooldown by ra
  SP.rapid&&SP.rapid.ic==='\u{1F320}'&&SP.rapid.c==='#D1495B'&&SP.rapid.ev==='Storm of Steel'&&/RAR=\{[^}]*rapid:'r'/.test(src)&&!/DMGSP=\{[^}]*rapid/.test(src)&&!/BASE=\{[^}]*rapid/.test(src)
  &&/const RFN0=36,RFN1=4,RFD0=35,RFD1=5,RFT=2,RFC0=42,RFC1=3,RFSL=\.65,RFSP=520,RFJ=5\*Math\.PI\/180,DBN=2,DBF=\.7,DBR=160,RFHN=2,RFHF=\.75;/.test(src)
  &&BR.rapid.map(x=>x[0]).join()==='dancing,hollow'&&BR.rapid[0][2]==='\u{1F500}'&&BR.rapid[1][2]==='\u{1F573}\uFE0F'
- &&/KB=\{blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',/.test(src)&&/\['rapid','Rapid Fire',/.test(src)&&/else if\(S==='play'&&kmatch\(e\.code,KB\.rapid\)\)rapidStart\(\);/.test(src)
+ &&/KB=\{blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',/.test(src)&&/\['rapid','Rapid Fire \/ Greet the Dawn',/.test(src)&&/else if\(S==='play'&&kmatch\(e\.code,KB\.rapid\)\)\{rapidStart\(\);dawnStart\(\)\}/.test(src)
  &&/function rapidStart\(\)\{const p=G\.p,L=p\.sp\.rapid;if\(!L\|\|p\.rf\|\|p\.rfT>0\)return;const n=RFN0\+RFN1\*L;/.test(src)
  &&/p\.rf=\{left:n,n,acc:0\};p\.rfM=\(RFC0-RFC1\*L\)\*Math\.max\(CDRF,Math\.pow\(CDRB,p\.cdr\)\);p\.rfT=p\.rfM\}/.test(src)
  &&/hl=L>=5&&HF\('rapid','hollow'\),dn=L>=5&&HF\('rapid','dancing'\);/.test(src)
@@ -312,7 +312,7 @@ check('arrow rain, cloak and dagger, charged shot: documents describe them',/###
  &&/`RNW`/.test(docs['REFERENCE.md'])&&/`DGN`/.test(docs['REFERENCE.md'])&&/`CHT`/.test(docs['REFERENCE.md'])&&/`chargeRelease\(\)`/.test(docs['REFERENCE.md'])
  &&/\| Arrow Rain \| `#E07B39` \|/.test(docs['REFERENCE.md'])&&/\| Cloak and Dagger \| `#B8C4D6` \|/.test(docs['REFERENCE.md'])&&/\| Charged Shot \| `#50C878` \|/.test(docs['REFERENCE.md'])
  &&/## D105: Arrow Rain/.test(docs['DECISIONS.md'])&&/## D106: Cloak and Dagger/.test(docs['DECISIONS.md'])&&/## D107: Charged Shot/.test(docs['DECISIONS.md'])&&/## D108: The Ranger is finished/.test(docs['DECISIONS.md'])
- &&/Mirror Image \(Elementalist\) or Charged Shot \(Ranger/.test(docs['README.md'])&&/seven spells: Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire and Retreat/.test(docs['README.md']));
+ &&/Mirror Image \(Elementalist\), Charged Shot \(Ranger/.test(docs['README.md'])&&/seven spells: Volley, Arrow Rain, Spikes, Cloak and Dagger, Charged Shot, Rapid Fire and Retreat/.test(docs['README.md']));
 check('spikes and the charged shot buff: documents describe them',/### Spikes — Common/.test(docs['SPELLS.md'])&&/\*\*Death from Below\*\*/.test(docs['SPELLS.md'])&&/\*\*Broken Feet\*\*/.test(docs['SPELLS.md'])
  &&/\| 5 \| 28 \| 6 \|/.test(docs['SPELLS.md'])&&/\| 5 \| 77 \| 3 \| 100 \|/.test(docs['SPELLS.md'])&&/Base cooldown 1\.8s, 1\.53s at rank 5\. The damage follows/.test(docs['SPELLS.md'])&&/## D112: A Ranger balance pass/.test(docs['DECISIONS.md'])&&/\| 5 \| 370 \|/.test(docs['SPELLS.md'])&&/\| Spikes \| `#36454F` \|/.test(docs['REFERENCE.md'])&&/`TPN`/.test(docs['REFERENCE.md'])&&/`drawTraps\(\)`/.test(docs['REFERENCE.md'])
  &&/## D109: Spikes/.test(docs['DECISIONS.md'])&&/## D110: Charged Shot, five more damage per rank/.test(docs['DECISIONS.md']));
@@ -402,18 +402,66 @@ check('choice screens: input is ignored for a moment after one opens, by mouse a
 check('choice screens: every way of opening one goes through the lock',!/S='level'/.test(src.replace(/const lvOpen=\(\)=>\{S='level';/,'')),'a bare S=\'level\' bypasses lvOpen');
 check('choice screens: the second-path cards are shown through showChoices, so their paths are discovered',/G\.twin=1;showChoices\(\);return 1\}/.test(src)&&/LVLOCK/.test(docs['REFERENCE.md']));
 check('Impossible health no longer 1.6',DIFFS.find(d=>d.k==='imp').m.hp!==1.6);
-check('16 spells',Object.keys(SP).length===16,Object.keys(SP).length);
-check('8 passives',Object.keys(PS).length===8,Object.keys(PS).length);
+check('23 spells',Object.keys(SP).length===23,Object.keys(SP).length);
+check('9 passives',Object.keys(PS).length===9,Object.keys(PS).length);
 check('6 artifacts',Object.keys(ART).length===6,Object.keys(ART).length);
 check('docs say three of the six',/[Tt]hree of the six/.test(all));
 check('6 affixes',Object.keys(AFF).length===6,Object.keys(AFF).length);
 check('docs say six affixes',/one of six affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['ENEMIES.md'])&&!/one of five affixes/.test(docs['README.md']));
 // Every spell forks now, so this is also a check that none has lost its paths.
-check('17 forks (16 spells, 1 passive), 34 paths',Object.keys(BR).length===17&&Object.keys(BR).filter(k=>SP[k]).length===16&&paths===34,Object.keys(BR).length+'/'+paths);
+check('25 forks (23 spells, 2 passives), 50 paths',Object.keys(BR).length===25&&Object.keys(BR).filter(k=>SP[k]).length===23&&paths===50,Object.keys(BR).length+'/'+paths);
 // Marked for Death (D113): the Ranger's passive, and the only passive with paths.
-check('Marked for Death: Ranger only, uncommon, capped at 5, paths keyed on the passive',/ps:\{[^}]*mark:'ranger'/.test(src)&&/const RAR=\{[^}]*mark:'u'/.test(src)&&/PSMAX=\{mark:5,/.test(src)&&BR.mark&&BR.mark.map(o=>o[0]).join()==='slayer,horde'&&/applyPs\(c\.k\);if\(BR\[c\.k\]&&p\.ps\[c\.k\]===PSMAX\[c\.k\]&&!p\.br\[c\.k\]\)\{p\.inv=1;G\.tr=0;G\.art=0;G\.brFor=c\.k;/.test(src));
+// --- The Paladin (D122, D123). Each behaviour is asserted on the line that applies it; every constant in his REFERENCE rows is compared
+// with the code and must be read somewhere; the rank tables in SPELLS.md are recomputed from the constants.
+{const pv=n=>{const m=src.match(new RegExp('[,\\s]'+n+'=(\\[[^\\]]*\\]|[^,;]+)'));return m?m[1]:null};
+ const PC=['WDB','WDP','WDH','WDF','BSM','RBR','RBD','CSR0','CSR1','CST','CSD0','CSD1','CSDR','CSDC','HGH','HGN','JDM','JDT','OBA','OBR0','OBR1','OBD0','OBD1','OBH','OBHN','SWM','DSM','DSE','AGN','AGD0','AGD1','AGV','AGR','AGB','AGX','AGZ','SMD0','SMD1','SMR','SMM','SMS','SMSR','RSD0','RSD1','RSDS','RSW','RSK','RSC0','RSC1','RSB','RSBT','BDD','ZGB','ZGT','BNH0','BNH1','BNC0','BNC1','BNM','BNMC','BNMT','CFR','CFD0','CFD1','DWT','DWDR','DWR0','DWR1','DWD0','DWD1','DWH','DWHN','DWC0','DWC1','ZNR','ZND','ENR','ENT','ENT2','END0','END1'];
+ const rows=docs['REFERENCE.md'].split('\n').filter(l=>/^\| `/.test(l)),norm=x=>String(x).replace(/ rad$/,'').replace(/[`\s]/g,'');
+ for(const n of PC){const v=pv(n),row=rows.find(l=>l.split('|')[1].includes('`'+n+'`'));let d=null;
+  if(row){const c=row.split('|'),names=(c[1].match(/`[^`]+`/g)||[]).map(x=>x.slice(1,-1)),vals=c[2].split(' / ');d=vals[names.indexOf(n)]}
+  check('paladin: '+n+' in REFERENCE matches the code',v!==null&&d!=null&&norm(d)===norm(v),'code '+v+', doc '+d);
+  check('paladin: '+n+' is read somewhere besides its definition',(src.match(new RegExp('\\b'+n+'\\b','g'))||[]).length>=2)}
+ const V=n=>Number(eval(pv(n))),A=n=>eval(pv(n)),sp=docs['SPELLS.md'],R=[1,2,3,4,5];
+ const tbl=(name,f)=>check('paladin: the '+name+' table in SPELLS.md is computed from the code',R.every(L=>sp.includes(f(L))),R.filter(L=>!sp.includes(f(L))).map(f).join(' '));
+ tbl('Consecration',L=>'| '+L+' | '+(V('CSR0')+V('CSR1')*L)+' px | '+(V('CSD0')+V('CSD1')*L)+' |');
+ tbl('Oathblade',L=>'| '+L+' | '+(V('OBD0')+V('OBD1')*L)+' | '+(V('OBR0')+V('OBR1')*L)+' px |');
+ tbl('Aegis Hurl',L=>'| '+L+' | '+(V('AGD0')+V('AGD1')*L)+' | '+A('AGN')[L-1]+' |');
+ tbl('Divine Smite',L=>'| '+L+' | '+(V('SMD0')+V('SMD1')*L)+' |');
+ tbl('Charge',L=>'| '+L+' | '+(V('RSD0')+V('RSD1')*L)+' px | '+(V('RSC0')-V('RSC1')*L)+'s |');
+ tbl('Benediction',L=>'| '+L+' | '+(V('BNH0')+V('BNH1')*L)+' | '+(V('BNC0')-V('BNC1')*L)+'s |');
+ tbl('Greet the Dawn',L=>'| '+L+' | '+(V('DWR0')+V('DWR1')*L)+' px | '+(V('DWD0')+V('DWD1')*L)+' | '+(V('DWC0')-V('DWC1')*L)+'s |');
+ check('paladin: the documents state his health, speed and the per-foe reduction',/\*\*140 health and speed 150\*\*/.test(sp)&&/hp:140,spd:150,/.test(src)
+  &&sp.includes('**3% less damage for every foe inside it**, up to **30%**')&&V('CSDR')===.03&&V('CSDC')===.3
+  &&sp.includes('It can hold **10% of his max health** from the start')&&V('WDB')===.1&&V('WDP')===.1)}
+check('paladin: a class of his own, drawn, with seven spells of his own and a passive',
+ /paladin:\{n:'Paladin',ic:'\\u2694\\uFE0F',c:'#E5484D',art:1,hp:140,spd:150,/.test(src)&&/if\(p\.cls==='paladin'\)return drawPaladin\(p,t\);/.test(src)&&/function drawPaladinA\(X,Y,f,t,pose\)/.test(src)
+ &&(src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/'paladin'/g)||[]).length===7&&/ps:\{[^}]*radiant:'paladin'/.test(src)&&/DMGSP=\{[^}]*cons:1,oath:1,aegis:1,smite:1/.test(src)
+ &&/PSMAX=\{radiant:5,/.test(src)&&/const RAR=\{cons:'c',oath:'c',aegis:'c',smite:'c',rush:'u',bene:'u',dawn:'r',radiant:'u',/.test(src));
+check('paladin: Radiance turns overheal into ward up to its cap, and the ward is spent before health',
+ /const g=Math\.min\(h-up,wardCap\(\)-p\.wd\);if\(g>0\)\{p\.wd\+=g;p\.wdG=0;G\.st\.wardG\+=g\}/.test(src)
+ &&/const wardCap=\(\)=>G\.p\.mhp\*\(WDB\+WDP\*\(G\.p\.ps\.radiant\|\|0\)\);/.test(src)
+ &&/if\(p\.wd>0\)\{const f=HF\('radiant','bastion'\)\?BSM:1,ab=Math\.min\(tk,p\.wd\/f\);p\.wd-=ab\*f;tk-=ab;G\.st\.ward\+=ab;/.test(src)
+ &&/if\(ab>0&&!dot&&HF\('radiant','retri'\)\)retribution\(\);/.test(src)&&/hurt\(e,RBD\*p\.dmg,'#FFD36E','radiant'\)/.test(src)
+ &&/if\(p\.wd>0&&p\.wdG>WDH&&!HF\('radiant','bastion'\)\)p\.wd=Math\.max\(0,p\.wd-WDF\*p\.mhp\*dt\)/.test(src)
+ &&/if\(p\.cls==='paladin'\)palTick\(dt\);/.test(src));
+check('paladin: Consecration and the Dawn reduce what reaches him, after Armor',
+ /let tk=Math\.max\(1,ta\*pdm\(\)\);/.test(src)&&/const pdm=\(\)=>\{const p=G\.p;return\(1-Math\.min\(CSDC,CSDR\*p\.csn\)\)\*\(p\.dwc>0\?1-DWDR:1\)\};/.test(src)
+ &&/p\.csn=n;G\.csT-=dt;/.test(src)&&/if\(jd\)e\.jd=G\.t\+JDT;hurt\(e,D,'#FFD36E','cons'\);h\+\+/.test(src)&&/if\(e\.jd>G\.t\)d\*=JDM;/.test(src)&&/if\(hw&&h\)pheal\(HGH\*Math\.min\(h,HGN\),'cons'\)/.test(src));
+check('paladin: his three cast spells cast, heal and fork',
+ /else if\(k==='oath'\)return oathSwing\(L\);\nelse if\(k==='aegis'\)return aegisThrow\(L\);\nelse if\(k==='smite'\)return smiteCast\(L\);/.test(src)
+ &&/pheal\(OBH\*Math\.min\(n,OBHN\),'oath'\)/.test(src)&&/hurt\(t,D\*DSM\*\(t\.el\?DSE:1\),'#F1ECE0','oath'\)/.test(src)
+ &&/if\(g\.dz&&!e\.dead&&!e\.boss&&!AFH\(e,'iron'\)\)e\.pz=Math\.max\(e\.pz,AGZ\);/.test(src)&&/\naegisStep\(dt\);/.test(src)
+ &&/if\(ev&&HF\('smite','merciless'\)&&t\.hp<t\.mhp\*\.5\)D\*=SMM;/.test(src));
+check('paladin: his actives share the other classes\' keys, and the stance holds him still',
+ /\{blink\(\);retreat\(\);rush\(\)\}/.test(src)&&/\{mirror\(\);chargeStart\(\);bene\(\)\}/.test(src)&&/\{rapidStart\(\);dawnStart\(\)\}/.test(src)
+ &&/if\(\(dx\|\|dy\)&&!p\.dwc&&!p\.rs\)/.test(src)&&/if\(p\.dwc>0\)\{p\.dwc-=dt;if\(p\.dwc<=0\)\{p\.dwc=0;dawnBurst\(\)\}\}/.test(src)
+ &&/pheal\(DWH\*Math\.min\(n,DWHN\),'dawn'\)/.test(src)&&/if\(r\.bd\)hurt\(e,BDD\*p\.dmg,'#C0262D','rush'\)/.test(src)
+ &&/if\(mt\)\{p\.mdot=BNMT;p\.mdq=h\*BNMC\/BNMT\}/.test(src)&&/pheal\(h,'bene'\);/.test(src));
+check('paladin: the documents describe him',/### Consecration — Common/.test(docs['SPELLS.md'])&&/### Greet the Dawn — Rare/.test(docs['SPELLS.md'])&&/### Radiance, the Paladin's ward/.test(docs['SPELLS.md'])
+ &&/\| Paladin \| Consecration, Oathblade, Aegis Hurl, Divine Smite, Charge, Benediction, Greet the Dawn; the passive Radiant Ward \|/.test(docs['SPELLS.md'])
+ &&/## D123: The Paladin is playable/.test(docs['DECISIONS.md'])&&/Charge \(Paladin\)/.test(docs['README.md'])&&/## The Paladin: what is left/.test(docs['IDEAS.md']));
+check('Marked for Death: Ranger only, uncommon, capped at 5, paths keyed on the passive',/ps:\{[^}]*mark:'ranger'/.test(src)&&/const RAR=\{[^}]*mark:'u'/.test(src)&&/PSMAX=\{radiant:5,mark:5,/.test(src)&&BR.mark&&BR.mark.map(o=>o[0]).join()==='slayer,horde'&&/applyPs\(c\.k\);if\(BR\[c\.k\]&&p\.ps\[c\.k\]===PSMAX\[c\.k\]&&!p\.br\[c\.k\]\)\{p\.inv=1;G\.tr=0;G\.art=0;G\.brFor=c\.k;/.test(src));
 check('Marked for Death: the bonus is 1% of max health per rank, doubled by the path, on the first hit only, never on a boss',/const MKP=\.01,MKD=2,/.test(src)&&/if\(!e\.mk\)\{e\.mk=1;if\(G\.p\.ps\.mark&&!e\.boss&&!e\.dead\)hurt\(e,e\.mhp\*MKP\*G\.p\.ps\.mark\*\(\(e\.el\?HF\('mark','slayer'\):HF\('mark','horde'\)\)\?MKD:1\),'#E04F5F','mark',1\)\}/.test(src)&&/const FKS=k=>SP\[k\]\|\|\{n:PS\[k\]\[0\]/.test(src)&&/MKP/.test(docs['REFERENCE.md'])&&/MKD/.test(docs['REFERENCE.md'])&&/#E04F5F/.test(docs['REFERENCE.md'])&&/Bramblewrath is immune/.test(docs['SPELLS.md']));
-check('docs say four passives have a ceiling',/Four passives have a ceiling/.test(docs['SPELLS.md'])&&!/Three passives have a ceiling/.test(all)&&/The eight passives/.test(docs['REFERENCE.md'])&&!/The seven passives/.test(all));
+check('docs say five passives have a ceiling',/Five passives have a ceiling/.test(docs['SPELLS.md'])&&!/(Three|Four) passives have a ceiling/.test(all)&&/The nine passives/.test(docs['REFERENCE.md'])&&!/The (seven|eight) passives/.test(all));
 // Class starting stats (D116): the player is built from the class row, not from literals.
 check('classes carry their own starting health and speed, and a new run reads them',Object.values(table('CLASSES')).every(c=>c.hp>0&&c.spd>0)&&/p:\{x:0,y:0,hp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,mhp:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.hp,spd:\(CLASSES\[curCls\]\|\|CLASSES\[CLS0\]\)\.spd,/.test(src)&&/Class starting health/.test(docs['REFERENCE.md'])&&/Class starting speed/.test(docs['REFERENCE.md']));
 check('Charged Shot: the bolt is drawn as wide as it hits (hit radius 21, drawn 1.5 times across)',/CHW=21;/.test(src)&&/if\(b\.k==='chs'\)\{ctx\.save\(\);ctx\.translate\(b\.x,b\.y\);ctx\.rotate\(Math\.atan2\(b\.vy,b\.vx\)\);ctx\.scale\(1,1\.5\);/.test(src)&&/within \*\*21 px\*\*/.test(docs['SPELLS.md']));
@@ -426,7 +474,7 @@ check('Charged Shot is green and the shield ring sits outside its charge ring',/
 check('every spell has a fork',Object.keys(SP).every(k=>BR[k]),
  Object.keys(SP).filter(k=>!BR[k]).join(',')||'all');
 // The prose count drifted from the code once before, through a passing audit.
-check('docs say all sixteen fork',/[Aa]ll sixteen fork/.test(all)&&!/[Aa]ll fifteen fork/.test(all)&&!/[Aa]ll fourteen fork/.test(all)&&!/[Aa]ll eleven fork/.test(all)
+check('docs say all twenty-three fork',/[Aa]ll twenty-three fork/.test(all)&&!/[Aa]ll sixteen fork/.test(all)&&!/[Aa]ll fifteen fork/.test(all)&&!/[Aa]ll fourteen fork/.test(all)&&!/[Aa]ll eleven fork/.test(all)
  &&!/[Ss]even of the sixteen fork/.test(all)&&!/[Ee]ight of the sixteen fork/.test(all));
 check('M mutes on the title screen',/else if\(e\.code==='KeyM'\)toggleMute\(\)/.test(src));
 check('Quillback has its own spawn budget, not tier weight',
@@ -514,7 +562,7 @@ check('the caps are derived, not typed',
  /armor:Math\.round\(ARMCAP\/ARMPR\)/.test(src)&&/cdr:Math\.ceil\(Math\.log\(CDRF\)\/Math\.log\(CDRB\)\)/.test(src));
 check('Armor caps at rank 12',Math.round(.6/.05)===12);
 check('Quick Cast caps at rank 12',Math.ceil(Math.log(CDRF)/Math.log(CDRB))===12);
-check('the ceilings are documented',/Regeneration at rank 5, Marked for Death at rank 5, Armor at rank 12, Quick Cast at rank 12/.test(docs['SPELLS.md']));
+check('the ceilings are documented',/Regeneration at rank 5, Marked for Death at rank 5, Radiant Ward at rank 5, Armor at rank 12, Quick Cast at rank 12/.test(docs['SPELLS.md']));
 // Bramblewrath. The boss is the win condition, so the things that could
 // silently undo it are each checked rather than trusted.
 const BT=num(/BOSST=(\d+)/),BE=num(/BOSSENR=(\d+)/),BE2=num(/BOSSENR2=(\d+)/),BH=num(/BOSSHP=(\d+)/);

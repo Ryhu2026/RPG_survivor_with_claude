@@ -1876,3 +1876,31 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **Why.** A melee class only works if staying close is rewarded and survivable; each choice above serves that. The aura keeps him in the crowd, Radiance and the panic buttons keep him alive in it, and the slower speed gives the enemies that outrun him a real cost to charge.
 
 **Not decided, and recorded in [IDEAS.md](IDEAS.md#the-paladin).** How Consecration's damage reduction works once it follows him (proposed: per foe inside), whether the caster-worded shared passives are reworded, and the numbers, none of which has been measured. Nothing in the game changed; the audit and the mutation test are unaffected.
+
+## D123: The Paladin is playable
+
+**What was asked.** Build the concept agreed in D122 into the game on the test branch, so it can be played.
+
+**Two questions settled first, by the designer.**
+- **Consecration's damage reduction is per foe inside**, 3% each up to 30%. Once the aura follows him, a flat reduction "while inside it" would always be on; per foe it pays only in a crowd, which is where the class should stand.
+- **The ward exists from the start**: it can hold 10% of max health with no passive, and each rank of Radiant Ward adds 10% (to 60%). Read literally, D122 gave him no ward until he took the passive, which would have hidden the class's signature mechanic behind a pick.
+
+**What was built.** A third playable class, `paladin`: 140 health, speed 150, drawn in ivory plate with a crimson cape, sword and sun shield (the concept figure, with a sword pose for swings and the arms-raised pose for Greet the Dawn). The damage spells Consecration, Oathblade, Aegis Hurl and Divine Smite, three actives on the keys the other classes use (Charge on Shift, Benediction on Space, Greet the Dawn on R), the passive Radiant Ward, two paths each, and Radiance in `playerHit`: after Armor and his damage reduction, the ward takes damage before health and before Crystal Edge. The run statistics gain *Turned by Consecration and the Dawn* and *Absorbed by the ward*; the HUD shows the ward beside health. The Start Game panel was made taller (520 to 600 px at most), because a fourth class row pushed the Ranger's two-line description onto its "Spells of its own" line.
+
+**How the first numbers were set.** On the single-target dummy (Hard, rank 1 / rank 5 damage per second, no passives), against the spells each one stands in for:
+
+| Paladin | r1 | r5 | Compared with | r1 | r5 |
+|---|---|---|---|---|---|
+| Consecration (at 60 px) | 15 | 34 | Thorn Wreath | 16 | 51 |
+| Oathblade | 24 | 53 | Frost Cone | 20 | 39 |
+| Divine Smite (after the trim below) | 20 | 39 | Arcane Missile | 17 | 41 |
+| Aegis Hurl (one foe, so one strike a throw) | 13 | 29 | — | | |
+
+The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and was cut to `32 + 9L`. Dawnsplitter at ×4 measured 103 against Oathblade's 53, double the spell for a fork, and was cut to ×3. Consecration and Oathblade are allowed to sit level with or above their Elementalist counterparts on one target because both hit everything in reach and only work in melee. Aegis Hurl's single-target figure understates it: in a crowd it strikes 3 to 8 foes a throw.
+
+**What was checked.** Scripted fights from minute 5 on Hard with every spell at rank 5, once with each set of paths, with and without god mode, and once with rank 1 of everything: no page errors, every damage source and heal credited under its own name, the ward filling to its cap (129 of 215 health at Radiant Ward 5), and the shield returning. Rendered screenshots of the class screen, a fight with Consecration, the ward and a thrown shield, Greet the Dawn's stance and growing ring, and Divine Smite's column.
+
+**A rule knowingly set aside.** D5 says nothing may outrun a moving player. The Paladin's 150 is below `SPDCAP` 158, so the fastest foes can catch him. The designer chose this in D122: speed bonuses exist, and a tank that cannot be caught is not a tank. The cap itself is unchanged.
+
+**Not measured.** No bot plays him: the headless bot kites, the opposite of how he is meant to play, so nothing here says how long a Paladin lives or how he compares with the other classes. Every number in his kit is a first guess to be corrected in play. What remains is in [IDEAS.md](IDEAS.md#the-paladin-what-is-left).
+

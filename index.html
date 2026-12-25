@@ -108,7 +108,7 @@ const DIFFS=[{k:'easy',n:'Easy',c:'#7dff8a',sc:1,d:'Softer foes: 80% health and 
 {k:'imp',n:'Impossible',c:'#ff5f7a',sc:3,d:'Thicker, faster, and even less forgiving of a hit',m:{hp:1.35,spd:1.08,dmg:1.35,spawn:1.35,xp:1,iv:.75,elite:.8,wspent:.8,arch:6,as:1.15,ad:.85}}];
 const DF=()=>DIFFS[diff].m;
 // Rebindable actives. Shield needs no key — it blocks on its own.
-const BINDS=[['blink','Blink / Retreat','💨'],['mirror','Mirror Image / Charged Shot','👥'],['rapid','Rapid Fire','🌠'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️'],['potion','Potion','🧪']];
+const BINDS=[['blink','Blink / Retreat / Charge','💨'],['mirror','Mirror Image / Charged Shot / Benediction','👥'],['rapid','Rapid Fire / Greet the Dawn','🌠'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️'],['potion','Potion','🧪']];
 const CHG={harvest:'hv',evisc:'ev'};   // artifact -> charge counter on the player
 const RESERVED={KeyM:1,KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Digit1:1,Digit2:1,Digit3:1,Digit4:1,KeyP:1,Escape:1,Enter:1,Backspace:1,Tab:1};
 let KB={blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',harvest:'KeyE',evisc:'KeyQ',potion:'KeyF'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null,restartBtn=null,retireBtn=null;
@@ -219,7 +219,7 @@ const sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const 
 {const used=new Set(Object.keys(KB).filter(k=>k!=='potion').map(k=>KB[k]));if(used.has(KB.potion))KB.potion=['KeyF','KeyG','KeyH','KeyV','KeyC','KeyX','KeyZ'].find(c=>!used.has(c))}
 function rs(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',rs);
-const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Walk',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'},volley:{n:'Volley',ev:'Iron Hail',c:'#7DD96A',ic:'🏹'},retreat:{n:'Retreat',ev:'Lightstep',c:'#D9B36A',ic:'🥾'},rain:{n:'Arrow Rain',ev:'Arrow Storm',c:'#E07B39',ic:'🌧️'},rapid:{n:'Rapid Fire',ev:'Storm of Steel',c:'#D1495B',ic:'🌠'},trap:{n:'Spikes',ev:'Caltrops',c:'#36454F',ic:'🪡'},dagger:{n:'Cloak and Dagger',ev:'Dance of Blades',c:'#B8C4D6',ic:'🔪'},charge:{n:'Charged Shot',ev:'Dead Shot',c:'#50C878',ic:'🎯'}};
+const SP={fire:{n:'Fireball',ev:'Meteor Rain',c:'#9B111E',ic:'🔥'},ice:{n:'Frost Cone',ev:'Blizzard',c:'#1668D8',ic:'❄️'},bolt:{n:'Chain Lightning',ev:'Thunderstorm',c:'#6FA8FF',ic:'⚡'},leaf:{n:'Thorn Wreath',ev:'Verdant Storm',c:'#7dff8a',ic:'🍃'},shield:{n:'Arcane Shield',ev:'Aegis Nova',c:'#FFC24D',ic:'🛡️'},blink:{n:'Blink',ev:'Phase Walk',c:'#c9a3ff',ic:'💨'},mirror:{n:'Mirror Image',ev:'Twin Phantoms',c:'#ffb3f0',ic:'👥'},grav:{n:'Gravity Well',ev:'Singularity',c:'#8a5fd0',ic:'🌀'},missile:{n:'Arcane Missile',ev:'Barrage',c:'#2BD9C4',ic:'💫'},volley:{n:'Volley',ev:'Iron Hail',c:'#7DD96A',ic:'🏹'},retreat:{n:'Retreat',ev:'Lightstep',c:'#D9B36A',ic:'🥾'},rain:{n:'Arrow Rain',ev:'Arrow Storm',c:'#E07B39',ic:'🌧️'},rapid:{n:'Rapid Fire',ev:'Storm of Steel',c:'#D1495B',ic:'🌠'},trap:{n:'Spikes',ev:'Caltrops',c:'#36454F',ic:'🪡'},dagger:{n:'Cloak and Dagger',ev:'Dance of Blades',c:'#B8C4D6',ic:'🔪'},charge:{n:'Charged Shot',ev:'Dead Shot',c:'#50C878',ic:'🎯'},cons:{n:'Consecration',ev:'Consecration',c:'#FFD36E',ic:'🔆'},oath:{n:'Oathblade',ev:'Oathblade',c:'#F1ECE0',ic:'⚔️'},aegis:{n:'Aegis Hurl',ev:'Aegis Hurl',c:'#E5484D',ic:'🛡️'},smite:{n:'Divine Smite',ev:'Divine Smite',c:'#FFE9A8',ic:'🌟'},rush:{n:'Charge',ev:'Charge',c:'#C0262D',ic:'🐎'},bene:{n:'Benediction',ev:'Benediction',c:'#7DFFB0',ic:'🙏'},dawn:{n:'Greet the Dawn',ev:'Greet the Dawn',c:'#FFB347',ic:'🌅'}};
 // Keep every line short enough for two lines on an upgrade card, or it
 // collides with the hotkey badge. Full detail lives in SPELLS.md.
 const DESC={fire:['Explodes on impact','+1 fireball, bigger blast','More damage, bigger blast','+1 fireball, bigger blast','Meteors rain down on your foes'],
@@ -237,14 +237,25 @@ trap:['Throw down spikes','More damage','+2 spikes','More damage','More damage, 
 dagger:['Daggers strike the nearest foes','More damage','+1 dagger, more damage','More damage','+1 dagger, opens a path at rank 5'],
 charge:['Hold Space to charge a piercing shot','More damage','More damage','More damage','More damage, opens a path at rank 5'],
 retreat:['A quick step back, away from your cursor','Retreat farther','Retreat farther','Retreat farther','Retreat farther, opens a path at rank 5'],
-volley:['Fires a fan of bolts toward your cursor','More damage','+1 bolt, more damage','More damage','+1 bolt, opens a path at rank 5']};
+volley:['Fires a fan of bolts toward your cursor','More damage','+1 bolt, more damage','More damage','+1 bolt, opens a path at rank 5'],
+cons:['Holy ground follows you and burns foes in it','Wider, more damage','Wider, more damage','Wider, more damage','Opens a path at rank 5'],
+oath:['Your sword sweeps the nearest foes, healing you','More damage, longer reach','More damage, longer reach','More damage, longer reach','Opens a path at rank 5'],
+aegis:['Your shield bounces between foes and returns','More damage','+1 bounce, more damage','More damage','+1 bounce, opens a path at rank 5'],
+smite:['Holy light strikes the toughest foe nearby','More damage','More damage','More damage','Opens a path at rank 5'],
+rush:['Press Shift to charge into the fight','Charge farther, sooner','Charge farther, sooner','Charge farther, sooner','Opens a path at rank 5'],
+bene:['Press Space to heal; overflow becomes ward','Heals more, sooner','Heals more, sooner','Heals more, sooner','Opens a path at rank 5'],
+dawn:['Press R: raise your arms, then a burst of sunlight','Bigger burst, sooner','Bigger burst, sooner','Bigger burst, sooner','Opens a path at rank 5']};
 const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🧿'],
-mark:['Marked for Death','The first hit on a foe also deals 1% of its max health','📍']};
+mark:['Marked for Death','The first hit on a foe also deals 1% of its max health','📍'],
+radiant:['Radiant Ward','Your ward can hold 10% more of your max health','✨']};
 // Marked for Death (D113), the Ranger's passive: the first time a foe is damaged it takes MKP of its max health per rank on top, unless it is
 // the boss. Elite Slayer doubles it against elites (MKD), Decimate the Horde against every foe that is not one. The only passive with paths.
-const MKP=.01,MKD=2,MKC='#E04F5F',PSD={mark:L=>'The first hit on a foe also deals '+L+'% of its max health'+(L===5?', then choose a path':'')};
-const FKS=k=>SP[k]||{n:PS[k][0],c:MKC,ic:PS[k][2]};
-const RAR={volley:'c',rain:'c',dagger:'c',trap:'c',rapid:'r',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',mark:'u',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
+const MKP=.01,MKD=2,MKC='#E04F5F',PSD={mark:L=>'The first hit on a foe also deals '+L+'% of its max health'+(L===5?', then choose a path':''),
+radiant:L=>'Your ward can hold '+Math.round((WDB+WDP*L)*100)+'% of your max health'+(L===5?', then choose a path':'')};
+// A passive with paths has a colour of its own for its fork cards and its row in the statistics.
+const PSC={mark:MKC,radiant:'#FFD36E'};
+const FKS=k=>SP[k]||{n:PS[k][0],c:PSC[k]||MKC,ic:PS[k][2]};
+const RAR={cons:'c',oath:'c',aegis:'c',smite:'c',rush:'u',bene:'u',dawn:'r',radiant:'u',volley:'c',rain:'c',dagger:'c',trap:'c',rapid:'r',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',mark:'u',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare'],a:['#C8203C','Artifact']},RCH={r:.12,u:.35};
 // Artifact cards get a white-burgundy-red sweep rather than a flat border.
 function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);
@@ -261,17 +272,18 @@ for(const k in ART)RAR[k]='a';
 // Classes (D97). Every spell, passive and artifact carries a tag: a class id (only that class is offered it) or
 // 'shared' (every class is). Forks belong to the spell they fork from. The Elementalist is the
 // player character; a new class is a row in CLASSES, its own tagged upgrades, and a player whose p.cls is its id.
-// hp and spd are the class's starting health and speed (D116). Every class is 100 and 170 today; a row's own numbers are the tuning knob.
+// hp and spd are the class's starting health and speed (D116). The Paladin is the first to differ: tougher and slower (D123).
 const CLASSES={elementalist:{n:'Elementalist',ic:'\u{1F52E}',c:'#B38CFF',art:1,hp:100,spd:170,d:'The Elementalist, master of fire, frost, nature and lightning'},
 ranger:{n:'Ranger',ic:'\u{1F33F}',c:'#7DD96A',art:1,hp:100,spd:170,d:'A hunter of the deep wood. Bolts, arrows and blades: every spell is steel, and none of it is magic'},
+paladin:{n:'Paladin',ic:'\u2694\uFE0F',c:'#E5484D',art:1,hp:140,spd:150,d:'A sworn knight of the dawn. Slow and hard to kill, he fights in the thick of the crowd'},
 empty:{n:'Empty Class',ic:'\u2754',c:'#9AA3AD',hp:100,spd:170,d:'A placeholder with no spells of its own. It cannot be played yet.'}},CLS0='elementalist';
 // The class the next run is played as, chosen on the class screen (D98) and kept between visits. A class can be
 // played only if it has a damage spell of its own, because the first pick offers nothing else.
 let curCls=CLS0;try{const c=localStorage.getItem('arcaneClass');if(CLASSES[c])curCls=c}catch(e){}
 const setCls=id=>{curCls=id;try{localStorage.setItem('arcaneClass',id)}catch(e){}};
 const clsPlayable=c=>Object.keys(SP).some(k=>TAG.sp[k]===c&&DMGSP[k]);
-const TAG={sp:{volley:'ranger',retreat:'ranger',rain:'ranger',dagger:'ranger',trap:'ranger',rapid:'ranger',charge:'ranger',fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'elementalist'},
-ps:{dmg:'shared',spd:'shared',mag:'shared',cdr:'shared',hp:'shared',regen:'shared',armor:'shared',mark:'ranger'},
+const TAG={sp:{volley:'ranger',retreat:'ranger',rain:'ranger',dagger:'ranger',trap:'ranger',rapid:'ranger',charge:'ranger',cons:'paladin',oath:'paladin',aegis:'paladin',smite:'paladin',rush:'paladin',bene:'paladin',dawn:'paladin',fire:'elementalist',ice:'elementalist',bolt:'elementalist',leaf:'elementalist',grav:'elementalist',missile:'elementalist',mirror:'elementalist',shield:'shared',blink:'elementalist'},
+ps:{dmg:'shared',spd:'shared',mag:'shared',cdr:'shared',hp:'shared',regen:'shared',armor:'shared',mark:'ranger',radiant:'paladin'},
 ar:{harvest:'shared',evisc:'shared',heart:'shared',avarice:'shared',heart2:'shared',edge:'shared'}};
 const tagOk=(t,k,c)=>{const g=TAG[t][k];return g==='shared'||g===c};
 const canTake=(t,k)=>tagOk(t,k,G.p.cls);
@@ -693,7 +705,7 @@ const LNDMG=.8,LNLEN=800,LNW=14;
 // burst's peak reach and is NOT scaled with it, because the Quillback stands at 300 outside every aura.
 // LTH is the share of maximum health each thorn hit restores under Bramble Tithe.
 const LFR=1.3,LFP=207,LTH=.003;
-const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3,volley:1.6,rain:2.8,dagger:1.8,trap:1.8},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1,volley:1,rain:1,dagger:1,trap:1};
+const BASE={fire:1.4,ice:1.1,bolt:1.0,grav:4,missile:1.3,volley:1.6,rain:2.8,dagger:1.8,trap:1.8,oath:1.1,aegis:2.4,smite:2},DMGSP={fire:1,ice:1,bolt:1,leaf:1,missile:1,volley:1,rain:1,dagger:1,trap:1,cons:1,oath:1,aegis:1,smite:1};
 // Volley (D102), the Ranger's first spell: a fixed fan of crossbow bolts toward the cursor. VLN is the bolts per rank
 // (VLBR under Barrage), VLARC the whole fan, which does not widen with rank, VLPI how many foes an Impale bolt may hit
 // (the last one stops it). A bolt flies as far as an enemy arrow does (ARC.reach) and is stopped by scenery.
@@ -729,12 +741,20 @@ ice:[['slow','Permafrost','🧊','Foes caught in the cone are chilled to half sp
 ['ring','Blizzard','🌀','The cone widens into a full ring around you']],
 fire:[['meteor','Meteor Strike','🌠','Calls meteors down around your cursor'],
 ['burn','Immolation','🔥','Fireballs set foes alight, burning away their health']],
+cons:[['hallow','Hallowed Ground','🕊️','You regenerate for every foe in your holy ground'],['judged','Judged','⚖️','Foes in your holy ground take more damage from everything']],
+oath:[['sunwheel','Sunwheel','☀️','Every third swing is a full circle'],['dawnsplit','Dawnsplitter','🗡️','Every third swing is one heavy cut, harder on elites']],
+aegis:[['scatter','Scattering Aegis','💠','The shield bounces three more times'],['daze','Dazing Recall','💫','Every foe the shield strikes is stunned for a moment']],
+smite:[['merciless','Merciless Smite','🩸','Far more damage to a wounded foe'],['searing','Searing Smite','🔥','The light splashes onto the foes around its target']],
+rush:[['bulldoze','Bulldoze','🐂','Foes you shove aside are hurt'],['gallop','Zealous Gallop','🏇','A longer, stronger burst of speed afterwards']],
+bene:[['martyr','Martyr\'s Light','🕯️','Heals far more, then costs health over a few seconds'],['cleanse','Cleansing Fire','🔥','Also burns every foe around you']],
+dawn:[['zenith','Zenith','🌞','A wider, stronger burst'],['noon','Eternal Noon','⛪','Leaves a wide field of holy ground behind']],
+radiant:[['bastion','Bastion','🏰','Your ward never fades and is sturdier'],['retri','Retribution','⚡','Foes that strike your ward are struck back']],
 bolt:[['para','Overload','🎆','Strikes have a chance to root a foe in place'],
 ['storm','Thunderhead','🌩️','A cloud gathers over the thickest crowd and strikes it']]};
 // --- Glossary. Every power in the game, with anything not yet met kept
 // behind a lock, so the first sight of a card is still a discovery. ---
 const GLS=[['Damage spells',()=>Object.keys(DMGSP)],
-['Active abilities',()=>['shield','blink','retreat','charge','rapid','mirror','grav']],
+['Active abilities',()=>['shield','blink','retreat','charge','rapid','mirror','grav','rush','bene','dawn']],
 ['Passives',()=>Object.keys(PS)],
 ['Artifacts',()=>Object.keys(ART)]];
 const glName=k=>SP[k]?SP[k].n:PS[k]?PS[k][0]:ART[k][0];
@@ -810,8 +830,8 @@ ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='700 13px '+F;ctx.fillText(
 // --- Run details, and the developer panel. Both reuse the glossary's
 // clipped scrolling list and its Close button. ---
 const srcName=k=>SP[k]?SP[k].n:ART[k]?ART[k][0]:PS[k]?PS[k][0]:k;
-const srcCol=k=>SP[k]?SP[k].c:PS[k]?MKC:'#C8203C';
-const HLN={regen:'Regeneration',hp:'Vitality',heart:'Heart of the Grove',heart2:'Second Heart',tithe:'Bramble Tithe',potion:'Health Potion'};
+const srcCol=k=>SP[k]?SP[k].c:PS[k]?PSC[k]||MKC:'#C8203C';
+const HLN={oath:'Oathblade',cons:'Hallowed Ground',bene:'Benediction',dawn:'Greet the Dawn',regen:'Regeneration',hp:'Vitality',heart:'Heart of the Grove',heart2:'Second Heart',tithe:'Bramble Tithe',potion:'Health Potion'};
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 function statRow(lx,cy,lw,ly,lh,label,val,col,frac,sub){
 if(cy<ly+lh&&cy+26>ly){
@@ -911,6 +931,8 @@ cy+=10;cy=statHead(lx,cy,ly,lh,'Survival');
 cy=statRow(lx,cy,lw,ly,lh,'Damage taken',grp(Math.round(st.taken))+' over '+st.hits+' hits','#ff8da1',null);
 cy=statRow(lx,cy,lw,ly,lh,'Blocked by Arcane Shield',grp(Math.round(st.blkS))+' over '+st.blkN+' hits','#FFC24D',null);
 cy=statRow(lx,cy,lw,ly,lh,'Turned by Armor',grp(Math.round(st.blkA)),'#cfd6e2',null);
+if(G.p.cls==='paladin'){cy=statRow(lx,cy,lw,ly,lh,'Turned by Consecration and the Dawn',grp(Math.round(st.blkP)),'#FFD36E',null);
+ cy=statRow(lx,cy,lw,ly,lh,'Absorbed by the ward',grp(Math.round(st.ward))+' of '+grp(Math.round(st.wardG))+' gathered','#FFD36E',null)}
 cy+=10;cy=statHead(lx,cy,ly,lh,'Healing — '+grp(Math.round(hl))+' recovered');
 const hk=Object.keys(st.heal).sort((a,b)=>st.heal[b]-st.heal[a]);
 if(!hk.length)cy=statRow(lx,cy,lw,ly,lh,'Nothing recovered','0','#A6B58C',null);
@@ -1013,7 +1035,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();RAWC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:(CLASSES[curCls]||CLASSES[CLS0]).hp,mhp:(CLASSES[curCls]||CLASSES[CLS0]).hp,spd:(CLASSES[curCls]||CLASSES[CLS0]).spd,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rd:0,vsT:0,chg:0,ch:0,chT:0,chM:1,dgs:0,dgT:0,rf:null,rfT:0,rfM:1,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],rs:[],tp:[],boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,blkP:0,ward:0,wardG:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:(CLASSES[curCls]||CLASSES[CLS0]).hp,mhp:(CLASSES[curCls]||CLASSES[CLS0]).hp,spd:(CLASSES[curCls]||CLASSES[CLS0]).spd,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rd:0,vsT:0,chg:0,ch:0,chT:0,chM:1,dgs:0,dgT:0,rf:null,rfT:0,rfM:1,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,wd:0,wdG:0,csn:0,rs:0,rsT:0,rsM:1,gal:0,galM:0,bnT:0,bnM:1,mdot:0,mdq:0,dwT:0,dwM:1,dwc:0,swT:0,swA:0,obn:0,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],rs:[],tp:[],ag:[],hg:[],csT:0,boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -1133,11 +1155,14 @@ function playerHit(hd,src,dot){const p=G.p;p.rgT=3;
 if(p.god){if(!dot)p.inv=IFRAME;return 0}
 const hp0=p.hp,sh0=p.sh;
 if(p.sh&&!dot){p.sh=0;p.shT=p.sp.shield?35-5*p.sp.shield:0;G.st.blkS+=hd;G.st.blkN++;burst(p.x,p.y,'#FFC24D',18,240);if(p.sp.shield>=5)shieldBreak()}
-else{let tk=Math.max(1,hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR)));
+else{const ta=hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR));let tk=Math.max(1,ta*pdm());G.st.blkP+=Math.max(0,ta-tk);
+// The Paladin's ward (D123) takes what Armor and his damage reduction leave, before health and before Crystal Edge.
+if(p.wd>0){const f=HF('radiant','bastion')?BSM:1,ab=Math.min(tk,p.wd/f);p.wd-=ab*f;tk-=ab;G.st.ward+=ab;
+ if(ab>0&&!dot&&HF('radiant','retri'))retribution();if(tk<=0){if(!dot)p.inv=IFRAME*DF().iv;return 0}}
 // Crystal Edge: whatever gets past the shield takes everything. Armor
 // cannot soften it, which is the price of the damage.
 if(p.glass){tk=p.hp;burst(p.x,p.y,'#9ef1ff',16,260)}
-G.st.taken+=tk;G.st.blkA+=Math.max(0,hd-tk);if(!dot)G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}
+G.st.taken+=tk;G.st.blkA+=Math.max(0,hd-ta);if(!dot)G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}
 if(!dot)p.inv=IFRAME*DF().iv;
 // The last hits taken, for the run export: when, by what, raw, taken, shield, hp left.
 if(dot!==2){G.hl.push([+G.t.toFixed(1),src||'?',Math.round(hd),Math.round(hp0-p.hp),sh0?1:0,Math.round(p.hp)]);if(G.hl.length>40)G.hl.shift()}
@@ -1183,6 +1208,7 @@ if(e.wd){e.fl=.05;return}
 // Hits pegged to the target's own health (the execute, the shield's burst, a burn tick) pass nc and never crit.
 const cr=!nc&&(fc||(G.cs.crit&&Math.random()<CRITC));if(cr)d*=CRITM;
 if(AFH(e,'iron'))d*=.75;
+if(e.jd>G.t)d*=JDM;
 if(AFH(e,'regen'))e.rg=1.5;
 // Count damage applied, not damage dealt: overkill would flatter the spells
 // that tick many small hits, which is exactly what we are trying to measure.
@@ -1249,6 +1275,226 @@ const CHT=1.3,CHTQ=.9,CHPW=.2,CHPL=.1,CHD0=120,CHD1=50,CHMIN=.12,CHR0=260,CHR1=1
 const RFN0=36,RFN1=4,RFD0=35,RFD1=5,RFT=2,RFC0=42,RFC1=3,RFSL=.65,RFSP=520,RFJ=5*Math.PI/180,DBN=2,DBF=.7,DBR=160,RFHN=2,RFHF=.75;
 const TPN=[4,4,6,6,6],TPD=[14,19,21,25,28],TPR0=30,TPR1=[115,115,150,150,150],TPL=5,TPA=.15,TPT=.75,TPW=10,TPBP=.025,TPBD=3,TPBT=.5,TPSL=1;
 const RTD0=100,RTD1=50,RTCD=3,RTI=.3,RTDS=.15,RTVAN=.5,RTSD=15,RTST=.4,RTSP=24,RTSR=20,RTSL=3;
+// The Paladin (D123), the melee class. Every number here is a first guess, set against the other classes on the dummy, not tuned in play.
+// Radiance: healing from his own abilities that would pass full health becomes a ward, up to WDB of max health and WDP more per rank of
+// Radiant Ward. The ward takes damage before health, after Armor and his damage reduction. It starts to fade WDH s after it last grew,
+// by WDF of max health per second. Bastion: it never fades, and damage costs it only BSM. Retribution: a hit it absorbs strikes every foe
+// within RBR px for RBD.
+const WDB=.1,WDP=.1,WDH=4,WDF=.03,BSM=.75,RBR=110,RBD=30;
+// Consecration: an aura of CSR0+CSR1*rank px that follows him and hurts every foe inside for CSD0+CSD1*rank every CST s (faster with
+// Quick Cast). He takes CSDR less damage per foe inside it, to at most CSDC. Hallowed Ground heals HGH per foe hurt by a tick, counting at
+// most HGN; Judged makes a foe it touches take JDM times the damage from everything for JDT s.
+const CSR0=95,CSR1=6,CST=.5,CSD0=5,CSD1=2.5,CSDR=.03,CSDC=.3,HGH=.25,HGN=8,JDM=1.2,JDT=.6;
+// Oathblade: a sweep of OBA either side of the nearest foe within OBR0+OBR1*rank px, for OBD0+OBD1*rank to every foe in the arc; it heals
+// OBH per foe struck, counting at most OBHN. Every third swing: Sunwheel turns it into a full circle SWM times as far; Dawnsplitter turns it
+// into one cut on the nearest foe for DSM times the damage, DSE times more against an elite.
+const OBA=.95,OBR0=88,OBR1=6,OBD0=20,OBD1=6,OBH=.5,OBHN=6,SWM=1.2,DSM=3,DSE=1.5;
+// Aegis Hurl: the shield flies at AGV px/s to the nearest foe within AGR px, then to the nearest unstruck foe within AGB px, striking AGN[rank]
+// foes in all for AGD0+AGD1*rank each, and comes back. Scattering Aegis strikes AGX more; Dazing Recall stuns each for AGZ s.
+const AGN=[3,3,4,4,5],AGD0=22,AGD1=7,AGV=560,AGR=420,AGB=230,AGX=3,AGZ=.6;
+// Divine Smite: the foe with the most health within SMR px takes SMD0+SMD1*rank. Merciless Smite: SMM times as much to a foe under half
+// health. Searing Smite: SMS of the damage to every other foe within SMSR px of it.
+const SMD0=32,SMD1=9,SMR=480,SMM=1.6,SMS=.5,SMSR=80;
+// Charge (Shift): a dash of RSD0+RSD1*rank px toward the cursor over RSDS s, safe while it lasts. Every foe within RSW px of his path is
+// shoved aside (RSK s of knockback; not the boss, not an Ironhide elite). The cooldown is RSC0-RSC1*rank s. Afterwards he is RSB faster for
+// RSBT s. Bulldoze: each foe shoved takes BDD. Zealous Gallop: ZGB faster for ZGT s instead.
+const RSD0=150,RSD1=25,RSDS=.22,RSW=26,RSK=.3,RSC0=7,RSC1=.5,RSB=.2,RSBT=1,BDD=40,ZGB=.4,ZGT=3;
+// Benediction (Space): heals BNH0+BNH1*rank at once; the cooldown is BNC0-BNC1*rank s. Martyr's Light: heals BNM times as much, then costs
+// BNMC of what it healed over BNMT s, never below 1 health. Cleansing Fire: every foe within CFR px takes CFD0+CFD1*rank.
+const BNH0=30,BNH1=10,BNC0=40,BNC1=2,BNM=1.6,BNMC=.3,BNMT=5,CFR=150,CFD0=40,CFD1=10;
+// Greet the Dawn (R): he stands with his arms raised for DWT s, unable to move, taking DWDR less damage, then sunlight strikes every foe
+// within DWR0+DWR1*rank px for DWD0+DWD1*rank and heals him DWH per foe struck, counting at most DWHN. The cooldown is DWC0-DWC1*rank s and
+// starts when it is pressed. Zenith: ZNR times as wide, ZND times the damage. Eternal Noon: a field of ENR px stays for ENT s where he
+// stood, hurting every foe inside for END0+END1*rank every ENT2 s.
+const DWT=2.5,DWDR=.5,DWR0=210,DWR1=10,DWD0=80,DWD1=25,DWH=3,DWHN=20,DWC0=45,DWC1=3,ZNR=1.35,ZND=1.5,ENR=170,ENT=6,ENT2=.5,END0=8,END1=2;
+const cdf=()=>Math.max(CDRF,Math.pow(CDRB,G.p.cdr));
+const wardCap=()=>G.p.mhp*(WDB+WDP*(G.p.ps.radiant||0));
+// What reaches him after Armor: Consecration's share per foe inside, and Greet the Dawn's while he stands.
+const pdm=()=>{const p=G.p;return(1-Math.min(CSDC,CSDR*p.csn))*(p.dwc>0?1-DWDR:1)};
+// Healing from the Paladin's own abilities. Whatever would pass full health becomes ward (Radiance).
+function pheal(h,src){const p=G.p;if(h<=0)return;const up=Math.min(h,Math.max(0,p.mhp-p.hp));
+if(up>0){p.hp+=up;G.st.heal[src]=(G.st.heal[src]||0)+up}
+const g=Math.min(h-up,wardCap()-p.wd);if(g>0){p.wd+=g;p.wdG=0;G.st.wardG+=g}}
+function retribution(){const p=G.p;for(const e of G.en.slice()){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<(RBR+e.r)**2)hurt(e,RBD*p.dmg,'#FFD36E','radiant')}
+G.fx.push({k:'ring',x:p.x,y:p.y,r:RBR,l:.3,m:.3,c:'#FFD36E'})}
+function oathSwing(L){const p=G.p,ev=L>=5,third=ev&&(p.obn+1)%3===0,full=third&&HF('oath','sunwheel'),heavy=third&&HF('oath','dawnsplit'),
+R=(OBR0+OBR1*L)*(full?SWM:1),t=nearest(p.x,p.y,R+24);if(!t)return false;p.obn++;
+const a=Math.atan2(t.y-p.y,t.x-p.x),D=(OBD0+OBD1*L)*p.dmg;p.swT=.22;p.swA=a;if(Math.abs(Math.cos(a))>.2)p.face=Math.cos(a)>0?1:-1;
+if(heavy){hurt(t,D*DSM*(t.el?DSE:1),'#F1ECE0','oath');pheal(OBH,'oath');burst(t.x,t.y,'#FFF6D0',10,200);
+ G.fx.push({k:'swing',x:p.x,y:p.y,a,half:.4,r:R,l:.26,m:.26,hv:1,tx:t.x,ty:t.y});return}
+let n=0;for(const e of G.en.slice()){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy);if(d>R+e.r)continue;
+ if(!full&&d>e.r){const da=Math.abs(((Math.atan2(dy,dx)-a+Math.PI*3)%TAU)-Math.PI);if(da>OBA)continue}
+ hurt(e,D,'#F1ECE0','oath');n++}
+pheal(OBH*Math.min(n,OBHN),'oath');G.fx.push({k:'swing',x:p.x,y:p.y,a,half:full?Math.PI:OBA,r:R,l:.2,m:.2})}
+function aegisThrow(L){const p=G.p,t=nearest(p.x,p.y,AGR);if(!t)return false;const ev=L>=5;
+G.ag.push({x:p.x,y:p.y,t,h:new Set(),left:AGN[L-1]+(ev&&HF('aegis','scatter')?AGX:0),d:(AGD0+AGD1*L)*p.dmg,dz:ev&&HF('aegis','daze'),ret:0,life:5,a:0})}
+function aegisStep(dt){const p=G.p;
+for(const g of G.ag){g.life-=dt;g.a+=dt*14;if(g.life<=0){g.done=1;continue}
+ if(!g.ret&&(!g.t||g.t.dead)){g.t=nearest(g.x,g.y,AGB,g.h);if(!g.t)g.ret=1}
+ const tx=g.ret?p.x:g.t.x,ty=g.ret?p.y:g.t.y,dx=tx-g.x,dy=ty-g.y,d=Math.hypot(dx,dy)||1,st=Math.min(d,AGV*dt);g.x+=dx/d*st;g.y+=dy/d*st;
+ if(g.ret){if(d<18)g.done=1;continue}
+ if(d<g.t.r+10){const e=g.t;g.h.add(e);hurt(e,g.d,'#E5484D','aegis');burst(e.x,e.y,'#F1ECE0',6,140);
+  if(g.dz&&!e.dead&&!e.boss&&!AFH(e,'iron'))e.pz=Math.max(e.pz,AGZ);
+  if(--g.left<=0)g.ret=1;else{g.t=nearest(g.x,g.y,AGB,g.h);if(!g.t)g.ret=1}}}
+G.ag=G.ag.filter(g=>!g.done)}
+function smiteCast(L){const p=G.p;let t=null,bh=-1;for(const e of G.en){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<SMR*SMR&&e.hp>bh){bh=e.hp;t=e}}
+if(!t)return false;const ev=L>=5,sr=ev&&HF('smite','searing');let D=(SMD0+SMD1*L)*p.dmg;if(ev&&HF('smite','merciless')&&t.hp<t.mhp*.5)D*=SMM;
+const x=t.x,y=t.y;hurt(t,D,'#FFE9A8','smite');
+if(sr)for(const e of G.en.slice()){if(e===t||e.dead)continue;if((e.x-x)**2+(e.y-y)**2<(SMSR+e.r)**2)hurt(e,D*SMS,'#FFB347','smite')}
+G.fx.push({k:'smite',x,y,r:sr?SMSR:26,l:.35,m:.35});burst(x,y,'#FFE9A8',8,160)}
+function rush(){const p=G.p,L=p.sp.rush;if(!L||p.rsT>0||p.rs||p.dwc>0)return;p.rsM=(RSC0-RSC1*L)*cdf();p.rsT=p.rsM;
+const a=aim(),d=RSD0+RSD1*L;p.rs={dx:Math.cos(a),dy:Math.sin(a),left:d,v:d/RSDS,h:new Set(),bd:L>=5&&HF('rush','bulldoze')};
+if(Math.abs(Math.cos(a))>.2)p.face=Math.cos(a)>0?1:-1;p.inv=Math.max(p.inv,RSDS+.15);burst(p.x,p.y,'#E5484D',14,200)}
+function rushStep(dt){const p=G.p,r=p.rs,L=p.sp.rush||1,st=Math.min(r.left,r.v*dt),n=Math.max(1,Math.ceil(st/8)),h=st/n;let blocked=false;
+for(let i=0;i<n&&!blocked;i++){p.x+=r.dx*h;p.y+=r.dy*h;if(collide(p,12))blocked=true;
+ for(const e of G.en){if(e.dead||r.h.has(e))continue;const ex=e.x-p.x,ey=e.y-p.y;if(ex*ex+ey*ey>(e.r+RSW)**2)continue;r.h.add(e);
+  if(!e.boss&&!AFH(e,'iron')){const sd=(r.dx*ey-r.dy*ex)>=0?1:-1;e.kx=-r.dy*sd;e.ky=r.dx*sd;e.kt=RSK}
+  if(r.bd)hurt(e,BDD*p.dmg,'#C0262D','rush')}}
+burst(p.x,p.y,'#F1ECE0',2,80);r.left-=st;
+if(r.left<=.01||blocked){p.rs=0;const zg=L>=5&&HF('rush','gallop');p.gal=zg?ZGT:RSBT;p.galM=zg?ZGB:RSB;
+ G.fx.push({k:'ring',x:p.x,y:p.y,r:44,l:.3,m:.3,c:'#E5484D'})}}
+function bene(){const p=G.p,L=p.sp.bene;if(!L||p.bnT>0)return;p.bnM=(BNC0-BNC1*L)*cdf();p.bnT=p.bnM;
+const ev=L>=5,mt=ev&&HF('bene','martyr'),h=(BNH0+BNH1*L)*(mt?BNM:1);pheal(h,'bene');
+if(mt){p.mdot=BNMT;p.mdq=h*BNMC/BNMT}
+if(ev&&HF('bene','cleanse')){for(const e of G.en.slice()){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<(CFR+e.r)**2)hurt(e,(CFD0+CFD1*L)*p.dmg,'#FF8A3D','bene')}
+ G.fx.push({k:'ring',x:p.x,y:p.y,r:CFR,l:.4,m:.4,c:'#FF8A3D'})}
+burst(p.x,p.y,'#7DFFB0',18,200);G.fx.push({k:'ring',x:p.x,y:p.y,r:60,l:.45,m:.45,c:'#7DFFB0'})}
+function dawnStart(){const p=G.p,L=p.sp.dawn;if(!L||p.dwc>0||p.dwT>0||p.rs)return;p.dwc=DWT;p.dwM=(DWC0-DWC1*L)*cdf();p.dwT=p.dwM}
+function dawnBurst(){const p=G.p,L=p.sp.dawn||1,ev=L>=5,zn=ev&&HF('dawn','zenith'),R=(DWR0+DWR1*L)*(zn?ZNR:1),D=(DWD0+DWD1*L)*p.dmg*(zn?ZND:1);let n=0;
+for(const e of G.en.slice()){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){hurt(e,D,'#FFB347','dawn');n++}}
+pheal(DWH*Math.min(n,DWHN),'dawn');
+if(ev&&HF('dawn','noon'))G.hg.push({x:p.x,y:p.y,r:ENR,t:ENT,m:ENT,nx:0,d:(END0+END1*L)*p.dmg});
+for(let i=0;i<3;i++)G.fx.push({k:'ring',x:p.x,y:p.y,r:R*(.5+i*.25),l:.4+i*.08,m:.4+i*.08,c:'#FFD36E'});burst(p.x,p.y,'#FFE9A8',30,R*1.6)}
+// Everything the Paladin keeps running, once a frame and only for him.
+function palTick(dt){const p=G.p;
+p.rsT-=dt;p.bnT-=dt;p.dwT-=dt;p.swT-=dt;if(p.gal>0)p.gal-=dt;G.csP=Math.max(0,(G.csP||0)-dt);
+if(p.rs)rushStep(dt);
+if(p.dwc>0){p.dwc-=dt;if(p.dwc<=0){p.dwc=0;dawnBurst()}}
+if(p.mdot>0){const s=Math.min(dt,p.mdot);p.mdot-=dt;const c=Math.min(p.mdq*s,Math.max(0,p.hp-1));p.hp-=c;G.st.taken+=c}
+const CL=p.sp.cons;
+if(CL){const R=CSR0+CSR1*CL;let n=0;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2)n++;p.csn=n;G.csT-=dt;
+ if(G.csT<=0){G.csT=CST*cdf();G.csP=.25;const ev=CL>=5,jd=ev&&HF('cons','judged'),hw=ev&&HF('cons','hallow'),D=(CSD0+CSD1*CL)*p.dmg;let h=0;
+  for(const e of G.en.slice()){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){if(jd)e.jd=G.t+JDT;hurt(e,D,'#FFD36E','cons');h++}}
+  if(hw&&h)pheal(HGH*Math.min(h,HGN),'cons')}}
+else p.csn=0;
+for(const f of G.hg){f.t-=dt;f.nx-=dt;if(f.nx<=0){f.nx=ENT2;for(const e of G.en.slice()){if(e.dead)continue;if((e.x-f.x)**2+(e.y-f.y)**2<(f.r+e.r)**2)hurt(e,f.d,'#FFD36E','dawn')}}}
+G.hg=G.hg.filter(f=>f.t>0);
+aegisStep(dt);
+p.wdG+=dt;const cap=wardCap();if(p.wd>cap)p.wd=cap;
+if(p.wd>0&&p.wdG>WDH&&!HF('radiant','bastion'))p.wd=Math.max(0,p.wd-WDF*p.mhp*dt)}
+// --- Drawing ---
+function drawHoly(tm){const p=G.p;ctx.globalCompositeOperation='lighter';
+const ring=(x,y,r,a,pulse)=>{ctx.fillStyle='rgba(255,211,110,'+(.07*a+.06*pulse)+')';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();
+ ctx.strokeStyle='rgba(255,226,150,'+(.42*a+.3*pulse)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke();
+ ctx.strokeStyle='rgba(255,240,200,'+(.35*a)+')';ctx.lineWidth=1.6;ctx.lineCap='round';
+ for(let i=0;i<12;i++){const q=i*TAU/12+tm*.35;ctx.beginPath();ctx.moveTo(x+Math.cos(q)*(r-11),y+Math.sin(q)*(r-11));ctx.lineTo(x+Math.cos(q)*(r-4),y+Math.sin(q)*(r-4));ctx.stroke()}
+ ctx.lineCap='butt'};
+if(p.sp.cons)ring(p.x,p.y,CSR0+CSR1*p.sp.cons,1,(G.csP||0)*4);
+for(const f of G.hg)ring(f.x,f.y,f.r,Math.min(1,f.t/1),0);
+if(p.dwc>0){const L=p.sp.dawn||1,zn=L>=5&&HF('dawn','zenith'),R=(DWR0+DWR1*L)*(zn?ZNR:1),k=1-p.dwc/DWT;
+ ctx.strokeStyle='rgba(255,200,110,'+(.25+.45*k)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(p.x,p.y,R*k,0,TAU);ctx.stroke();
+ ctx.strokeStyle='rgba(255,200,110,.18)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,R,0,TAU);ctx.stroke()}
+ctx.globalCompositeOperation='source-over'}
+function drawAegis(tm){for(const g of G.ag){const cx=g.x,cy=g.y,r=8;
+ctx.globalCompositeOperation='lighter';gl(cx,cy,18,'#FFE08A',.35);ctx.globalCompositeOperation='source-over';
+ctx.fillStyle='#f1ece0';ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.fill();ctx.fillStyle='#c0262d';ctx.beginPath();ctx.arc(cx,cy,r*.72,0,TAU);ctx.fill();
+ctx.strokeStyle='#f1ece0';ctx.lineWidth=1.3;for(let i=0;i<4;i++){const a=g.a+i*Math.PI/4;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*.7,cy+Math.sin(a)*r*.7);ctx.lineTo(cx-Math.cos(a)*r*.7,cy-Math.sin(a)*r*.7);ctx.stroke()}
+ctx.fillStyle='#E8C97A';ctx.beginPath();ctx.arc(cx,cy,r*.22,0,TAU);ctx.fill()}}
+function palFx(f,k){ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+if(f.k==='swing'){if(f.hv){const dx=Math.cos(f.a+1.2),dy=Math.sin(f.a+1.2);
+  for(const[w,c]of[[12,'rgba(255,214,140,'],[4,'rgba(255,255,255,']]){ctx.strokeStyle=c+(k*.85)+')';ctx.lineWidth=w*k+1;ctx.beginPath();ctx.moveTo(f.tx-dx*34,f.ty-dy*34);ctx.lineTo(f.tx+dx*34,f.ty+dy*34);ctx.stroke()}}
+ else{const r=f.r*.82,a0=f.a-f.half,a1=f.a+f.half;
+  ctx.strokeStyle='rgba(255,236,180,'+(k*.55)+')';ctx.lineWidth=14*k+2;ctx.beginPath();ctx.arc(f.x,f.y,r,a0,a1);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,'+(k*.8)+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(f.x,f.y,r+5,a0+.1,a1-.1);ctx.stroke()}}
+else{for(const[w,c]of[[26,'rgba(255,200,110,'],[10,'rgba(255,236,180,'],[3.5,'rgba(255,255,255,']]){ctx.strokeStyle=c+(k*.8)+')';ctx.lineWidth=w*(.5+.5*k);ctx.beginPath();ctx.moveTo(f.x,f.y-260);ctx.lineTo(f.x,f.y);ctx.stroke()}
+ gl(f.x,f.y,f.r*1.6,'#FFE08A',.6*k);ctx.strokeStyle='rgba(255,226,150,'+k+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1.15-.5*k),0,TAU);ctx.stroke()}
+ctx.lineCap='butt';ctx.globalCompositeOperation='source-over'}
+function drawWard(t){const p=G.p,k=Math.min(1,p.wd/Math.max(1,wardCap())),pu=.8+.2*Math.sin(t*4);
+ctx.globalCompositeOperation='lighter';gl(p.x,p.y-4,48,'#FFD36E',.18+.22*k);ctx.globalCompositeOperation='source-over';
+ctx.strokeStyle='rgba(255,215,120,'+((.35+.5*k)*pu)+')';ctx.lineWidth=1.5+2.5*k;ctx.beginPath();ctx.ellipse(p.x,p.y-4,30,36,0,0,TAU);ctx.stroke()}
+// The Paladin's figure (D123): ivory plate, crimson cape and plume, sword and sun shield. Raises both arms for Greet the Dawn.
+function drawPaladinA(X,Y,f,t,pose){
+ const y=Y+Math.sin(t*3)*1.6,pu=.72+.28*Math.sin(t*2.6);
+ const W='#f1ece0',W2='#d8d1c2',W3='#aaa391',R='#c0262d',R2='#8e1a20',R3='#e5484d',D='#2a1416';
+ ctx.fillStyle='rgba(8,24,10,.34)';ctx.beginPath();ctx.ellipse(X,Y+24,18,5.4,0,0,TAU);ctx.fill();
+ if(pose==='dawn'){ // a column of light on the ground under him
+  ctx.globalCompositeOperation='lighter';ctx.fillStyle='rgba(255,226,150,.16)';ctx.beginPath();ctx.ellipse(X,Y+23,30,8,0,0,TAU);ctx.fill();
+  ctx.fillStyle='rgba(255,240,200,.10)';ctx.fillRect(X-11,y-72,22,94);ctx.globalCompositeOperation='source-over'}
+ // Cape: red, longer and heavier than the Ranger's cloak.
+ const sw=pose==='swing'?4:0;
+ ctx.fillStyle=R2;ctx.beginPath();ctx.moveTo(X-f*9,y-24);ctx.quadraticCurveTo(X-f*(30+sw),y-12,X-f*(24+sw),y+19);ctx.lineTo(X-f*12,y+14);ctx.quadraticCurveTo(X-f*17,y-6,X-f*7,y-13);ctx.fill();
+ ctx.fillStyle=R;ctx.beginPath();ctx.moveTo(X-f*9,y-24);ctx.quadraticCurveTo(X-f*23,y-15,X-f*19,y-1);ctx.quadraticCurveTo(X-f*14,y-10,X-f*7,y-14);ctx.fill();
+ // Legs: white greaves, dark sabatons.
+ ctx.fillStyle=W2;ctx.fillRect(X-8,y+9,6.4,12);ctx.fillRect(X+1.6,y+9,6.4,12);
+ ctx.fillStyle=W;ctx.fillRect(X-8,y+9,2.6,12);ctx.fillRect(X+1.6,y+9,2.6,12);
+ ctx.fillStyle='#4a3f3a';ctx.beginPath();ctx.ellipse(X-4.8,y+21.5,5.4,2.8,0,0,TAU);ctx.ellipse(X+4.8,y+21.5,5.4,2.8,0,0,TAU);ctx.fill();
+ // Breastplate, broad.
+ ctx.fillStyle=W2;ctx.beginPath();ctx.moveTo(X-11,y-14);ctx.lineTo(X+11,y-14);ctx.quadraticCurveTo(X+15,y-2,X+13,y+11);ctx.lineTo(X-13,y+11);ctx.quadraticCurveTo(X-15,y-2,X-11,y-14);ctx.fill();
+ ctx.fillStyle=W;ctx.beginPath();ctx.moveTo(X-8,y-14);ctx.lineTo(X+3,y-14);ctx.quadraticCurveTo(X+6,y-2,X+5,y+11);ctx.lineTo(X-9,y+11);ctx.quadraticCurveTo(X-12,y-2,X-8,y-14);ctx.fill();
+ // Red tabard hanging below the belt, with a hem.
+ ctx.fillStyle=R;ctx.beginPath();ctx.moveTo(X-7,y+4);ctx.lineTo(X+7,y+4);ctx.lineTo(X+8.6,y+15);ctx.lineTo(X,y+12.6);ctx.lineTo(X-8.6,y+15);ctx.fill();
+ ctx.fillStyle=R3;ctx.beginPath();ctx.moveTo(X-1,y+4);ctx.lineTo(X+7,y+4);ctx.lineTo(X+8.6,y+15);ctx.lineTo(X,y+12.6);ctx.fill();
+ // Belt.
+ ctx.fillStyle='#4a2326';ctx.fillRect(X-12,y+1,24,3.4);ctx.fillStyle='#E8C97A';ctx.fillRect(X-2,y+.4,4,4.6);
+ // Sun on the chest: a red disc with eight rays, pulsing softly.
+ const sx=X+f*.4,sy=y-5;
+ ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.22+.2*pu;ctx.fillStyle=R3;ctx.beginPath();ctx.arc(sx,sy,9,0,TAU);ctx.fill();ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+ ctx.strokeStyle=R;ctx.lineWidth=1.5;ctx.lineCap='round';
+ for(let i=0;i<8;i++){const a=i*Math.PI/4+.2;ctx.beginPath();ctx.moveTo(sx+Math.cos(a)*4.6,sy+Math.sin(a)*4.6);ctx.lineTo(sx+Math.cos(a)*7.4,sy+Math.sin(a)*7.4);ctx.stroke()}
+ ctx.lineCap='butt';ctx.fillStyle=R;ctx.beginPath();ctx.arc(sx,sy,3.6,0,TAU);ctx.fill();ctx.fillStyle='#FFE9A8';ctx.beginPath();ctx.arc(sx,sy,1.5,0,TAU);ctx.fill();
+ // Pauldrons.
+ [[-1],[1]].forEach(([s])=>{const px=X+s*12.5,py=y-13.5;
+  ctx.fillStyle=W3;ctx.beginPath();ctx.ellipse(px,py+1,7.4,5.6,s*.25,0,TAU);ctx.fill();
+  ctx.fillStyle=W;ctx.beginPath();ctx.ellipse(px,py,7.4,5.4,s*.25,0,TAU);ctx.fill();
+  ctx.fillStyle=R;ctx.beginPath();ctx.ellipse(px,py+3.6,6.4,1.7,s*.25,0,Math.PI);ctx.fill()});
+ // Arms and weapons by pose.
+ const arm=(x1,y1,x2,y2,w=5.4)=>{ctx.lineCap='round';ctx.strokeStyle=W3;ctx.lineWidth=w+1;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.strokeStyle=W2;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.fillStyle=R;ctx.beginPath();ctx.arc(x2,y2,w*.62,0,TAU);ctx.fill();ctx.lineCap='butt'};
+ const sword=(hx,hy,ang,len,glow)=>{ctx.save();ctx.translate(hx,hy);ctx.rotate(ang);
+  // grip and pommel, gold crossguard, long ivory blade with a bright edge
+  ctx.fillStyle='#4a3420';ctx.fillRect(-1.6,-3,3.2,10);ctx.fillStyle='#E8C97A';ctx.beginPath();ctx.arc(0,7.5,2.4,0,TAU);ctx.fill();
+  ctx.fillStyle='#E8C97A';ctx.fillRect(-7,-5.5,14,3.2);ctx.fillStyle=R;ctx.fillRect(-2,-5.5,4,3.2);
+  const bl=len+8;ctx.fillStyle='#cfd3d6';ctx.beginPath();ctx.moveTo(-3.4,-5.5);ctx.lineTo(-3.4,-bl);ctx.lineTo(0,-bl-7);ctx.lineTo(3.4,-bl);ctx.lineTo(3.4,-5.5);ctx.fill();
+  ctx.fillStyle='#fbfaf4';ctx.beginPath();ctx.moveTo(-3.4,-5.5);ctx.lineTo(-3.4,-bl);ctx.lineTo(0,-bl-7);ctx.lineTo(0,-5.5);ctx.fill();
+  ctx.fillStyle=R;ctx.fillRect(-.5,-bl+4,1,bl-12);
+  if(glow){ctx.globalCompositeOperation='lighter';gl(0,-bl*.6,22,'#FFE08A',.30+.16*pu);ctx.globalCompositeOperation='source-over'}
+  ctx.restore()};
+ const shield=(cx,cy,r)=>{ctx.fillStyle=W3;ctx.beginPath();ctx.arc(cx,cy+.8,r,0,TAU);ctx.fill();
+  ctx.fillStyle=W;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.fill();ctx.fillStyle=R;ctx.beginPath();ctx.arc(cx,cy,r*.74,0,TAU);ctx.fill();
+  ctx.fillStyle=R3;ctx.beginPath();ctx.arc(cx,cy,r*.74,Math.PI*.9,Math.PI*1.8);ctx.lineTo(cx,cy);ctx.fill();
+  ctx.strokeStyle=W;ctx.lineWidth=1.5;ctx.lineCap='round';for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*.34,cy+Math.sin(a)*r*.34);ctx.lineTo(cx+Math.cos(a)*r*.58,cy+Math.sin(a)*r*.58);ctx.stroke()}
+  ctx.lineCap='butt';ctx.fillStyle=W;ctx.beginPath();ctx.arc(cx,cy,r*.26,0,TAU);ctx.fill();ctx.fillStyle='#E8C97A';ctx.beginPath();ctx.arc(cx,cy,r*.1,0,TAU);ctx.fill()};
+ if(pose==='idle'){
+  sword(X-f*14,y-6,-f*.36,30,1);arm(X-f*11,y-12,X-f*14,y-5);
+  arm(X+f*12,y-12,X+f*15,y-3);shield(X+f*17,y-3,10.4)}
+ else if(pose==='swing'){
+  arm(X+f*10,y-12,X+f*20,y-6);sword(X+f*20,y-6,f*1.35,28,1);
+  arm(X-f*11,y-12,X-f*14,y-4);shield(X-f*15,y-3,9.6)}
+ else{ // dawn: both arms raised in a V, the sword planted beside him, the shield on his back
+  sword(X-f*26,Y+16,0,34,0);
+  arm(X-12,y-13,X-22,y-35);arm(X+12,y-13,X+22,y-35)}
+ // Helm: a closed great-helm with a dark visor and two lit eyes.
+ const hy=y-24,up=pose==='dawn'?-2.4:0;
+ ctx.fillStyle=W3;ctx.fillRect(X-8.4,y-20,16.8,6);
+ ctx.fillStyle=W2;ctx.beginPath();ctx.moveTo(X-9.6,hy+3);ctx.quadraticCurveTo(X-11,hy-15,X+f*1,hy-17);ctx.quadraticCurveTo(X+11,hy-15,X+9.6,hy+3);ctx.lineTo(X+7.4,hy+7);ctx.lineTo(X-7.4,hy+7);ctx.fill();
+ ctx.fillStyle=W;ctx.beginPath();ctx.moveTo(X-9.6,hy+3);ctx.quadraticCurveTo(X-11,hy-15,X+f*1,hy-17);ctx.quadraticCurveTo(X-1,hy-8,X-1,hy+7);ctx.lineTo(X-7.4,hy+7);ctx.fill();
+ ctx.fillStyle=R;ctx.fillRect(X-9.9,hy-6.6,19.8,2.6);       // red brow band
+ ctx.fillStyle=D;ctx.fillRect(X-7.4,hy-2,14.8,3.6);ctx.fillRect(X+f*1.2-1,hy-2,2,11); // visor slit and breath slit
+ ctx.fillStyle=W3;[3.6,5.6].forEach(o=>ctx.fillRect(X-f*4.6,hy+o,5,.9));
+ ctx.globalCompositeOperation='lighter';gl(X-f*3.2,hy-.2+up,7,'#FFD36E',.55*pu);gl(X+f*3.8,hy-.2+up,7,'#FFD36E',.55*pu);ctx.globalCompositeOperation='source-over';
+ ctx.fillStyle='#FFF0B0';ctx.beginPath();ctx.ellipse(X-f*3.2,hy-.2+up,1.4,1.1,0,0,TAU);ctx.ellipse(X+f*3.8,hy-.2+up,1.4,1.1,0,0,TAU);ctx.fill();
+ // Plume: a red crest sweeping back from the crown.
+ ctx.fillStyle=R2;ctx.beginPath();ctx.moveTo(X-f*1,hy-16.4);ctx.quadraticCurveTo(X-f*15,hy-23,X-f*17,hy-3);ctx.quadraticCurveTo(X-f*10,hy-12,X+f*2,hy-14.6);ctx.fill();
+ ctx.fillStyle=R;ctx.beginPath();ctx.moveTo(X-f*1,hy-16.4);ctx.quadraticCurveTo(X-f*12,hy-21,X-f*14,hy-9);ctx.quadraticCurveTo(X-f*8,hy-14.4,X+f*1,hy-14.2);ctx.fill();
+ ctx.fillStyle=R3;ctx.beginPath();ctx.moveTo(X-f*3,hy-17.4);ctx.quadraticCurveTo(X-f*10,hy-19.4,X-f*11.6,hy-13.4);ctx.quadraticCurveTo(X-f*7,hy-16.4,X-f*2,hy-15.6);ctx.fill();
+ if(pose==='dawn'){ // the sun, high above, with rays
+  const sy2=y-72,sx2=X;ctx.globalCompositeOperation='lighter';gl(sx2,sy2,44,'#FFE08A',.5);gl(sx2,sy2,20,'#FFFFFF',.7);
+  ctx.strokeStyle='rgba(255,232,160,.5)';ctx.lineWidth=2;ctx.lineCap='round';
+  for(let i=0;i<14;i++){const a=i*TAU/14+t*.25;ctx.beginPath();ctx.moveTo(sx2+Math.cos(a)*15,sy2+Math.sin(a)*15);ctx.lineTo(sx2+Math.cos(a)*(i%2?22:29),sy2+Math.sin(a)*(i%2?22:29));ctx.stroke()}
+  ctx.lineCap='butt';ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle='#FFF6D0';ctx.beginPath();ctx.arc(sx2,sy2,9,0,TAU);ctx.fill()}
+}
+function drawPaladin(p,t){drawPaladinA(p.x,p.y,p.face||1,t,p.dwc>0?'dawn':p.swT>0?'swing':'idle')}
+
 // Lance's beam (D91). Instant: every living foe whose centre lies within its own radius plus LNW of the segment
 // takes the damage once. Walking a copy of the list, because a kill can add foes (an elite Troll splits).
 function lanceBeam(x,y,q,d,src){const c='#2BD9C4',ca=Math.cos(q),sa=Math.sin(q);
@@ -1285,6 +1531,9 @@ G.fx.push({k:'dag',x:O.x,y:O.y,x2:t.x,y2:t.y,l:DGFX,m:DGFX});burst(t.x,t.y,'#dfe
 hurt(t,(DGD0+DGD1*L)*D,'#B8C4D6',SRC);
 if(!o){if(t.dead&&lt){const h=Math.min(p.mhp-p.hp,p.mhp*DGH);if(h>0){p.hp+=h;G.st.heal.dagger=(G.st.heal.dagger||0)+h}}
  if(ft){p.dgs=Math.min(DGC,p.dgs+DGS);p.dgT=DGT}}}}
+else if(k==='oath')return oathSwing(L);
+else if(k==='aegis')return aegisThrow(L);
+else if(k==='smite')return smiteCast(L);
 else if(k==='missile'){const n2=ev&&HF('missile','multi')?3:1,lance=ev&&HF('missile','pierce');
 const near=G.en.filter(e=>!e.dead&&(e.x-O.x)**2+(e.y-O.y)**2<640*640).sort((u,v)=>v.hp-u.hp);
 for(let i=0;i<n2;i++){const t=near[Math.min(i,near.length-1)]||null;
@@ -1307,9 +1556,10 @@ if(el&&ne.af&&G.cs.twin){const o=AFFK.filter(q=>q!==ne.af);ne.af2=o[Math.floor(M
 G.en.push(ne);return ne}
 function update(dt){const p=G.p;G.t+=dt;if(G.t>=G.nts)sample();
 const dx=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0),dy=(K.KeyS||K.ArrowDown?1:0)-(K.KeyW||K.ArrowUp?1:0);
-if(dx||dy){const m=Math.hypot(dx,dy),mm=(1+p.dgs)*(p.chg?CHSL:1)*(p.rf?RFSL:1);p.x+=dx/m*p.spd*mm*dt;p.y+=dy/m*p.spd*mm*dt;if(dx)p.face=dx;p.mv=Math.atan2(dy,dx)}collide(p,12);
+if((dx||dy)&&!p.dwc&&!p.rs){const m=Math.hypot(dx,dy),mm=(1+p.dgs)*(p.chg?CHSL:1)*(p.rf?RFSL:1)*(p.gal>0?1+p.galM:1);p.x+=dx/m*p.spd*mm*dt;p.y+=dy/m*p.spd*mm*dt;if(dx)p.face=dx;p.mv=Math.atan2(dy,dx)}collide(p,12);
 p.inv-=dt;p.shot+=dt;p.blT-=dt;if(p.rd)retreatStep(dt);if(p.vsT>0)p.vsT-=dt;
 p.chT-=dt;p.rfT-=dt;if(p.rf)rapidStep(dt);if(p.chg)p.ch=Math.min(p.ch+dt,chFull()+1);if(p.dgT>0){p.dgT-=dt;if(p.dgT<=0)p.dgs=0}if(p.sp.shield&&!p.sh){p.shT-=dt;if(p.shT<=0)p.sh=1}
+if(p.cls==='paladin')palTick(dt);
 p.rgT-=dt;if(p.ps.regen&&p.rgT<=0){const h=Math.min(p.mhp-p.hp,.2*p.ps.regen*dt);p.hp+=h;G.st.heal.regen=(G.st.heal.regen||0)+h}
 tickClones(dt);
 for(const c of G.cl){c.t-=dt;c.nx-=dt;
@@ -1323,7 +1573,7 @@ for(const e of G.en){const dx=g.x-e.x,dy=g.y-e.y,d=Math.hypot(dx,dy);
 if(d<g.r){e.gs=g.sl;e.gt=.12;if(g.pull&&d>8){const pf=d<g.r*.42?1:.16;e.x+=dx/d*g.pull*pf*dt;e.y+=dy/d*g.pull*pf*dt}
 if(tick)hurt(e,g.dmg,'#9b5bff',g.sr||'grav')}}}
 G.gw=G.gw.filter(g=>g.t>0);
-for(const k of['fire','bolt','grav','missile','volley','rain','dagger','trap']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;
+for(const k of['fire','bolt','grav','missile','volley','rain','dagger','trap','oath','aegis','smite']){const L=p.sp[k];if(!L)continue;G.ct[k]=(G.ct[k]||0)-dt;
 if(G.ct[k]<=0){if(cast(k,L)===false)continue;
  // Echo of the Caster: the image casts whatever you just cast, from where it
  // stands and at what is nearest to IT. It is you, until it dies.
@@ -1535,7 +1785,7 @@ function exShow(s){let o=document.getElementById('exo');if(o)o.remove();
 // The last rank of each passive that still changes anything. Derived, not
 // typed: Armor flattens once ARMCAP/ARMPR ranks are in, and Quick Cast once
 // CDRB^n reaches the CDRF floor. Offering either past that is a dead card.
-const PSMAX={mark:5,regen:5,armor:Math.round(ARMCAP/ARMPR),cdr:Math.ceil(Math.log(CDRF)/Math.log(CDRB))};
+const PSMAX={radiant:5,mark:5,regen:5,armor:Math.round(ARMCAP/ARMPR),cdr:Math.ceil(Math.log(CDRF)/Math.log(CDRB))};
 function offer(mode){const p=G.p,pool=[];
 if(mode==='art'){const a=Object.keys(ART).filter(k=>canTake('ar',k)).sort(()=>Math.random()-.5).slice(0,CHN());
 choices=a.map(k=>({t:'ar',k}));G.art=1;showChoices();return}
@@ -1553,7 +1803,7 @@ showChoices()}
 function applyPs(k){const p=G.p;p.ps[k]=(p.ps[k]||0)+1;
 ({dmg:()=>p.dmg*=1.2,spd:()=>p.spd*=1.08,mag:()=>p.mag+=.4,cdr:()=>p.cdr++,
 hp:()=>{p.mhp+=25;const h=Math.min(p.mhp-p.hp,25);p.hp+=h;G.st.heal.hp=(G.st.heal.hp||0)+h},
-regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}},armor:()=>{},mark:()=>{}})[k]()}
+regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}},armor:()=>{},mark:()=>{},radiant:()=>{}})[k]()}
 // The boon half of Twin Paths. A skill that already has one path can take its
 // other now; if none has, the token waits and the next path choice takes both.
 // Skills the bargain can still pay out on: a first path chosen, no second yet.
@@ -1674,9 +1924,9 @@ else if(S==='over'){if(['Space','Enter','KeyR'].includes(e.code)){S='title'}else
 else if(S==='level'){const i=+e.key-1;if(performance.now()>=lvOK&&i>=0&&i<choices.length)pick(i)}
 else if(S==='play'&&kmatch(e.code,KB.harvest))harvest();
 else if(S==='play'&&kmatch(e.code,KB.evisc))eviscerate();
-else if(S==='play'&&kmatch(e.code,KB.mirror)){mirror();chargeStart()}
-else if(S==='play'&&kmatch(e.code,KB.blink)){blink();retreat()}
-else if(S==='play'&&kmatch(e.code,KB.rapid))rapidStart();
+else if(S==='play'&&kmatch(e.code,KB.mirror)){mirror();chargeStart();bene()}
+else if(S==='play'&&kmatch(e.code,KB.blink)){blink();retreat();rush()}
+else if(S==='play'&&kmatch(e.code,KB.rapid)){rapidStart();dawnStart()}
 else if(S==='play'&&kmatch(e.code,KB.potion)&&!e.repeat)potionKey();
 else if((S==='play'||S==='pause')&&e.code==='KeyM')toggleMute();
 else if(S==='play'&&(e.code==='KeyP'||e.code==='Escape'))S='pause';
@@ -2008,7 +2258,7 @@ ctx.fillStyle='#4a3420';ctx.beginPath();ctx.arc(cx+f*3,cy+2.2,2,0,TAU);ctx.fill(
 // Purple robe, hood empty but for two lit eyes, cyan runes along the hem and
 // cuff, dark staff topped with a magenta crystal. Drawn as vector shapes so it
 // sits with the trees, rocks and foes rather than reading as pixel art.
-function drawChar(p,t){if(p.cls==='ranger')return drawRanger(p,t);
+function drawChar(p,t){if(p.cls==='ranger')return drawRanger(p,t);if(p.cls==='paladin')return drawPaladin(p,t);
 const f=p.face,X=p.x,y=p.y+Math.sin(t*3)*1.6,pu=.72+.28*Math.sin(t*2.6);
 ctx.fillStyle='rgba(8,24,10,.34)';ctx.beginPath();ctx.ellipse(X,p.y+24,16,5,0,0,TAU);ctx.fill();
 // Staff.
@@ -2097,7 +2347,7 @@ poly([[x+w,sy],[x,by],[x+tw*.2,ty]],P.l);
 poly([[x-tw,ty],[x+tw,ty],[x+tw*.55,sy],[x-tw*.55,sy]],P.l);
 poly([[x-tw,ty],[x,ty],[x-tw*.2,sy],[x-tw*.7,sy]],P.g)}
 function drawPlayer(){const p=G.p,t=performance.now()/1000;
-ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,p.glass?'#9ef1ff':p.cls==='ranger'?'#6bd86a':'#8a6bff',.45);
+ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,p.glass?'#9ef1ff':p.cls==='ranger'?'#6bd86a':p.cls==='paladin'?'#FFD36E':'#8a6bff',.45);
 ctx.globalCompositeOperation='source-over';
 if(p.asu>0){ctx.globalCompositeOperation='lighter';gl(p.x,p.y,92,'#FFD36E',.3+.1*Math.sin(t*8));
  for(let i=0;i<5;i++){const q=(t*.9+i*.2)%1;gl(p.x+Math.sin(t*2+i*2.1)*20,p.y+18-q*58,7,'#FFE9A8',(1-q)*.8)}
@@ -2107,6 +2357,7 @@ if(p.glass){ctx.strokeStyle='rgba(185,246,255,'+(.62+.3*Math.sin(t*3.2))+')';ctx
   ctx.beginPath();ctx.moveTo(p.x+Math.cos(a)*r1,p.y+Math.sin(a)*r1*.72);
   ctx.lineTo(p.x+Math.cos(a+.16)*r2,p.y+Math.sin(a+.16)*r2*.72);ctx.stroke()}}
 if(p.sh){const pr=SHR_R,pu=.75+.25*Math.sin(t*5);ctx.globalCompositeOperation='lighter';gl(p.x,p.y,pr*1.6,'#FFB43C',.26*pu);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=pu;ctx.strokeStyle='#FFD27A';ctx.lineWidth=4;ctx.beginPath();ctx.arc(p.x,p.y,pr,0,TAU);ctx.stroke();ctx.fillStyle='rgba(255,198,105,.13)';ctx.fill();ctx.strokeStyle='rgba(255,248,222,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(p.x,p.y,pr-5,0,TAU);ctx.stroke();ctx.globalAlpha=1}
+if(p.wd>0)drawWard(t);
 if(p.inv>0&&((t*20)|0)%2)ctx.globalAlpha=.5;
 if(p.vsT>0){ctx.globalAlpha=.4;ctx.filter='saturate(.35)'}else if(p.rd)ctx.globalAlpha=.45;
 drawChar(p,t);
@@ -2121,11 +2372,12 @@ ctx.fillStyle='rgba(0,0,0,.4)';ctx.fillRect(p.x-18,p.y+24,36,5);
 // because health has stopped meaning anything: the next hit is the last.
 ctx.fillStyle=p.glass?'#9ef1ff':'#ff6b8a';
 ctx.fillRect(p.x-18,p.y+24,36*(p.glass?1:Math.max(0,p.hp/p.mhp)),5);
+if(p.wd>0){ctx.fillStyle='#FFD36E';ctx.fillRect(p.x-18,p.y+30,36*Math.min(1,p.wd/(p.mhp*WDB*6)),2.5)}
 if(p.glass){ctx.fillStyle='rgba(255,255,255,.55)';
  for(let i=0;i<4;i++)ctx.fillRect(p.x-18+i*9+3.5,p.y+24,1.6,5)}
 // Small readiness pips under the player: lit when an active can be used.
 // Deliberately tiny, since this is where the player's eye already is.
-const rp=[];for(const k of['blink','retreat','charge','rapid','mirror'])if(p.sp[k])rp.push({k,L:p.sp[k]});
+const rp=[];for(const k of['blink','retreat','charge','rapid','mirror','rush','bene','dawn'])if(p.sp[k])rp.push({k,L:p.sp[k]});
 if(p.ar)for(const k in CHG)if(p.ar[k])rp.push({k,L:p[CHG[k]]});
 // Second Heart is not an active and must not join CHG, which would move it
 // out of the Artifacts group. It gets a pip of its own because the skill bar
@@ -2149,7 +2401,7 @@ for(const g of G.gm){const P=gemT(g.v);gl(g.x,g.y,P.r*2,P.h,.3)}
 ctx.globalCompositeOperation='source-over';
 {const gt=performance.now()/1000;
 for(const g of G.gm){const P=gemT(g.v);drawGem(g.x,g.y+Math.sin(gt*2+g.x*.05)*1.2,P.r,P)}}
-const tm=performance.now()/1000;drawSpikes();drawTraps();drawRain();drawTrail(tm);for(const c of G.ch)drawChest(c.x,c.y,tm);for(const q of G.sh)drawShrine(q.x,q.y,tm,q.lock,q.k);drawPotions(tm);
+const tm=performance.now()/1000;drawHoly(tm);drawSpikes();drawTraps();drawRain();drawTrail(tm);for(const c of G.ch)drawChest(c.x,c.y,tm);for(const q of G.sh)drawShrine(q.x,q.y,tm,q.lock,q.k);drawPotions(tm);
 for(const c of G.cl){const k=Math.min(1,c.t/.8),cy=c.y-120;
 ctx.globalCompositeOperation='lighter';gl(c.x,cy,90,'#2348D8',.3*k);ctx.globalCompositeOperation='source-over';
 ctx.fillStyle='rgba(32,38,74,'+(.82*k)+')';
@@ -2167,7 +2419,7 @@ else{ctx.globalAlpha=fd*.9;ctx.fillStyle='#eaf6ff';
 ctx.beginPath();ctx.arc(sx,sy,.9+f.s*1.4,0,TAU);ctx.fill()}}
 ctx.globalAlpha=1}
 for(const e of G.en)drawEnemy(e);
-drawPlayer();
+drawPlayer();drawAegis(performance.now()/1000);
 for(const c of (G.cs.roads?(G.bs?[G.bs]:[]):G.bs?G.ch.concat(G.sh,[G.bs]):G.ch.concat(G.sh))){const dx=c.x-G.p.x,dy=c.y-G.p.y;
 if(Math.abs(dx)<W/2-46&&Math.abs(dy)<H/2-46)continue;
 const a=Math.atan2(dy,dx),pz=.62+.22*Math.sin(tm*4);
@@ -2238,7 +2490,7 @@ for(const r of G.sg){const k=1-r.t/r.m;
  for(let i=0;i<7;i++){const a=i*TAU/7+k*.6,L=BOSS.surgeR*k*.8;
   ctx.strokeStyle='rgba(122,90,48,'+(.5*k)+')';ctx.lineWidth=3*k+1;
   ctx.beginPath();ctx.moveTo(r.x,r.y);ctx.lineTo(r.x+Math.cos(a)*L,r.y+Math.sin(a)*L);ctx.stroke()}}
-for(const f of G.fx){const k=f.l/f.m;if(f.k==='ring'){ctx.strokeStyle=f.c;ctx.globalAlpha=k;ctx.lineWidth=6*k+1;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1.0-.6*k),0,TAU);ctx.stroke();gl(f.x,f.y,f.r*1.3,f.c,.5*k)}
+for(const f of G.fx){const k=f.l/f.m;if(f.k==='swing'||f.k==='smite'){palFx(f,k);continue}if(f.k==='ring'){ctx.strokeStyle=f.c;ctx.globalAlpha=k;ctx.lineWidth=6*k+1;ctx.beginPath();ctx.arc(f.x,f.y,f.r*(1.0-.6*k),0,TAU);ctx.stroke();gl(f.x,f.y,f.r*1.3,f.c,.5*k)}
 else if(f.k==='soul'){const k=1-f.l/f.m,e2=k*k*(3-2*k),tr=Math.max(0,k-.2),e3=tr*tr*(3-2*tr);
 const cx=f.x+(G.p.x-f.x)*e2,cy=f.y+(G.p.y-f.y)*e2,px=f.x+(G.p.x-f.x)*e3,py=f.y+(G.p.y-f.y)*e3;
 const gc=f.gc||GEMT[0];
@@ -2283,7 +2535,8 @@ if(p.glass){ctx.fillStyle='rgba(255,255,255,.5)';
  for(let i=1;i<8;i++)ctx.fillRect(14+i*22.5,42,2,14)}
 ctx.fillStyle=p.glass?'#06323c':'#fff';ctx.font=(p.glass?'700 12px ':'12px ')+FN;
 // A number would be a lie under Crystal Edge: any hit takes all of it.
-ctx.fillText(p.glass?'CRYSTAL \u2014 ONE HIT':Math.ceil(Math.max(0,p.hp))+' / '+p.mhp,20,53);
+ctx.fillText(p.glass?'CRYSTAL \u2014 ONE HIT':Math.ceil(Math.max(0,p.hp))+' / '+p.mhp+(p.wd>=1?'   +'+Math.floor(p.wd)+' ward':''),20,53);
+if(p.cls==='paladin'){ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(14,57,180,4);ctx.fillStyle='#FFD36E';ctx.fillRect(14,57,180*Math.min(1,p.wd/Math.max(1,wardCap())),4)}
 ctx.textAlign='center';ctx.font='800 26px '+FN;ctx.fillText(fmt(G.t),W/2,36);
 ctx.font='700 11px '+FN;ctx.fillStyle=DIFFS[diff].c;ctx.fillText(DIFFS[diff].n,W/2,52);
 ctx.textAlign='right';ctx.font='700 16px '+F;ctx.fillText('Defeated '+G.kills,W-14,32);
@@ -2321,7 +2574,7 @@ ctx.fillStyle='#FFE6A1';ctx.font='700 21px '+F;ctx.textAlign='center';
 ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=5;ctx.fillText(G.msg.s,W/2+ix,78);
 ctx.shadowBlur=0;ctx.globalAlpha=1}
 drawBar()}
-const ACTS={shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1};
+const ACTS={shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1,rush:1,bene:1,dawn:1};
 const bpath=k=>{const b=G.p.br[k];return b?BR[k].find(o=>o[0]===b):null};
 const bpath2=k=>{const b=G.p.br2&&G.p.br2[k];return b?BR[k].find(o=>o[0]===b):null};
 const g1=o=>(o[2].match(GLY)||[o[2]])[0];
@@ -2359,6 +2612,9 @@ if(it.k==='heart2')return p.rev>0?0:1;
 if(it.k==='blink'||it.k==='retreat')return Math.max(0,Math.min(1,p.blT/3));
 if(it.k==='charge')return Math.max(0,Math.min(1,p.chT/p.chM));
 if(it.k==='rapid')return Math.max(0,Math.min(1,p.rfT/p.rfM));
+if(it.k==='rush')return Math.max(0,Math.min(1,p.rsT/p.rsM));
+if(it.k==='bene')return Math.max(0,Math.min(1,p.bnT/p.bnM));
+if(it.k==='dawn')return p.dwc>0?1:Math.max(0,Math.min(1,p.dwT/p.dwM));
 if(it.k==='mirror')return Math.max(0,Math.min(1,p.miT/(18-2*L)));
 if(it.k==='shield'&&!p.sh)return Math.max(0,Math.min(1,p.shT/(35-5*L)));return 0}
 function drawSlot(it){const x=it.x,y=it.y,col=icol(it);
@@ -2658,7 +2914,7 @@ function tickDot(x,y,on){ctx.beginPath();ctx.arc(x,y,11,0,TAU);ctx.lineWidth=2;c
 function setupScreen(tt){forestVeil(tt);
 const S0=Math.min(1,W/1280),cx=W/2;
 title('Start Game',Math.round(H*.12),Math.round(42*S0));
-const pw=Math.min(900,W-60),ph=Math.round(Math.min(H*.7,520)),px=Math.round(cx-pw/2),py=Math.round(H*.17),pad=24;
+const pw=Math.min(900,W-60),ph=Math.round(Math.min(H*.76,600)),px=Math.round(cx-pw/2),py=Math.round(H*.17),pad=24;
 plaque(px,py,pw,ph,{seed:7,thorn:12,spine:1,acc:'#E8DFC0',top:'#4B3623',bot:'#2B1E10'});
 const lw=Math.round(Math.min(212,pw*.27)),lx=px+pad,rx=lx+lw+24,rw=px+pw-pad-rx,rh=ph-2*pad-84;
 clsBox=[];dbox=[];setTabs=[];nameBox=null;
