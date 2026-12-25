@@ -463,6 +463,9 @@ check('paladin: his three cast spells cast, heal and fork',
  &&/pheal\(OBH\*Math\.min\(n,OBHN\),'oath'\)/.test(src)&&/hurt\(t,D\*DSM\*\(t\.el\?DSE:1\),'#F1ECE0','oath'\)/.test(src)
  &&/if\(g\.dz&&!e\.dead&&!e\.boss&&!AFH\(e,'iron'\)\)e\.pz=Math\.max\(e\.pz,AGZ\);/.test(src)&&/\naegisStep\(dt\);/.test(src)
  &&/if\(ev&&HF\('smite','merciless'\)&&t\.hp<t\.mhp\*SMW\)D\*=SMM;/.test(src)&&/hurt\(e,CFP\*p\.mhp,'#FF8A3D','bene',1\)/.test(src)&&/if\(L>=5&&e\.k==='slime'&&!e\.el\)hurt\(e,e\.hp,'#E5484D','rush',1\);/.test(src));
+// D129: a fork row in the Glossary takes its colour from FKS, because a passive's forks (Marked for Death, Radiant Ward) have no SP row.
+check('glossary: every fork belongs to a spell or a passive, and its row takes its colour from FKS (D129)',
+ Object.keys(BR).every(k=>SP[k]||PS[k])&&/col=sub\?FKS\(k\)\.c:RC\[r\]\[0\];/.test(src)&&!/col=sub\?SP\[k\]\.c/.test(src));
 check('paladin: his actives share the other classes\' keys, and the stance holds him still',
  /\{blink\(\);retreat\(\);rush\(\)\}/.test(src)&&/\{mirror\(\);chargeStart\(\);bene\(\)\}/.test(src)&&/\{rapidStart\(\);dawnStart\(\)\}/.test(src)
  &&/if\(\(dx\|\|dy\)&&!p\.dwc&&!p\.rs\)/.test(src)&&/if\(p\.dwc>0\)\{p\.dwc-=dt;if\(p\.dwc<=0\)\{p\.dwc=0;dawnBurst\(\)\}\}/.test(src)

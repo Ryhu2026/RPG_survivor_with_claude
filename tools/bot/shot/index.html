@@ -774,7 +774,7 @@ function glCount(){let t=0,f=0;for(const[,ks]of GLS)for(const k of ks()){t++;if(
 if(BR[k])for(const o of BR[k]){t++;if(seen[k+':'+o[0]])f++}}return[f,t]}
 function glRow(lx,cy,lw,ly,lh,k,o){const sub=!!o,rh=sub?44:52,ind=sub?30:0;
 if(cy<ly+lh&&cy+rh>ly){
-const got=sub?seen[k+':'+o[0]]:seen[k],r=RAR[k]||'c',col=sub?SP[k].c:RC[r][0];
+const got=sub?seen[k+':'+o[0]]:seen[k],r=RAR[k]||'c',col=sub?FKS(k).c:RC[r][0];
 ctx.globalAlpha=got?1:.6;
 ctx.fillStyle=got?'rgba(255,255,255,.055)':'rgba(255,255,255,.02)';
 ctx.strokeStyle=got?col:'rgba(255,255,255,.13)';ctx.lineWidth=got?1.6:1;
@@ -3058,7 +3058,7 @@ window.__g=()=>({chunk,pick,mark,hurt,playerHit,twinOffer,spawnE,HF,drawPotion,d
  chunkProbe:chunk,collideProbe:collide,eyeProbe:()=>eyeCol(),
  get W(){return W},get H(){return H},
  offer,end,dtext,wrap,card,cr,hud,RC,RAR,ET:ET,
- set kbOpen(v){kbOpen=v},set glOpen(v){glOpen=v},set ctOpen(v){ctOpen=v},set dvOpen(v){dvOpen=v},set stOpen(v){stOpen=v},
+ set kbOpen(v){kbOpen=v},set glOpen(v){glOpen=v},set glScroll(v){glScroll=v},get glMax(){return glMax},set seen(v){seen=v},set ctOpen(v){ctOpen=v},set dvOpen(v){dvOpen=v},set stOpen(v){stOpen=v},
  get kbOpen(){return kbOpen},get stOpen(){return stOpen},
  setChoices(c){choices=c},showChoices,set devRun(v){devRun=v},get won(){return won},setRuns(r){runs=r},set pname(v){pname=v}});
 // One real frame at a fixed step: advance the virtual clock, update, render.

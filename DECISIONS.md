@@ -1960,3 +1960,13 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Gate.** Three constants and their documents were re-pointed; five mutations added (the Merciless threshold, Cleansing Fire's damage removed and made independent of health, Charge's kill removed, made rank 1, and made to kill any foe but a boss). Not measured by the dummy: all three are playtest-driven.
 
+## D129: The Glossary crashed on a passive's fork rows (GitHub issue #2)
+
+**The report.** Issue #2 (a collaborator): scrolling to the end of the Glossary throws `TypeError: Cannot read properties of undefined (reading 'c')` in `glRow`, the panel stays half drawn and the game stops answering, Escape included.
+
+**Legitimate, and reproduced.** `glRow` took a fork row's colour from `SP[k].c`. Forks belong to spells *and* to two passives, Marked for Death and (since D123) Radiant Ward, which have no `SP` row, so the lookup was `undefined.c`. Rows are only drawn while they are on screen, so nothing happened until the list was scrolled to the Passives section; the reporter's last drawn row, a locked "???" under Passives, is the first fork row of the passive that failed. The exception is thrown inside `render`, outside any guard, so the loop never reschedules itself and the whole game stops: that is why Escape did nothing. Reproduced headless by opening the Glossary and rendering it at every scroll position from 0 to 4000 px: 34 positions threw the reporter's exact error. The reporter's guess (a missing rarity or type key) was close but wrong: the missing entry was the spell row itself.
+
+**The fix.** The row now uses `FKS(k).c`, the lookup the fork cards and the statistics already use for exactly this reason (it falls back to the passive's own colour, `PSC`). It is the same bug the passive fork cards had before `FKS` existed; the glossary was the one place still reading `SP` directly. The other `SP[k]` reads in the file are all guarded by `kind==='sp'` or a spell-only list.
+
+**Gate.** A doc-audit check that every key in `BR` is a spell or a passive and that the glossary line uses `FKS`, with a mutation that puts `SP[k].c` back. The headless harness gained `glScroll`/`glMax`/`seen` hooks so the scroll test can be rerun. Not changed: a throw inside `render` still stops the loop; guarding it would hide the next bug rather than fix it.
+

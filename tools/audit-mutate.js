@@ -546,6 +546,7 @@ const M=[
  ['paladin: the dawn never breaks', s=>s.replace("if(p.dwc<=0){p.dwc=0;dawnBurst()}","if(p.dwc<=0){p.dwc=0}")],
  ['paladin: Charge passes through scenery', s=>s.replace('p.y+=r.dy*h;if(collide(p,12))blocked=true;','p.y+=r.dy*h;collide(p,12);')],
  ['paladin: Charge is one big step', s=>s.replace('r=p.rs,L=p.sp.rush||1,st=Math.min(r.left,r.v*dt),n=Math.max(1,Math.ceil(st/8))','r=p.rs,L=p.sp.rush||1,st=Math.min(r.left,r.v*dt),n=1')],
+ ['glossary: a fork row reads its colour from the spell table again', s=>s.replace("col=sub?FKS(k).c:RC[r][0];","col=sub?SP[k].c:RC[r][0];")],
  ['paladin: Merciless Smite wants under half health again', s=>s.replace("t.hp<t.mhp*SMW","t.hp<t.mhp*.5")],
  ['paladin: Cleansing Fire burns for nothing', s=>s.replace("hurt(e,CFP*p.mhp,'#FF8A3D','bene',1)","0")],
  ['paladin: Cleansing Fire ignores his health', s=>s.replace("hurt(e,CFP*p.mhp,","hurt(e,CFP*140,")],

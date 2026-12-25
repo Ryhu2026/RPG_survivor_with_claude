@@ -19,7 +19,7 @@ h=h.replace('rs();reset();requestAnimationFrame(loop);',
  chunkProbe:chunk,collideProbe:collide,eyeProbe:()=>eyeCol(),
  get W(){return W},get H(){return H},
  offer,end,dtext,wrap,card,cr,hud,RC,RAR,ET:ET,
- set kbOpen(v){kbOpen=v},set glOpen(v){glOpen=v},set ctOpen(v){ctOpen=v},set dvOpen(v){dvOpen=v},set stOpen(v){stOpen=v},
+ set kbOpen(v){kbOpen=v},set glOpen(v){glOpen=v},set glScroll(v){glScroll=v},get glMax(){return glMax},set seen(v){seen=v},set ctOpen(v){ctOpen=v},set dvOpen(v){dvOpen=v},set stOpen(v){stOpen=v},
  get kbOpen(){return kbOpen},get stOpen(){return stOpen},
  setChoices(c){choices=c},showChoices,set devRun(v){devRun=v},get won(){return won},setRuns(r){runs=r},set pname(v){pname=v}});
 // One real frame at a fixed step: advance the virtual clock, update, render.

@@ -771,7 +771,7 @@ function glCount(){let t=0,f=0;for(const[,ks]of GLS)for(const k of ks()){t++;if(
 if(BR[k])for(const o of BR[k]){t++;if(seen[k+':'+o[0]])f++}}return[f,t]}
 function glRow(lx,cy,lw,ly,lh,k,o){const sub=!!o,rh=sub?44:52,ind=sub?30:0;
 if(cy<ly+lh&&cy+rh>ly){
-const got=sub?seen[k+':'+o[0]]:seen[k],r=RAR[k]||'c',col=sub?SP[k].c:RC[r][0];
+const got=sub?seen[k+':'+o[0]]:seen[k],r=RAR[k]||'c',col=sub?FKS(k).c:RC[r][0];
 ctx.globalAlpha=got?1:.6;
 ctx.fillStyle=got?'rgba(255,255,255,.055)':'rgba(255,255,255,.02)';
 ctx.strokeStyle=got?col:'rgba(255,255,255,.13)';ctx.lineWidth=got?1.6:1;
