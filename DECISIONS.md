@@ -1906,3 +1906,15 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Not measured.** No bot plays him: the headless bot kites, the opposite of how he is meant to play, so nothing here says how long a Paladin lives or how he compares with the other classes. Every number in his kit is a first guess to be corrected in play. What remains is in [IDEAS.md](IDEAS.md#the-paladin-what-is-left).
 
+## D124: Oathblade stops swinging at air, and the Paladin regenerates
+
+**What was asked.** After the first playtest of the Paladin (D123), which the designer found fun: Oathblade sometimes swung before a foe was in range and then sat on its cooldown, so shorten its base delay by 0.1 s and stop it swinging with nobody in range; and give him 1 health a second of regeneration by default, because without a heal from the pool he had no way to sustain melee, and so that Radiance works even then.
+
+**The early swing had a cause, not just a feel.** `oathSwing` chose its target as the nearest foe whose *centre* was within reach plus 24 px, but strikes foes whose *edge* is within reach. Any foe with a radius under 24 (a slime is 13, a goblin 11, a wolf 12) could start a swing from up to 24 − r px too far away: the arc met nothing and the full cooldown ran. The target is now picked by the hit's own test, distance minus radius within reach, so a swing happens only when it can land. The base delay is **1 s** (0.85 s at rank 5), from 1.1.
+
+**Regeneration.** `PLRG` = 1 health a second, always on, **without the 3 s pause after a hit** that Regeneration has: in melee he is hit all the time, and a regeneration that paused on every hit would never run, which is the problem being fixed. It goes through `pheal`, so at full health it becomes ward, and it is credited in the run statistics as *Paladin regeneration*.
+
+**A consequence worth knowing.** Since the regeneration never stops, the ward is always growing at full health, so its fade (4 s after it last grew) only bites while he is losing more than 1 health a second; out of a fight his ward sits full at its cap. That makes Bastion's "never fades" half matter less than before; its "sturdier" half is unchanged. Left as is, to see in play.
+
+**Measured.** Single-target dummy at 60 px: Oathblade's damage per second rose from 24 / 53 (rank 1 / 5) to **27 / 60**, which is the shorter delay alone (the dummy always stands in reach, so the targeting fix does not show there); that puts it about a sixth above Frost Cone (20 / 39) on one target, accepted for a melee-only spell; scripted rank-5 fights show no errors and the regeneration credited under its own name.
+

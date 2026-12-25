@@ -414,7 +414,7 @@ check('25 forks (23 spells, 2 passives), 50 paths',Object.keys(BR).length===25&&
 // --- The Paladin (D122, D123). Each behaviour is asserted on the line that applies it; every constant in his REFERENCE rows is compared
 // with the code and must be read somewhere; the rank tables in SPELLS.md are recomputed from the constants.
 {const pv=n=>{const m=src.match(new RegExp('[,\\s]'+n+'=(\\[[^\\]]*\\]|[^,;]+)'));return m?m[1]:null};
- const PC=['WDB','WDP','WDH','WDF','BSM','RBR','RBD','CSR0','CSR1','CST','CSD0','CSD1','CSDR','CSDC','HGH','HGN','JDM','JDT','OBA','OBR0','OBR1','OBD0','OBD1','OBH','OBHN','SWM','DSM','DSE','AGN','AGD0','AGD1','AGV','AGR','AGB','AGX','AGZ','SMD0','SMD1','SMR','SMM','SMS','SMSR','RSD0','RSD1','RSDS','RSW','RSK','RSC0','RSC1','RSB','RSBT','BDD','ZGB','ZGT','BNH0','BNH1','BNC0','BNC1','BNM','BNMC','BNMT','CFR','CFD0','CFD1','DWT','DWDR','DWR0','DWR1','DWD0','DWD1','DWH','DWHN','DWC0','DWC1','ZNR','ZND','ENR','ENT','ENT2','END0','END1'];
+ const PC=['PLRG','WDB','WDP','WDH','WDF','BSM','RBR','RBD','CSR0','CSR1','CST','CSD0','CSD1','CSDR','CSDC','HGH','HGN','JDM','JDT','OBA','OBR0','OBR1','OBD0','OBD1','OBH','OBHN','SWM','DSM','DSE','AGN','AGD0','AGD1','AGV','AGR','AGB','AGX','AGZ','SMD0','SMD1','SMR','SMM','SMS','SMSR','RSD0','RSD1','RSDS','RSW','RSK','RSC0','RSC1','RSB','RSBT','BDD','ZGB','ZGT','BNH0','BNH1','BNC0','BNC1','BNM','BNMC','BNMT','CFR','CFD0','CFD1','DWT','DWDR','DWR0','DWR1','DWD0','DWD1','DWH','DWHN','DWC0','DWC1','ZNR','ZND','ENR','ENT','ENT2','END0','END1'];
  const rows=docs['REFERENCE.md'].split('\n').filter(l=>/^\| `/.test(l)),norm=x=>String(x).replace(/ rad$/,'').replace(/[`\s]/g,'');
  for(const n of PC){const v=pv(n),row=rows.find(l=>l.split('|')[1].includes('`'+n+'`'));let d=null;
   if(row){const c=row.split('|'),names=(c[1].match(/`[^`]+`/g)||[]).map(x=>x.slice(1,-1)),vals=c[2].split(' / ');d=vals[names.indexOf(n)]}
@@ -446,6 +446,10 @@ check('paladin: Radiance turns overheal into ward up to its cap, and the ward is
 check('paladin: Consecration and the Dawn reduce what reaches him, after Armor',
  /let tk=Math\.max\(1,ta\*pdm\(\)\);/.test(src)&&/const pdm=\(\)=>\{const p=G\.p;return\(1-Math\.min\(CSDC,CSDR\*p\.csn\)\)\*\(p\.dwc>0\?1-DWDR:1\)\};/.test(src)
  &&/p\.csn=n;G\.csT-=dt;/.test(src)&&/if\(jd\)e\.jd=G\.t\+JDT;hurt\(e,D,'#FFD36E','cons'\);h\+\+/.test(src)&&/if\(e\.jd>G\.t\)d\*=JDM;/.test(src)&&/if\(hw&&h\)pheal\(HGH\*Math\.min\(h,HGN\),'cons'\)/.test(src));
+check('paladin: Oathblade picks its target by the hit\'s own test, and he regenerates into the ward (D124)',
+ /let t=null,bd=1e9;for\(const e of G\.en\)\{if\(e\.dead\)continue;const d=Math\.hypot\(e\.x-p\.x,e\.y-p\.y\)-e\.r;if\(d<=R&&d<bd\)\{bd=d;t=e\}\}if\(!t\)return false;/.test(src)
+ &&/if\(d>R\+e\.r\)continue;/.test(src)&&/BASE=\{[^}]*oath:1,/.test(src)&&docs['SPELLS.md'].includes('Base cooldown **1s**, 0.85s at rank 5')
+ &&/pheal\(PLRG\*dt,'vigil'\);/.test(src)&&docs['SPELLS.md'].includes('**regenerates 1 health a second**'));
 check('paladin: his three cast spells cast, heal and fork',
  /else if\(k==='oath'\)return oathSwing\(L\);\nelse if\(k==='aegis'\)return aegisThrow\(L\);\nelse if\(k==='smite'\)return smiteCast\(L\);/.test(src)
  &&/pheal\(OBH\*Math\.min\(n,OBHN\),'oath'\)/.test(src)&&/hurt\(t,D\*DSM\*\(t\.el\?DSE:1\),'#F1ECE0','oath'\)/.test(src)
