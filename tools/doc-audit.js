@@ -440,7 +440,7 @@ check('paladin: Radiance turns overheal into ward up to its cap, and the ward is
  /const g=Math\.min\(h-up,wardCap\(\)-p\.wd\);if\(g>0\)\{p\.wd\+=g;p\.wdG=0;G\.st\.wardG\+=g\}/.test(src)
  &&/const wardCap=\(\)=>G\.p\.mhp\*\(WDB\+WDP\*\(G\.p\.ps\.radiant\|\|0\)\);/.test(src)
  &&/if\(p\.wd>0\)\{const f=HF\('radiant','bastion'\)\?BSM:1,ab=Math\.min\(tk,p\.wd\/f\);p\.wd-=ab\*f;tk-=ab;G\.st\.ward\+=ab;/.test(src)
- &&/if\(ab>0&&!dot&&HF\('radiant','retri'\)\)retribution\(\);/.test(src)&&/hurt\(e,RBD\*p\.dmg,'#FFD36E','radiant'\)/.test(src)
+ &&/if\(ab>0&&!dot&&HF\('radiant','retri'\)\)retribution\(\)\}/.test(src)&&/if\(tk>0\)if\(p\.glass\)\{tk=p\.hp;/.test(src)&&/hurt\(e,RBD\*p\.dmg,'#FFD36E','radiant'\)/.test(src)
  &&/if\(p\.wd>0&&p\.wdG>WDH&&!HF\('radiant','bastion'\)\)p\.wd=Math\.max\(0,p\.wd-WDF\*p\.mhp\*dt\)/.test(src)
  &&/if\(p\.cls==='paladin'\)palTick\(dt\);/.test(src));
 check('paladin: Consecration and the Dawn reduce what reaches him, after Armor',

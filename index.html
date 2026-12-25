@@ -1158,10 +1158,10 @@ if(p.sh&&!dot){p.sh=0;p.shT=p.sp.shield?35-5*p.sp.shield:0;G.st.blkS+=hd;G.st.bl
 else{const ta=hd*(1-Math.min(ARMCAP,(p.ps.armor||0)*ARMPR));let tk=Math.max(1,ta*pdm());G.st.blkP+=Math.max(0,ta-tk);
 // The Paladin's ward (D123) takes what Armor and his damage reduction leave, before health and before Crystal Edge.
 if(p.wd>0){const f=HF('radiant','bastion')?BSM:1,ab=Math.min(tk,p.wd/f);p.wd-=ab*f;tk-=ab;G.st.ward+=ab;
- if(ab>0&&!dot&&HF('radiant','retri'))retribution();if(tk<=0){if(!dot)p.inv=IFRAME*DF().iv;return 0}}
+ if(ab>0&&!dot&&HF('radiant','retri'))retribution()}
 // Crystal Edge: whatever gets past the shield takes everything. Armor
-// cannot soften it, which is the price of the damage.
-if(p.glass){tk=p.hp;burst(p.x,p.y,'#9ef1ff',16,260)}
+// cannot soften it, which is the price of the damage. A hit the ward took whole has not landed.
+if(tk>0)if(p.glass){tk=p.hp;burst(p.x,p.y,'#9ef1ff',16,260)}
 G.st.taken+=tk;G.st.blkA+=Math.max(0,hd-ta);if(!dot)G.st.hits++;p.hp-=tk;burst(p.x,p.y,'#fff',8)}
 if(!dot)p.inv=IFRAME*DF().iv;
 // The last hits taken, for the run export: when, by what, raw, taken, shield, hp left.
