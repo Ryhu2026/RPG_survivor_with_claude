@@ -1843,3 +1843,19 @@ The Elementalist's best (Fireball and Meteor Strike, 970 / 2,732) is a long way 
 **It is checked, as everything else is.** The audit reads `PLAYBOOK.md` with the other documents, so the retired-phrase list applies to it. A new check requires that **every decision number cited in any document exists as a heading in `DECISIONS.md`**, so a renumbered or misquoted decision fails the commit; another requires that `README.md` and `CLAUDE.md` still point to the playbook. This also covers every other document: the check found no stray citation, so none were fixed. The mutation test could until now only break `index.html`; it now also breaks documents (`DM`, each restored after it runs), and four mutations delete these links: a citation to a decision that does not exist, a decision heading removed, and each pointer to the playbook removed. A document check with no mutation would have been the defect D40 describes.
 
 **Not covered.** The playbook's *advice* is not checkable: whether a rule is still wise is a judgement, and a rule that proves wrong gets a note beneath it with the decision that overturned it, as `DECISIONS.md` does. Its counts (the audit's check count, the mutation count) are stated "as of D119" and will be out of date by design; they illustrate the scale and are not claims about now.
+
+## D121: The playbook is made agnostic to the kind of game
+
+**What was asked.** The first playbook (D120) was good but too tied to Thornfall: its next game will be very different, a document called `SPELLS.md` will not exist there, a headless bot suits an action game and perhaps not an incremental one, and the developer mode it described (start a run at a chosen minute with a loadout) will not be the next game's. Make small corrections so it applies to any future project.
+
+**What was done.**
+- **Roles, not file names.** The document table is now a table of *roles* (entry point, content, opposition or economy, reference, decision log, backlog, rules for sessions, method) with Thornfall's file names in a column of their own. The audit's checks follow whichever files a game chooses.
+- **The measurement instrument is described by what it must do**, seven requirements that hold for any genre (drive the real game, repeatable, a floor not a verdict, the setting players use, assert the arms differ, live in the repository, compare like with like), with a table of suggested instruments for five genres (action, incremental, turn-based or card, puzzle, management). Thornfall's bot, drop-in runner and dummy moved into an "In Thornfall" paragraph as the worked example.
+- **Developer tooling no longer prescribes a form.** It must reach any state and set up any scenario, give every kind of thing the game has, use the game's own code paths, and stay separate from play. The timed-loadout panel is Thornfall's example.
+- **Balance and design principles are split** into method principles that hold anywhere and genre examples (elites, bosses, capped threats) read as "what is the equivalent in my game?".
+- **Standing preferences are per designer and per game**; the next game asks again.
+- **Wording**: "branch main/DEV" became "release branch / test branch" where the rule is general, "the player" became "the designer" where the person directing the work is meant, and the starter `CLAUDE.md` uses the same neutral terms.
+
+**What was not changed.** Every rule keeps its decision number, the section numbering the audit relies on, and the traps table (reworded to method traps). Nothing in the game changed.
+
+**Not tested.** The incremental, card, puzzle and management instruments in the genre table are suggestions drawn from what each genre needs, not tools that have been built here; the table says so. The next game's first week is the test of whether the rest transfers, and what it learns belongs in this document with that game's decision numbers.
