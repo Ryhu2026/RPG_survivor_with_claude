@@ -2051,3 +2051,6 @@ The ranking in which they were done (card text, Charged Shot, Soul Harvest, the 
 
 The link first given for the chime was the Eviscerate page, by mistake, which is why [D136](DECISIONS.md#d136-the-eviscerate-sound-and-a-credits-file) left its row unrecorded. The right page is "Shimmering Object" on Pixabay, uploaded by freesound_community and credited there to opticaillusions (Freesound), under the Pixabay Content License; `CREDITS.md` now says so, and the audit requires the author and title to stay in the row. Still unrecorded: the heartbeat's page, the Soul Harvest pull-in and the music.
 
+
+The heartbeat is credited too: "Heartbeat" on Pixabay by **Liecio** (page heading "Heartbeat suspense sound effect"), Pixabay Content License, confirmed from its page. Two rows are still unrecorded, the Soul Harvest pull-in and the music.
+
