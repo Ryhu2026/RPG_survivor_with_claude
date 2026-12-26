@@ -464,6 +464,11 @@ check('paladin: his three cast spells cast, heal and fork',
  &&/if\(g\.dz&&!e\.dead&&!e\.boss&&!AFH\(e,'iron'\)\)e\.pz=Math\.max\(e\.pz,AGZ\);/.test(src)&&/\naegisStep\(dt\);/.test(src)
  &&/if\(ev&&HF\('smite','merciless'\)&&t\.hp<t\.mhp\*SMW\)D\*=SMM;/.test(src)&&/hurt\(e,CFP\*p\.mhp,'#FF8A3D','bene',1\)/.test(src)&&/if\(L>=5&&e\.k==='slime'&&!e\.el\)hurt\(e,e\.hp,'#E5484D','rush',1\);/.test(src));
 // D129: a fork row in the Glossary takes its colour from FKS, because a passive's forks (Marked for Death, Radiant Ward) have no SP row.
+// D130: a card says what the next rank changes. Arcane Shield's only change is its recharge, so each rank's line must carry the real figure.
+const DESC=table('DESC');
+check('cards: Arcane Shield names its real recharge at every rank, and Mirror Image and Rapid Fire say their cooldown shortens (D130)',
+ DESC&&/p\.shT=p\.sp\.shield\?35-5\*p\.sp\.shield:0;/.test(src)&&[1,2,3,4,5].every(L=>DESC.shield[L-1].includes((35-5*L)+'s'))
+ &&[1,2,3].every(i=>/back sooner/.test(DESC.mirror[i]))&&/back sooner/.test(DESC.mirror[4])&&[1,2,3].every(i=>/shorter cooldown/.test(DESC.rapid[i]))&&/cooldown/.test(DESC.rapid[4]));
 check('glossary: every fork belongs to a spell or a passive, and its row takes its colour from FKS (D129)',
  Object.keys(BR).every(k=>SP[k]||PS[k])&&/col=sub\?FKS\(k\)\.c:RC\[r\]\[0\];/.test(src)&&!/col=sub\?SP\[k\]\.c/.test(src));
 check('paladin: his actives share the other classes\' keys, and the stance holds him still',

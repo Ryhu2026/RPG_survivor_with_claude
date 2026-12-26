@@ -1970,3 +1970,13 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Gate.** A doc-audit check that every key in `BR` is a spell or a passive and that the glossary line uses `FKS`, with a mutation that puts `SP[k].c` back. The headless harness gained `glScroll`/`glMax`/`seen` hooks so the scroll test can be rerun. Not changed: a throw inside `render` still stops the loop; guarding it would hide the next bug rather than fix it.
 
+## D130: Cards say what the next rank changes (a friend's feedback)
+
+**The report.** A friend who played the game asked what Arcane Shield rank 2 does: its card read "Blocks one hit, then recharges" at ranks 1 to 4 and said nothing.
+
+**It was true.** The only thing a shield rank changes is its recharge (35 − 5 × rank: 30, 25, 20, 15, 10 seconds), and the card never said so. Rank 2 now reads "Recharges in 25s, down from 30s", and so on to "Recharges in 10s, then opens a path" at rank 5.
+
+**The others were checked against their rank tables in SPELLS.md**, column by column. Two more left a changing column unsaid: **Mirror Image** (its cooldown falls from 16s to 8s; the cards now end "back sooner") and **Rapid Fire** (cooldown 39s down to 27s; "shorter cooldown"). Every other card names what its table changes, in words that are vague about the size but not about the kind ("more damage", "farther", "heals more, sooner"). Giving every card its figure was rejected: damage tables are long and the numbers change with each balance pass, so a card carrying them would drift from SPELLS.md; Arcane Shield was the one whose whole upgrade is a single number, which is why it gets one.
+
+**Gate.** A doc-audit check that the shield line carries `35 - 5 × rank` at every rank (read from the code's own formula) and that the Mirror Image and Rapid Fire lines mention their cooldown, with three mutations that put the old wording back. The audit did not read card text before; it still does not read the vague ones.
+
