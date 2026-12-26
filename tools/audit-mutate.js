@@ -356,7 +356,7 @@ const M=[
  ['charge: a menu release still fires', s=>s.replace("if(S==='play')chargeRelease();else G.p.chg=0}","chargeRelease()}")],
  ['charge: it can charge during the cooldown', s=>s.replace("||p.chg||p.chT>0||p.rd)return;p.chg=1","||p.chg||p.rd)return;p.chg=1")],
  ['charge: the charge never grows', s=>s.replace("if(p.chg)p.ch=Math.min(p.ch+dt,chFull()+1);","")],
- ['charge: damage ignores the charge', s=>s.replace("*p.dmg*(.3+.7*fr),pi:","*p.dmg,pi:")],
+ ['charge: damage ignores the charge', s=>s.replace("*p.dmg*(.3+.7*fr)*(nb>1?CHBD:1),pi:","*p.dmg*(nb>1?CHBD:1),pi:")],
  ['charge: reach ignores the charge', s=>s.replace("l:(CHR0+(CHR1-CHR0)*fr)/CHV","l:CHR1/CHV")],
  ['charge: it never pierces', s=>s.replace("pi:CHPI0+Math.round(fr*(CHPI-CHPI0)),src:'charge'","pi:1,src:'charge'")],
  ['charge: scenery does not stop it', s=>s.replace("if(b.k==='chs'&&collide(b,3)){b.l=-1;continue}","")],
