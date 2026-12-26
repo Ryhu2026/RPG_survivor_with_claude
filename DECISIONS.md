@@ -2020,3 +2020,12 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Gate.** One audit check covering the spawn, the pickup, the three markers, the dev fix, the sound guard, the glossary line and the three documents, with nine mutations (offer at once again, appears under the curse, pickup does nothing, never drawn, no minimap dot, no arrow, the curse leaves standing chests, the dev run, and the sound hook). Not play-tested for feel: distance, beam strength and pickup radius are first guesses.
 
+## D134: What was left out of a friend's feedback, and why
+
+Six points came in; four became D130 to D133. The other two, recorded in `IDEAS.md` so they are not lost:
+
+- **Rank-5 milestones for plain passives** were accepted as the direction, with forks kept as a later option. They are **not built**, because the owner has no effects for them yet, and a milestone with an invented effect is worse than none: a number, once in the game, gets balanced around by everyone who plays it. Rejected for now: a fork on every passive (a lot of new cards, statistics and tests for upgrades like +8% speed).
+- **New enemies after minute 6** were kept on the table and not started. The friend's own evidence was a 25-minute run on Easy, the softest difficulty (D2); before building threats, the first measurement is how Hard feels to him. The cost (art, `ENEMIES.md`, a spawn budget, four classes to rebalance) is the largest of the six.
+
+The ranking in which they were done (card text, Charged Shot, Soul Harvest, the chest) was the cheapest and least risky first.
+

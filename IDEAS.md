@@ -138,3 +138,29 @@ Open questions before anyone builds it:
 - **How much slow.** Enemies are capped at 158 against the player's 170 (D5); a slow of 30-40% makes the boss catchable for a few seconds. Needs the D58 orbiting bot to measure how much contact damage it actually adds.
 - **Interaction with Blink.** Blink is the escape; a patch that also roots would delete it, so slow only.
 - **Whether the faster boss (D68) makes it unnecessary.** Try that first and see how kiting feels.
+
+## From a friend's playtest (D130 to D134)
+
+A friend played about 25 minutes on Easy and sent six points. Three became changes (card text, Charged Shot, Soul Harvest) and one a feature (the artifact chest); these are the two that did not, and the two ideas that came out of the others.
+
+### A rank-5 milestone for every passive
+
+**The point.** Only Marked for Death and Radiant Ward have anything to work toward. A plain passive such as Swift Boots (+8% speed) just compounds, so there is no reason to want rank 5 of it.
+
+**Decision (D134).** Milestones, not forks: at rank 5 each passive gains one small extra effect, a line of code rather than a pair of new paths with their own cards, statistics and tests. **The effects themselves are not decided**; the owner does not have them yet. Nothing is to be built until they are chosen.
+
+**Constraints already known.** The passives that cap (Regeneration, Marked for Death and Radiant Ward at 5, Armor and Quick Cast at 12) already have a ceiling, so the milestone is natural there; those that compound without a cap (Arcane Power, Swift Boots, Gem Magnet, Vitality) would need a rank to fix the milestone to (5, probably). The card for rank 5 must say what the milestone is, as D130 now requires of every card. Forks on a few passives (Armor, Arcane Power) stay a later option.
+
+### Something new to face after minute 6
+
+**The point.** Every enemy tier is in play by 6:15 (the Troll, `TIERS`) and enemy health stops growing at 20:00. Between those and Bramblewrath at 28:00, only counts and elites change. He played Easy, which is the softest tier (health ×0.8, contact damage ×0.8, an elite every 150 s), so part of "I felt invincible" is the tier; his first thing to try is Hard.
+
+**The option kept open (D134).** One or two new threats late in the run, for example a fast flanker and a ranged group, at about minutes 12 and 20, or an alternative to the plain growth of numbers. It is expensive: new art, new stats in `ENEMIES.md`, a budget like the Quillback's (D38) and balance measurements on all four classes. Not now; decide after the Hard-tier feedback.
+
+### Charged Shot stacking
+
+**The idea.** Hold the key to stack up to five charged shots and release them together. Not built: D131's two-bolt shot is its cheap form. Revisit if Charged Shot still feels weak once the pierce and the second bolt have been played.
+
+### The chime
+`assets/chime.mp3` is waiting on the owner's free-to-use find. See D133 for the three lines that switch it on.
+
