@@ -2054,3 +2054,13 @@ The link first given for the chime was the Eviscerate page, by mistake, which is
 
 The heartbeat is credited too: "Heartbeat" on Pixabay by **Liecio** (page heading "Heartbeat suspense sound effect"), Pixabay Content License, confirmed from its page. Two rows are still unrecorded, the Soul Harvest pull-in and the music.
 
+## D138: A new Soul Harvest sound
+
+**The change.** `assets/pull_in.mp3` is replaced by a supplied sci-fi whoosh, "Sci-Fi whoosh" by Sunovia on Pixabay (Pixabay Content License; credited in `CREDITS.md`). The file keeps its name, so no code changed. It is **0.72 s** where the old one was 1.5 s, which suits the harvest: each gem's soul takes 0.52 to 0.72 s to reach you.
+
+**Level.** You heard it as quiet, and it was: the recording peaked at −27.2 dB with a mean of −47.8 dB, against −7.4 / −24.2 for the sound it replaces and about −19 for the others. It is raised **28 dB through a limiter** (ceiling 0.9, so the loudest part is flattened rather than clipped), giving mean −20.7 dB and peak −0.5 dB, which puts it level with the chime and Eviscerate (both −19.3) and a little above the old one. The whoosh has a sharp peak over a soft body, so matching the peak instead would have left it too quiet; matching the mean needed the limiter. Measured, not heard. If it is too much, `SV` takes a per-sound volume (`SV={harvest:.3}`), which is the smaller change than re-encoding.
+
+**Fades.** Only 10 ms in and 40 ms out, against clicks; you did not ask for the soft fades of the chime and Eviscerate, and at 0.72 s they would take most of the sound.
+
+**Gate.** The credits check now requires the author in the pull-in's row, with a mutation; the pull-in row was the first of the two unrecorded ones, and only the music is left.
+
