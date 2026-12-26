@@ -617,7 +617,7 @@ Arcane Power compounds, and Armor is a percentage rather than a flat subtraction
 
 ## Artifacts
 
-A tier of their own, offered **only** by the boon that surfaces every 5 minutes — never on level-up, from a chest or from an elite. Each one is an event rather than a filler pick, and cards carry a white-burgundy-red border instead of a flat rarity colour.
+A tier of their own, offered **only** by the **artifact chest** that appears every 5 minutes ([D133](DECISIONS.md#d133-the-5-minute-artifact-is-a-chest-you-walk-to)) — never on level-up, from an ordinary chest or from an elite. Each one is an event rather than a filler pick, and cards carry a white-burgundy-red border instead of a flat rarity colour.
 
 Three of the six are offered each time, and repeats stack.
 
@@ -698,15 +698,15 @@ A skill holding two paths shows both names (`Barrage + Lance`) and both icons on
 
 **Hits that never crit.** Hits whose size is a share of the target's own health, not of your damage: **Eviscerate** (it is an execute; its wound to Bramblewrath is 8% of his maximum), the **Arcane Shield's** burst, and a **burn tick**. A crit on any of them would be a bonus the design never offered, and on a percentage hit it would be unbounded by your build.
 
-**Curse: no more artifacts.** The 5-minute artifact no longer surfaces for the rest of the run. The 5-minute clock keeps running, so the artifacts already held are unaffected, and treasure chests still give ordinary upgrades. Taken early, this costs you every artifact; taken late, only the ones still to come. A pink line under the health bar says the curse is on.
+**Curse: no more artifacts.** The 5-minute artifact chest no longer appears for the rest of the run, and one already standing disappears. The 5-minute clock keeps running, so the artifacts already held are unaffected, and treasure chests still give ordinary upgrades. Taken early, this costs you every artifact; taken late, only the ones still to come. A pink line under the health bar says the curse is on.
 
 **Run details** gains a row, **Critical hits**, with how many landed and how much extra damage they added. **Not measured:** the value of the boon against the artifacts it replaces; see [D72](DECISIONS.md#d72-keen-edges-and-critical-hits).
 
 ## Shrine of Many Roads
 
-**Boon: four cards instead of three.** Once taken, every offer holds **four** choices: level-ups, treasure chests, an elite's chest and the 5-minute artifact (four artifacts to choose from). The keys **1** to **4** pick them. Rarity is rolled per card exactly as before, so a fourth card is a fourth draw from the same weights. It does not touch the shrine's own screens or the choice of a path, which are not draws from a pool.
+**Boon: four cards instead of three.** Once taken, every offer holds **four** choices: level-ups, treasure chests, an elite's chest and the 5-minute artifact chest (four artifacts to choose from). The keys **1** to **4** pick them. Rarity is rolled per card exactly as before, so a fourth card is a fourth draw from the same weights. It does not touch the shrine's own screens or the choice of a path, which are not draws from a pool.
 
-**Curse: the map goes dark.** For the rest of the run the **minimap is not drawn**, and neither are the **arrows at the edge of the screen that point to treasure chests and to shrines**. Bramblewrath's arrow stays: the end of the run is announced by the game and is not a thing to find. A pink line under the health bar says the curse is on. Chests and shrines still stand where they stood, glowing; you just have to look for them. **Not measured:** the value of a fourth card against the search for chests; see [D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves).
+**Curse: the map goes dark.** For the rest of the run the **minimap is not drawn**, and neither are the **arrows at the edge of the screen that point to treasure chests, artifact chests and to shrines**. The artifact chest's beam of light stays, so it can still be found by eye. Bramblewrath's arrow stays: the end of the run is announced by the game and is not a thing to find. A pink line under the health bar says the curse is on. Chests and shrines still stand where they stood, glowing; you just have to look for them. **Not measured:** the value of a fourth card against the search for chests; see [D79](DECISIONS.md#d79-many-roads-and-shrines-that-name-themselves).
 
 ## Shrine of Ascension
 
@@ -733,7 +733,7 @@ These are first assignments, made by me and not yet reviewed: they are one line 
 
 ## How upgrades are offered
 
-Upgrades come from level-ups, treasure chests — found in the world, or dropped by a slain elite where it fell — and a bonus power every 5 minutes. An elite's chest is an ordinary one: it waits on the ground, so claiming it is a second decision, taken on the most dangerous patch of the map ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)).
+Upgrades come from level-ups, treasure chests — found in the world, or dropped by a slain elite where it fell — and an artifact chest every 5 minutes. An elite's chest is an ordinary one: it waits on the ground, so claiming it is a second decision, taken on the most dangerous patch of the map ([D39](DECISIONS.md#d39-an-elite-drops-its-reward-rather-than-forcing-it)).
 
 The opening choice is restricted to the thirteen damage spells, of which each class is offered its own. After that, each of the three choice slots rolls its rarity independently and in order:
 

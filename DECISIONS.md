@@ -2006,3 +2006,17 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Gate.** A doc-audit check for the constant, the scaling lines and both documents, with three mutations (no floor, a floor of one level, a floor that also inflates a thick field). Not measured by a bot: it is arithmetic, tested by hand below.
 
+## D133: The 5-minute artifact is a chest you walk to
+
+**The report.** A friend asked when artifacts come ("a level-up, or random?"); the answer was "every 5 minutes, as a screen that opens by itself", and nothing in the game said so. He suggested a chest that spawns where you run to it and think "GEIL". You chose it, plus a chime for the moment it appears, the sound file to be found by you.
+
+**The change.** At each 5-minute mark (`G.boon`) the artifact offer no longer opens on its own. `dropArtChest()` puts a chest **720 px** away in a clear direction (`ACD`), larger than an ordinary one and standing in a **column of red and white light** that can be seen from the edge of the screen, with a red arrow at the screen edge and a red dot on the minimap (`#E8384F`, as against gold for treasure chests). Walking within **40 px** (`ACR`) opens the same artifact offer as before, four cards under the boon. It waits as long as it takes, and a second one can stand beside the first if the first is ignored. The glossary's Artifacts heading now reads "a chest every 5 minutes", which answers the friend's question in the game itself.
+
+**What it does not change.** The artifact tier, the offer, the cards, Keen Edges' curse (no chest appears, and one already standing is removed as it takes effect) and the 5-minute clock are as before. Many Roads still hides arrows and the minimap, so a player under that curse finds the chest by its beam alone; I left it that way because that curse is meant to cost exactly this kind of information, and the beam can be seen from afar.
+
+**A developer-mode fix found on the way.** Starting a developer run at 25 minutes left the clock at the first boon time, so the game used to fire five artifact offers in a row at frame one. With chests that would have been five chests on top of the player, so `devStart` now sets the next boon to the next multiple of 5 minutes. The loadout panel already offers any artifact, so nothing is lost.
+
+**The chime.** `sfx()` now ignores a sound that has no file, and `dropArtChest()` calls `sfx('chime')`. When you have a free-to-use chime, drop it into `assets/` as `chime.mp3`, add `chime:'assets/chime.mp3'` to `SFX` and say so, and README, CLAUDE.md and the audit's "four audio files" become five. Until then the chest is silent.
+
+**Gate.** One audit check covering the spawn, the pickup, the three markers, the dev fix, the sound guard, the glossary line and the three documents, with nine mutations (offer at once again, appears under the curse, pickup does nothing, never drawn, no minimap dot, no arrow, the curse leaves standing chests, the dev run, and the sound hook). Not play-tested for feel: distance, beam strength and pickup radius are first guesses.
+
