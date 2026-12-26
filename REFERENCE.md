@@ -89,7 +89,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 
 | Name | Value | What it is |
 |---|---|---|
-| `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the player's 170. The Paladin's 150 is below it on purpose (D122), so the fastest foes can catch him |
+| `SPDCAP` | 158 | Hard ceiling on enemy speed, 93% of the Elementalist's 170 (the Ranger's 187 outruns it, the Paladin's 150 does not). The Paladin's 150 is below it on purpose (D122), so the fastest foes can catch him |
 | `IFRAME` | 0.6 | Invulnerability granted after a hit, in seconds. Multiplied by the tier's `DIFFS.iv` (1 on Easy and Hard, 0.75 on Impossible) |
 | `ELITEI` | 150 | Seconds between elite arrivals. Multiplied by the tier's `DIFFS.elite` (1 on Easy and Hard, 0.8 on Impossible) |
 | `SHR` | `twin` `🗿` `#E8C766`, `crit` `🎯` `#FFE27A`, `roads` `🧭` `#C7A6FF`, `ascend` `🌅` `#FFA45E`: name, short name `s` (the badge), icon, colour, boon and curse text | The table of shrines. A new one is a row here plus its effect and a sigil in `drawShrine` (D69, D79) |
@@ -214,7 +214,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `DSC` | `{easy: 1, hard: 1.8, imp: 3}` | Score multiplier per tier |
 | Elite multipliers | ×8 HP, ×10 XP, ×1.7 radius, ×1.3 damage | in `spawnE` |
 | Enemy cap | 350 | live enemies |
-| Class starting speed | 170 | `spd` in the class's row of `CLASSES`: 170 for the Elementalist and the Ranger, **150 for the Paladin** (D123), and a new run reads it. Enemy speed is capped against 170 (`SPDCAP`), so a faster class outruns the cap and a slower one closes on it ([D116](DECISIONS.md#d116-classes-carry-their-own-starting-health-and-speed)) |
+| Class starting speed | 170 | `spd` in the class's row of `CLASSES`: 170 for the Elementalist, **187 for the Ranger** (+10%, D142), **150 for the Paladin** (D123), and a new run reads it. Enemy speed is capped against 170 (`SPDCAP`), so a faster class outruns the cap and a slower one closes on it ([D116](DECISIONS.md#d116-classes-carry-their-own-starting-health-and-speed)) |
 | Class starting health | 100 | `hp` in the class's row of `CLASSES`: 100 for the Elementalist and the Ranger, **140 for the Paladin** (D123) |
 
 ## Formulas

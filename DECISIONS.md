@@ -2092,3 +2092,13 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Not heard.** Measured, not listened to. If it is now dull, raise the low-pass (5.5 to 6 kHz) before touching the level.
 
+## D142: The Ranger starts 10% faster
+
+**Why.** To fit his theme as the mobile character: Blink-less, Retreat and Vanishing step already ask him to move, and he fights at range.
+
+**What changed.** One number: the Ranger's `spd` in `CLASSES` goes from 170 to **187** (+10%). Nothing else reads it separately, so Fleetfoot (up to +50% on top), Charged Shot's 65% walk and the artifacts that add speed all scale from the new base.
+
+**What it touches.** `SPDCAP` stays 158, set against the Elementalist's 170 ([D5](DECISIONS.md#d5-nothing-may-outrun-a-moving-player--the-158-speed-cap)). The Ranger now outruns it by 29, so no foe can catch him moving, as before and with more room. The Paladin's 150 is unchanged.
+
+**Not measured.** A bot kites, so it says little about this. The test is yours: whether 187 makes dodging feel too free on Hard. `spd` is the dial.
+

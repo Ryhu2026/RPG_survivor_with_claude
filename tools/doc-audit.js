@@ -305,7 +305,7 @@ check('rapid fire: documents describe it',/### Rapid Fire — Rare/.test(docs['S
  &&/## D111: Rapid Fire/.test(docs['DECISIONS.md'])&&/\| `R` \| Rapid Fire/.test(docs['README.md']));
 check('the Ranger: five spells, three of which can open a run, and a description that says what he is',
  (src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/:'ranger'/g)||[]).length===7
- &&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,hp:100,spd:170,d:'A hunter of the deep wood\. Bolts, arrows and blades: every spell is steel, and none of it is magic'\}/.test(src)
+ &&/ranger:\{n:'Ranger',ic:'\\u\{1F33F\}',c:'#7DD96A',art:1,hp:100,spd:187,d:'A hunter of the deep wood\. Bolts, arrows and blades: every spell is steel, and none of it is magic'\}/.test(src)
  &&['volley','rain','dagger','trap'].every(k=>new RegExp('DMGSP=\\{[^}]*'+k+':1').test(src)));
 check('arrow rain, cloak and dagger, charged shot: documents describe them',/### Arrow Rain — Common/.test(docs['SPELLS.md'])&&/### Cloak and Dagger — Common/.test(docs['SPELLS.md'])&&/### Charged Shot — Uncommon/.test(docs['SPELLS.md'])
  &&/\*\*Hobble\*\*/.test(docs['SPELLS.md'])&&/\*\*Barbed Rain\*\*/.test(docs['SPELLS.md'])&&/\*\*Lifetaker\*\*/.test(docs['SPELLS.md'])&&/\*\*Fleetfoot\*\*/.test(docs['SPELLS.md'])&&/\*\*Quickdraw\*\*/.test(docs['SPELLS.md'])&&/\*\*Dead Eye\*\*/.test(docs['SPELLS.md'])
@@ -756,6 +756,8 @@ check('heartbeat: Second Heart plays its sound when it fires, from a file that e
 check('chime: the artifact chest plays assets/chime.mp3, which exists, at the default volume (D135)',/chime:'assets\/chime\.mp3'\},SV=\{heart2:\.6\}/.test(src)&&/G\.ac\.push\(\{x:o\.x,y:o\.y,ar:1,t:0\}\);sfx\('chime'\);/.test(src)&&require('fs').existsSync('assets/chime.mp3')&&/## D135: The chime/.test(docs['DECISIONS.md'])&&/assets\/chime\.mp3/.test(docs['REFERENCE.md']));
 // D136: every audio file has a row in CREDITS.md, the game plays the Eviscerate file, and the retired bell is gone.
 {const fs=require('fs'),cr=fs.readFileSync('CREDITS.md','utf8'),files=fs.readdirSync('assets');
+// D142: the Ranger starts at 187, 10% above the Elementalist's 170.
+check('ranger: starting speed 187 in the code and the documents (D142)',/ranger:\{n:'Ranger'[^\n]*hp:100,spd:187,/.test(src)&&/187 for the Ranger/.test(docs['REFERENCE.md'])&&/## D142: /.test(docs['DECISIONS.md']));
 // D140: Regeneration is RGR a rank; at rank 5 standing still for PLD seconds multiplies it by PLM, and the +15 health is gone.
 check('Regeneration: 0.4 a rank, planted at rank 5 after 1s still, doubled, with a ring and rising crosses; no more +15 health (D140)',
  /const RGR=\.4,PLD=1,PLM=2;/.test(src)&&/\['Regeneration','\+0\.4 HP per second'/.test(src)&&/regen:\(\)=>\{\},armor:/.test(src)
