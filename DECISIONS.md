@@ -2068,3 +2068,19 @@ The heartbeat is credited too: "Heartbeat" on Pixabay by **Liecio** (page headin
 
 The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, solo piano, Pixabay Content License), identified by the owner and checked here rather than taken on the length alone: the original download (256 kbps) and `assets/music.mp3` (our 96 kbps re-encode, [D20](DECISIONS.md#d20-background-music-is-a-supplied-file-not-synthesis)) were decoded to 8 kHz mono and cross-correlated. The best alignment is **0 s**, the two are the same length to the sample (208.93 s), and the correlation is **0.9999** overall and 1.000 in every 20 s window, against −0.09 for the same pair shifted by 7 s. They are the same recording. Every audio file now has a full credit; the audit refuses an "unknown" row in `CREDITS.md`, with two mutations (the music's author removed, a row put back to "unknown").
 
+## D140: Regeneration is 0.4 a rank, and rank 5 plants you
+
+**Where it came from.** The first of the passive milestones left open in [D134](DECISIONS.md#d134-what-was-left-out-of-a-friends-feedback-and-why), from your idea: a reward for skilled play that cannot be had all the time.
+
+**The numbers.** Regeneration goes from 0.2 to **0.4 health a second per rank** (`RGR`): 2 a second at rank 5, up from 1. You asked for 0.5; I proposed it with a warning that 5 a second planted would be strong next to the red potion, and you chose 0.4 so that rank 5 gives exactly 2 and planted 4. The pause of 3 seconds after a hit is unchanged.
+
+**Planted.** At rank 5, once you have gone **1 second** (`PLD`) without moving, regeneration is **twice as fast** (`PLM`) until you move again. "Moving" is a movement key held, or a dash in progress (Blink is instant, Retreat and Charge are `p.rd` and `p.rs`); aiming, casting and holding a charge do not count, or it could never be earned in a fight. It replaces the +15 maximum health that rank 5 gave, since you chose the milestone as the rank-5 reward, so the one-off health is gone (a loss of 15, small against 1 a second more).
+
+**Showing it.** A green ring fills on the ground under the feet during the second of waiting (only while regeneration could act: not at full health, not paused by a hit). Once planted, a green cross rises from the character for **every health point healed**, so the rate of crosses is the rate of healing (4 a second at rank 5). No sound, as with crits.
+
+**Who it favours.** The Paladin most (Consecration follows him, his ward and his own regeneration stack with it), the Elementalist next, the Ranger and anyone leaning on Blink least. That is the trade you wanted. The Paladin keeps his own 1 health a second, separate from this and unaffected by it.
+
+**Not measured.** A bot kites, so it cannot stand still on purpose. The first test is yours: a rank-5 Regeneration with Consecration, at 4 a second, on Hard. The number to turn down is `RGR` (it also drives ranks 1 to 4) or `PLM`.
+
+**Gate.** An audit check on the constants, the standing-still line, the planted multiplier, the crosses, the ring, the removed +15 and the documents, with nine mutations (the old rate, no planting, no doubling, moving not ending it, a dash counting as still, no wait, no crosses, no ring, the +15 back).
+

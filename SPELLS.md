@@ -582,14 +582,14 @@ The skill bar flyout reports the **running total** a passive has reached, not wh
 | Swift Boots | Common | ×1.08 move speed | Compounding |
 | Gem Magnet | Common | +40% pickup radius | Additive |
 | Vitality | Common | +25 max health, heals 25 | Additive |
-| Regeneration | Common | +0.2 health per second | Additive, caps at rank 5 |
+| Regeneration | Common | +0.4 health per second | Additive, caps at rank 5 (2 health a second); at rank 5 you are **planted** |
 | Armor | Common | Turns 5% of each hit | Additive, ceiling 60% at rank 12 |
 | Marked for Death | Uncommon | The first hit on a foe also deals 1% of its max health | Additive, caps at rank 5, then two paths. **Ranger only** |
 | Radiant Ward | Uncommon | The ward can hold 10% more of max health | Additive, caps at rank 5, then two paths. **Paladin only** |
 
 **Quick Cast reaches every spell**, including the two with no cast timer: it shortens Frost Cone's damage tick and speeds Thorn Wreath's orbit. It cannot take a cooldown below 30% of its base, which rank 12 reaches exactly; it is not offered after that.
 
-**Regeneration** pauses for 3 seconds after you take a hit, and rank 5 also grants +15 max health.
+**Regeneration** pauses for 3 seconds after you take a hit. **Rank 5 plants you** ([D140](DECISIONS.md#d140-regeneration-is-04-a-rank-and-rank-5-plants-you)): once you have gone **1 second** without moving (no movement key held, and not in the middle of a dash such as Blink, Retreat or Charge), it heals **twice as fast, 4 health a second**, until you move again. Aiming and casting do not break it. While you wait, a green ring fills on the ground under your feet; once planted, a green cross rises from you for every health point it heals. It replaces the +15 maximum health rank 5 used to give. The Paladin's own regeneration is separate and unchanged.
 
 **Marked for Death** ([D113](DECISIONS.md#d113-marked-for-death)) is the Ranger's passive, offered to no other class. The **first time a foe is damaged by you**, it takes a second hit worth **1%, 2%, 3%, 4% or 5% of its max health** at ranks 1 to 5. The bonus is a separate hit: it never crits, Arcane Power does not multiply it, it is skipped if the first hit already killed the foe, and **Bramblewrath is immune**. It is counted in the run statistics under **Marked for Death**. At rank 5 it stops being offered and the next pick opens two paths, as a spell does:
 

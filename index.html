@@ -251,7 +251,10 @@ smite:['Holy light strikes the toughest foe nearby','More damage','More damage',
 rush:['Press Shift to charge into the fight','Charge farther, sooner','Charge farther, sooner','Charge farther, sooner','Opens a path at rank 5'],
 bene:['Press Space to heal; overflow becomes ward','Heals more, sooner','Heals more, sooner','Heals more, sooner','Opens a path at rank 5'],
 dawn:['Press R: raise your arms, then a burst of sunlight','Bigger burst, sooner','Bigger burst, sooner','Bigger burst, sooner','Opens a path at rank 5']};
-const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.2 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🧿'],
+// Regeneration (D140): RGR health a second per rank, paused RG s after a hit. At rank 5 it is planted: after PLD s without moving (no movement
+// key held, not dashing) it heals PLM times as fast until you move, shown by a ring filling on the ground and green crosses rising from you.
+const RGR=.4,PLD=1,PLM=2;
+const PS={dmg:['Arcane Power','+20% spell damage','💥'],spd:['Swift Boots','+8% move speed','👢'],mag:['Gem Magnet','+40% pickup range','🧲'],cdr:['Quick Cast','Spells cast 10% faster','⏳'],hp:['Vitality','+25 max HP and heal 25','💖'],regen:['Regeneration','+0.4 HP per second','🌿'],armor:['Armor','Every hit deals 5% less damage','🧿'],
 mark:['Marked for Death','The first hit on a foe also deals 1% of its max health','📍'],
 radiant:['Radiant Ward','Your ward can hold 10% more of your max health','✨']};
 // Marked for Death (D113), the Ranger's passive: the first time a foe is damaged it takes MKP of its max health per rank on top, unless it is
@@ -1057,7 +1060,7 @@ const spent=sum(dvSp)+sum(dvPs)+sum(dvAr);p.lvl=1+spent;
 for(let i=1;i<p.lvl;i++)p.need=Math.floor(p.need*1.35+4);
 dvOpen=0;S='play'}
 function reset(){OC.clear();HC.clear();RAWC.clear();   // Bramblewrath smashes obstacles; a new run gets an intact forest
-won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,blkP:0,ward:0,wardG:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:(CLASSES[curCls]||CLASSES[CLS0]).hp,mhp:(CLASSES[curCls]||CLASSES[CLS0]).hp,spd:(CLASSES[curCls]||CLASSES[CLS0]).spd,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rd:0,vsT:0,chg:0,ch:0,chT:0,chM:1,dgs:0,dgT:0,rf:null,rfT:0,rfM:1,rgT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,wd:0,wdG:0,csn:0,rs:0,rsT:0,rsM:1,gal:0,galM:0,bnT:0,bnM:1,mdot:0,mdq:0,dwT:0,dwM:1,dwc:0,swT:0,swA:0,obn:0,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],ac:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],rs:[],tp:[],ag:[],hg:[],csT:0,boon:300}}
+won=0;G={warned:0,st:{dmg:{},heal:{},crits:0,critX:0,taken:0,blkS:0,blkN:0,blkA:0,blkP:0,ward:0,wardG:0,hits:0,xp:0,gems:0},t:0,p:{x:0,y:0,hp:(CLASSES[curCls]||CLASSES[CLS0]).hp,mhp:(CLASSES[curCls]||CLASSES[CLS0]).hp,spd:(CLASSES[curCls]||CLASSES[CLS0]).spd,mag:1,dmg:1,cdr:0,lvl:1,xp:0,need:5,inv:0,asx:0,asu:0,shot:99,cls:curCls,face:1,mv:0,sh:0,shT:0,blT:0,miT:0,rd:0,vsT:0,chg:0,ch:0,chT:0,chM:1,dgs:0,dgT:0,rf:null,rfT:0,rfM:1,rgT:0,stT:0,xpm:1,rev:0,glass:0,hv:0,ev:0,pot:null,scT:0,scL:-9,wd:0,wdG:0,csn:0,rs:0,rsT:0,rsM:1,gal:0,galM:0,bnT:0,bnM:1,mdot:0,mdq:0,dwT:0,dwM:1,dwc:0,swT:0,swA:0,obn:0,sp:{},ps:{},ar:{},br:{},br2:{}},en:[],pr:[],ab:[],gm:[],pt:[],fx:[],dl:[],lp:[],ct:{},sp:0,as:0,bs:null,bsDead:0,enraged:0,sg:[],elite:60,kills:0,leaf:0,lfc:0,lfl:0,ti:0,msg:null,ch:[],ac:[],chT:20,sh:[],shT:SHR1,cs:{},shr:null,twin:0,tl:[],ts:[],nts:30,hl:[],pk:[],tr:0,art:0,brFor:null,cl:[],cone:null,snow:[],cls:[],gw:[],bar:[],po:[],poT:POTT0,pw:[],ph:null,sc:[],rs:[],tp:[],ag:[],hg:[],csT:0,boon:300}}
 const GL={};
 function glow(c){if(GL[c])return GL[c];const o=document.createElement('canvas');o.width=o.height=64;const x=o.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.25,c);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return GL[c]=o}
 function gl(x,y,r,c,a=1){ctx.globalAlpha=a;ctx.drawImage(glow(c),x-r,y-r,r*2,r*2);ctx.globalAlpha=1}
@@ -1597,7 +1600,9 @@ if((dx||dy)&&!p.dwc&&!p.rs){const m=Math.hypot(dx,dy),mm=(1+p.dgs)*(p.chg?CHSL:1
 p.inv-=dt;p.shot+=dt;p.blT-=dt;if(p.rd)retreatStep(dt);if(p.vsT>0)p.vsT-=dt;
 p.chT-=dt;p.rfT-=dt;if(p.rf)rapidStep(dt);if(p.chg)p.ch=Math.min(p.ch+dt,chFull()+1);if(p.dgT>0){p.dgT-=dt;if(p.dgT<=0)p.dgs=0}if(p.sp.shield&&!p.sh){p.shT-=dt;if(p.shT<=0)p.sh=1}
 if(p.cls==='paladin')palTick(dt);
-p.rgT-=dt;if(p.ps.regen&&p.rgT<=0){const h=Math.min(p.mhp-p.hp,.2*p.ps.regen*dt);p.hp+=h;G.st.heal.regen=(G.st.heal.regen||0)+h}
+if(dx||dy||p.rd||p.rs)p.stT=0;else p.stT+=dt;
+p.rgT-=dt;if(p.ps.regen&&p.rgT<=0){const pl=p.ps.regen>=5&&p.stT>=PLD,h=Math.min(p.mhp-p.hp,RGR*p.ps.regen*(pl?PLM:1)*dt);p.hp+=h;G.st.heal.regen=(G.st.heal.regen||0)+h;
+ if(pl&&h>0){p.plA=(p.plA||0)+h;while(p.plA>=1){p.plA-=1;G.fx.push({k:'plus',x:p.x+rnd(-15,15),y:p.y-6,s:rnd(9,12),l:.85,m:.85})}}}
 tickClones(dt);
 for(const c of G.cl){c.t-=dt;c.nx-=dt;
 if(c.nx<=0){c.nx=.55;const tx2=c.x+rnd(-55,55),ty2=c.y+rnd(-55,55);
@@ -1842,7 +1847,7 @@ showChoices()}
 function applyPs(k){const p=G.p;p.ps[k]=(p.ps[k]||0)+1;
 ({dmg:()=>p.dmg*=1.2,spd:()=>p.spd*=1.08,mag:()=>p.mag+=.4,cdr:()=>p.cdr++,
 hp:()=>{p.mhp+=25;const h=Math.min(p.mhp-p.hp,25);p.hp+=h;G.st.heal.hp=(G.st.heal.hp||0)+h},
-regen:()=>{if(p.ps.regen===5){p.mhp+=15;p.hp+=15}},armor:()=>{},mark:()=>{},radiant:()=>{}})[k]()}
+regen:()=>{},armor:()=>{},mark:()=>{},radiant:()=>{}})[k]()}
 // The boon half of Twin Paths. A skill that already has one path can take its
 // other now; if none has, the token waits and the next path choice takes both.
 // Skills the bargain can still pay out on: a first path chosen, no second yet.
@@ -2390,6 +2395,7 @@ poly([[x-tw,ty],[x,ty],[x-tw*.2,sy],[x-tw*.7,sy]],P.g)}
 function drawPlayer(){const p=G.p,t=performance.now()/1000;
 ctx.globalCompositeOperation='lighter';gl(p.x,p.y,70,p.glass?'#9ef1ff':p.cls==='ranger'?'#6bd86a':p.cls==='paladin'?'#FFD36E':'#8a6bff',.45);
 ctx.globalCompositeOperation='source-over';
+if(p.ps.regen>=5&&p.hp<p.mhp&&p.rgT<=0&&p.stT>0&&p.stT<PLD){ctx.strokeStyle='rgba(125,255,138,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p.x,p.y+17,24,9,0,-Math.PI/2,-Math.PI/2+TAU*p.stT/PLD);ctx.stroke()}
 if(p.asu>0){ctx.globalCompositeOperation='lighter';gl(p.x,p.y,92,'#FFD36E',.3+.1*Math.sin(t*8));
  for(let i=0;i<5;i++){const q=(t*.9+i*.2)%1;gl(p.x+Math.sin(t*2+i*2.1)*20,p.y+18-q*58,7,'#FFE9A8',(1-q)*.8)}
  ctx.globalCompositeOperation='source-over'}
@@ -2541,6 +2547,9 @@ gl(cx,cy,gc.r*1.5,gc.h);gl(cx,cy,3,'#fff');ctx.globalAlpha=1}
 else if(f.k==='beam'){const k=f.l/f.m;ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
 for(const[w,c,a]of[[30,'#1B7FB8',.22],[13,f.c,.55],[4.5,'#EFFFFF',.95]]){ctx.strokeStyle=c;ctx.globalAlpha=a*k;ctx.lineWidth=w*(.55+.45*k);ctx.beginPath();ctx.moveTo(f.x,f.y);ctx.lineTo(f.x2,f.y2);ctx.stroke()}
 ctx.lineCap='butt';gl(f.x,f.y,34,f.c,.7*k);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
+else if(f.k==='plus'){const q=1-k,y=f.y-q*50,x=f.x+Math.sin(q*6+f.x)*3,a=Math.min(1,k*1.8),z=f.s;ctx.globalAlpha=a;
+ctx.fillStyle='#0A3A12';ctx.fillRect(x-z/2-1.5,y-z*.2-1.5,z+3,z*.4+3);ctx.fillRect(x-z*.2-1.5,y-z/2-1.5,z*.4+3,z+3);
+ctx.fillStyle='#9DFFA0';ctx.fillRect(x-z/2,y-z*.2,z,z*.4);ctx.fillRect(x-z*.2,y-z/2,z*.4,z);ctx.globalAlpha=1}
 else if(f.k==='dag'){const t=1-f.l/f.m,x=f.x+(f.x2-f.x)*t,y=f.y+(f.y2-f.y)*t,a=Math.atan2(f.y2-f.y,f.x2-f.x);
 ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.fillStyle='#dfe6ee';ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-3,-2.8);ctx.lineTo(-3,2.8);ctx.fill();
 ctx.fillStyle='#8c97a6';ctx.fillRect(-3.6,-4.4,1.8,8.8);ctx.fillStyle='#4a3420';ctx.fillRect(-9,-1.5,5.4,3);ctx.restore()}
@@ -2633,7 +2642,7 @@ spd:L=>'+'+pc(Math.pow(1.08,L)-1)+'% move speed',
 mag:L=>'+'+40*L+'% pickup range',
 cdr:L=>pc(1-Math.pow(.9,L))+'% faster casting',
 hp:L=>'+'+25*L+' max health',
-regen:L=>'+'+(.2*L).toFixed(1)+' health per second',
+regen:L=>'+'+(RGR*L).toFixed(1)+' health per second'+(L>=5?', doubled while standing still':''),
 armor:L=>pc(Math.min(ARMCAP,L*ARMPR))+'% less damage per hit'+(L*ARMPR>=ARMCAP?' (capped)':''),
 mark:L=>'The first hit on a foe also deals '+L+'% of its max health'};
 // One line per description: a skill holding two paths has two, and gluing them
