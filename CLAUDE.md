@@ -85,7 +85,7 @@ ln -sf ../../tools/pre-commit .git/hooks/pre-commit
 
 ## Other things worth knowing
 
-**The game is one file.** `index.html`, no build step, no dependencies. The only assets are four audio files.
+**The game is one file.** `index.html`, no build step, no dependencies. The only assets are five audio files.
 
 **Difficulty is multipliers on a frozen baseline.** Never retune a tier by editing `ET`, `TIERS` or the spawn curve — change its row in `DIFFS`. See `DECISIONS.md` D1.
 

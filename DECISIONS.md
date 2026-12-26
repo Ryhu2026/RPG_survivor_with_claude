@@ -2029,3 +2029,13 @@ Six points came in; four became D130 to D133. The other two, recorded in `IDEAS.
 
 The ranking in which they were done (card text, Charged Shot, Soul Harvest, the chest) was the cheapest and least risky first.
 
+## D135: The chime
+
+**What was supplied.** A 42.6 s, 24 kHz stereo recording of a chime: a slow sequence of soft bell phrases, each fading to near silence after about six seconds and then starting again, and very quiet (peak −23.5 dB against −5.5 dB for the bell effect).
+
+**What it is now.** `assets/chime.mp3`, **3.0 s**, stereo 96 kbps: the first phrase, cut at 3.0 s where its second note has just died away (the next one starts at 3.2 s), with a **0.25 s fade-in** (it began sounding at once, which would have read as a pop), a **0.4 s fade-out**, as for the heartbeat ([D87](DECISIONS.md#d87-second-heart-gets-a-heartbeat)), and **+28 dB** of gain through a soft limiter so that it sits where the others do (mean −19.3 dB, peak −2.6 dB; the bell is −20.1 / −5.5). It plays at the default volume `.38` like the bell. Heard on no speakers: I checked the levels and the envelope, not the sound, so the fade lengths are the first thing to say if either feels wrong.
+
+**Registered.** `SFX.chime` and `sfx('chime')` in `dropArtChest()` ([D133](DECISIONS.md#d133-the-5-minute-artifact-is-a-chest-you-walk-to)); README and CLAUDE.md now say five audio files, and a muted game still hears nothing.
+
+**Gate.** A doc-audit check that the file exists, is registered and is played by the chest, one mutation dropping it from `SFX` (the guard added in D133 would otherwise let that pass silently) and one that puts "four audio files" back in the README.
+
