@@ -601,6 +601,8 @@ fs.writeFileSync('index.html',base);
 // Mutations of the documents, for the checks that read them (D120). Each is restored.
 const DM=[
  ['the README no longer links the credits','README.md',s=>s.replace('[CREDITS.md](CREDITS.md)','CREDITS.md')],
+ ['the music loses its author','CREDITS.md',s=>s.replace('| GuilhermeBernardes |','| unknown |')],
+ ['a credit goes back to "not recorded"','CREDITS.md',s=>s.replace('| Sunovia |','| unknown |')],
  ['the pull-in loses its author','CREDITS.md',s=>s.replace('| Sunovia |','| unknown |')],
  ['the heartbeat loses its author','CREDITS.md',s=>s.replace('| Liecio |','| unknown |')],
  ['the chime loses its author','CREDITS.md',s=>s.replace('opticaillusions','unknown')],

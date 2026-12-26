@@ -2064,3 +2064,7 @@ The heartbeat is credited too: "Heartbeat" on Pixabay by **Liecio** (page headin
 
 **Gate.** The credits check now requires the author in the pull-in's row, with a mutation; the pull-in row was the first of the two unrecorded ones, and only the music is left.
 
+## D139: The music is credited, and verified by its waveform
+
+The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, solo piano, Pixabay Content License), identified by the owner and checked here rather than taken on the length alone: the original download (256 kbps) and `assets/music.mp3` (our 96 kbps re-encode, [D20](DECISIONS.md#d20-background-music-is-a-supplied-file-not-synthesis)) were decoded to 8 kHz mono and cross-correlated. The best alignment is **0 s**, the two are the same length to the sample (208.93 s), and the correlation is **0.9999** overall and 1.000 in every 20 s window, against −0.09 for the same pair shifted by 7 s. They are the same recording. Every audio file now has a full credit; the audit refuses an "unknown" row in `CREDITS.md`, with two mutations (the music's author removed, a row put back to "unknown").
+
