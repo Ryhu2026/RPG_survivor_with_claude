@@ -237,6 +237,7 @@ const M=[
  ['potions: the end screen has no name for the heal', s=>s.replace(",potion:'Health Potion'};","};")],
  // --- Second Heart's heartbeat (D87)
  ['heartbeat: Second Heart no longer makes a sound', s=>s.replace("sfx('heart2');mark('rv'","mark('rv'")],
+ ['Eviscerate plays the old bell again', s=>s.replace("evisc:'assets/eviscerate.mp3'","evisc:'assets/bell.mp3'")],
  ['chime: the sound table loses the chime file', s=>s.replace(",chime:'assets/chime.mp3'","")],
  ['heartbeat: the sound table loses the heartbeat file', s=>s.replace(",heart2:'assets/heartbeat.mp3'","")],
  ['heartbeat: the louder level is ignored', s=>s.replace("a.volume=SV[k]||.38;","a.volume=.38;")],
@@ -599,6 +600,8 @@ for(const [name,fn] of M){
 fs.writeFileSync('index.html',base);
 // Mutations of the documents, for the checks that read them (D120). Each is restored.
 const DM=[
+ ['the README no longer links the credits','README.md',s=>s.replace('[CREDITS.md](CREDITS.md)','CREDITS.md')],
+ ['a sound has no credit row','CREDITS.md',s=>s.replace('`assets/pull_in.mp3`','pull_in')],
  ['the documents still say four audio files','README.md',s=>s.replace('five audio files','four audio files')],
  ['playbook cites a decision that does not exist','PLAYBOOK.md',s=>s.replace('(D31)','(D9999)')],
  ['a decision heading is removed','DECISIONS.md',s=>s.replace('## D105: Arrow Rain','## Arrow Rain')],

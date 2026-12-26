@@ -2039,3 +2039,11 @@ The ranking in which they were done (card text, Charged Shot, Soul Harvest, the 
 
 **Gate.** A doc-audit check that the file exists, is registered and is played by the chest, one mutation dropping it from `SFX` (the guard added in D133 would otherwise let that pass silently) and one that puts "four audio files" back in the README.
 
+## D136: The Eviscerate sound, and a credits file
+
+**The sound.** Eviscerate played a bell. You supplied a new recording, a low stretched boom (15.9 s, loud from the first frame, fading out over about ten seconds). It is now `assets/eviscerate.mp3`: the **first 3.2 s**, which holds the whole boom, a **0.25 s fade-in** as for the chime ([D135](DECISIONS.md#d135-the-chime)), a **1.3 s fade-out** (long, because the boom itself is still ringing at the cut and a short fade would show), **−7 dB** so it sits with the others (mean −19.3 dB, peak −7.5 dB; the old bell was −20.1 / −5.5), stereo 96 kbps. The fade-in is a real cost: the recording starts at full level, so the first quarter second no longer hits and the boom swells instead of striking. That is what "soft fade-in" asked for; if you want the hit back, shorten the fade-in and keep everything else. Heard on no speakers. `bell.mp3` is deleted; nothing else used it.
+
+**The credits file.** `CREDITS.md`, linked from the README, one row per audio file with its source, author, licence and what was done to it. Only Eviscerate is fully credited: the page was fetched and says **SUBMORITY**, *BOOM Geomorphism | Cinematic Trailer Sound Effects*, Pixabay Content License. The **chime's link was the same address as Eviscerate's**, so it cannot be the chime's source and the row says so rather than crediting the wrong author. The heartbeat's upload name looks like a Pixabay download by "Liecio", marked as unconfirmed; the pull-in effect and the music have **no recorded source** in this repository or in these conversations. Those rows are marked "not recorded", and need the owner's answer, not a guess.
+
+**Gate.** The audit requires every file in `assets/` to have a row (and exactly five files, the number the README and CLAUDE.md state), the README link, the Eviscerate file registered and the retired bell gone; three mutations (the bell back, the link removed, a row removed).
+
