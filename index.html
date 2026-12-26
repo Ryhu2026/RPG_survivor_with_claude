@@ -1267,11 +1267,12 @@ const RNW=[2,2,2,2,3],RND0=22,RND1=11,RNR0=70,RNR1=6,RNT=.7,RNG=.22,RNSP=90,RNSL
 // DGH of maximum health when a dagger kills; Fleetfoot adds DGS to movement speed per foe struck, to a cap of DGC, lost DGT s after the last.
 const DGN=[3,3,4,4,5],DGD0=19,DGD1=5,DGR=230,DGH=.015,DGS=.04,DGC=.5,DGT=4,DGFX=.14;
 // Charged Shot (D107): hold the Mirror Image key. Full charge takes CHT s (CHTQ s with Quickdraw); damage is (CHD0+CHD1*rank) times
-// CHMIN-to-1 charge scaled from .3 to 1, reach CHR0 to CHR1 px, and a full shot pierces CHPI foes. Movement is CHSL times as fast while
+// CHMIN-to-1 charge scaled from .3 to 1, reach CHR0 to CHR1 px, and a bolt pierces CHPI0 foes at a tap and CHPI at full (D131). From rank CHB the
+// shot is two bolts side by side, CHBO px either side of the aim line, each worth CHBD of one. Movement is CHSL times as fast while
 // charging. Dead Eye: a release from CHPW s before full to CHPL s after it is perfect, a certain critical hit.
 // Arcane Shield's ring sits at SHR_R px, outside the Charged Shot ring (34 px, drawn 6 px higher, up to 43 px above the player) so the two never overlap (D118).
 const SHR_R=50;
-const CHT=1.3,CHTQ=.9,CHPW=.2,CHPL=.1,CHD0=120,CHD1=50,CHMIN=.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=.65,CHPI=3,CHW=21;
+const CHT=1.3,CHTQ=.9,CHPW=.2,CHPL=.1,CHD0=120,CHD1=50,CHMIN=.12,CHR0=260,CHR1=1000,CHV=1500,CHCD=1,CHSL=.65,CHPI=6,CHPI0=2,CHW=21,CHB=3,CHBO=12,CHBD=.75;
 // Spikes (D109): each cast scatters TPN[rank] spikes at random around you, TPR0 to TPR1 px out, in any direction. A spike arms after
 // TPA s and lasts TPL s whether or not anything crosses it. Every foe touching one takes TPD[rank] (a foe is hurt by a given spike at most
 // once per TPT s). Death from Below leaves a bleed (TPBP of current health every TPBT s for TPBD s, boss immune); Broken Feet slows for TPSL s.
@@ -1892,7 +1893,9 @@ if(!t)return false;const a=Math.atan2(t.y-b.y,t.x-b.x);b.vx=Math.cos(a)*RFSP;b.v
 function chargeStart(){const p=G.p;if(!p.sp.charge||p.chg||p.chT>0||p.rd)return;p.chg=1;p.ch=0}
 function chargeRelease(){const p=G.p,L=p.sp.charge;if(!p.chg)return;p.chg=0;
 const T=chFull(),fr=Math.max(CHMIN,Math.min(1,p.ch/T)),pf=chDead()&&p.ch>=T-CHPW&&p.ch<=T+CHPL,a=aim();
-G.pr.push({k:'chs',x:p.x,y:p.y,vx:Math.cos(a)*CHV,vy:Math.sin(a)*CHV,r:CHW,d:(CHD0+CHD1*L)*p.dmg*(.3+.7*fr),pi:1+Math.round(fr*(CHPI-1)),src:'charge',c:pf?'#50C878':'#dfe8dc',l:(CHR0+(CHR1-CHR0)*fr)/CHV,h:new Set(),fc:pf});
+const nb=L>=CHB?2:1;
+for(let i=0;i<nb;i++){const o=nb>1?(i?CHBO:-CHBO):0;
+G.pr.push({k:'chs',x:p.x-Math.sin(a)*o,y:p.y+Math.cos(a)*o,vx:Math.cos(a)*CHV,vy:Math.sin(a)*CHV,r:CHW,d:(CHD0+CHD1*L)*p.dmg*(.3+.7*fr)*(nb>1?CHBD:1),pi:CHPI0+Math.round(fr*(CHPI-CHPI0)),src:'charge',c:pf?'#50C878':'#dfe8dc',l:(CHR0+(CHR1-CHR0)*fr)/CHV,h:new Set(),fc:pf})}
 p.shot=0;p.chM=CHCD*Math.max(CDRF,Math.pow(CDRB,p.cdr))*(L>=5?.85:1);p.chT=p.chM;p.ch=0;
 if(pf){burst(p.x,p.y,'#50C878',16,240);G.fx.push({k:'ring',x:p.x,y:p.y,r:46,l:.35,m:.35,c:'#50C878'})}}
 function retreat(){const p=G.p,L=p.sp.retreat;if(!L||p.blT>0||p.rd)return;p.blT=RTCD;

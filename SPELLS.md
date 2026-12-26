@@ -382,19 +382,21 @@ Default `Space`, the key Mirror Image uses. Forks at rank 5. **Ranger only** ([D
 
 | Charge | Damage | Reach | Foes pierced |
 |---|---|---|---|
-| a tap | 38% of full | 349 px | 1 |
-| half | 65% | 630 px | 2 |
-| full | 100% | 1000 px | 3 |
+| a tap | 38% of full | 349 px | 2 |
+| half | 65% | 630 px | 4 |
+| full | 100% | 1000 px | 6 |
 
-Damage is full damage times (0.3 + 0.7 times the charge), reach is 260 + 740 times the charge, and foes pierced is 1 + two times the charge, rounded. Holding past full gives nothing more. The bolt is stopped by trees, rocks and logs. It is **wide**: a foe is struck when its edge comes within **21 px** of the bolt's line, so a shot does not have to be exact to hit a pack (D112, D117). The cooldown starts when it is loosed: **1.0s**, 0.85s at rank 5, shortened by Quick Cast, and the key does nothing while it runs.
+Damage is full damage times (0.3 + 0.7 times the charge), reach is 260 + 740 times the charge, and foes pierced is 2 + four times the charge, rounded ([D131](DECISIONS.md#d131-charged-shot-pierces-more-and-from-rank-3-is-two-bolts)). Holding past full gives nothing more. The bolt is stopped by trees, rocks and logs. It is **wide**: a foe is struck when its edge comes within **21 px** of the bolt's line, so a shot does not have to be exact to hit a pack (D112, D117). The cooldown starts when it is loosed: **1.0s**, 0.85s at rank 5, shortened by Quick Cast, and the key does nothing while it runs.
 
-| Rank | Full-charge damage |
-|---|---|
-| 1 | 170 |
-| 2 | 220 |
-| 3 | 270 |
-| 4 | 320 |
-| 5 | 370 |
+| Rank | Bolts | Full-charge damage per bolt | If every bolt lands |
+|---|---|---|---|
+| 1 | 1 | 170 | 170 |
+| 2 | 1 | 220 | 220 |
+| 3 | **2** | 202.5 (75% of 270) | 405 |
+| 4 | 2 | 240 (75% of 320) | 480 |
+| 5 | 2 | 277.5 (75% of 370) | 555 |
+
+**From rank 3 the shot is two bolts**, flying side by side **12 px either side of the aim line**, each carrying **75%** of one bolt's damage and each piercing the numbers above on its own, so a pack in the line takes up to twice the hits. A foe wide enough to touch both (a troll, an ogre) takes both. Against one big target the pair is worth **1.5×** a single bolt; in a crowd it is worth far more. A perfect Dead Eye release makes **both** bolts critical.
 
 Rank 5 forks (its rank 5 name, *Dead Shot*, is never shown because the spell forks):
 

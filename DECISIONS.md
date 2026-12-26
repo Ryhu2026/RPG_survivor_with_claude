@@ -1980,3 +1980,15 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Gate.** A doc-audit check that the shield line carries `35 - 5 × rank` at every rank (read from the code's own formula) and that the Mirror Image and Rapid Fire lines mention their cooldown, with three mutations that put the old wording back. The audit did not read card text before; it still does not read the vague ones.
 
+## D131: Charged Shot pierces more, and from rank 3 is two bolts (a friend's feedback)
+
+**The report.** A friend who played the game found Charged Shot "somehow bad": the bolts pierce too little and feel weak, and he suggested stacking up to five charged shots by holding the key. I proposed the cheap change first and you chose it, to see how it feels.
+
+**The change.** Pierce per bolt goes from 1 / 2 / 3 foes (tap / half / full) to **2 / 4 / 6** (`CHPI0` 2, `CHPI` 6, rounded as 2 + 4 × charge). From **rank 3** one release looses **two bolts** side by side, 12 px off the aim line on each side (`CHBO`), each worth **75%** of one bolt (`CHBD`), so two together are 1.5× the damage of the old single bolt against one target. A perfect release (Dead Eye) makes both critical. Quickdraw is unchanged.
+
+**Measured, and not what the friend felt.** On the single-target dummy at rank 5, Charged Shot did **168** damage a second against **147** for Cloak and Dagger and **100** for Arrow Rain: it was never weak against one foe, the weakness was in a crowd, which a dummy cannot see. Against ten foes in a line one full shot did **1,110** before (three hits of 370) and does **3,330** now. The single-target price is real: **rank 5 is now 252** a second (rank 3: 114 → 171), which puts it well above the other Ranger damage spells on a lone target, so it may be too good against a boss. I did not trim it because you asked to see how it feels; the number to turn down is `CHBD` (a single-bolt-equivalent would be .5 each, which leaves the single-target numbers untouched and keeps the crowd gain).
+
+**Not done: the stacking idea.** Holding to charge up to five shots and release them together is a bigger redesign (it overlaps with Rapid Fire and changes what the key means), so it waits on how this feels. The two-bolt shot is its cheap cousin.
+
+**Gate.** The audit reads the new constants and the two-bolt loop, with three mutations (the second bolt gone, as strong as the first, on the same line) and the existing pierce mutation repointed.
+
