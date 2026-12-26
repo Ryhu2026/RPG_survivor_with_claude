@@ -469,6 +469,9 @@ const DESC=table('DESC');
 check('cards: Arcane Shield names its real recharge at every rank, and Mirror Image and Rapid Fire say their cooldown shortens (D130)',
  DESC&&/p\.shT=p\.sp\.shield\?35-5\*p\.sp\.shield:0;/.test(src)&&[1,2,3,4,5].every(L=>DESC.shield[L-1].includes((35-5*L)+'s'))
  &&[1,2,3].every(i=>/back sooner/.test(DESC.mirror[i]))&&/back sooner/.test(DESC.mirror[4])&&[1,2,3].every(i=>/shorter cooldown/.test(DESC.rapid[i]))&&/cooldown/.test(DESC.rapid[4]));
+// D132: Soul Harvest never pays less than HVF levels of experience, and scales every gem to get there.
+check('Soul Harvest: pays at least 1.5 times the current level, by paying every gem in proportion',/const HVF=1\.5;/.test(src)&&/let s0=0;for\(const g of G\.gm\)s0\+=Math\.max\(1,Math\.round\(g\.v\*p\.xpm\)\);\nconst up=Math\.max\(1,HVF\*p\.need\/s0\);let s=0;for\(const g of G\.gm\)\{const v=Math\.max\(1,Math\.round\(g\.v\*p\.xpm\*up\)\);s\+=v;g\.got=1;/.test(src)
+ &&/It pays at least 1\.5 times the experience your current level asks for/.test(docs['SPELLS.md'])&&/\| `HVF` \| 1\.5 \|/.test(docs['REFERENCE.md']));
 check('glossary: every fork belongs to a spell or a passive, and its row takes its colour from FKS (D129)',
  Object.keys(BR).every(k=>SP[k]||PS[k])&&/col=sub\?FKS\(k\)\.c:RC\[r\]\[0\];/.test(src)&&!/col=sub\?SP\[k\]\.c/.test(src));
 check('paladin: his actives share the other classes\' keys, and the stance holds him still',

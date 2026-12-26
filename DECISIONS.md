@@ -1992,3 +1992,17 @@ The first Divine Smite (`34 + 11L`) measured 23 / 53, above Arcane Missile, and 
 
 **Gate.** The audit reads the new constants and the two-bolt loop, with three mutations (the second bolt gone, as strong as the first, on the same line) and the existing pierce mutation repointed.
 
+## D132: Soul Harvest pays at least one and a half levels
+
+**The report.** A friend: when Soul Harvest pulls in only a few gems it does not feel worth the charge; he suggested guaranteeing two level-ups, or a hidden effect (a few guaranteed chests) when the experience has been poor. You chose a floor of **1.5 levels** and rejected the chest idea.
+
+**The change.** On the press, the experience of every gem on the map is added up. If it comes to less than `HVF` (1.5) times `p.need`, the experience the current level asks for, every gem's payout is multiplied by the same factor until the total reaches the floor, so the souls still arrive one by one and the level-ups still land as they do. A harvest that already holds more than 1.5 levels is untouched (the factor is never below 1). The multiplier is applied after Avarice, so the floor is an absolute amount rather than a share of what Avarice made.
+
+**Why 1.5 and why a multiple of the current need, not two levels.** The need for the next level grows ×1.35 a level, so "two levels" would be worth a lot more late in a run than early; a multiple of the current need keeps the guarantee proportionate at every stage. 1.5 always buys one level-up and half of the next.
+
+**Why a proportional scale and not a flat bonus.** It needs no new effect or sound, the on-screen message ("Soul Harvest, N XP drawn in") reports the real total, and a single gem lying alone pays the whole floor. A thin field now pays the same as a thick one at the floor, which means the best moment to harvest is still a thick field; nothing is lost by waiting.
+
+**Not done.** The chest-after-poor-xp idea (a hidden pity timer). It would be hard to read, hard to balance, and the floor answers the complaint.
+
+**Gate.** A doc-audit check for the constant, the scaling lines and both documents, with three mutations (no floor, a floor of one level, a floor that also inflates a thick field). Not measured by a bot: it is arithmetic, tested by hand below.
+

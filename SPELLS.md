@@ -623,7 +623,7 @@ Three of the six are offered each time, and repeats stack.
 
 | Artifact | Effect |
 |---|---|
-| Soul Harvest | One charge. Press `E` to pull in every gem on the map at once, then it is spent until you pick it up again. Each gem pays out as it reaches you, not on cast, so a big harvest chains level-ups as the souls land |
+| Soul Harvest | One charge. Press `E` to pull in every gem on the map at once, then it is spent until you pick it up again. Each gem pays out as it reaches you, not on cast, so a big harvest chains level-ups as the souls land. **It pays at least 1.5 times the experience your current level asks for** ([D132](DECISIONS.md#d132-soul-harvest-pays-at-least-one-and-a-half-levels)): if the gems on the map come to less, every gem pays proportionally more until they do. A harvest of a thick field is not changed |
 | Eviscerate | One charge. Press `Q` to slay everything on screen, dropping all its experience. Bramblewrath is wounded for 8% of its maximum instead of killed |
 | Heart of the Grove | +60 max health and a full heal |
 | Avarice | ×1.5 XP from every gem |

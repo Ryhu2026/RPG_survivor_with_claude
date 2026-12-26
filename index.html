@@ -298,9 +298,12 @@ function applyArt(k){const p=G.p;({
 harvest:()=>p.hv++, evisc:()=>p.ev++, heart:()=>{p.mhp+=60;G.st.heal.heart=(G.st.heal.heart||0)+(p.mhp-p.hp);p.hp=p.mhp},
 avarice:()=>p.xpm*=1.5, heart2:()=>p.rev++,
 edge:()=>{p.dmg*=3;p.glass=1}})[k]()}
-// Spending a Soul Harvest charge. Disabled at zero until another is picked up.
+// Spending a Soul Harvest charge. Disabled at zero until another is picked up. A harvest pays at least HVF times the experience the current level
+// asks for (D132): if the gems on the map come to less, every gem pays proportionally more until they do.
+const HVF=1.5;
 function harvest(){const p=G.p;if(p.hv<1||!G.gm.length)return;p.hv--;sfx('harvest');
-let s=0;for(const g of G.gm){const v=Math.max(1,Math.round(g.v*p.xpm));s+=v;g.got=1;
+let s0=0;for(const g of G.gm)s0+=Math.max(1,Math.round(g.v*p.xpm));
+const up=Math.max(1,HVF*p.need/s0);let s=0;for(const g of G.gm){const v=Math.max(1,Math.round(g.v*p.xpm*up));s+=v;g.got=1;
 G.fx.push({k:'soul',x:g.x,y:g.y,v,big:g.v>=4,gc:gemT(g.v),l:.52+Math.random()*.2,m:.72})}
 G.msg={s:'Soul Harvest — '+s+' XP drawn in',t:3};
 burst(p.x,p.y,'#59f0ff',26,300);
