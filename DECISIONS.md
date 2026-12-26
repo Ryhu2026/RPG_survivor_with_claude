@@ -2084,3 +2084,11 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** An audit check on the constants, the standing-still line, the planted multiplier, the crosses, the ring, the removed +15 and the documents, with nine mutations (the old rate, no planting, no doubling, moving not ending it, a dash counting as still, no wait, no crosses, no ring, the +15 back).
 
+## D141: The chime is softened
+
+**Why.** Heard in play, the chime's first peak was rough. Measured: it reached full level within 0.2 s of starting and peaked at -2.6 dB, with the bright top of the shimmer arriving all at once.
+
+**What changed.** Same source and the same first 3.0 s as [D135](DECISIONS.md#d135-the-chime), cut again from the original upload, not re-encoded from the finished file. A gentle low-pass at 4.5 kHz takes the edge off the top; the fade-in is 0.5 s instead of 0.25 s (the first 0.2 s is about 6 dB quieter); the whole is about 1.3 dB softer (mean -20.5 dB, was -19.3) with the peak 1.5 dB lower (-4.1 dB, was -2.6). The fade-out is unchanged. Played at the default volume as before.
+
+**Not heard.** Measured, not listened to. If it is now dull, raise the low-pass (5.5 to 6 kHz) before touching the level.
+
