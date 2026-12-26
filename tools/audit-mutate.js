@@ -601,6 +601,7 @@ fs.writeFileSync('index.html',base);
 // Mutations of the documents, for the checks that read them (D120). Each is restored.
 const DM=[
  ['the README no longer links the credits','README.md',s=>s.replace('[CREDITS.md](CREDITS.md)','CREDITS.md')],
+ ['the chime loses its author','CREDITS.md',s=>s.replace('opticaillusions','unknown')],
  ['a sound has no credit row','CREDITS.md',s=>s.replace('`assets/pull_in.mp3`','pull_in')],
  ['the documents still say four audio files','README.md',s=>s.replace('five audio files','four audio files')],
  ['playbook cites a decision that does not exist','PLAYBOOK.md',s=>s.replace('(D31)','(D9999)')],
