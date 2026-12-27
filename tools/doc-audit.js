@@ -756,6 +756,10 @@ check('heartbeat: Second Heart plays its sound when it fires, from a file that e
 check('chime: the artifact chest plays assets/chime.mp3, which exists, at the default volume (D135)',/chime:'assets\/chime\.mp3'\},SV=\{heart2:\.6\}/.test(src)&&/G\.ac\.push\(\{x:o\.x,y:o\.y,ar:1,t:0\}\);sfx\('chime'\);/.test(src)&&require('fs').existsSync('assets/chime.mp3')&&/## D135: The chime/.test(docs['DECISIONS.md'])&&/assets\/chime\.mp3/.test(docs['REFERENCE.md']));
 // D136: every audio file has a row in CREDITS.md, the game plays the Eviscerate file, and the retired bell is gone.
 {const fs=require('fs'),cr=fs.readFileSync('CREDITS.md','utf8'),files=fs.readdirSync('assets');
+// D150: the player-facing cards say what the code does.
+check('cards: Soul Harvest names its floor, Charged Shot rank 3 its side bolts, Charge rank 5 its slime kill, and the Merciless comment says 75% (D150)',
+ /harvest:\['Soul Harvest','One charge: pulls in every gem, paying at least 1\.5 levels of XP'/.test(src)&&/charge:\['Hold Space to charge a piercing shot','More damage','More damage, and two bolts fly beside it'/.test(src)
+ &&/'Kills ordinary slimes outright, and opens a path'\],/.test(src)&&/Merciless Smite: SMM times as much to a foe under SMW \(75%\) of/.test(src)&&/Ask of every change: \*what does the card say now\?\*/.test(docs['CLAUDE.md'])&&/## D150: /.test(docs['DECISIONS.md']));
 // D149: a saved key set with two actions on one key is dropped for the defaults.
 check('saved keys: a set with two actions on one key is replaced by the defaults and cleared (D149)',
  /const KB0=\{\.\.\.KB\},sk=JSON\.parse\(localStorage\.getItem\('arcaneKeys'\)\|\|'null'\);if\(sk\)for\(const k in KB\)if\(sk\[k\]\)KB\[k\]=sk\[k\];/.test(src)

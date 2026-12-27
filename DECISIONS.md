@@ -2174,3 +2174,15 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** An audit check on the collision rule, with mutations that drop it, that keep the stored set, and that treat Shift left and right as different.
 
+## D150: The cards say what the code does
+
+**What was found.** Asked whether Soul Harvest's card mentions the floor of [D132](DECISIONS.md#d132-soul-harvest-pays-at-least-one-and-a-half-levels), I found it did not: it still read *One charge: pulls in every gem on the map*, although the code and `SPELLS.md` said a harvest pays at least 1.5 times the level's XP. A sweep of the changes since then found three more of the same kind: **Charged Shot's rank 3** card still said only *More damage* ([D131](DECISIONS.md#d131-charged-shot-pierces-more-and-from-rank-3-is-two-bolts) added two side bolts there), **Charge's rank 5** card still said only *Opens a path at rank 5* ([D128](DECISIONS.md#d128-three-paladin-changes) made it kill ordinary slimes outright), and a code comment still said Merciless Smite hits a foe *under half* health (it has been 75% since D128).
+
+**Why it happened.** The documents were kept in step because the audit reads them. The text the player actually sees, in `DESC`, `ART`, `PS`, `BR`, had no check that it moved with the behaviour, and the rule in `CLAUDE.md` named the documents but not that text. You called it an oversight on our part, and it was.
+
+**The changes.** Soul Harvest: *One charge: pulls in every gem, paying at least 1.5 levels of XP* (two lines on the card; the longer wording ran to three). Charged Shot rank 3: *More damage, and two bolts fly beside it*. Charge rank 5: *Kills ordinary slimes outright, and opens a path*. The comment now says 75% (`SMW`).
+
+**So it does not happen again.** `CLAUDE.md` now lists the card text and the comments next to the documents a change must update, tells you to ask *what does the card say now?* of every change, and records this as a fourth example of what the rule has cost. The audit checks that these three cards carry their facts, so removing one fails it. That is only as good as the list of checks, the same weakness [D40](DECISIONS.md#d40-the-audit-was-measured-and-it-caught-1-of-19) found in the gate itself; the real guard is the habit.
+
+**Not changed.** The other cards were read against the changes since D128 and agree: Arcane Shield, Mirror Image and Rapid Fire (D130), Regeneration (D140) and the artifact-chest heading (D133).
+

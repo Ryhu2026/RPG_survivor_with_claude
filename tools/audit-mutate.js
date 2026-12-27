@@ -240,6 +240,10 @@ const M=[
  ['Eviscerate plays the old bell again', s=>s.replace("evisc:'assets/eviscerate.mp3'","evisc:'assets/bell.mp3'")],
  ['chime: the sound table loses the chime file', s=>s.replace(",chime:'assets/chime.mp3'","")],
  ['heartbeat: the sound table loses the heartbeat file', s=>s.replace(",heart2:'assets/heartbeat.mp3'","")],
+ ['card: Soul Harvest forgets its floor again', s=>s.replace("One charge: pulls in every gem, paying at least 1.5 levels of XP","One charge: pulls in every gem on the map")],
+ ['card: Charged Shot rank 3 forgets the side bolts', s=>s.replace("'More damage, and two bolts fly beside it'","'More damage'")],
+ ['card: Charge rank 5 forgets the slime kill', s=>s.replace("'Kills ordinary slimes outright, and opens a path'","'Opens a path at rank 5'")],
+ ['comment: Merciless Smite says half again', s=>s.replace("under SMW (75%) of","under half of")],
  ['keys: a colliding saved set is kept', s=>s.replace("{KB=KB0;localStorage.removeItem('arcaneKeys')}","{}")],
  ['keys: the collision is found but the saved set stays', s=>s.replace("{KB=KB0;localStorage.removeItem('arcaneKeys')}","{KB=KB0}")],
  ['keys: Shift left and right count as different keys', s=>s.replace("kmatch(KB[a],KB[b])||kmatch(KB[b],KB[a])","KB[a]===KB[b]")],
@@ -643,6 +647,7 @@ for(const [name,fn] of M){
 fs.writeFileSync('index.html',base);
 // Mutations of the documents, for the checks that read them (D120). Each is restored.
 const DM=[
+ ['CLAUDE.md drops the rule about card text','CLAUDE.md',s=>s.replace("Ask of every change: *what does the card say now?*","")],
  ['the README no longer links the credits','README.md',s=>s.replace('[CREDITS.md](CREDITS.md)','CREDITS.md')],
  ['the music loses its author','CREDITS.md',s=>s.replace('| GuilhermeBernardes |','| unknown |')],
  ['a credit goes back to "not recorded"','CREDITS.md',s=>s.replace('| Sunovia |','| unknown |')],

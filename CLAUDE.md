@@ -14,6 +14,8 @@ This is not bureaucracy. It has already cost real time twice:
 - A second audit found **elite XP still paying ×6 while the documents said ×10**, and two damage sources missing from the statistics entirely — meaning a balance instrument was quietly lying.
 - The skill bar called artifacts **"Relics"** while all five documents said "Artifacts", so a reader searched for what the game showed them and found nothing.
 
+- **Soul Harvest's card still said it only "pulls in every gem on the map"** for the whole life of its 1.5-level floor ([D132](DECISIONS.md#d132-soul-harvest-pays-at-least-one-and-a-half-levels)), and two more cards (Charged Shot's rank 3, Charge's rank 5) and a code comment were found stale in the same sweep ([D150](DECISIONS.md#d150-the-cards-say-what-the-code-does)). The player reads the card, not the document, so **the card is the first place a change must show**.
+
 Every one of those was cheap to prevent and expensive to find.
 
 ## Release: DEV first, main on request
@@ -44,7 +46,7 @@ Why, and what this does not cover: [D84](DECISIONS.md#d84-dev-first-and-main-onl
 
 | If you changed | Update |
 |---|---|
-| A spell, path, passive or artifact — what it does, its numbers | `SPELLS.md` |
+| A spell, path, passive or artifact — what it does, its numbers | `SPELLS.md`, **and the player-facing text in `index.html`**: the rank lines in `DESC`, the fork lines in `BR`, the passive text in `PS` and `PTOT`, the artifact lines in `ART`, and any comment that describes the behaviour. Ask of every change: *what does the card say now?* |
 | Enemy stats, scaling, spawning, elites, difficulty, scoring | `ENEMIES.md` |
 | A colour, a constant, a formula, a code table name | `REFERENCE.md` |
 | **Why** you chose something, what you measured, what you rejected | `DECISIONS.md` |

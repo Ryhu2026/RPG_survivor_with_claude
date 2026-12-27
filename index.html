@@ -287,14 +287,14 @@ rain:['Arrows fall where your cursor points','More damage, wider rain','More dam
 rapid:['Press R for a burst of bolts','More bolts, more damage, shorter cooldown','More bolts, more damage, shorter cooldown','More bolts, more damage, shorter cooldown','Bolts, damage, cooldown; opens a path at rank 5'],
 trap:['Throw down spikes','More damage','+2 spikes','More damage','More damage, opens a path at rank 5'],
 dagger:['Daggers strike the nearest foes','More damage','+1 dagger, more damage','More damage','+1 dagger, opens a path at rank 5'],
-charge:['Hold Space to charge a piercing shot','More damage','More damage','More damage','More damage, opens a path at rank 5'],
+charge:['Hold Space to charge a piercing shot','More damage','More damage, and two bolts fly beside it','More damage','More damage, opens a path at rank 5'],
 retreat:['A quick step back, away from your cursor','Retreat farther','Retreat farther','Retreat farther','Retreat farther, opens a path at rank 5'],
 volley:['Fires a fan of bolts toward your cursor','More damage','+1 bolt, more damage','More damage','+1 bolt, opens a path at rank 5'],
 cons:['Holy ground follows you and burns foes in it','Wider, more damage','Wider, more damage','Wider, more damage','Opens a path at rank 5'],
 oath:['Your sword sweeps the nearest foes, healing you','More damage, longer reach','More damage, longer reach','More damage, longer reach','Opens a path at rank 5'],
 aegis:['Your shield bounces between foes and returns','More damage','+1 bounce, more damage','More damage','+1 bounce, opens a path at rank 5'],
 smite:['Holy light strikes the toughest foe nearby','More damage','More damage','More damage','Opens a path at rank 5'],
-rush:['Press Shift to charge into the fight','Charge farther, sooner','Charge farther, sooner','Charge farther, sooner','Opens a path at rank 5'],
+rush:['Press Shift to charge into the fight','Charge farther, sooner','Charge farther, sooner','Charge farther, sooner','Kills ordinary slimes outright, and opens a path'],
 bene:['Press Space to heal; overflow becomes ward','Heals more, sooner','Heals more, sooner','Heals more, sooner','Opens a path at rank 5'],
 dawn:['Press R: raise your arms, then a burst of sunlight','Bigger burst, sooner','Bigger burst, sooner','Bigger burst, sooner','Opens a path at rank 5']};
 // Regeneration (D140): RGR health a second per rank, paused RG s after a hit. At rank 5 it is planted: after PLD s without moving (no movement
@@ -317,7 +317,7 @@ function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);
 g.addColorStop(0,'#FFF3F4');g.addColorStop(.42,'#7B1028');g.addColorStop(1,'#D8102A');return g}
 // Artifacts: a tier of their own, offered only by the 5-minute boon. They
 // never appear on level-up or from a chest, so each one is a real event.
-const ART={harvest:['Soul Harvest','One charge: pulls in every gem on the map','💠'],
+const ART={harvest:['Soul Harvest','One charge: pulls in every gem, paying at least 1.5 levels of XP','💠'],
 evisc:['Eviscerate','One charge: slays everything on screen','🗡️'],
 heart:['Heart of the Grove','+60 max HP and heal to full','💗'],
 avarice:['Avarice','Gems are worth 50% more XP','👑'],
@@ -1376,7 +1376,7 @@ const OBA=.95,OBR0=88,OBR1=6,OBD0=20,OBD1=6,OBH=.5,OBHN=6,SWM=1.2,DSM=3,DSE=1.5;
 // Aegis Hurl: the shield flies at AGV px/s to the nearest foe within AGR px, then to the nearest unstruck foe within AGB px, striking AGN[rank]
 // foes in all for AGD0+AGD1*rank each, and comes back. Scattering Aegis strikes AGX more; Dazing Recall stuns each for AGZ s.
 const AGN=[3,3,4,4,5],AGD0=22,AGD1=7,AGV=560,AGR=420,AGB=230,AGX=3,AGZ=.6;
-// Divine Smite: the foe with the most health within SMR px takes SMD0+SMD1*rank. Merciless Smite: SMM times as much to a foe under half
+// Divine Smite: the foe with the most health within SMR px takes SMD0+SMD1*rank. Merciless Smite: SMM times as much to a foe under SMW (75%) of
 // health. Searing Smite: SMS of the damage to every other foe within SMSR px of it.
 const SMD0=32,SMD1=9,SMR=480,SMM=1.6,SMS=.5,SMSR=80,SMW=.75;
 // Charge (Shift): a dash of RSD0+RSD1*rank px toward the cursor over RSDS s, safe while it lasts. Every foe within RSW px of his path is
