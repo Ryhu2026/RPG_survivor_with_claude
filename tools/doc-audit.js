@@ -756,6 +756,12 @@ check('heartbeat: Second Heart plays its sound when it fires, from a file that e
 check('chime: the artifact chest plays assets/chime.mp3, which exists, at the default volume (D135)',/chime:'assets\/chime\.mp3'\},SV=\{heart2:\.6\}/.test(src)&&/G\.ac\.push\(\{x:o\.x,y:o\.y,ar:1,t:0\}\);sfx\('chime'\);/.test(src)&&require('fs').existsSync('assets/chime.mp3')&&/## D135: The chime/.test(docs['DECISIONS.md'])&&/assets\/chime\.mp3/.test(docs['REFERENCE.md']));
 // D136: every audio file has a row in CREDITS.md, the game plays the Eviscerate file, and the retired bell is gone.
 {const fs=require('fs'),cr=fs.readFileSync('CREDITS.md','utf8'),files=fs.readdirSync('assets');
+// D143: the end screen cannot be skipped by a key still in flight.
+check('end screen: 0.7s input lock on keys and clicks, no repeats, Enter returns, prompt says Enter (D143)',
+ /const OVLOCK=700;let ovOK=0;/.test(src)&&/function end\(win\)\{S='over';ovOK=performance\.now\(\)\+OVLOCK;/.test(src)
+ &&/else if\(S==='over'\)\{if\(performance\.now\(\)>=ovOK&&!e\.repeat\)\{if\(e\.code==='Enter'\)\{S='title'\}else if\(e\.code==='KeyT'\)/.test(src)
+ &&/else if\(S==='over'\)\{if\(performance\.now\(\)>=ovOK\)\{if\(hit\(stBtn\)\)/.test(src)&&/'Press Enter to return to the title'/.test(src)
+ &&/\*\*0\.7 seconds\*\*/.test(docs['README.md'])&&/## D143: /.test(docs['DECISIONS.md']));
 // D142: the Ranger starts at 187, 10% above the Elementalist's 170.
 check('ranger: starting speed 187 in the code and the documents (D142)',/ranger:\{n:'Ranger'[^\n]*hp:100,spd:187,/.test(src)&&/187 for the Ranger/.test(docs['REFERENCE.md'])&&/## D142: /.test(docs['DECISIONS.md']));
 // D140: Regeneration is RGR a rank; at rank 5 standing still for PLD seconds multiplies it by PLM, and the +15 health is gone.

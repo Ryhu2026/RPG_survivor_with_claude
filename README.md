@@ -35,6 +35,8 @@ The end screen opens with **Your run**: a timeline of the moments that shaped th
 
 Beside **Run details** the end screen has **Copy run**: it puts the whole run on the clipboard as one line of JSON (build, picks, timeline, damage every 30 s, the last hits taken, how it ended) for pasting into a conversation. Where the browser refuses the clipboard, the line is shown in a box to select and copy by hand ([D77](DECISIONS.md#d77-the-run-as-a-string)).
 
+The end screen ignores all input for its first **0.7 seconds**, and a held key's repeats never count, so Space or R pressed or held at the moment of death cannot skip it ([D143](DECISIONS.md#d143-the-end-screen-ignores-input-for-07-seconds)). After that, **Enter** (or a click) returns to the title; Space and R no longer do.
+
 At the end of a run, **Run details** breaks down damage by spell, what was taken, blocked and healed, and what you collected.
 
 ## A run

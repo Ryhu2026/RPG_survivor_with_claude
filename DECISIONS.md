@@ -2102,3 +2102,13 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Not measured.** A bot kites, so it says little about this. The test is yours: whether 187 makes dodging feel too free on Hard. `spd` is the dial.
 
+## D143: The end screen ignores input for 0.7 seconds
+
+**What happened.** A player pressing Space to heal (Benediction) died, the end screen opened, and the next Space press, still in flight, sent him straight to the title. He lost the timeline, the score and the chance to use **Copy run** on the first Paladin run he wanted to export. A review ([D142](DECISIONS.md#d142-the-ranger-starts-10-faster) was the last change before it) confirmed it by test: a Space press on the very frame the screen appears leaves it.
+
+**Why it was likely.** Space and R are ability keys. Aiming is by mouse. The Ranger holds Space to charge, and a held key repeats, so charging at the moment of death would skip the screen on its own. The level-up screen already had a 350 ms lock for the same reason; the end screen had none.
+
+**The fix.** `end()` sets `ovOK` to now plus `OVLOCK` (700 ms); until then neither keys nor clicks do anything on the end screen. Repeats are ignored always. After the lock only **Enter** returns to the title (Space and R no longer do: they are the keys a player is still pressing), **T** opens Run details, and a click still works. The prompt reads "Press Enter to return to the title".
+
+**Gate.** An audit check on the lock, the repeat rule, Enter-only and the prompt, with mutations that remove the lock on keys, remove it on clicks, accept repeats, and put Space back.
+
