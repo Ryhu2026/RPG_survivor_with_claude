@@ -760,7 +760,7 @@ check('chime: the artifact chest plays assets/chime.mp3, which exists, at the de
 check('settings: low-health warning (below 30%, pulsing, switchable), music and effects volume that scale the real volumes, saved (D144)',
  /const LHW=\.3,MUSV=\.34;let stgOpen=0,/.test(src)&&/function lowHpFx\(\)\{const p=G\.p;if\(!lowHpOn\|\|S!=='play'\|\|p\.hp<=0\)return;const f=p\.hp\/p\.mhp;if\(f>=LHW\)return;/.test(src)
  &&/g\.addColorStop\(1,'rgba\(190,20,30,'\+a\.toFixed\(3\)\+'\)'\);ctx\.fillStyle=g;ctx\.fillRect\(0,0,W,H\)/.test(src)
- &&/m\.volume>=MUSV\*volM/.test(src)&&/m\.volume=Math\.min\(MUSV\*volM,m\.volume\+\.02\)/.test(src)&&/function setVol\(i,f\)\{f=Math\.min\(1,Math\.max\(0,f\)\);if\(i===0\)\{volM=f;/.test(src)
+ &&/m\.volume>=MUSV\*volM/.test(src)&&/m\.volume=Math\.min\(MUSV\*volM,m\.volume\+\.02\)/.test(src)&&/function setVol\(i,f\)\{f=Math\.min\(1,Math\.max\(0,f\)\);if\(i===0\)\{volM=f;const m=BGM;if\(m&&!muted\)\{clearInterval\(m\._f\);m\.volume=MUSV\*volM\}\}else volS=f\}/.test(src)&&/function saveStg\(\)\{try\{localStorage\.setItem\('arcaneLowHp'/.test(src)
  &&/localStorage\.setItem\('arcaneLowHp',lowHpOn\?'1':'0'\);localStorage\.setItem\('arcaneVolM',volM\.toFixed\(2\)\);localStorage\.setItem\('arcaneVolS',volS\.toFixed\(2\)\)/.test(src)
  &&/if\(hit\(stgTog\)\)\{lowHpOn=lowHpOn\?0:1;saveStg\(\)\}/.test(src)&&/else if\(hit\(stgBtn\)\)stgOpen=1;else if\(hit\(glBtn\)\)/.test(src)&&/\['Settings','#C8B6FF',b=>stgBtn=b\]/.test(src)
  &&/if\(stgDrag>=0&&stgSl\[stgDrag\]\)setVol\(stgDrag,/.test(src)&&/Settings/.test(docs['README.md'])&&/## D144: /.test(docs['DECISIONS.md'])&&/\| `arcaneLowHp` \|/.test(docs['REFERENCE.md'])&&/\| `LHW` \/ `MUSV` \|/.test(docs['REFERENCE.md']));
