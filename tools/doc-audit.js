@@ -761,7 +761,7 @@ check('class screen: summary, health, speed and actives on each card, Empty Clas
  /s:'Balanced, with the widest choice of spells'\}/.test(src)&&/s:'Slow but resistant'\}/.test(src)&&/hid:1,d:'A placeholder with no spells of its own\./.test(src)
  &&/const PCLS=\(\)=>Object\.keys\(CLASSES\)\.filter\(k=>!CLASSES\[k\]\.hid\);/.test(src)&&/PCLS\(\)\.forEach\(\(id,i\)=>\{const c=CLASSES\[id\]/.test(src)
  &&/ctx\.fillText\(c\.s\|\|'',rx\+ih\+nw\+14,/.test(src)&&/'Health '\+c\.hp\+'  \\u00B7  Speed '\+c\.spd\+'  \\u00B7  '/.test(src)
- &&/\.map\(b=>keyName\(KB\[b\[0\]\]\)\+' '\+b\[1\]\[id\]\)\.join\(/.test(src)&&/Fast and nimble/.test(docs['SPELLS.md'])&&/## D145: /.test(docs['DECISIONS.md'])&&/`PCLS\(\)`/.test(docs['REFERENCE.md']));
+ &&/\.map\(b=>keyName\(KB\[b\[0\]\]\)\+' '\+b\[1\]\[id\]\)\.join\(/.test(src)&&/ctx\.fillText\(ab,rx\+ih,y\+ih-12\)/.test(src)&&/Fast and nimble/.test(docs['SPELLS.md'])&&/## D145: /.test(docs['DECISIONS.md'])&&/`PCLS\(\)`/.test(docs['REFERENCE.md']));
 // D144: Settings (low-health warning, music and effects volume) and the low-health vignette.
 check('settings: low-health warning (below 30%, pulsing, switchable), music and effects volume that scale the real volumes, saved (D144)',
  /const LHW=\.3,MUSV=\.34;let stgOpen=0,/.test(src)&&/function lowHpFx\(\)\{const p=G\.p;if\(!lowHpOn\|\|S!=='play'\|\|p\.hp<=0\)return;const f=p\.hp\/p\.mhp;if\(f>=LHW\)return;/.test(src)
