@@ -2164,3 +2164,13 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** An audit check that the rows are wrapped and the height accounts for them, with a mutation that goes back to one unwrapped line.
 
+## D149: Saved keys that collide with a default are dropped
+
+**What was seen.** The Paladin's class card read *R Charge · Space Benediction · R Greet the Dawn*, and in play one press of R did both. The code's defaults were already as intended (Shift for Blink, Retreat or Charge; Space for Mirror Image, Charged Shot or Benediction; R for Rapid Fire or Greet the Dawn), so the defaults were not the fault.
+
+**The cause.** Keys are saved in the browser (`arcaneKeys`) and loaded over the defaults. A set saved by an older version had the first active on R; a later version made R the default for the third active ([D111](DECISIONS.md#d111-rapid-fire)). Loading merged the two, leaving one key on two actions. Rebinding in the game cannot do this (`setBind` swaps a key away from whichever action had it), and only the potion's key was checked at load.
+
+**The fix.** After loading, if any two actions share a key (Shift counts left and right alike), the saved set is thrown away, the defaults are used and `arcaneKeys` is removed. A set with no collision is kept as it is, so a deliberate rebinding survives. The cost: someone whose set collides loses their other custom keys too, and rebinds them. I chose that over guessing which of two keys they meant. For you this takes effect the next time the game loads in the browser that showed the card.
+
+**Gate.** An audit check on the collision rule, with mutations that drop it, that keep the stored set, and that treat Shift left and right as different.
+
