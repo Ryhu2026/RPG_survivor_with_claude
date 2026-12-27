@@ -240,7 +240,17 @@ const M=[
  ['Eviscerate plays the old bell again', s=>s.replace("evisc:'assets/eviscerate.mp3'","evisc:'assets/bell.mp3'")],
  ['chime: the sound table loses the chime file', s=>s.replace(",chime:'assets/chime.mp3'","")],
  ['heartbeat: the sound table loses the heartbeat file', s=>s.replace(",heart2:'assets/heartbeat.mp3'","")],
- ['heartbeat: the louder level is ignored', s=>s.replace("a.volume=SV[k]||.38;","a.volume=.38;")],
+ ['heartbeat: the louder level is ignored', s=>s.replace("a.volume=(SV[k]||.38)*volS;","a.volume=.38*volS;")],
+ ['settings: low health never warns', s=>s.replace("if(f>=LHW)return;","if(1)return;")],
+ ['settings: the warning ignores its switch', s=>s.replace("if(!lowHpOn||S!=='play'||p.hp<=0)return;","if(S!=='play'||p.hp<=0)return;")],
+ ['settings: the effects slider changes nothing', s=>s.replace("a.volume=(SV[k]||.38)*volS;","a.volume=(SV[k]||.38);")],
+ ['settings: the music slider changes nothing', s=>s.replace("m.volume>=MUSV*volM","m.volume>=MUSV")],
+ ['settings: music volume is not applied live', s=>s.replace("if(m&&!muted){clearInterval(m._f);m.volume=MUSV*volM}","if(0){}")],
+ ['settings: the choices are never saved', s=>s.replace("function saveStg(){try{","function saveStg(){return;try{")],
+ ['settings: the title has no Settings button', s=>s.replace("else if(hit(stgBtn))stgOpen=1;else if(hit(glBtn))","else if(hit(glBtn))")],
+ ['settings: the switch cannot be flipped', s=>s.replace("if(hit(stgTog)){lowHpOn=lowHpOn?0:1;saveStg()}","if(hit(stgTog)){saveStg()}")],
+ ['settings: sliders cannot be dragged', s=>s.replace("if(stgDrag>=0&&stgSl[stgDrag])setVol(","if(0)setVol(")],
+
  // --- The timeline marks Second Heart's save (D89)
  ['timeline: a Second Heart save is no longer marked', s=>s.replace("mark('rv','Saved by Second Heart','\\u{1FAC0}');","")],
  ['timeline: a Second Heart save may merge into a numbered group', s=>s.replace("||e.k==='bs'||e.k==='rv',groups=[]","||e.k==='bs',groups=[]")],

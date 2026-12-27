@@ -113,7 +113,7 @@ const DF=()=>DIFFS[diff].m;
 const BINDS=[['blink',{elementalist:'Blink',ranger:'Retreat',paladin:'Charge'},'💨'],['mirror',{elementalist:'Mirror Image',ranger:'Charged Shot',paladin:'Benediction'},'👥'],['rapid',{ranger:'Rapid Fire',paladin:'Greet the Dawn'},'🌠'],['harvest','Soul Harvest','💠'],['evisc','Eviscerate','🗡️'],['potion','Potion','🧪']];
 const CHG={harvest:'hv',evisc:'ev'};   // artifact -> charge counter on the player
 const RESERVED={KeyM:1,KeyW:1,KeyA:1,KeyS:1,KeyD:1,ArrowUp:1,ArrowDown:1,ArrowLeft:1,ArrowRight:1,Digit1:1,Digit2:1,Digit3:1,Digit4:1,KeyP:1,Escape:1,Enter:1,Backspace:1,Tab:1};
-let KB={blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',harvest:'KeyE',evisc:'KeyQ',potion:'KeyF'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,closeBtn=null,panelBox=null,restartBtn=null,retireBtn=null;
+let KB={blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',harvest:'KeyE',evisc:'KeyQ',potion:'KeyF'},listen=null,kbox=[],kbMsg='',kbOpen=0,kbBtn=null,resumeBtn=null,closeBtn=null,panelBox=null,restartBtn=null,retireBtn=null;
 const keyName=c=>!c?'—':c.startsWith('Shift')?'Shift':c.startsWith('Control')?'Ctrl':c.startsWith('Alt')?'Alt':c.startsWith('Meta')?'Meta':c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num'+c.slice(6):c.startsWith('Arrow')?c.slice(5):c;
 const kmatch=(c,b)=>c===b||(/^(Shift|Control|Alt|Meta)/.test(b)&&c.startsWith(b.replace(/(Left|Right)$/,'')));
 function setBind(slot,code){if(RESERVED[code]){kbMsg=keyName(code)+' is already used by the game';return}
@@ -140,6 +140,11 @@ function see(k){if(k&&!seen[k]){seen[k]=1;try{localStorage.setItem('arcaneSeen',
 const LVLOCK=350;let lvOK=0;
 // D143: the end screen ignores input for OVLOCK ms, so a key held or mashed at the moment of death (Space and R are ability keys) cannot skip it.
 const OVLOCK=700;let ovOK=0;
+// D144: Settings. The low-health warning, music volume and effects volume, kept in the browser. 100% is the level the sounds had before there was a slider.
+const LHW=.3,MUSV=.34;let stgOpen=0,stgBtn=null,stgBox=null,stgClose=null,stgTog=null,stgSl=[],stgDrag=-1,lowHpOn=1,volM=1,volS=1;
+try{lowHpOn=localStorage.getItem('arcaneLowHp')==='0'?0:1;const a=parseFloat(localStorage.getItem('arcaneVolM')),b=parseFloat(localStorage.getItem('arcaneVolS'));
+if(isFinite(a))volM=Math.min(1,Math.max(0,a));if(isFinite(b))volS=Math.min(1,Math.max(0,b))}catch(e){}
+function saveStg(){try{localStorage.setItem('arcaneLowHp',lowHpOn?'1':'0');localStorage.setItem('arcaneVolM',volM.toFixed(2));localStorage.setItem('arcaneVolS',volS.toFixed(2))}catch(e){}}
 const lvOpen=()=>{S='level';lvOK=performance.now()+LVLOCK};
 function showChoices(){for(const c of choices)if(c.t!=='shA'&&c.t!=='shR')see(c.t==='br'||c.t==='br2'?c.k+':'+c.b:c.k);lvOpen()}
 try{muted=localStorage.getItem('arcaneMute')==='1'?1:0}catch(e){}
@@ -153,12 +158,13 @@ function musicPlay(){const m=music();if(!m)return;
 if(muted){m.pause();return}
 const pr=m.play();if(pr&&pr.catch)pr.catch(()=>{});
 // fade in, so it does not slam in at full level on the first frame
-clearInterval(m._f);m._f=setInterval(()=>{if(muted||m.volume>=.34){clearInterval(m._f);return}
-m.volume=Math.min(.34,m.volume+.02)},90)}
+clearInterval(m._f);m._f=setInterval(()=>{if(muted||m.volume>=MUSV*volM){clearInterval(m._f);return}
+m.volume=Math.min(MUSV*volM,m.volume+.02)},90)}
 const SFX={harvest:'assets/pull_in.mp3',evisc:'assets/eviscerate.mp3',heart2:'assets/heartbeat.mp3',chime:'assets/chime.mp3'},SV={heart2:.6},SB={};
 function sfx(k){if(muted||!SFX[k])return;let a=SB[k];
 if(!a){try{a=SB[k]=new Audio(SFX[k]);a.preload='auto'}catch(e){return}}
-try{a.currentTime=0;a.volume=SV[k]||.38;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+try{a.currentTime=0;a.volume=(SV[k]||.38)*volS;const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}
+function setVol(i,f){f=Math.min(1,Math.max(0,f));if(i===0){volM=f;const m=BGM;if(m&&!muted){clearInterval(m._f);m.volume=MUSV*volM}}else volS=f}
 function toggleMute(){muted=muted?0:1;try{localStorage.setItem('arcaneMute',muted?'1':'0')}catch(e){}
 if(muted){const m=music();if(m){clearInterval(m._f);m.pause()}}else musicPlay()}
 const hit=b=>b&&mx>=b.x&&mx<=b.x+b.w&&my>=b.y&&my<=b.y+b.h;
@@ -185,11 +191,38 @@ ctx.globalAlpha=mh?1:.55;ctx.fillStyle='rgba(22,15,8,.72)';ctx.strokeStyle='rgba
 ctx.beginPath();ctx.roundRect(muteBtn.x,muteBtn.y,30,30,8);ctx.fill();ctx.stroke();
 ctx.textAlign='center';ctx.font='15px '+F;ctx.fillStyle='#fff';
 ctx.fillText(muted?'\u{1F507}':'\u{1F50A}',muteBtn.x+15,muteBtn.y+21);ctx.globalAlpha=1}
-function kbButton(cy,dev){const n=dev?3:2,bw=Math.min(dev?168:190,(W-56)/n-6),sp=bw+8;
+function kbButton(cy){const n=3,bw=Math.min(150,(W-56)/n-6),sp=bw+8;
 const x0=W/2-(n*sp-8)/2+bw/2;
 kbBtn=btn(cy,'Key bindings','#8fe8ff',bw,x0);
-glBtn=btn(cy,'Glossary','#ffd36e',bw,x0+sp);
-if(dev)dvBtn=btn(cy,'Developer','#ff8da1',bw,x0+sp*2);else dvBtn=null}
+stgBtn=btn(cy,'Settings','#c8b6ff',bw,x0+sp);
+glBtn=btn(cy,'Glossary','#ffd36e',bw,x0+sp*2);dvBtn=null}
+function settingsPanel(){const w=Math.min(460,W-40),h=322,x=W/2-w/2,y=H/2-h/2;
+ctx.fillStyle='rgba(4,12,7,.78)';ctx.fillRect(0,0,W,H);panel(x,y,w,h,'#c8b6ff');
+ctx.textAlign='center';title('Settings',y+42,26);
+const row=(i,lab)=>{const ry=y+70+i*58;ctx.fillStyle='rgba(255,255,255,.04)';ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.roundRect(x+18,ry,w-36,48,9);ctx.fill();ctx.stroke();
+ ctx.textAlign='left';ctx.font='700 16px '+F;ctx.fillStyle='#fff';ctx.fillText(lab,x+34,ry+30);return ry};
+let ry=row(0,'Low-health warning');
+stgTog={x:x+w-34-78,y:ry+10,w:78,h:28};const th=hit(stgTog);
+ctx.fillStyle=lowHpOn?'rgba(125,255,138,.22)':'rgba(255,255,255,.08)';ctx.strokeStyle=lowHpOn?'#7dff8a':'rgba(255,255,255,.3)';ctx.lineWidth=th?2.5:1.5;
+ctx.beginPath();ctx.roundRect(stgTog.x,stgTog.y,78,28,8);ctx.fill();ctx.stroke();
+ctx.textAlign='center';ctx.font='700 14px '+F;ctx.fillStyle=lowHpOn?'#7dff8a':'#C7C2B0';ctx.fillText(lowHpOn?'On':'Off',stgTog.x+39,stgTog.y+19);
+stgSl=[];
+[['Music volume',volM],['Effects volume',volS]].forEach(([lab,v],j)=>{ry=row(j+1,lab);const tx=x+w-34-190-52,sl={x:tx,y:ry+21,w:190,h:6};stgSl.push(sl);
+ ctx.fillStyle='rgba(255,255,255,.16)';ctx.beginPath();ctx.roundRect(sl.x,sl.y,sl.w,6,3);ctx.fill();
+ ctx.fillStyle='#c8b6ff';ctx.beginPath();ctx.roundRect(sl.x,sl.y,sl.w*v,6,3);ctx.fill();
+ const hot=stgDrag===j||hit({x:sl.x-8,y:sl.y-14,w:sl.w+16,h:sl.h+28});
+ ctx.fillStyle=hot?'#fff':'#e6dcff';ctx.beginPath();ctx.arc(sl.x+sl.w*v,sl.y+3,hot?9:7.5,0,TAU);ctx.fill();
+ ctx.textAlign='right';ctx.font='700 14px '+F;ctx.fillStyle='#fff';ctx.fillText(Math.round(v*100)+'%',x+w-34,ry+30)});
+ctx.textAlign='center';ctx.font='12px '+F;ctx.fillStyle='#A6B58C';ctx.fillText('100% is the usual level. Changes are kept in this browser.',W/2,y+h-52);
+const cw=110;stgClose={x:W/2-cw/2,y:y+h-42,w:cw,h:32};const ch=hit(stgClose);
+ctx.fillStyle=ch?'rgba(255,255,255,.18)':'rgba(255,255,255,.08)';ctx.strokeStyle='rgba(255,255,255,.32)';ctx.lineWidth=1.5;
+ctx.beginPath();ctx.roundRect(stgClose.x,stgClose.y,cw,32,8);ctx.fill();ctx.stroke();
+ctx.fillStyle='#fff';ctx.font='700 14px '+F;ctx.fillText('Close',W/2,stgClose.y+21);stgBox={x,y,w,h}}
+// Below LHW of maximum health the screen edges pulse red, faster and stronger the lower it gets (D144). Off in Settings.
+function lowHpFx(){const p=G.p;if(!lowHpOn||S!=='play'||p.hp<=0)return;const f=p.hp/p.mhp;if(f>=LHW)return;
+const k=1-f/LHW,a=(.2+.4*k)*(.75+.25*Math.sin(performance.now()/1000*(3+4*k))),g=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.hypot(W,H)/2);
+g.addColorStop(0,'rgba(190,20,30,0)');g.addColorStop(1,'rgba(190,20,30,'+a.toFixed(3)+')');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
 // One scrolling-free list, so a new active only needs a BINDS entry.
 function keyPanel(){const w=Math.min(430,W-40),rh=54,h=96+BINDS.length*rh+62,x=W/2-w/2,y=H/2-h/2;kbox=[];
 ctx.fillStyle='rgba(4,12,7,.78)';ctx.fillRect(0,0,W,H);
@@ -1949,6 +1982,7 @@ addEventListener('keydown',e=>{K[e.code]=1;if(['Space','ArrowUp','ArrowDown','Ar
 if(listen){e.preventDefault();if(e.code==='Escape'){listen=null;kbMsg=''}else setBind(listen,e.code);return}
 if(kbOpen){e.preventDefault();if(e.code==='Escape'||e.code==='Enter')kbOpen=0;return}
 if(ctOpen){e.preventDefault();if(e.code==='Escape'||e.code==='Enter')ctOpen=0;return}
+if(stgOpen){e.preventDefault();if(e.code==='Escape'||e.code==='Enter'){stgOpen=0;saveStg()}return}
 if(glOpen||stOpen||dvOpen){e.preventDefault();
 const sc=glOpen?'gl':stOpen?'st':'dv',mv=d=>{if(sc==='gl')glScroll=Math.max(0,Math.min(glMax,glScroll+d));
 else if(sc==='st')stScroll=Math.max(0,Math.min(stMax,stScroll+d));
@@ -1987,12 +2021,15 @@ addEventListener('contextmenu',e=>{e.preventDefault();K={}});
 cv.addEventListener('mousedown',e=>{if(e.button===2){e.preventDefault();K={}}});
 cv.addEventListener('auxclick',e=>e.preventDefault());
 addEventListener('blur',()=>{K={};if(S==='play')S='pause'});
-cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(stgDrag>=0&&stgSl[stgDrag])setVol(stgDrag,(mx-stgSl[stgDrag].x)/stgSl[stgDrag].w)});
+cv.addEventListener('mousedown',()=>{if(!stgOpen)return;const i=stgSl.findIndex(b=>hit({x:b.x-8,y:b.y-14,w:b.w+16,h:b.h+28}));if(i>=0){stgDrag=i;setVol(i,(mx-stgSl[i].x)/stgSl[i].w)}});
+addEventListener('mouseup',()=>{if(stgDrag>=0){const i=stgDrag;stgDrag=-1;saveStg();if(i===1)sfx('chime')}});
 cv.addEventListener('wheel',e=>{if(!glOpen&&!stOpen&&!dvOpen)return;e.preventDefault();
 if(glOpen)glScroll=Math.max(0,Math.min(glMax,glScroll+e.deltaY));
 else if(stOpen)stScroll=Math.max(0,Math.min(stMax,stScroll+e.deltaY));
 else dvScroll=Math.max(0,Math.min(dvMax,dvScroll+e.deltaY))},{passive:false});
-cv.addEventListener('click',()=>{if(ctOpen){if(hit(ctClose)||!hit(ctBox))ctOpen=0;return}
+cv.addEventListener('click',()=>{if(stgOpen){if(hit(stgTog)){lowHpOn=lowHpOn?0:1;saveStg()}else if(hit(stgClose)||!hit(stgBox)){stgOpen=0;saveStg()}return}
+if(ctOpen){if(hit(ctClose)||!hit(ctBox))ctOpen=0;return}
 if(glOpen){if(hit(glClose)||!hit(glBox))glOpen=0;return}
 if(stOpen){if(hit(stClose)||!hit(stBox))stOpen=0;return}
 if(dvOpen){const a=dvHit();if(a)dvAct(a);else if(hit(dvGo))devStart();
@@ -2003,12 +2040,14 @@ if(S==='level'){if(performance.now()>=lvOK)for(let i=0;i<choices.length;i++){con
 if(kb){listen=kb.k;kbMsg=''}
 else if(hit(closeBtn)||!hit(panelBox)){kbOpen=0;listen=null;kbMsg=''}
 else if(listen){listen=null;kbMsg=''}}
-else if(S==='title'){if(hit(muteBtn))toggleMute();else if(hit(kbBtn))kbOpen=1;else if(hit(glBtn)){glOpen=1;glScroll=0}else if(hit(ctBtn))ctOpen=1;else if(hit(dvBtn)){dvOpen=1;dvScroll=0}else if(hit(startBtn)){S='setup';setTab=0}}
+else if(S==='title'){if(hit(muteBtn))toggleMute();else if(hit(kbBtn))kbOpen=1;else if(hit(stgBtn))stgOpen=1;else if(hit(glBtn)){glOpen=1;glScroll=0}else if(hit(ctBtn))ctOpen=1;else if(hit(dvBtn)){dvOpen=1;dvScroll=0}else if(hit(startBtn)){S='setup';setTab=0}}
 else if(S==='setup'){const t=setTabs.find(hit),b=clsBox.find(hit),d=dbox.find(hit);if(t)setTab=t.i;else if(b)setCls(b.id);else if(d)diff=d.i;else if(clsGo&&hit(clsGo))start();else if(hit(muteBtn))toggleMute();else if(hit(clsBack))S='title'}
 else if(S==='over'){if(performance.now()>=ovOK){if(hit(stBtn)){stOpen=1;stScroll=0}else if(hit(exBtn))copyRun();else{S='title'}}}
 else if(S==='play'){if(hit(muteBtn))toggleMute()}
 else if(S==='pause'){if(hit(muteBtn))toggleMute();
+else if(hit(resumeBtn))S='play';
 else if(hit(kbBtn))kbOpen=1;
+else if(hit(stgBtn))stgOpen=1;
 else if(hit(glBtn)){glOpen=1;glScroll=0}
 else if(hit(restartBtn))start();
 else if(hit(retireBtn))end();
@@ -3025,12 +3064,12 @@ if(S==='title'){forestVeil(tt);
 const S0=Math.min(1,W/1280),cx=W/2;
 wordmark(cx,H*.215,Math.min(86,W/9.6));
 heading('Rooted in shadow. Survive the wild.',H*.3,Math.round(23*S0));
-const bw=Math.min(430,W-80),bx=cx-bw/2,bh=Math.round(Math.min(54,H*.075)),bg=Math.round(Math.min(12,H*.017)),by=Math.round(H*.37);
+const bw=Math.min(430,W-80),bx=cx-bw/2,bh=Math.round(Math.min(54,H*.068)),bg=Math.round(Math.min(12,H*.017)),by=Math.round(H*.36);
 const row=[['Start Game','#7dff8a',b=>startBtn=b],['Controls','#9BE07A',b=>ctBtn=b],['Key bindings','#8FE8FF',b=>kbBtn=b],
- ['Glossary','#FFD36E',b=>glBtn=b],['Developer Panel','#FF8DA1',b=>dvBtn=b]];
+ ['Settings','#C8B6FF',b=>stgBtn=b],['Glossary','#FFD36E',b=>glBtn=b],['Developer Panel','#FF8DA1',b=>dvBtn=b]];
 row.forEach(([lab,col,set],i)=>{const qy=by+i*(bh+bg),b={x:bx,y:qy,w:bw,h:bh};
  set(b);const hv=hit(b);
- plaque(bx,qy,bw,bh,{seed:300+i*50,acc:col,lit:hv||i===0,thorn:10,spine:i===0||i===3,
+ plaque(bx,qy,bw,bh,{seed:300+i*50,acc:col,lit:hv||i===0,thorn:10,spine:i===0||i===4,
   top:i===0?'#4F7A33':'#5A4229',bot:i===0?'#2F5320':'#33230f'});
  ctx.textAlign='center';ctx.font='700 '+Math.round(bh*.4)+'px '+F;ctx.fillStyle=col;
  if(hv||i===0){ctx.shadowColor=col;ctx.shadowBlur=12}
@@ -3043,19 +3082,20 @@ ctx.fillText('Press Enter to continue',cx,ey+Math.round(26*S0));
 ctx.globalAlpha=1;
 if(best){ctx.font=Math.round(14*S0)+'px '+F;ctx.fillStyle='#E8C97A';
  ctx.fillText('Best score: '+grp(best)+(runs[0]?' by '+runs[0].n:''),cx,ey+Math.round(54*S0))}
-if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();return}
-const p=G.p;world(p.x-W/2,p.y-H/2);hud();if(!G.cs.roads)minimap();if(S==='play')flyout();
+if(kbOpen)keyPanel();if(glOpen)glPanel();if(ctOpen)ctrlPanel();if(dvOpen)dvPanel();if(stgOpen)settingsPanel();return}
+const p=G.p;world(p.x-W/2,p.y-H/2);hud();lowHpFx();if(!G.cs.roads)minimap();if(S==='play')flyout();
 if(S==='level'){dim();ctx.fillStyle='#fff';title(G.shr?SHR[G.shr.k].n:G.twin?'Twin Paths — claim a second path':G.brFor?FKS(G.brFor).n+' — choose a path':G.art?'An artifact surfaces':p.lvl===1&&!Object.keys(p.sp).length?'Choose your first spell':G.tr?'Treasure chest!':'Level up!',H/2-175,38);choices.forEach((c,i)=>card(i,c))}
-else if(S==='pause'){dim(.72);title('Paused',H/2-142,42);
-kbButton(H/2-96);
-restartBtn=btn(H/2-48,'Restart run','#7dff8a');
-retireBtn=btn(H/2,'Retire run','#ff8da1');
+else if(S==='pause'){dim(.72);title('Paused',H/2-168,42);
+resumeBtn=btn(H/2-124,'Resume','#fff6df');
+kbButton(H/2-76);
+restartBtn=btn(H/2-28,'Restart run','#7dff8a');
+retireBtn=btn(H/2+20,'Retire run','#ff8da1');
 ctx.textAlign='center';ctx.fillStyle='#A6B58C';ctx.font='13px '+F;
-ctx.fillText('Restart keeps '+DIFFS[diff].n+' and deals three fresh spells',W/2,H/2+60);
-ctx.fillStyle='#CFCB9E';ctx.font='15px '+F;ctx.fillText('Hover a skill at the bottom to see what you have',W/2,H/2+88);
-ctx.fillStyle='#fff';ctx.font='700 17px '+F;ctx.fillText('Press P to resume',W/2,H/2+118);
-ctx.fillStyle='#A6B58C';ctx.font='13px '+F;ctx.fillText('M mutes all sound',W/2,H/2+142);
-drawBar();if(kbOpen)keyPanel();else if(glOpen)glPanel();else flyout()}
+ctx.fillText('Restart keeps '+DIFFS[diff].n+' and deals three fresh spells',W/2,H/2+80);
+ctx.fillStyle='#CFCB9E';ctx.font='15px '+F;ctx.fillText('Hover a skill at the bottom to see what you have',W/2,H/2+108);
+ctx.fillStyle='#fff';ctx.font='700 17px '+F;ctx.fillText('Press P to resume',W/2,H/2+138);
+ctx.fillStyle='#A6B58C';ctx.font='13px '+F;ctx.fillText('M mutes all sound',W/2,H/2+162);
+drawBar();if(kbOpen)keyPanel();else if(glOpen)glPanel();else if(stgOpen)settingsPanel();else flyout()}
 else if(S==='over'){dim(.8);const tlW=Math.min(1000,W-72),hT=tlFit(tlW).h,n5=runs.length?Math.max(1,Math.min(5,runs.length,Math.floor((H-20-(358+hT+45))/26)+1)):0,top=Math.max(60,Math.round((H-(358+hT+(n5-1)*26+45))/2+45));
 title(won?'You outlasted the horde':devRun?'Developer run':newBest?'A new personal best':'The magic fades',top,42);
 ctx.textAlign='center';

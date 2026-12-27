@@ -2112,3 +2112,17 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** An audit check on the lock, the repeat rule, Enter-only and the prompt, with mutations that remove the lock on keys, remove it on clicks, accept repeats, and put Space back.
 
+## D144: Settings, a low-health warning, volume sliders and a Resume button
+
+**Where it came from.** The review that followed [D143](DECISIONS.md#d143-the-end-screen-ignores-input-for-07-seconds): nothing told a player their health was low beyond a small bar (also drawn on the character, which helps, but not in a swarm), there was only a mute for volume, and pause had no Resume button. You asked for the warning to be switchable, so there needed to be a place for a switch.
+
+**Settings.** A new **Settings** button, on the title (between Key bindings and Glossary) and on the pause screen, opens one panel with three rows: *Low-health warning* (On/Off), *Music volume* and *Effects volume* (sliders you click or drag). They are kept in `arcaneLowHp`, `arcaneVolM` and `arcaneVolS`. **100% is the level the sounds already had**, not a new louder ceiling: the music's full level stays 0.34 (`MUSV`) times the slider, and each effect keeps its own level (0.38, the heartbeat 0.6) times the slider. So the sliders only turn things down. Raising the top was not asked for and would have meant re-checking every level measured in D135 to D138. Releasing the effects slider plays the chime so the level can be judged; there is no such preview for music on the title, because it starts with a run. M still mutes everything.
+
+**The warning.** Below **30%** of maximum health (`LHW`) the screen edges fade to red (a radial gradient, clear in the middle) and pulse. The pulse quickens from about 0.5 to 1.1 beats a second and the red strengthens as health falls, so 29% and 5% do not look the same. It is drawn only while playing, not in menus, and costs one gradient fill. 30% is 42 of the Paladin's 140 and 30 of the others' 100. The thresholds are a first guess.
+
+**Resume.** Pause gains a **Resume** button above the rest; clicking anywhere empty still resumes. The rows moved down to fit: Resume, then Key bindings / Settings / Glossary on one row, then Restart run and Retire run. The title menu has six rows now, so its buttons are a little shorter on small windows (`H*.068`, was `.075`) to keep the last line on screen.
+
+**Not done here.** The banner that overlaps the clock is a separate change.
+
+**Gate.** An audit check on the constants, the vignette, the switch, the scaled volumes, saving and the button, with ten mutations: no warning, a switch it ignores, a music slider that does nothing, an effects slider that does nothing, music not applied live, nothing saved, no title button, a switch that cannot be flipped, sliders that cannot be dragged, and the heartbeat level.
+
