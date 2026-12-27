@@ -756,6 +756,9 @@ check('heartbeat: Second Heart plays its sound when it fires, from a file that e
 check('chime: the artifact chest plays assets/chime.mp3, which exists, at the default volume (D135)',/chime:'assets\/chime\.mp3'\},SV=\{heart2:\.6\}/.test(src)&&/G\.ac\.push\(\{x:o\.x,y:o\.y,ar:1,t:0\}\);sfx\('chime'\);/.test(src)&&require('fs').existsSync('assets/chime.mp3')&&/## D135: The chime/.test(docs['DECISIONS.md'])&&/assets\/chime\.mp3/.test(docs['REFERENCE.md']));
 // D136: every audio file has a row in CREDITS.md, the game plays the Eviscerate file, and the retired bell is gone.
 {const fs=require('fs'),cr=fs.readFileSync('CREDITS.md','utf8'),files=fs.readdirSync('assets');
+// D146: the message plaque sits below the difficulty label (y=52) and above the boss banner (y=98).
+check('message plaque: starts at y=58 so the difficulty label is clear, sprite and text moved with it (D146)',
+ /plaque\(cL-26,58,cR-cL\+52,36,/.test(src)&&/drawEnemy\(\{k:G\.msg\.k,x:W\/2-mw\/2-gap\/2,y:76,/.test(src)&&/ctx\.fillText\(G\.msg\.s,W\/2\+ix,83\);/.test(src)&&/fillText\(DIFFS\[diff\]\.n,W\/2,52\)/.test(src)&&/## D146: /.test(docs['DECISIONS.md']));
 // D145: the class cards carry numbers, a summary and the actives; the Empty Class is hidden.
 check('class screen: summary, health, speed and actives on each card, Empty Class hidden but kept (D145)',
  /s:'Balanced, with the widest choice of spells'\}/.test(src)&&/s:'Slow but resistant'\}/.test(src)&&/hid:1,d:'A placeholder with no spells of its own\./.test(src)

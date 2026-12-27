@@ -2658,13 +2658,13 @@ ctx.font='700 21px '+F;
 const mw=ctx.measureText(G.msg.s).width,hasT=G.msg.k&&ET[G.msg.k],
  ir=hasT?Math.min(15,ET[G.msg.k].r):0,gap=hasT?ir*1.9+16:0,ix=gap/2,
  cL=hasT?W/2-mw/2-gap/2-ir:W/2-mw/2,cR=W/2+ix+mw/2;
-// Sized to its contents, sprite included, and kept above the boss banner at y=92.
-plaque(cL-26,52,cR-cL+52,38,{seed:9,acc:'#E8C766',ring:1,grain:.1,spine:1,top:'#4A3622',bot:'#2E2012',bot2:'#241809'});
+// Sized to its contents, sprite included. It starts at y=58, below the difficulty label at y=52 (D146), and ends above the boss banner (D146).
+plaque(cL-26,58,cR-cL+52,36,{seed:9,acc:'#E8C766',ring:1,grain:.1,spine:1,top:'#4A3622',bot:'#2E2012',bot2:'#241809'});
 // The real sprite, facing right, so what the words name is what you then see.
-if(hasT)drawEnemy({k:G.msg.k,x:W/2-mw/2-gap/2,y:71,r:ir,col:ET[G.msg.k].c,fa:0,
+if(hasT)drawEnemy({k:G.msg.k,x:W/2-mw/2-gap/2,y:76,r:ir,col:ET[G.msg.k].c,fa:0,
  fl:0,el:0,af:0,ls:'stalk',as:'',at:0,wt:0,wa:0});
 ctx.fillStyle='#FFE6A1';ctx.font='700 21px '+F;ctx.textAlign='center';
-ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=5;ctx.fillText(G.msg.s,W/2+ix,78);
+ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=5;ctx.fillText(G.msg.s,W/2+ix,83);
 ctx.shadowBlur=0;ctx.globalAlpha=1}
 drawBar()}
 const ACTS={shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1,rush:1,bene:1,dawn:1};

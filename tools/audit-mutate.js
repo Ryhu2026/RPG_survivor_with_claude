@@ -240,6 +240,7 @@ const M=[
  ['Eviscerate plays the old bell again', s=>s.replace("evisc:'assets/eviscerate.mp3'","evisc:'assets/bell.mp3'")],
  ['chime: the sound table loses the chime file', s=>s.replace(",chime:'assets/chime.mp3'","")],
  ['heartbeat: the sound table loses the heartbeat file', s=>s.replace(",heart2:'assets/heartbeat.mp3'","")],
+ ['banner: the message plaque covers the difficulty label again', s=>s.replace("plaque(cL-26,58,cR-cL+52,36,","plaque(cL-26,52,cR-cL+52,38,")],
  ['class screen: the one-line summary is not drawn', s=>s.replace("ctx.fillText(c.s||'',rx+ih+nw+14,","ctx.fillText('',rx+ih+nw+14,")],
  ['class screen: health and speed are not shown', s=>s.replace("ctx.fillText('Health '+c.hp+'  \\u00B7  Speed '+c.spd+'  \\u00B7  '+","ctx.fillText(''+")],
  ['class screen: the actives and their keys are not shown', s=>s.replace("ctx.fillText(ab,rx+ih,y+ih-12)","ctx.fillText('',rx+ih,y+ih-12)")],

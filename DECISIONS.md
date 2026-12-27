@@ -2136,3 +2136,11 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** An audit check on the summaries, the numbers and keys on the cards, the hidden flag and the card height, with mutations that remove the summary, the numbers, the keys line, and bring the hidden class back.
 
+## D146: The message banner no longer covers the difficulty label
+
+**What was seen.** In the review screenshots, the plaque that announces an enemy, a chest or a pickup ("Splitter Orc, Breaks into four when it falls") covered the small difficulty label (*Hard*) under the clock, because its top edge and thorns started at y=52, the label's own baseline.
+
+**The change.** The plaque now starts at y=58 and is 36 px tall (was 52 and 38), so it ends at y=94; its sprite and text move down by 5 and 6 px to stay centred. The boss banner's plaque starts at y=98, so the two still do not touch. Nothing else moved.
+
+**Gate.** An audit check on the plaque position, the sprite and the text, with a mutation that puts it back at y=52.
+
