@@ -2126,3 +2126,13 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** An audit check on the constants, the vignette, the switch, the scaled volumes, saving and the button, with ten mutations: no warning, a switch it ignores, a music slider that does nothing, an effects slider that does nothing, music not applied live, nothing saved, no title button, a switch that cannot be flipped, sliders that cannot be dragged, and the heartbeat level.
 
+## D145: The class screen shows numbers, and hides the Empty Class
+
+**Why.** The review found the class screen told a new player almost nothing: the Paladin was "slow and hard to kill" with no figures, the actives were not listed, and a placeholder, the **Empty Class**, sat among the real classes with the words *Cannot be played yet*. You asked for numbers, with a short description so the numbers mean something, and for the placeholder to stay in the code but not in front of players.
+
+**What a card shows now.** Beside the name, a one-line summary in the class's colour: *Balanced, with the widest choice of spells* (Elementalist), *Fast and nimble* (Ranger), *Slow but resistant* (Paladin). Under the existing description: **Health and Speed** (100 / 170, 100 / 187, 140 / 150), how many spells the class owns, and its three actives with their keys as bound now (*Shift Retreat, Space Charged Shot, R Rapid Fire*; the Elementalist has two, no R). The summary is a new `s` field on each class row, the numbers are read from `hp` and `spd`, and the actives from `BINDS`, so a fourth class needs only its own row. With three classes the cards are 122 px at most (were 104) to hold the extra lines; below 108 px (a window about 650 px tall) the long description is dropped and the numbers and keys stay.
+
+**The Empty Class.** It keeps its row in `CLASSES` with a new flag `hid:1`, because it is the framework for the next class (the reason it was made). `PCLS()` lists the classes without it, and the class cards and the Left/Right cycling use that list; the Developer Panel still lists all of them. Nothing else changed for it: it still cannot be started.
+
+**Gate.** An audit check on the summaries, the numbers and keys on the cards, the hidden flag and the card height, with mutations that remove the summary, the numbers, the keys line, and bring the hidden class back.
+

@@ -216,6 +216,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | Elite multipliers | ×8 HP, ×10 XP, ×1.7 radius, ×1.3 damage | in `spawnE` |
 | Enemy cap | 350 | live enemies |
 | Class starting speed | 170 | `spd` in the class's row of `CLASSES`: 170 for the Elementalist, **187 for the Ranger** (+10%, D142), **150 for the Paladin** (D123), and a new run reads it. Enemy speed is capped against 170 (`SPDCAP`), so a faster class outruns the cap and a slower one closes on it ([D116](DECISIONS.md#d116-classes-carry-their-own-starting-health-and-speed)) |
+| Class card fields | | A row of `CLASSES` carries `n`, `ic`, `c`, `hp`, `spd`, `d` (the description), `s` (the one-line summary shown beside the name) and optionally `art` (drawn) and `hid` (kept as the framework, not offered: the Empty Class). `PCLS()` is the list of classes a player can see (D145) |
 | Class starting health | 100 | `hp` in the class's row of `CLASSES`: 100 for the Elementalist and the Ranger, **140 for the Paladin** (D123) |
 
 ## Formulas
