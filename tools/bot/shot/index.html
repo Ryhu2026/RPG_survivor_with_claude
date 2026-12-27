@@ -147,6 +147,15 @@ const OVLOCK=700;let ovOK=0;
 const LHW=.3,MUSV=.34;let stgOpen=0,stgBtn=null,stgBox=null,stgClose=null,stgTog=null,stgSl=[],stgDrag=-1,lowHpOn=1,volM=1,volS=1;
 try{lowHpOn=localStorage.getItem('arcaneLowHp')==='0'?0:1;const a=parseFloat(localStorage.getItem('arcaneVolM')),b=parseFloat(localStorage.getItem('arcaneVolS'));
 if(isFinite(a))volM=Math.min(1,Math.max(0,a));if(isFinite(b))volS=Math.min(1,Math.max(0,b))}catch(e){}
+// D147: the first-run tip. In a player's first run (never again, kept in the browser) a plaque low on the screen appears HT0 seconds in, stays until HT1 and fades in and out.
+const HT0=4,HT1=15;let hintSeen=0;try{hintSeen=localStorage.getItem('arcaneHint')==='1'?1:0}catch(e){}
+function hintDraw(){if(devRun||S!=='play'||hintSeen&&!G.hn||G.t<HT0||G.t>HT1)return;
+if(!hintSeen){hintSeen=1;G.hn=1;try{localStorage.setItem('arcaneHint','1')}catch(e){}}if(!G.hn)return;
+const a=Math.min(1,(G.t-HT0)/.6,(HT1-G.t)/1.5)*.92,l1='Move with WASD or the arrow keys, and aim with the mouse',l2='Your spells fire by themselves. Press P to pause.';
+ctx.save();ctx.globalAlpha=a;ctx.font='700 18px '+F;const w=Math.max(ctx.measureText(l1).width,ctx.measureText(l2).width)+56,x=W/2-w/2,y=Math.round(H*.76);
+plaque(x,y,w,64,{seed:41,acc:'#E8C766',ring:1,grain:.1,spine:1,top:'#4A3622',bot:'#2E2012',bot2:'#241809'});
+ctx.textAlign='center';ctx.fillStyle='#FFE6A1';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=5;ctx.fillText(l1,W/2,y+28);
+ctx.font='600 15px '+F;ctx.fillStyle='#E8DFC0';ctx.fillText(l2,W/2,y+49);ctx.restore()}
 function saveStg(){try{localStorage.setItem('arcaneLowHp',lowHpOn?'1':'0');localStorage.setItem('arcaneVolM',volM.toFixed(2));localStorage.setItem('arcaneVolS',volS.toFixed(2))}catch(e){}}
 const lvOpen=()=>{S='level';lvOK=performance.now()+LVLOCK};
 function showChoices(){for(const c of choices)if(c.t!=='shA'&&c.t!=='shR')see(c.t==='br'||c.t==='br2'?c.k+':'+c.b:c.k);lvOpen()}
@@ -2669,7 +2678,7 @@ if(hasT)drawEnemy({k:G.msg.k,x:W/2-mw/2-gap/2,y:76,r:ir,col:ET[G.msg.k].c,fa:0,
 ctx.fillStyle='#FFE6A1';ctx.font='700 21px '+F;ctx.textAlign='center';
 ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=5;ctx.fillText(G.msg.s,W/2+ix,83);
 ctx.shadowBlur=0;ctx.globalAlpha=1}
-drawBar()}
+hintDraw();drawBar()}
 const ACTS={shield:1,blink:1,retreat:1,charge:1,rapid:1,mirror:1,rush:1,bene:1,dawn:1};
 const bpath=k=>{const b=G.p.br[k];return b?BR[k].find(o=>o[0]===b):null};
 const bpath2=k=>{const b=G.p.br2&&G.p.br2[k];return b?BR[k].find(o=>o[0]===b):null};

@@ -2144,3 +2144,15 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** An audit check on the plaque position, the sprite and the text, with a mutation that puts it back at y=52.
 
+## D147: A first-run tip, low on the screen, that fades
+
+**Why.** The review found nothing told a new player what to do: the controls were on a menu screen and the first twenty seconds of a run showed a character in a forest. The game is going to people who have not seen it, so a tip. You asked for it as a banner, not at the top, low on the screen, and that it must fade out so it does not stay and cover the screen.
+
+**What it is.** A plaque two lines long (*Move with WASD or the arrow keys, and aim with the mouse* and *Your spells fire by themselves. Press P to pause.*), centred at three quarters of the way down (`H*.76`), where the skill bar, the potion and the minimap are not. It appears **four seconds into the run** (`HT0`, after the first-spell choice, which pauses the clock, so the player has picked and is moving), fades in over 0.6 s, stays until 15 s (`HT1`) and fades out over its last 1.5 s. It is drawn at 92% opacity and only while playing.
+
+**Once.** It shows in a player's **first run only**: the first time it is drawn, `arcaneHint` is saved as `1` and no later run in that browser shows it, including after a Restart. Developer runs never show it. Clearing the browser's stored data shows it again. I did not add a Settings switch for it, since it appears once; if people ask to see it again, one row in Settings is the place.
+
+**Not done.** The tip names no ability keys: they differ by class and can be rebound, and the class card (D145) and the pause screen's Key bindings already say them.
+
+**Gate.** An audit check on the timings, the one-time flag, the fade and the call, with mutations that show it every run, never fade it, show it in developer runs, and remove it.
+

@@ -196,6 +196,7 @@ One hue per tier, so no two read alike in a crowd — see `DECISIONS.md` D23.
 | `HVF` | 1.5 | Soul Harvest's floor (D132): a harvest pays at least this many times `p.need`, the experience the current level asks for; below it every gem pays in proportion |
 | `RGR` / `PLD` / `PLM` | 0.4 / 1 / 2 | Regeneration (D140): health a second per rank; seconds without moving before rank 5 plants you (`p.stT`, reset by a movement key, `p.rd` or `p.rs`); the factor planting multiplies it by. The ring is drawn in `drawPlayer()` while `p.stT < PLD`, and the rising crosses are `G.fx` entries of kind `plus`, one per health point healed |
 | `LHW` / `MUSV` | 0.3 / 0.34 | Settings (D144): the share of maximum health below which `lowHpFx()` pulses the screen edges red, and the music's full volume, which the music slider (`volM`) scales; sound effects are their usual volume (`SV[k]` or 0.38) times `volS` |
+| `HT0` / `HT1` | 4 / 15 | The first-run tip (D147): the run clock second it appears and the one it is gone by; `hintDraw()` fades it in over 0.6 s and out over the last 1.5 s, once per browser (`arcaneHint`), never in a developer run |
 | `ACD` / `ACR` | 720 / 40 | The artifact chest (D133): how far from you it is placed, and how close you must walk to open it. It is `G.ac`, drawn by `drawArtChest()`, placed by `dropArtChest()`; its minimap dot and arrow are `#E8384F`. `SFX.chime` is the sound it plays when it appears; `sfx()` ignores a sound that has no entry |
 | `p.chg` / `p.ch` / `p.chT` / `p.chM` / `p.dgs` / `p.dgT` / `e.bd` / `e.bq` | 0 or 1 / seconds / seconds / seconds / 0 to 0.5 / seconds / seconds / seconds | Charging, seconds charged, cooldown left and its length (for the bar), Fleetfoot's speed bonus and the time left on it, a foe's remaining bleed and its tick timer. `chargeStart()` / `chargeRelease()` are called by the Mirror Image key's down and up; `rainLand(d)` resolves an Arrow Rain volley; `hurt(e,d,c,src,nc,fc)` takes `fc` to force a critical hit |
 | `RTD0` / `RTD1` / `RTCD` / `RTI` / `RTDS` / `RTVAN` / `RTSD` / `RTST` / `RTSP` / `RTSR` / `RTSL` | 100 / 50 / 3 / 0.3 / 0.15 / 0.5 / 15 / 0.4 / 24 / 20 / 3 | Retreat (D104): dash distance is `RTD0+RTD1*rank`, cooldown, safe time after the dash, dash duration, Vanishing step's wander time, a spike's damage (times Arcane Power), a foe's gap between spike hits, spike spacing, spike reach, a spike's lifetime |
@@ -296,6 +297,7 @@ XP thresholds: 5, 10, 17, 26, 39, 56, 79, 110, 152, 209, 286, …
 | `arcaneMute` | Mute toggle |
 | `arcaneLowHp` | Low-health warning, `0` when switched off |
 | `arcaneVolM` / `arcaneVolS` | Music and effects volume, 0 to 1 (1 is the level before sliders existed) |
+| `arcaneHint` | `1` once the first-run tip has been shown |
 | `arcaneSeen` | Which powers the glossary has unlocked |
 
 ## Assets
