@@ -855,7 +855,8 @@ const CTRLS=[['Move','WASD or the arrow keys'],['Aim','Move the mouse — spells
  ['Actives','Blink or Retreat, Mirror Image or Charged Shot (hold to charge), Rapid Fire, Soul Harvest, Eviscerate'],
  ['Potion','F: tap to drink, hold to swap with one nearby'],
  ['Pause','P, or Escape'],['Mute','M'],['Begin','Enter']];
-function ctrlPanel(){const w=Math.min(560,W-40),rh=46,h=92+CTRLS.length*rh+58,x=W/2-w/2,y=H/2-h/2;
+// D148: a row's text wraps to the room the panel has, and the panel grows by a line for each extra one, so Actives no longer runs off its edge.
+function ctrlPanel(){const w=Math.min(560,W-40),rh=46,CLH=18;ctx.font='14px '+F;const CL=CTRLS.map(([k,v])=>wrapL(v,w-168-28)),h=92+CTRLS.length*rh+58+CL.reduce((a,l)=>a+(l.length-1)*CLH,0),x=W/2-w/2,y=H/2-h/2;
 ctBox={x,y,w,h};
 ctx.fillStyle='rgba(8,18,10,.82)';ctx.fillRect(0,0,W,H);
 panel(x,y,w,h,'#9BE07A');
@@ -863,12 +864,12 @@ ctx.textAlign='center';title('Controls',y+40,26);
 ctx.fillStyle='#A6B58C';ctx.font='13px '+F;
 ctx.fillText('All on the keyboard and mouse. Actives rebind under Key bindings.',W/2,y+62);
 let cy=y+92;
-for(const[k,v]of CTRLS){
+CTRLS.forEach(([k,v],i)=>{const ex=(CL[i].length-1)*CLH;
  ctx.textAlign='right';ctx.fillStyle='#9BE07A';ctx.font='700 15px '+F;ctx.fillText(k,x+150,cy+6);
- ctx.textAlign='left';ctx.fillStyle='#EFE6CC';ctx.font='14px '+F;ctx.fillText(v,x+168,cy+6);
+ ctx.textAlign='left';ctx.fillStyle='#EFE6CC';ctx.font='14px '+F;CL[i].forEach((ln,j)=>ctx.fillText(ln,x+168,cy+6+j*CLH));
  ctx.strokeStyle='rgba(255,255,255,.07)';ctx.lineWidth=1;
- ctx.beginPath();ctx.moveTo(x+24,cy+rh-20);ctx.lineTo(x+w-24,cy+rh-20);ctx.stroke();
- cy+=rh}
+ ctx.beginPath();ctx.moveTo(x+24,cy+rh-20+ex);ctx.lineTo(x+w-24,cy+rh-20+ex);ctx.stroke();
+ cy+=rh+ex});
 ctClose=btn(y+h-50,'Close','#9BE07A',150);}
 function glPanel(){const w=Math.min(640,W-32),h=Math.min(580,H-40),x=W/2-w/2,y=H/2-h/2;
 glBox={x,y,w,h};

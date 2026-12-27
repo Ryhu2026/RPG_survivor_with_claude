@@ -2156,3 +2156,11 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** An audit check on the timings, the one-time flag, the fade and the call, with mutations that show it every run, never fade it, show it in developer runs, and remove it.
 
+## D148: The Controls panel wraps long rows
+
+**What was seen.** On the title screen's Controls panel, the **Actives** line ran past the right edge of the panel and was cut off mid-word (*Rapid Fire,*), the same fault the Key bindings names had in [D126](DECISIONS.md#d126-the-key-bindings-names-follow-the-class).
+
+**The fix.** Each row's text is wrapped to the room the panel has (`w-168-28` px, the width left of the text column), and the panel grows by one line height (18 px) for each extra line, so the divider lines, the Close button and the vertical centring still hold. Only Actives wraps at the usual width (two lines); on a narrow window more rows would, and the panel simply grows. Nothing else in the panel changed.
+
+**Gate.** An audit check that the rows are wrapped and the height accounts for them, with a mutation that goes back to one unwrapped line.
+

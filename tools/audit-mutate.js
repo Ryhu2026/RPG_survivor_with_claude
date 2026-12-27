@@ -240,6 +240,8 @@ const M=[
  ['Eviscerate plays the old bell again', s=>s.replace("evisc:'assets/eviscerate.mp3'","evisc:'assets/bell.mp3'")],
  ['chime: the sound table loses the chime file', s=>s.replace(",chime:'assets/chime.mp3'","")],
  ['heartbeat: the sound table loses the heartbeat file', s=>s.replace(",heart2:'assets/heartbeat.mp3'","")],
+ ['controls: a long row runs off the panel again', s=>s.replace("CL[i].forEach((ln,j)=>ctx.fillText(ln,x+168,cy+6+j*CLH))","ctx.fillText(v,x+168,cy+6)")],
+ ['controls: the panel does not grow for wrapped rows', s=>s.replace("+58+CL.reduce((a,l)=>a+(l.length-1)*CLH,0)","+58")],
  ['tip: it shows in every run, not only the first', s=>s.replace("hintSeen&&!G.hn||G.t<HT0","G.t<HT0")],
  ['tip: it shows in developer runs too', s=>s.replace("function hintDraw(){if(devRun||S!=='play'","function hintDraw(){if(S!=='play'")],
  ['tip: it never fades out', s=>s.replace("(HT1-G.t)/1.5)*.92","1)*.92")],

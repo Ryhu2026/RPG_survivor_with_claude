@@ -756,6 +756,10 @@ check('heartbeat: Second Heart plays its sound when it fires, from a file that e
 check('chime: the artifact chest plays assets/chime.mp3, which exists, at the default volume (D135)',/chime:'assets\/chime\.mp3'\},SV=\{heart2:\.6\}/.test(src)&&/G\.ac\.push\(\{x:o\.x,y:o\.y,ar:1,t:0\}\);sfx\('chime'\);/.test(src)&&require('fs').existsSync('assets/chime.mp3')&&/## D135: The chime/.test(docs['DECISIONS.md'])&&/assets\/chime\.mp3/.test(docs['REFERENCE.md']));
 // D136: every audio file has a row in CREDITS.md, the game plays the Eviscerate file, and the retired bell is gone.
 {const fs=require('fs'),cr=fs.readFileSync('CREDITS.md','utf8'),files=fs.readdirSync('assets');
+// D148: the Controls panel wraps long rows instead of running off its edge.
+check('controls panel: rows wrap to the panel width and the panel grows with them (D148)',
+ /const CL=CTRLS\.map\(\(\[k,v\]\)=>wrapL\(v,w-168-28\)\),h=92\+CTRLS\.length\*rh\+58\+CL\.reduce\(\(a,l\)=>a\+\(l\.length-1\)\*CLH,0\)/.test(src)
+ &&/CL\[i\]\.forEach\(\(ln,j\)=>ctx\.fillText\(ln,x\+168,cy\+6\+j\*CLH\)\)/.test(src)&&/cy\+=rh\+ex\}\);/.test(src)&&/## D148: /.test(docs['DECISIONS.md']));
 // D147: the first-run tip.
 check('first-run tip: HT0=4 to HT1=15, fades in and out, shown once, never in a developer run, drawn while playing (D147)',
  /const HT0=4,HT1=15;let hintSeen=0;try\{hintSeen=localStorage\.getItem\('arcaneHint'\)==='1'\?1:0\}catch\(e\)\{\}/.test(src)
