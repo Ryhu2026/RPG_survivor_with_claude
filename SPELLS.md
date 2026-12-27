@@ -414,11 +414,11 @@ The Ranger's burst. Press the key and the crossbow looses a long stream of bolts
 
 | Rank | Bolts | Damage per bolt | If every bolt lands | Cooldown |
 |---|---|---|---|---|
-| 1 | 40 | 40 | 1,600 | 39s |
-| 2 | 44 | 45 | 1,980 | 36s |
-| 3 | 48 | 50 | 2,400 | 33s |
-| 4 | 52 | 55 | 2,860 | 30s |
-| 5 | 56 | 60 | 3,360 | 27s |
+| 1 | 40 | 41 | 1,640 | 39s |
+| 2 | 44 | 46 | 2,024 | 36s |
+| 3 | 48 | 51 | 2,448 | 33s |
+| 4 | 52 | 56 | 2,912 | 30s |
+| 5 | 56 | 61 | 3,416 | 27s |
 
 The cooldown has no rank 5 reduction of its own; cooldown-reduction passives apply. Damage passives and critical hits apply to every bolt. Rank 5 forks (its rank 5 name, *Storm of Steel*, is never shown because the spell forks):
 

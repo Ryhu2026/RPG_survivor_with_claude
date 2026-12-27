@@ -289,19 +289,19 @@ check('spikes: scattered around you in every direction, arm then last a fixed ti
  &&/function drawTraps\(\)\{for\(const s of G\.tp\)/.test(src)&&/ctx\.fillStyle='#36454F';ctx\.strokeStyle='rgba\(190,205,218,\.55\)'/.test(src)&&/ctx\.fillStyle='#f4f8fb'/.test(src));
 check('rapid fire: the R key looses a timed stream at the cursor, cooldown by rank starting on the press, slow while it runs; Dancing Bolts bounce, Hollow Points pierce',
  SP.rapid&&SP.rapid.ic==='\u{1F320}'&&SP.rapid.c==='#D1495B'&&SP.rapid.ev==='Storm of Steel'&&/RAR=\{[^}]*rapid:'r'/.test(src)&&!/DMGSP=\{[^}]*rapid/.test(src)&&!/BASE=\{[^}]*rapid/.test(src)
- &&/const RFN0=36,RFN1=4,RFD0=35,RFD1=5,RFT=2,RFC0=42,RFC1=3,RFSL=\.65,RFSP=520,RFJ=5\*Math\.PI\/180,DBN=2,DBF=\.7,DBR=160,RFHN=2,RFHF=\.75;/.test(src)
+ &&/const RFN0=36,RFN1=4,RFD0=36,RFD1=5,RFT=2,RFC0=42,RFC1=3,RFSL=\.65,RFSP=650,RFJ=5\*Math\.PI\/180,DBN=2,DBF=\.7,DBR=160,RFHN=2,RFHF=\.75;/.test(src)
  &&BR.rapid.map(x=>x[0]).join()==='dancing,hollow'&&BR.rapid[0][2]==='\u{1F500}'&&BR.rapid[1][2]==='\u{1F573}\uFE0F'
  &&/KB=\{blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',/.test(src)&&/\['rapid',\{ranger:'Rapid Fire',paladin:'Greet the Dawn'\},/.test(src)&&/else if\(S==='play'&&kmatch\(e\.code,KB\.rapid\)\)\{rapidStart\(\);dawnStart\(\)\}/.test(src)
  &&/function rapidStart\(\)\{const p=G\.p,L=p\.sp\.rapid;if\(!L\|\|p\.rf\|\|p\.rfT>0\)return;const n=RFN0\+RFN1\*L;/.test(src)
  &&/p\.rf=\{left:n,n,acc:0\};p\.rfM=\(RFC0-RFC1\*L\)\*Math\.max\(CDRF,Math\.pow\(CDRB,p\.cdr\)\);p\.rfT=p\.rfM\}/.test(src)
  &&/hl=L>=5&&HF\('rapid','hollow'\),dn=L>=5&&HF\('rapid','dancing'\);/.test(src)
 &&/r\.acc\+=dt\*r\.n\/RFT;/.test(src)&&/while\(r\.acc>=1&&r\.left>0\)\{r\.acc--;r\.left--;const a=aim\(\)\+rnd\(-RFJ,RFJ\)/.test(src)
- &&/d:\(RFD0\+RFD1\*L\)\*p\.dmg,pi:hl\?RFHN:1,src:'rapid'/.test(src)&&/rb:dn\?DBN:0,fo:hl\?RFHF:0\}\);p\.shot=0\}/.test(src)&&/if\(r\.left<=0\)p\.rf=null\}/.test(src)
+ &&/vx:Math\.cos\(a\)\*RFSP,vy:Math\.sin\(a\)\*RFSP,r:5,d:\(RFD0\+RFD1\*L\)\*p\.dmg,pi:hl\?RFHN:1,src:'rapid'/.test(src)&&/rb:dn\?DBN:0,fo:hl\?RFHF:0\}\);p\.shot=0\}/.test(src)&&/if\(r\.left<=0\)p\.rf=null\}/.test(src)
  &&/if\(b\.fo\)b\.d\*=b\.fo;if\(b\.rb>0&&ricochet\(b\)\)\{b\.rb--;b\.d\*=DBF;break\}if\(--b\.pi<=0\)/.test(src)
  &&/function ricochet\(b\)\{let t=null,bd=DBR\*DBR;for\(const e of G\.en\)\{if\(e\.dead\|\|b\.h\.has\(e\)\)continue;/.test(src)
  &&/if\(it\.k==='rapid'\)return Math\.max\(0,Math\.min\(1,p\.rfT\/p\.rfM\)\);/.test(src)&&/Rapid Fire, Soul Harvest, Eviscerate/.test(src));
 check('rapid fire: documents describe it',/### Rapid Fire — Rare/.test(docs['SPELLS.md'])&&/\*\*Dancing Bolts\*\*/.test(docs['SPELLS.md'])&&/\*\*Hollow Points\*\*/.test(docs['SPELLS.md'])
- &&/\| 5 \| 56 \| 60 \| 3,360 \| 27s \|/.test(docs['SPELLS.md'])&&/\| 1 \| 40 \| 40 \| 1,600 \| 39s \|/.test(docs['SPELLS.md'])&&/\| Rapid Fire \| `#D1495B` \|/.test(docs['REFERENCE.md'])&&/`RFN0`/.test(docs['REFERENCE.md'])&&/`ricochet\(b\)`/.test(docs['REFERENCE.md'])
+ &&/\| 5 \| 56 \| 61 \| 3,416 \| 27s \|/.test(docs['SPELLS.md'])&&/\| 1 \| 40 \| 41 \| 1,640 \| 39s \|/.test(docs['SPELLS.md'])&&/\| Rapid Fire \| `#D1495B` \|/.test(docs['REFERENCE.md'])&&/`RFN0`/.test(docs['REFERENCE.md'])&&/`ricochet\(b\)`/.test(docs['REFERENCE.md'])
  &&/## D111: Rapid Fire/.test(docs['DECISIONS.md'])&&/\| `R` \| Rapid Fire/.test(docs['README.md']));
 check('the Ranger: five spells, three of which can open a run, and a description that says what he is',
  (src.match(/const TAG=\{sp:\{([^}]*)\}/)[1].match(/:'ranger'/g)||[]).length===7

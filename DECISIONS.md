@@ -2186,3 +2186,13 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Not changed.** The other cards were read against the changes since D128 and agree: Arcane Shield, Mirror Image and Rapid Fire (D130), Regeneration (D140) and the artifact-chest heading (D133).
 
+## D151: Rapid Fire's bolts fly faster and hit for one more
+
+**Why.** You found Rapid Fire still a bit weak and asked for faster arrows and one more damage on each bolt.
+
+**What changed.** Bolt damage `RFD0+RFD1*rank` goes from 35+5r to **36+5r**, so 41, 46, 51, 56 and 61 per bolt (was 40 to 60), which makes a full burst 1,640 to 3,416 if every bolt lands (was 1,600 to 3,360, about 2% more). Bolt speed `RFSP` goes from 520 to **650** px/s (+25%). The reach is unchanged: a bolt's life is `reach / speed`, so a faster bolt simply arrives sooner and is gone sooner. The cooldowns, the bolt counts and the 65% walking speed while it runs are untouched. Nothing on the cards changes, since they give no figures for this.
+
+**What to expect.** One more damage is small by design, as asked (about 2% of the burst). The speed is the larger change, and it should show in the hits: a faster bolt has less time to be dodged by or miss a moving foe, so more of the 40 to 56 bolts land, most of all against fast enemies and at range. I have not measured it; a bot kites and says little about a burst. If it still feels weak, the levers are `RFD1` (the per-rank slope), `RFN1` and `RFSP` again.
+
+**Gate.** The audit's constants line and the damage table in `SPELLS.md` were updated to the new numbers, so the old ones now fail it.
+

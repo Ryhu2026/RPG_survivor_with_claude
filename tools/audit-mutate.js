@@ -449,6 +449,7 @@ const M=[
  ['rapid: the stream is never looosed', s=>s.replace("if(p.rf)rapidStep(dt);","")],
  ['rapid: all the bolts at once', s=>s.replace("r.acc+=dt*r.n/RFT;","r.acc+=1e9;")],
  ['rapid: the bolt count ignores rank', s=>s.replace("const n=RFN0+RFN1*L;","const n=RFN0+RFN1;")],
+ ['rapid: bolts fly at the old speed again', s=>s.replace("vx:Math.cos(a)*RFSP,vy:Math.sin(a)*RFSP,r:5,d:(RFD0","vx:Math.cos(a)*520,vy:Math.sin(a)*520,r:5,d:(RFD0")],
  ['rapid: damage ignores rank', s=>s.replace("d:(RFD0+RFD1*L)*p.dmg,pi:hl","d:(RFD0+RFD1)*p.dmg,pi:hl")],
  ['rapid: damage passives do not apply', s=>s.replace("d:(RFD0+RFD1*L)*p.dmg,pi:hl","d:(RFD0+RFD1*L),pi:hl")],
  ['rapid: no spread', s=>s.replace("const a=aim()+rnd(-RFJ,RFJ)","const a=aim()")],
