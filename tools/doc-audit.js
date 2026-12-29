@@ -523,7 +523,7 @@ check('facing is overridable for portraits',/const fac=e=>e\.fa!=null/.test(src)
 // an arrow, the boss's root surge, its thorn nova.
 check('one path for every hit on the player',
  (src.match(/function playerHit\(/g)||[]).length===1&&(src.match(/playerHit\(/g)||[]).length===6);
-check('the name tab is the name focus, and the name box is drawn',/setTab===1&&e\.code==='Backspace'/.test(src)&&/nameBox=\{x:rx,y:y0,w:rw,h:nh\}/.test(src)&&!/nameF/.test(src));
+check('the name tab is the name focus, and the name box is drawn',/setTab===1&&e\.code==='Backspace'/.test(src)&&/const nh=Math\.round\(62\*S0\);/.test(src)&&!/nameF/.test(src));
 // Second Heart's state must be visible somewhere, and it must not become an
 // active: putting it in CHG would move it out of the Artifacts group.
 check('Second Heart has a readiness pip',/p\.ar&&p\.ar\.heart2\)rp\.push/.test(src));
@@ -762,9 +762,12 @@ check('cards: Soul Harvest names its floor, Charged Shot rank 3 its side bolts, 
  &&/'Kills ordinary slimes outright, and opens a path'\],/.test(src)&&/Merciless Smite: SMM times as much to a foe under SMW \(75%\) of/.test(src)&&/Ask of every change: \*what does the card say now\?\*/.test(docs['CLAUDE.md'])&&/## D150: /.test(docs['DECISIONS.md']));
 // D149: a saved key set with two actions on one key is dropped for the defaults.
 check('saved keys: a set with two actions on one key is replaced by the defaults and cleared (D149)',
- /const KB0=\{\.\.\.KB\},sk=JSON\.parse\(localStorage\.getItem\('arcaneKeys'\)\|\|'null'\);if\(sk\)for\(const k in KB\)if\(sk\[k\]\)KB\[k\]=sk\[k\];/.test(src)
+ /const KB0=\{\.\.\.KB\},sk=JSON\.parse\(localStorage\.getItem\('arcaneKeys'\)\|\|'null'\);if\(sk&&typeof sk==='object'\)for\(const k in KB\)if\(typeof sk\[k\]==='string'&&sk\[k\]\)KB\[k\]=sk\[k\];/.test(src)
  &&/const ks=Object\.keys\(KB\);if\(ks\.some\(\(a,i\)=>ks\.slice\(i\+1\)\.some\(b=>kmatch\(KB\[a\],KB\[b\]\)\|\|kmatch\(KB\[b\],KB\[a\]\)\)\)\)\{KB=KB0;localStorage\.removeItem\('arcaneKeys'\)\}/.test(src)
  &&/let KB=\{blink:'ShiftLeft',mirror:'Space',rapid:'KeyR',/.test(src)&&/## D149: /.test(docs['DECISIONS.md']));
+// D152: a window too small for the setup screen no longer throws, and a corrupt saved value no longer stops the others loading.
+check('plaque draws nothing for a zero or negative size (D152)',/function plaque\(x,y,w,h,o\)\{o=o\|\|\{\};if\(!\(w>0&&h>0\)\)return;/.test(src)&&/## D152: /.test(docs['DECISIONS.md']));
+check('saved settings load one at a time, runs only as a list of objects (D152)',/try\{pname=localStorage\.getItem\('arcaneName'\)\|\|'';diff=[^\n]*\}catch\(e\)\{\}\ntry\{const rr=JSON\.parse\(localStorage\.getItem\('arcaneRuns'\)\|\|'\[\]'\);if\(Array\.isArray\(rr\)\)runs=rr\.filter\(r=>r&&typeof r==='object'\)/.test(src));
 // D148: the Controls panel wraps long rows instead of running off its edge.
 check('controls panel: rows wrap to the panel width and the panel grows with them (D148)',
  /const CL=CTRLS\.map\(\(\[k,v\]\)=>wrapL\(v,w-168-28\)\),h=92\+CTRLS\.length\*rh\+58\+CL\.reduce\(\(a,l\)=>a\+\(l\.length-1\)\*CLH,0\)/.test(src)

@@ -101,7 +101,7 @@ const runScore=r=>r.s!=null?r.s:Math.round((r.k*10+Math.floor(r.t)*4+r.lvl*25)*(
 const grp=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const rnd=(a,b)=>a+Math.random()*(b-a),fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
 let W,H,S='title',G,best=0,mx=-1,my=-1,choices=[],K={},last=performance.now();
-let pname='',nameBox=null,startBtn=null,setTab=0,setTabs=[],runs=[],newBest=0,prevBest=0,curRun=0,runScore_last=0,diff=0,dbox=[];
+let pname='',startBtn=null,setTab=0,setTabs=[],runs=[],newBest=0,prevBest=0,curRun=0,runScore_last=0,diff=0,dbox=[];
 // BASELINE v1 — the tuned reference configuration. All three tiers sit at 1.0,
 // so every tier currently plays the baseline. Tuning a tier means editing its
 // multipliers here and nothing else; the baseline numbers themselves live in
@@ -265,9 +265,11 @@ ctx.fillStyle=ch?'rgba(255,255,255,.18)':'rgba(255,255,255,.08)';ctx.strokeStyle
 ctx.beginPath();ctx.roundRect(closeBtn.x,closeBtn.y,cw,32,8);ctx.fill();ctx.stroke();
 ctx.fillStyle='#fff';ctx.font='700 14px '+F;ctx.fillText('Close',W/2,closeBtn.y+21);
 panelBox={x,y,w,h}}
-try{pname=localStorage.getItem('arcaneName')||'';runs=JSON.parse(localStorage.getItem('arcaneRuns')||'[]');diff=Math.min(2,Math.max(0,+localStorage.getItem('arcaneDiff')||0));
-for(const r of runs)best=Math.max(best,runScore(r));
-const KB0={...KB},sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk)for(const k in KB)if(sk[k])KB[k]=sk[k];
+// D152: each saved value is read on its own, so one corrupt entry cannot stop the rest from loading.
+try{pname=localStorage.getItem('arcaneName')||'';diff=Math.min(2,Math.max(0,+localStorage.getItem('arcaneDiff')||0))}catch(e){}
+try{const rr=JSON.parse(localStorage.getItem('arcaneRuns')||'[]');if(Array.isArray(rr))runs=rr.filter(r=>r&&typeof r==='object');for(const r of runs)best=Math.max(best,runScore(r))}catch(e){runs=[]}
+try{
+const KB0={...KB},sk=JSON.parse(localStorage.getItem('arcaneKeys')||'null');if(sk&&typeof sk==='object')for(const k in KB)if(typeof sk[k]==='string'&&sk[k])KB[k]=sk[k];
 // D149: saved keys from an older version can collide with a newer default (Charge saved on R, Rapid Fire and Greet the Dawn defaulting to R, so one press did both). A saved set with two actions on one key is dropped for the defaults.
 const ks=Object.keys(KB);if(ks.some((a,i)=>ks.slice(i+1).some(b=>kmatch(KB[a],KB[b])||kmatch(KB[b],KB[a])))){KB=KB0;localStorage.removeItem('arcaneKeys')}}catch(e){}
 // A player whose saved keys already use F for something else keeps that, and the potion moves to a free key.
@@ -316,8 +318,6 @@ const FKS=k=>SP[k]||{n:PS[k][0],c:PSC[k]||MKC,ic:PS[k][2]};
 const RAR={cons:'c',oath:'c',aegis:'c',smite:'c',rush:'u',bene:'u',dawn:'r',radiant:'u',volley:'c',rain:'c',dagger:'c',trap:'c',rapid:'r',charge:'u',retreat:'u',fire:'c',bolt:'c',ice:'c',leaf:'c',spd:'c',mag:'c',hp:'c',regen:'c',armor:'c',mark:'u',missile:'c',shield:'u',blink:'u',dmg:'u',cdr:'u',grav:'u',mirror:'r'};
 const RC={c:['#ffffff','Common'],u:['#5fd36b','Uncommon'],r:['#5aa9ff','Rare'],a:['#C8203C','Artifact']},RCH={r:.12,u:.35};
 // Artifact cards get a white-burgundy-red sweep rather than a flat border.
-function artStroke(x,w){const g=ctx.createLinearGradient(x,0,x+w,0);
-g.addColorStop(0,'#FFF3F4');g.addColorStop(.42,'#7B1028');g.addColorStop(1,'#D8102A');return g}
 // Artifacts: a tier of their own, offered only by the 5-minute boon. They
 // never appear on level-up or from a chest, so each one is a real event.
 const ART={harvest:['Soul Harvest','One charge: pulls in every gem, paying at least 1.5 levels of XP','💠'],
@@ -2071,7 +2071,7 @@ else if(hit(retireBtn))end();
 else S='play'}});
 function cr(i){const n=choices.length,w=Math.min(200,(W-30)/n-14),h=250,x0=(W-(n*(w+14)-14))/2;return[x0+i*(w+14),H/2-h/2+20,w,h]}
 function bg(cx,cy){const g=ctx.createRadialGradient(W/2,H/2,50,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'#2D6032');g.addColorStop(1,'#16381F');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-const T=110,x0=Math.floor(cx/T)-1,y0=Math.floor(cy/T)-1,tm=performance.now()/1000,cols=['#D8E4C8','#C79AB4','#D9C77E'];
+const T=110,x0=Math.floor(cx/T)-1,y0=Math.floor(cy/T)-1,cols=['#D8E4C8','#C79AB4','#D9C77E'];
 for(let i=x0;i<=x0+W/T+2;i++)for(let j=y0;j<=y0+H/T+2;j++){const h=Math.abs(Math.sin(i*127.1+j*311.7)*43758.5453)%1,x=i*T-cx+h*60,y=j*T-cy+((h*97)%1)*60,c=cols[(h*30|0)%3];
 if(h<.1){ctx.fillStyle='rgba(6,26,12,.26)';ctx.globalAlpha=1;ctx.beginPath();ctx.ellipse(x,y,70,38,h*20,0,TAU);ctx.fill()}
 else if(h<.45){ctx.strokeStyle=h<.3?'#1C4A27':'#5F9A48';ctx.lineWidth=2;ctx.globalAlpha=1;ctx.beginPath();for(let q=-1;q<=1;q++){ctx.moveTo(x+q*5,y);ctx.lineTo(x+q*8,y-9-(h*50%5))}ctx.stroke()}
@@ -2708,7 +2708,6 @@ mark:L=>'The first hit on a foe also deals '+L+'% of its max health'};
 const idescs=it=>{if(it.t==='ar')return[ART[it.k][1]];
 if(it.t!=='sp'){const t=(PTOT[it.k]?PTOT[it.k](it.L):PS[it.k][1])+(it.L>1?'  (×'+it.L+')':''),b=it.t==='ps'&&it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?(b2?[t,b[3],b2[3]]:[t,b[3]]):[t]}
 const b=it.L>=5&&bpath(it.k),b2=b&&bpath2(it.k);return b?(b2?[b[3],b2[3]]:[b[3]]):[dtext(it.k,it.L)]};
-const idesc=it=>idescs(it).join(' ');
 // Text cut to a width, with an ellipsis, in whatever font is set.
 function fitT(t,w){if(ctx.measureText(t).width<=w)return t;while(t.length>1&&ctx.measureText(t+'\u2026').width>w)t=t.slice(0,-1);return t+'\u2026'}
 function wrapL(t,w){const o=[];let l='';for(const wd of t.split(' ')){const n=l?l+' '+wd:wd;if(ctx.measureText(n).width>w&&l){o.push(l);l=wd}else l=n}o.push(l);return o}
@@ -2860,7 +2859,7 @@ function sprig(x,y,dir,sc,col){ctx.save();ctx.translate(x,y);ctx.scale(dir*sc,sc
  ctx.restore()}
 // A carved plank inside a thorned branch frame. Every box on the title is one.
 // o: {top,bot,acc,lit,thorn,moss,spine}
-function plaque(x,y,w,h,o){o=o||{};const r=Math.min(13,h*.34),cx=x+w/2,cy=y+h/2;
+function plaque(x,y,w,h,o){o=o||{};if(!(w>0&&h>0))return;const r=Math.min(13,h*.34),cx=x+w/2,cy=y+h/2;
  const acc=o.acc||'#C9A36A',sd=o.seed||0;
  // Additive glow goes down BEFORE anything solid, or it bleaches the wood. D21.
  if(o.lit){ctx.save();ctx.globalCompositeOperation='lighter';
@@ -3025,7 +3024,7 @@ title('Start Game',Math.round(H*.12),Math.round(42*S0));
 const pw=Math.min(900,W-60),ph=Math.round(Math.min(H*.76,600)),px=Math.round(cx-pw/2),py=Math.round(H*.17),pad=24;
 plaque(px,py,pw,ph,{seed:7,thorn:12,spine:1,acc:'#E8DFC0',top:'#4B3623',bot:'#2B1E10'});
 const lw=Math.round(Math.min(212,pw*.27)),lx=px+pad,rx=lx+lw+24,rw=px+pw-pad-rx,rh=ph-2*pad-84;
-clsBox=[];dbox=[];setTabs=[];nameBox=null;
+clsBox=[];dbox=[];setTabs=[];
 const dfc=DIFFS[diff],cc=CLASSES[curCls],th=Math.round(66*S0);
 [['Class',cc.n,cc.c],['Name',pname||'Wanderer','#FFF6DF'],['Difficulty',dfc.n,dfc.c]].forEach(([k,v,col],i)=>{
  const y=py+pad+i*(th+10),on=i===setTab,b={x:lx,y,w:lw,h:th,i};setTabs.push(b);
@@ -3053,7 +3052,7 @@ if(setTab===0){const nc=PCLS().length,ih=Math.round(Math.min(122,(rh-70*S0-12*(n
    ctx.fillStyle='#E8DFC0';ctx.fillText('Health '+c.hp+'  \u00B7  Speed '+c.spd+'  \u00B7  '+Object.keys(TAG.sp).filter(k=>TAG.sp[k]===id).length+' spells of its own',rx+ih,y+ih-(full?30:34));
    ctx.fillStyle='#BFD3A8';ctx.fillText(ab,rx+ih,y+ih-12)}
   tickDot(rx+rw-28,y+ih/2,on)})}
-else if(setTab===1){const nh=Math.round(62*S0);nameBox={x:rx,y:y0,w:rw,h:nh};
+else if(setTab===1){const nh=Math.round(62*S0);
  plaque(rx,y0,rw,nh,{seed:2,thorn:11,spine:1,acc:'#E8DFC0',lit:1,top:'#6B4E31',bot:'#4A3420',bot2:'#3A2816'});
  ctx.textAlign='center';ctx.font='700 '+Math.round(27*S0)+'px '+F;const nm=pname||'Wanderer';
  ctx.fillStyle='#FFF6DF';ctx.globalAlpha=pname?1:.45;ctx.fillText(nm,rx+rw/2,y0+nh*.67);ctx.globalAlpha=1;

@@ -244,6 +244,8 @@ const M=[
  ['card: Charged Shot rank 3 forgets the side bolts', s=>s.replace("'More damage, and two bolts fly beside it'","'More damage'")],
  ['card: Charge rank 5 forgets the slime kill', s=>s.replace("'Kills ordinary slimes outright, and opens a path'","'Opens a path at rank 5'")],
  ['comment: Merciless Smite says half again', s=>s.replace("under SMW (75%) of","under half of")],
+ ['plaque: the size guard is gone', s=>s.replace("if(!(w>0&&h>0))return;","")],
+ ['load: runs accepted whatever their type', s=>s.replace("if(Array.isArray(rr))runs=rr.filter(r=>r&&typeof r==='object')","runs=rr")],
  ['keys: a colliding saved set is kept', s=>s.replace("{KB=KB0;localStorage.removeItem('arcaneKeys')}","{}")],
  ['keys: the collision is found but the saved set stays', s=>s.replace("{KB=KB0;localStorage.removeItem('arcaneKeys')}","{KB=KB0}")],
  ['keys: Shift left and right count as different keys', s=>s.replace("kmatch(KB[a],KB[b])||kmatch(KB[b],KB[a])","KB[a]===KB[b]")],

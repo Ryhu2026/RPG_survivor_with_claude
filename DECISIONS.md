@@ -2196,3 +2196,13 @@ The background music is "Never Again" by GuilhermeBernardes on Pixabay (3:29, so
 
 **Gate.** The audit's constants line and the damage table in `SPELLS.md` were updated to the new numbers, so the old ones now fail it.
 
+## D152: Code audit fixes (small windows, dead code, saved-data loading)
+
+A technical audit (ESLint over the whole script, 24 randomised runs across all classes and difficulties checking for non-finite values and unbounded lists, about 27,000 random inputs across the menus at six window sizes, and 11 corrupt saved values) found no gameplay bug. Three things were changed:
+
+- **Setup screen at tiny windows.** At 320x200 the class/setup screen threw (negative radius, negative gradient radius) because the scaled plaque heights go negative. `plaque()` now draws nothing for a zero or negative size. 640x400 and up were already clean.
+- **Dead code removed:** `nameBox` (assigned, never read), `artStroke`, `idesc`, and an unused `tm` in the ground drawing.
+- **Saved data loads one value at a time.** Before, one `try` covered name, difficulty, runs and key bindings, so a corrupt runs list skipped the saved keys. Each now has its own `try`; runs must be a list of objects; saved keys must be strings.
+
+Rejected: the `no-shadow` and `no-use-before-define` lint warnings. The ones read were harmless (function hoisting, constants used inside later-running functions, local reuse of names), and renaming them would touch many lines for no behaviour change.
+
